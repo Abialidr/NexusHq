@@ -8,10 +8,11 @@ import {
 import { adapterFor } from "./adapters/index.ts";
 import { ollamaPull } from "./adapters/local.ts";
 import { loadAgentConfigs } from "./agents.ts";
+import { discussJob } from "./job-chat.ts";
 import { mcpAdd, mcpLogin, mcpRemove } from "./mcp.ts";
-import { draftOne, runFindJobs } from "./pipeline.ts";
+import { draftOne, importManualJob, runFindJobs } from "./pipeline.ts";
 import type { Status } from "./status.ts";
-import { confirmAction, draftInvitation, previewAction, profileSync, syncUpwork } from "./upwork.ts";
+import { confirmAction, draftInvitation, prepareProposal, previewAction, profileSync, syncUpwork } from "./upwork.ts";
 
 export interface CommandRow {
   id: string;
@@ -97,13 +98,29 @@ const handlers: Partial<Record<CommandKind, (p: Record<string, unknown>, ctx: Ct
 
   // "Find jobs": one full pipeline run (search → gates → rank → drafts). Takes minutes; progress is in job_runs.
   async run_now(p, { supabase }) {
-    return runFindJobs(supabase, typeof p.focus === "string" ? p.focus.trim().slice(0, 200) : "");
+    const after = p.posted_after, before = p.posted_before;
+    if ((after !== undefined && (typeof after !== "string" || !Number.isFinite(Date.parse(after)))) ||
+        (before !== undefined && (typeof before !== "string" || !Number.isFinite(Date.parse(before))))) {
+      throw new Error("Invalid posting date filter");
+    }
+    if (after && before && Date.parse(after) >= Date.parse(before)) throw new Error("Posting date range must end after it starts");
+    return runFindJobs(supabase, typeof p.focus === "string" ? p.focus.trim().slice(0, 200) : "", {
+      postedAfter: after, postedBefore: before,
+    });
   },
 
   // "Draft this anyway" on a job the pipeline didn't shortlist (or a re-draft).
   async draft_job(p, { supabase }) {
+    if (p.job_url != null) {
+      if (typeof p.job_url !== "string") throw new Error("Invalid job link");
+      if (p.instructions != null && (typeof p.instructions !== "string" || p.instructions.trim().length > 4000)) throw new Error("Invalid draft instructions");
+      return importManualJob(supabase, p.job_url, typeof p.instructions === "string" ? p.instructions.trim() : "");
+    }
     if (typeof p.job_id !== "string" || !p.job_id) throw new Error("Missing job_id");
-    const draft = await draftOne(supabase, null, null, p.job_id);
+    if (p.instructions != null && typeof p.instructions !== "string") throw new Error("Draft instructions must be text");
+    const instructions = typeof p.instructions === "string" ? p.instructions.trim() : "";
+    if (instructions.length > 4000) throw new Error("Keep draft instructions under 4,000 characters");
+    const draft = await draftOne(supabase, null, null, p.job_id, { instructions });
     return { drafted: true, chars: draft.cover_letter.length };
   },
 
@@ -117,6 +134,10 @@ const handlers: Partial<Record<CommandKind, (p: Record<string, unknown>, ctx: Ct
   async invitation_draft(p, { supabase }) {
     if (typeof p.invitation_id !== "string" || !p.invitation_id) throw new Error("Missing invitation_id");
     return draftInvitation(supabase, p.invitation_id);
+  },
+  async proposal_prepare(p, { supabase }) {
+    if (typeof p.job_id !== "string" || !p.job_id) throw new Error("Missing job_id");
+    return prepareProposal(supabase, p.job_id);
   },
   async upwork_preview(p, { supabase }) {
     if (typeof p.action_id !== "string" || !p.action_id) throw new Error("Missing action_id");
@@ -137,5 +158,6 @@ function mcpTarget(p: Record<string, unknown>): { cli: McpCli; server: McpServer
 export async function handleCommand(cmd: CommandRow, ctx: Ctx): Promise<unknown> {
   const handler = handlers[cmd.kind];
   if (!handler || !V1_COMMANDS.includes(cmd.kind)) throw new Error(`"${cmd.kind}" is not handled by worker v1 yet`);
+  if (cmd.kind === "draft_job" && cmd.payload?.mode === "chat") return discussJob(ctx.supabase, cmd.id);
   return handler(cmd.payload ?? {}, ctx);
 }

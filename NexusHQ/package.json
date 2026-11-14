@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "concurrently -P -n admin,api,worker -c magenta,cyan,yellow \"npm:dev:admin\" \"npm:dev:api\" \"npm:dev:worker -- {@}\" --",
     "dev:jobs": "npm run dev -w nexushq-worker -- --find-jobs",
+    "regular": "npm run dev -- --find-jobs --listings=20 --shortlist=25 --hours=8 --progress=1",
     "check": "npm run worker -w nexushq-worker -- check",
     "dev:admin": "npm run dev -w nexushq-admin",
     "dev:api": "npm run dev -w nexushq-api",

@@ -3,8 +3,13 @@
 // Upwork cockpit → Job radar. "Find jobs" queues one pipeline run on the worker (search → gates → rank → drafts);
 // every job it saw is listed under the stage it reached, with the reason, score, suggested bid and draft. You decide
 // and bid on upwork.com yourself; Bid / Skip here only records what you did.
+import { matchesJobTime } from "@nexushq/shared";
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import DatePicker from "react-datepicker";
+import JobChat from "@/components/JobChat";
+import "react-datepicker/dist/react-datepicker.css";
+import "./job-date-range.css";
 import Icon from "@/components/Icon";
 import { useToast } from "@/components/ui";
 import { HOSTED } from "@/lib/hosted";
@@ -46,14 +51,34 @@ const RUN_LABEL: Record<RunRow["status"], string> = {
 const money = (n: number | null | undefined) => (n == null ? "?" : `$${Math.round(n).toLocaleString("en-US")}`);
 const bidText = (b: SuggestedBid) => `${money(b.amount)}${b.unit === "hour" ? "/hr" : " fixed"}`;
 
-export default function JobRadar({ jobs, runs, pending, online, needsMigration }: {
+export default function JobRadar({ jobs, runs, pending, online, needsMigration, loadError = false, manualRequests = [] }: {
   jobs: JobRow[]; runs: RunRow[]; pending: { kind: string; payload: Record<string, unknown>; status: string }[];
-  online: boolean; needsMigration: boolean;
+  manualRequests?: { id: string; payload: unknown; status: string; error: string | null; result: unknown }[];
+  online: boolean; needsMigration: boolean; loadError?: boolean;
 }) {
   const router = useRouter();
   const toast = useToast();
+  const [chatJob, setChatJob] = useState<JobRow | null>(null);
   const [tab, setTab] = useState<Tab>("shortlisted");
+  const [manualUrl, setManualUrl] = useState("");
+  const [manualInstructions, setManualInstructions] = useState("");
+  const importing = pending.some((p) => p.kind === "draft_job" && !!p.payload.job_url);
   const [focus, setFocus] = useState("");
+  const [draftEditor, setDraftEditor] = useState<string | null>(null);
+  const [draftNotes, setDraftNotes] = useState<Record<string, string>>({});
+  const [timeField, setTimeField] = useState<"posted" | "found">("posted");
+  const [[startDate, endDate], setDateRange] = useState<[Date | null, Date | null]>([null, null]);
+  const fromDate = startDate ? `${startDate.getFullYear()}-${String(startDate.getMonth() + 1).padStart(2, "0")}-${String(startDate.getDate()).padStart(2, "0")}` : "";
+  const toDate = endDate ? `${endDate.getFullYear()}-${String(endDate.getMonth() + 1).padStart(2, "0")}-${String(endDate.getDate()).padStart(2, "0")}` : "";
+  const invalidRange = !!fromDate && !!toDate && fromDate > toDate;
+  const window = useMemo(() => {
+    const end = toDate ? new Date(`${toDate}T00:00:00`) : null;
+    end?.setDate(end.getDate() + 1);
+    return { after: fromDate ? new Date(`${fromDate}T00:00:00`).toISOString() : undefined, before: end?.toISOString() };
+  }, [fromDate, toDate]);
+  const timeJobs = useMemo(() => invalidRange ? [] : jobs.filter((j) =>
+    matchesJobTime(timeField === "posted" ? j.summary.published_date : j.found_at, window.after, window.before)),
+  [jobs, timeField, window, invalidRange]);
   const [open, setOpen] = useState<string | null>(null);
   const [busy, start] = useTransition();
   const run = runs[0];
@@ -62,7 +87,7 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration }
 
   // Poll while a run or draft is in flight so progress shows up; slowly otherwise.
   useEffect(() => {
-    const t = setInterval(() => router.refresh(), pending.length || live ? 4000 : 30000);
+    const t = setInterval(() => { router.refresh(); }, pending.length || live ? 4000 : 30000);
     return () => clearInterval(t);
   }, [pending.length, live, router]);
 
@@ -73,20 +98,31 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration }
   });
 
   const counts = useMemo(() => {
-    const c: Record<Tab, number> = { shortlisted: 0, all: jobs.length, gated_out: 0, filtered_out: 0, bid: 0, skipped: 0 };
-    for (const j of jobs) if (j.stage in c) c[j.stage as Tab]++;
+    const c: Record<Tab, number> = { shortlisted: 0, all: timeJobs.length, gated_out: 0, filtered_out: 0, bid: 0, skipped: 0 };
+    for (const j of timeJobs) if (j.stage in c) c[j.stage as Tab]++;
     return c;
-  }, [jobs]);
+  }, [timeJobs]);
 
   const list = useMemo(() => {
-    const rows = tab === "all" ? jobs : jobs.filter((j) => j.stage === tab);
+    const rows = tab === "all" ? timeJobs : timeJobs.filter((j) => j.stage === tab);
     // Shortlist best first; everything else newest first.
     return tab === "shortlisted" ? [...rows].sort((a, b) => (b.score ?? -1) - (a.score ?? -1)) : rows;
-  }, [jobs, tab]);
+  }, [timeJobs, tab]);
 
   const findJobs = () => start(async () => {
-    const r = await queueCommand("run_now", { focus });
+    if (invalidRange) { toast("The end date must be on or after the start date"); return; }
+    const r = await queueCommand("run_now", { focus,
+      ...(timeField === "posted" ? { posted_after: window.after, posted_before: window.before } : {}),
+    });
     if (r.ok) { toast("Finding jobs… this takes a few minutes"); router.refresh(); } else toast(r.error);
+  });
+
+  const addManualJob = () => start(async () => {
+    const r = await queueCommand("draft_job", { job_url: manualUrl, instructions: manualInstructions });
+    if (r.ok) {
+      setManualUrl(""); setManualInstructions(""); setTab("shortlisted"); setDateRange([null, null]);
+      toast("Checking Upwork and preparing your manually selected job…"); router.refresh();
+    } else toast(r.error);
   });
 
   const mark = (id: string, stage: "bid" | "skipped" | "shortlisted", done: string) => start(async () => {
@@ -95,26 +131,85 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration }
   });
 
   const draft = (id: string) => start(async () => {
-    const r = await queueCommand("draft_job", { job_id: id });
-    if (r.ok) { toast("Writing a draft…"); router.refresh(); } else toast(r.error);
+    const r = await queueCommand("draft_job", { job_id: id, instructions: draftNotes[id] ?? "" });
+    if (r.ok) { setDraftEditor(null); toast("Writing a draft…"); router.refresh(); } else toast(r.error);
   });
+
+  // Upwork has no saved drafts: this stages the proposal in Upwork inbox → Proposals, where you preview it on Upwork and Confirm.
+  const apply = (id: string) => start(async () => {
+    const r = await queueCommand("proposal_prepare", { job_id: id });
+    if (r.ok) { toast("Preparing the proposal… then open Upwork inbox → Proposals to preview and send"); router.refresh(); } else toast(r.error);
+  });
+
+  if (loadError) return (
+    <>
+      <div className="page-head"><div><div className="kicker">Upwork cockpit</div><h1>Job radar</h1></div></div>
+      <div className="notice" role="alert">
+        <Icon name="info" />
+        <div>
+          <b>Job Radar couldn’t load its data.</b>
+          <p>Check your connection and try again. This page will also retry automatically.</p>
+          <button className="btn sm" onClick={() => router.refresh()}>Retry</button>
+        </div>
+      </div>
+    </>
+  );
 
   return (
     <>
       <div className="page-head">
         <div>
           <div className="kicker">Upwork cockpit</div><h1>Job radar</h1>
-          <p>Find jobs that fit your profile, see why each one was kept or dropped, and read the drafts. You bid on Upwork yourself.</p>
+          <p>Open a job below to copy its cover letter, bid and screening answers into Upwork.</p>
+          <button className="btn sm ghost" onClick={() => router.refresh()}>Refresh drafts</button>
         </div>
         {!HOSTED && <div className="actions">
           <input className="input" style={{ minWidth: 220 }} placeholder="Focus (optional), e.g. Next.js dashboards" value={focus}
             onChange={(e) => setFocus(e.target.value)} disabled={running} />
-          <button className="btn primary" onClick={findJobs} disabled={!online || running || busy || needsMigration}
+          <button className="btn primary" onClick={findJobs} disabled={!online || running || busy || needsMigration || invalidRange}
             title={!online ? "The worker is offline" : running ? "A run is in progress" : ""}>
             <Icon name="search" /> {running ? "Finding jobs…" : "Find jobs"}
           </button>
         </div>}
       </div>
+
+      {!HOSTED && <div className="card card-pad" style={{ marginBottom: 16 }}>
+        <b>Add job by link</b>
+        <p className="faint" style={{ fontSize: 13 }}>Paste an Upwork job link to shortlist your own selection and prepare a draft. Existing jobs are reused.</p>
+        <form onSubmit={(e) => { e.preventDefault(); addManualJob(); }}>
+          <label className="field"><span>Upwork job link</span>
+            <input className="input" type="url" required value={manualUrl} maxLength={2000}
+              placeholder="https://www.upwork.com/jobs/~…" disabled={busy || importing}
+              onChange={(e) => setManualUrl(e.target.value)} />
+          </label>
+          <label className="field" style={{ marginTop: 10 }}><span>Draft instructions (optional)</span>
+            <textarea className="input" rows={2} maxLength={4000} value={manualInstructions} disabled={busy || importing}
+              placeholder="What should the AI include or emphasize?" onChange={(e) => setManualInstructions(e.target.value)} />
+          </label>
+          <button className="btn sm primary" type="submit" style={{ marginTop: 10 }}
+            disabled={busy || importing || !online || needsMigration || !manualUrl.trim()}>
+            {importing ? "Checking and drafting…" : "Shortlist and draft"}
+          </button>
+        </form>
+        <div aria-live="polite">
+          {manualRequests.map((request) => {
+            const payload = request.payload as { job_url?: string };
+            const result = request.result as { job_id?: string; message?: string } | null;
+            return <div key={request.id} style={{ marginTop: 10, fontSize: 13 }}>
+              <span className={request.status === "error" ? "err" : "faint"}>
+                {request.status === "error" ? request.error || "Import failed. Retry the link." :
+                  request.status === "done" ? result?.message || "Job processed" :
+                  request.status === "running" ? "Checking Upwork and preparing draft…" : "Queued"}
+                {payload.job_url ? ` · ${payload.job_url}` : ""}
+              </span>
+              {result?.job_id && <button className="btn sm ghost" onClick={() => {
+                setTab(result.message === "Already applied on Upwork" ? "all" : "shortlisted");
+                setDateRange([null, null]); setOpen(result.job_id!);
+              }}>View job</button>}
+            </div>;
+          })}
+        </div>
+      </div>}
 
       {needsMigration && (
         <div className="notice"><Icon name="info" /><div>The Job radar needs new database migrations. Open <a href="/setup">Setup</a>, add a Supabase access token and press Finish.</div></div>
@@ -151,6 +246,47 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration }
         </div>
       )}
 
+      <div className="card card-pad" style={{ marginBottom: 14 }}>
+        <div className="row-flex" style={{ gap: 12, flexWrap: "wrap", alignItems: "end" }}>
+          <label className="field">
+            <span>Filter by</span>
+            <select className="input" value={timeField} onChange={(e) => setTimeField(e.target.value as "posted" | "found")}>
+              <option value="posted">Posted on Upwork</option>
+              <option value="found">Found by Radar</option>
+            </select>
+          </label>
+          <div className="field job-date-range">
+            <label htmlFor="job-date-range">Date range</label>
+            <DatePicker
+              id="job-date-range"
+              selectsRange
+              startDate={startDate}
+              endDate={endDate}
+              onChange={(range) => setDateRange(range)}
+              dateFormat="dd MMM yyyy"
+              placeholderText="Select date range"
+              className="input"
+              calendarClassName="job-range-calendar"
+              isClearable
+              clearButtonTitle="Clear date range"
+              ariaLabelClose="Clear date range"
+              autoComplete="off"
+              strictParsing
+              swapRange
+              showPopperArrow={false}
+            />
+          </div>
+          <span className="faint" aria-live="polite">{timeJobs.length} of {jobs.length} loaded jobs</span>
+        </div>
+        <p className={invalidRange ? "err" : "faint"} style={{ margin: "10px 0 0", fontSize: 13 }}>
+          {invalidRange ? "The end date must be on or after the start date." : timeField === "posted"
+            ? !fromDate && !toDate
+              ? "Showing all saved jobs. Find jobs uses its default last 7 days; choose a range to search another posting window."
+              : "Filters saved jobs and new Find jobs searches by posting date. Jobs with unknown posting dates are excluded. Dates include both selected days in your local timezone."
+            : "Filters saved jobs by when Radar found them. New searches use the default posting window."}
+        </p>
+      </div>
+
       <div className="tabs" role="tablist" style={{ marginBottom: 14, flexWrap: "wrap", width: "fit-content", maxWidth: "100%" }}>
         {TABS.map((t) => (
           <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}>{t.label} · {counts[t.id]}</button>
@@ -158,12 +294,13 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration }
       </div>
 
       {list.length === 0 ? (
-        <div className="card empty">{jobs.length ? "Nothing in this tab." : "No jobs yet. Press Find jobs."}</div>
+        <div className="card empty">{jobs.length ? "No jobs match this tab and date range. Try another range or clear the dates." : "No jobs yet. Press Find jobs."}</div>
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           {list.map((j) => {
             const isOpen = open === j.id;
-            const drafting = pending.some((p) => p.kind === "draft_job" && p.payload.job_id === j.id);
+            const drafting = pending.some((p) => p.kind === "draft_job" && p.payload.mode !== "chat" && p.payload.job_id === j.id);
+            const applying = pending.some((p) => p.kind === "proposal_prepare" && p.payload.job_id === j.id);
             const d = j.detail;
             return (
               <div key={j.id} className="card">
@@ -178,27 +315,60 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration }
                     {j.reason && <span style={{ display: "block", fontSize: 13, marginTop: 4 }}>{j.reason}</span>}
                   </span>
                   <span className="row-flex job-chips" style={{ gap: 6, flexWrap: "wrap", justifyContent: "flex-end" }}>
+                    {j.summary.manual_selected && <span className="chip label plain">Manually selected</span>}
                     {j.assessment?.win_chance != null && <span className="chip pending plain" title="Estimated chance of winning">Win {j.assessment.win_chance}%</span>}
-                    {j.suggested_bid && <span className="chip label plain" title={j.suggested_bid.reason}>Bid {bidText(j.suggested_bid)}</span>}
-                    {j.draft && <span className="chip pub plain">Draft</span>}
+                    {(j.draft?.bid ?? j.suggested_bid) && <span className="chip label plain">Bid {bidText((j.draft?.bid ?? j.suggested_bid)!)}</span>}
+                    {j.draft && <span className="chip pub plain">View draft · {j.draft.answers?.length ?? 0} screening answers</span>}
                     {tab === "all" && <span className={`chip ${STAGE_CHIP[j.stage]} plain`}>{JOB_STAGE_LABEL[j.stage]}</span>}
-                    <span className="faint" style={{ fontSize: 12 }}>{ago(j.found_at)}</span>
+                    <span className="faint" style={{ fontSize: 12 }}>{j.summary.published_date && <span title={j.summary.published_date}>Posted {ago(j.summary.published_date)} · </span>}Found {ago(j.found_at)}</span>
                   </span>
                 </button>
 
                 {isOpen && (
                   <div className="card-pad" style={{ borderTop: "1px solid var(--border)", display: "flex", flexDirection: "column", gap: 14 }}>
                     <div className="row-flex" style={{ gap: 8, flexWrap: "wrap" }}>
+                      <button className="btn sm" onClick={() => setChatJob(j)}>Discuss job</button>
                       {j.url && <a className="btn sm" href={j.url} target="_blank" rel="noreferrer">Open on Upwork ↗</a>}
                       {j.draft?.resume && <a className="btn sm" href={`/resume?job=${j.id}`}>Tailored resume</a>}
                       {j.stage !== "bid" && <button className="btn sm primary" disabled={busy} onClick={() => mark(j.id, "bid", "Marked as bid")}>I bid on this</button>}
                       {j.stage !== "skipped" && <button className="btn sm ghost" disabled={busy} onClick={() => mark(j.id, "skipped", "Skipped")}>Skip</button>}
                       {(j.stage === "skipped" || j.stage === "bid") && <button className="btn sm ghost" disabled={busy} onClick={() => mark(j.id, "shortlisted", "Back on the shortlist")}>Back to shortlist</button>}
-                      {!HOSTED && <button className="btn sm ghost" disabled={busy || drafting || !online} onClick={() => draft(j.id)}>
+                      {!HOSTED && j.draft && j.stage !== "bid" && (
+                        <button className="btn sm primary" disabled={busy || applying || !online}
+                          title="Stages this cover letter as a proposal. Nothing is submitted until you preview and Confirm in Upwork inbox → Proposals."
+                          onClick={() => apply(j.id)}>
+                          {applying ? "Preparing…" : "Apply on Upwork"}
+                        </button>
+                      )}
+                      {!HOSTED && <button className="btn sm ghost" disabled={busy || drafting || !online} aria-expanded={draftEditor === j.id} aria-controls={`draft-instructions-${j.id}`} onClick={() => setDraftEditor(draftEditor === j.id ? null : j.id)}>
                         {drafting ? "Writing…" : j.draft ? "Rewrite draft" : "Draft this anyway"}
                       </button>}
                     </div>
 
+                    {!HOSTED && draftEditor === j.id && (
+                      <div id={`draft-instructions-${j.id}`} className="card card-pad">
+                        <label className="field">
+                          <span>{j.draft ? "What should the AI change?" : "What should the AI include?"} (optional)</span>
+                          <textarea className="input" rows={4} maxLength={4000} value={draftNotes[j.id] ?? ""}
+                            placeholder="E.g. mention my payment integration experience, add my availability, keep the opening short, and remove the generic introduction."
+                            disabled={busy || drafting}
+                            onChange={(e) => setDraftNotes((notes) => ({ ...notes, [j.id]: e.target.value }))} />
+                        </label>
+                        <p className="faint" style={{ fontSize: 13 }}>Your notes guide the cover letter, screening answers and tailored resume. Save any draft edits first so the AI can use them.</p>
+                        <div className="row-flex" style={{ gap: 8 }}>
+                          <button className="btn sm primary" disabled={busy || drafting || !online} onClick={() => draft(j.id)}>
+                            {drafting ? "Writing…" : j.draft ? "Redraft with my input" : "Generate draft"}
+                          </button>
+                          <button className="btn sm ghost" disabled={busy || drafting} onClick={() => setDraftEditor(null)}>Cancel</button>
+                        </div>
+                      </div>
+                    )}
+
+                    {j.draft && <DraftView key={JSON.stringify(j.draft)} jobId={j.id} draft={j.draft} />}
+
+                    {j.summary.manual_selected && <p className={j.summary.manual_error ? "err" : "faint"} style={{ margin: 0, fontSize: 13 }}>
+                      {j.summary.manual_status}{j.summary.manual_error ? ` · ${j.summary.manual_error}` : ""}
+                    </p>}
                     <AssessmentView job={j} />
 
                     {j.suggested_bid && (
@@ -222,7 +392,6 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration }
                       </details>
                     )}
 
-                    {j.draft && <DraftView key={JSON.stringify(j.draft)} jobId={j.id} draft={j.draft} />}
                   </div>
                 )}
               </div>
@@ -230,6 +399,7 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration }
           })}
         </div>
       )}
+      {chatJob && <JobChat key={chatJob.id} job={chatJob} online={online} onClose={() => setChatJob(null)} />}
     </>
   );
 }
@@ -304,13 +474,34 @@ function DraftView({ jobId, draft }: { jobId: string; draft: JobDraft }) {
 
   return (
     <fieldset className="fieldset">
-      <legend>Draft</legend>
+      <legend>Application draft · ready to copy</legend>
       <div className="row-flex" style={{ gap: 6 }}>
         <b style={{ fontSize: 14 }}>Cover letter</b>
         <button className="btn sm ghost" style={{ marginLeft: "auto" }} onClick={() => setEditing(true)}>Edit</button>
-        <button className="btn sm ghost" onClick={() => copy(draft.cover_letter)}>Copy</button>
+        <button className="btn sm ghost" onClick={() => copy(draft.cover_letter)}>Copy cover letter</button>
       </div>
       <p style={{ whiteSpace: "pre-wrap", fontSize: 14, margin: 0 }}>{draft.cover_letter}</p>
+      {draft.bid && draft.bid.amount > 0 && (
+        <p style={{ margin: 0, fontSize: 14 }}><b>Bid ${draft.bid.amount}{draft.bid.unit === "hour" ? "/hr" : " fixed"}</b> <span className="muted">· {draft.bid.reason}</span></p>
+      )}
+      {draft.answers && draft.answers.length > 0 && (
+        <>
+          <div className="row-flex" style={{ gap: 8, flexWrap: "wrap" }}>
+            <b style={{ fontSize: 14 }}>Screening answers · {draft.answers.length}</b>
+            <button className="btn sm ghost" onClick={() => copy(draft.answers!.map((a, i) => `${i + 1}. ${a.question}\n\n${a.answer}`).join("\n\n"))}>Copy all answers</button>
+          </div>
+          <p className="faint" style={{ margin: 0 }}>Paste each answer into the matching question on Upwork.</p>
+          {draft.answers.map((a, i) => (
+            <div key={i} style={{ fontSize: 14 }}>
+              <div className="row-flex" style={{ gap: 8, alignItems: "flex-start" }}>
+                <b style={{ flex: 1 }}>{i + 1}. {a.question}</b>
+                <button className="btn sm ghost" aria-label={`Copy answer ${i + 1}`} onClick={() => copy(a.answer)}>Copy answer</button>
+              </div>
+              <div style={{ whiteSpace: "pre-wrap", userSelect: "text", marginTop: 6 }}>{a.answer}</div>
+            </div>
+          ))}
+        </>
+      )}
       {draft.resume_highlights?.length > 0 && (
         <>
           <b style={{ fontSize: 14 }}>Resume highlights for this job</b>

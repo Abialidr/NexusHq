@@ -248,6 +248,6 @@ async function resetOrphanedRuns(supabase: SupabaseClient) {
     .in("status", ["running", "stopping"]).select("id");
   const ids = ((data ?? []) as { id: string }[]).map((r) => r.id);
   if (!ids.length) return;
-  await supabase.from("jobs").update({ stage: "filtered_out", reason: `Not checked: ${note}` }).in("run_id", ids).eq("stage", "found");
-  log(`reset ${ids.length} orphaned run(s)`);
+  // Their saved jobs stay in "found": the next Find jobs run filters and drafts them first instead of losing them.
+  log(`reset ${ids.length} orphaned run(s); their unfinished jobs stay in Found for the next run`);
 }

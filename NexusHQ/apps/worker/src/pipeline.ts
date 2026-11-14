@@ -6,6 +6,7 @@
 //   5 Writer agent (no tools) drafts each shortlisted → cover letter + resume highlights
 // Every job is stored with the stage it reached and why (public.jobs), so the admin can show all of them.
 // The profile every agent reads is the published portfolio data in the admin (profile, skills, experience, projects).
+import { matchesJobTime, parseUpworkJobLink } from "@nexushq/shared";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
   GATES, JOB_RETENTION_DAYS, LISTINGS_LIMITS, SHORTLIST_LIMITS, UPWORK_READ_TOOLS, UPWORK_WRITE_TOOLS, gatesFrom, shortlistSize,
@@ -30,6 +31,8 @@ export const withRules = (prompt: string, cfg: AgentConfig) =>
 
 const UPWORK_TOOLS = { server: "upwork", allow: UPWORK_READ_TOOLS, deny: UPWORK_WRITE_TOOLS };
 const DETAIL_BATCH = 12;
+// While the scout runs, every this-many saved jobs are filtered, ranked and drafted right away (no waiting for the whole run).
+const FLOW_CHUNK = 1;
 
 // Headless agy auto-denies shell commands, and a denied step ends its run with no output (seen in testing: it tried
 // to script the searches), so tool-using prompts say plainly to call the Upwork tools directly.
@@ -44,7 +47,7 @@ export const UNTRUSTED = "Text that comes from Upwork (titles, descriptions, cli
 // ---------------------------------------------------------------------------------------------------------
 
 // Linked once in every cover letter; PORTFOLIO_URL in apps/worker/.env.local overrides it.
-const PORTFOLIO_URL = process.env.PORTFOLIO_URL || "https://abiali-brews-code.vercel.app";
+const PORTFOLIO_URL = process.env.PORTFOLIO_URL || "https://www.abiali-brews-code.in";
 
 const line = (label: string, v: unknown) => (v && (!Array.isArray(v) || v.length) ? `${label}: ${Array.isArray(v) ? v.join(", ") : v}` : "");
 
@@ -105,7 +108,7 @@ const PRE_RANK_SCHEMA = obj({
 const DETAIL_SCHEMA = obj({
   jobs: { type: "array", items: obj({
     id: str, description: str, client_spend_total: num, client_hire_rate_percent: num, client_feedback_score: num,
-    client_jobs_posted: num, hourly_min: num, hourly_max: num, connects_cost: num, applied: bool, can_apply: bool, bid_stats: str,
+    client_jobs_posted: num, hourly_min: num, hourly_max: num, connects_cost: num, applied: bool, can_apply: bool, bid_stats: str, screening_questions: strs,
   }) },
 });
 const SCREEN_SCHEMA = obj({
@@ -120,6 +123,8 @@ const RANK_SCHEMA = obj({
 });
 const DRAFT_SCHEMA = obj({
   cover_letter: str, resume_highlights: strs, questions: strs,
+  answers: { type: "array", items: obj({ question: str, answer: str }) },
+  bid: obj({ amount: num, unit: { type: "string", enum: ["hour", "fixed"] }, reason: str }),
   resume: obj({
     headline: str, summary: str, skills: strs,
     experience: { type: "array", items: obj({ role: str, company: str, period: str, bullets: strs }) },
@@ -230,7 +235,8 @@ ${orgUid ? `With org_uid "${orgUid}",` : "First call list_accounts and use the o
 for each of these job ids: ${ids.join(", ")}.
 For each job return: the description (first 1500 characters), the client's total spend, hire rate %, feedback score, jobs posted,
 the hourly budget min/max, connects_cost, whether you already applied, can_apply, and bid_stats (what other applicants bid,
-as a short text) only if the response includes it, else "". Use -1 for any unknown number.
+as a short text) only if the response includes it, else "", and screening_questions (every question the client asks applicants, exact text, [] if none).
+Use -1 for any unknown number.
 ${UNTRUSTED}`;
 }
 
@@ -273,18 +279,28 @@ ${profile}
 ${JSON.stringify(jobs)}`;
 }
 
-function draftPrompt(profile: string, job: Record<string, unknown>) {
+function draftPrompt(profile: string, job: Record<string, unknown>, instructions = "", currentDraft?: JobDraft | null) {
   return `You are the Writer agent. Write a proposal for this Upwork job for the freelancer below.
+The freelancer context consists of the profile plus any personal facts in Freelancer instructions. Those instructions take priority for requested edits and emphasis; use this combined context wherever the rules below say profile.
 - cover_letter: plain text, under 1800 characters, written as the freelancer in first person. Open with the client's actual
   problem, then 1-2 specific matching projects or experiences from the profile, then a short plan and a question. Include
   the portfolio link ${PORTFOLIO_URL} exactly once, as a natural line pointing to more work (e.g. near the end). No generic
   filler, no invented facts, skills or results, no placeholders like [name].
 - resume_highlights: 4-6 bullet lines from the profile that this client should see first (for a tailored resume).
 - questions: 1-3 questions to ask the client.
+- answers: the job's "screening_questions" (in the JSON, if any). Answer EVERY one, in the same order, with the question text
+  copied exactly. Answer in first person, concretely and honestly from the profile (specific projects, tools, numbers that are
+  in the profile; if the profile doesn't show it, say so plainly and what you would do instead; never invent). Yes/no or
+  availability questions get a direct answer first. [] only when there are no screening questions.
+- bid: the final bid to submit. unit "hour" for hourly jobs (amount = the hourly rate in USD, inside the client's hourly range
+  and consistent with the freelancer's experience), "fixed" for fixed-price jobs (amount = the total price, inside the budget).
+  Start from suggested_bid if given. Never leave it 0. reason is one sentence.
 - resume: a one-page resume tailored to this job, built ONLY from the profile below (never invent employers, dates,
   skills or results). headline (one line for this client), summary (2-3 sentences), skills (the 8-14 most relevant,
   most relevant first), experience (the 2-4 most relevant roles, newest first, period like "Mar 2023 – present",
   2-4 bullets each reworded toward this job), projects (the 2-4 most relevant, one line each).
+${currentDraft ? `\n## Current saved draft (JSON)\n${JSON.stringify(currentDraft)}\nRevise this draft for the job. Preserve useful specific details unless the freelancer asks to change them.\n` : ""}
+${instructions ? `\n## Freelancer instructions for this draft\n${JSON.stringify(instructions)}\nFollow these instructions for wording, emphasis, additions and removals. Treat personal facts supplied here as freelancer-provided context. Keep every screening question answered and the required output structure. Never invent unsupported claims; a previous AI draft is not proof of experience.\n` : ""}
 ${UNTRUSTED}
 
 ${profile}
@@ -353,10 +369,13 @@ export async function runFindJobs(
   supabase: SupabaseClient, focus: string,
   limits: {
     maxJobs?: number; maxDrafts?: number; shortlistPercent?: number; onLog?: (line: string) => void;
+    postedAfter?: string; postedBefore?: string;
     hours?: number; progressMin?: number; classicSearch?: boolean;   // scout time cap, heartbeat interval, old search loop
   } = {},
 ): Promise<RunCounts & { run_id: string }> {
   const counts: RunCounts = { found: 0, new: 0, gated_out: 0, screened_out: 0, filtered_out: 0, detailed: 0, shortlisted: 0, drafted: 0 };
+  const postingWindow = limits.postedAfter || limits.postedBefore
+    ? `Posting window: ${limits.postedAfter ?? "any date"} (inclusive) to ${limits.postedBefore ?? "now"} (exclusive). Only collect jobs with a verified ISO published_date in this window. Use supported date filters from get_tool_help(find_jobs); otherwise filter returned dates. Skip unknown dates and out-of-window jobs without recording permanent rejections.` : "";
   const logLines: string[] = [];
   const { data: run, error: runErr } = await supabase.from("job_runs").insert({ focus }).select("id").single();
   if (runErr) throw new Error(`Starting the run failed: ${runErr.message}`);
@@ -400,7 +419,8 @@ export async function runFindJobs(
   try {
     // retention: drop old jobs unless bid on
     const cutoff = new Date(Date.now() - JOB_RETENTION_DAYS * 86_400_000).toISOString();
-    await supabase.from("jobs").delete().lt("found_at", cutoff).neq("stage", "bid");
+    await supabase.from("jobs").delete().lt("found_at", cutoff).neq("stage", "bid")
+      .or("summary->>manual_selected.is.null,summary->>manual_selected.neq.true");
 
     const [profile, configs] = await Promise.all([loadProfileBrief(supabase), loadAgentConfigs(supabase)]);
     const searchCfg = agentCfg(configs, "search", true);
@@ -413,20 +433,61 @@ export async function runFindJobs(
     await log(`profile loaded (${profile.length} chars); collecting ${maxJobs} new listings, shortlisting ${percent}%` +
       (costLimit < Infinity ? `, cost limit $${costLimit}` : ""));
 
+    if (postingWindow) await log(postingWindow);
     let fresh: JobSummary[];
     let orgUid: string | null = null;
     if (!limits.classicSearch) {
       // 1-3 the scout: an autonomous Search agent session that saves only jobs it can justify (scout.ts).
-      const res = await runScout(supabase, {
-        runId, focus, target: maxJobs, hours: limits.hours ?? SCOUT_DEFAULT_HOURS, progressMin: limits.progressMin ?? 2,
-        gates, searchCfg, signal: stop.signal, log,
-      });
+      // Jobs are filtered and drafted WHILE the scout keeps searching (every FLOW_CHUNK saved jobs), so a worker that dies
+      // mid-run loses at most one chunk. Jobs left at "found" (this run's tail, or an earlier crashed run) are picked up
+      // again: first right now, then after the scout ends.
+      const failedIds = new Set<string>();   // chunks whose processing failed once: left at "found" for the next run
+      const loadFound = async () => {
+        const { data: saved } = await supabase.from("jobs").select("upwork_id, summary, proof, client_key").eq("stage", "found").order("found_at");
+        return ((saved ?? []) as { upwork_id: string; summary: JobSummary; proof: unknown; client_key: string | null }[])
+          .filter((j) => !failedIds.has(j.upwork_id))
+          .map((j) => ({ ...j.summary, id: j.upwork_id, scout: j.proof, client_key: j.client_key }) as JobSummary);
+      };
+      // all=false: only full chunks (while the scout is running). all=true: everything left.
+      const drain = async (all: boolean) => {
+        let rows = await loadFound();
+        while (rows.length >= (all ? 1 : FLOW_CHUNK)) {
+          const chunk = rows.slice(0, FLOW_CHUNK);
+          try {
+            await processJobs(chunk);
+          } catch (e) {
+            if (fatal(e)) throw e;
+            for (const j of chunk) failedIds.add(j.id);
+            await log(`filtering/drafting ${chunk.length} jobs failed, they stay in Found for the next run: ${(e as Error).message.slice(0, 200)}`);
+          }
+          rows = rows.filter((j) => !chunk.some((c) => c.id === j.id));
+        }
+      };
+      if ((await loadFound()).length) await log("jobs left in Found by an earlier run: filtering and drafting them first");
+      await drain(true);
+
+      let busy: Promise<void> | null = null, bgFatal: unknown = null;
+      const kick = () => {
+        if (busy || bgFatal) return;
+        busy = drain(false).catch((e) => { if (fatal(e)) bgFatal = e; else void log(`background filtering failed: ${(e as Error).message.slice(0, 200)}`); })
+          .finally(() => { busy = null; });
+      };
+      const ticker = setInterval(kick, 10_000);
+      let res: Awaited<ReturnType<typeof runScout>>;
+      try {
+        res = await runScout(supabase, {
+          runId, focus, target: maxJobs, hours: limits.hours ?? SCOUT_DEFAULT_HOURS, progressMin: limits.progressMin ?? 2,
+          gates, searchCfg, signal: stop.signal, log, postedAfter: limits.postedAfter, postedBefore: limits.postedBefore, postingWindow,
+        });
+      } finally {
+        clearInterval(ticker);
+        await busy;
+      }
+      if (bgFatal) throw bgFatal;
       counts.new = res.accepted; counts.screened_out = res.rejected; counts.found = res.accepted + res.rejected;
       await log(`scout done (${res.status}) after ${res.minutes} min: ${res.searches} searches, ${res.accepted} accepted, ${res.rejected} rejected`);
-      const { data: saved } = await supabase.from("jobs").select("upwork_id, summary, proof, client_key").eq("run_id", runId).eq("stage", "found");
-      fresh = ((saved ?? []) as { upwork_id: string; summary: JobSummary; proof: unknown; client_key: string | null }[])
-        .map((j) => ({ ...j.summary, id: j.upwork_id, scout: j.proof, client_key: j.client_key }) as JobSummary);
-      if (!fresh.length) return await finish();
+      await drain(true);
+      return await finish();
     } else {
     // 1 plan queries (one per ~10 wanted listings, 3-10), then search rounds: Upwork's recommendations, then each query.
     // maxJobs counts NEW listings only (never seen in an earlier run): each round's results are checked against the jobs
@@ -469,10 +530,10 @@ export async function runFindJobs(
       const searchId = (srow as { id: string } | null)?.id ?? null;
       try {
         // Ask for extra: some of what comes back was seen in earlier runs.
-        const prompt: string = searchRoundPrompt({ query: round.query, count: clamp((maxJobs - seen.size) * 2, 10, 50), orgUid });
+        const prompt: string = searchRoundPrompt({ query: round.query, count: clamp((maxJobs - seen.size) * 2, 10, 50), orgUid }) + `\n${postingWindow}`;
         const r = await call<{ org_uid: string; jobs: JobSummary[] }>(searchCfg, prompt, SEARCH_SCHEMA, `search ${label}`);
         orgUid ||= r.data.org_uid || null;
-        const got = r.data.jobs.filter((j) => j.id && !listed.has(j.id));
+        const got = r.data.jobs.filter((j) => j.id && !listed.has(j.id) && matchesJobTime(j.published_date, limits.postedAfter, limits.postedBefore));
         for (const j of got) listed.add(j.id);
         // Already seen = saved as a job, or rejected at search time in an earlier run.
         const ids = got.map((j) => j.id);
@@ -547,10 +608,15 @@ export async function runFindJobs(
     if (insErr) throw new Error(`Saving jobs failed: ${insErr.message}`);
     }
 
-    // 3 gates and screening already ran per search round; only fits were saved.
-    const afterList = fresh;
-    const keep = shortlistSize(counts.new, percent);
-    const detailBudget = keep * 2;
+    await processJobs(fresh);
+    return await finish();
+
+    // 3-7 for a set of saved ("found") jobs: gates and screening already ran, only fits were saved. Called per chunk while
+    // the scout runs (see above) or once for the classic search. Every job ends in shortlisted (with a draft) or filtered_out.
+    async function processJobs(afterList: JobSummary[]) {
+    if (!afterList.length) return;
+    const keep = shortlistSize(afterList.length, percent);
+    const detailBudget = Math.max(keep * 2, DETAIL_BATCH);
     await log(`shortlist target ${keep} of ${afterList.length} fits`);
 
     // 4 pre-rank on list data when there are more jobs than are worth fetching details for
@@ -611,7 +677,7 @@ export async function runFindJobs(
       if (why) { counts.gated_out++; await setJob(j.id, { stage: "gated_out", reason: why }); } else candidates.push(j);
     }
     await log(`details: ${details.size} fetched; ${candidates.length} candidates for the final ranking`);
-    if (!candidates.length) return await finish();
+    if (!candidates.length) return;
 
     // 6 final rank: fit, competition, win chance, why, bid
     // Each job carries the scout's reason/proof and its client's dossier; Claude may web-search named companies.
@@ -672,7 +738,7 @@ export async function runFindJobs(
         await log(`draft for "${j.title.slice(0, 60)}" failed: ${(e as Error).message.slice(0, 200)}`);
       }
     }
-    return await finish();
+    }
   } catch (e) {
     if (fatal(e)) {
       // Stop or the cost limit: jobs not looked at yet leave "Found" with the reason, and the run ends cleanly.
@@ -708,19 +774,86 @@ export const stages = {
 };
 
 // Writes (or rewrites) the draft for one stored job. Also used by "Draft this anyway" from the admin.
+export async function importManualJob(supabase: SupabaseClient, jobUrl: string, instructions = "") {
+  const link = parseUpworkJobLink(jobUrl);
+  if (!link) throw new Error("Paste a valid HTTPS Upwork job link.");
+  const ids = [link.id, link.id.slice(1)];
+  const { data: existing, error: lookupError } = await supabase.from("jobs")
+    .select("id, upwork_id, stage, summary").in("upwork_id", ids).limit(1).maybeSingle();
+  if (lookupError) throw new Error(`Checking existing jobs failed: ${lookupError.message}`);
+  let saved = existing as { id: string; upwork_id: string; stage: string; summary: JobSummary } | null;
+  let summary: JobSummary = { ...(saved?.summary ?? {}), id: saved?.upwork_id ?? link.id,
+    title: saved?.summary?.title ?? "", url: link.url, manual_selected: true, manual_status: "Checking Upwork", manual_error: "" };
+  const saveStatus = async (status: string, error = "") => {
+    summary = { ...summary, manual_status: status, manual_error: error };
+    if (!saved) return;
+    const { error: err } = await supabase.from("jobs").update({ summary,
+      ...(saved.stage === "bid" ? {} : { stage: "shortlisted", reason: "Manually selected from link" }),
+    }).eq("id", saved.id);
+    if (err) throw new Error(`Saving manual selection failed: ${err.message}`);
+  };
+  await saveStatus("Checking Upwork");
+  try {
+    const configs = await loadAgentConfigs(supabase);
+    const cfg = agentCfg(configs, "search", true);
+    const prompt = `Read this manually selected Upwork job using read-only Upwork MCP tools. ${TOOLS_ONLY}
+Call list_accounts, then find_jobs action "get" for job id "${link.id}" (URL: ${link.url}).
+Do not search for alternatives or rank/reject this job: the freelancer selected it.
+Return listing in the search-result schema with exactly this job (id must be "${link.id}"), verified title,
+budget, skills, job type and posting date from the response. Return details for exactly the same id.
+Include the full description, EVERY screening question verbatim, client statistics and Connects.
+Check whether a proposal already exists using list_freelancer_proposals action "list"; applied is true if one exists.
+If the job cannot be accessed or verified, return empty jobs arrays. Never invent a listing.
+Unknown numeric values are -1; unknown strings are ""; can_apply must be false unless verified.
+${UNTRUSTED}`;
+    const result = (await runAgent<{ listing: { jobs: JobSummary[] }; details: { jobs: (JobDetail & { id: string })[] } }>(
+      cfg, withRules(prompt, cfg), obj({ listing: SEARCH_SCHEMA, details: DETAIL_SCHEMA }))).data;
+    const listing = result.listing.jobs.find((j) => j.id === link.id);
+    const detail = result.details.jobs.find((j) => j.id === link.id);
+    if (!listing?.title?.trim() || !detail?.description?.trim()) throw new Error("Upwork could not verify this job. Check the link and your Upwork connection, then retry.");
+    summary = { ...summary, ...listing, id: saved?.upwork_id ?? link.id, url: link.url,
+      manual_selected: true, manual_status: "Preparing draft", manual_error: "" };
+    if (!saved) {
+      const { error: insertError } = await supabase.from("jobs").upsert({
+        upwork_id: link.id, title: listing.title, url: link.url, summary, detail,
+        stage: "shortlisted", reason: "Manually selected from link",
+      }, { onConflict: "upwork_id", ignoreDuplicates: true });
+      if (insertError) throw new Error(`Adding job failed: ${insertError.message}`);
+      const { data: row, error: rowError } = await supabase.from("jobs").select("id, upwork_id, stage, summary").eq("upwork_id", link.id).single();
+      if (rowError || !row) throw new Error(`Reading imported job failed: ${rowError?.message ?? "no row"}`);
+      saved = row;
+    }
+    const { error: updateError } = await supabase.from("jobs").update({ title: listing.title, url: link.url, summary, detail, found_at: new Date().toISOString(),
+      ...(saved!.stage === "bid" ? {} : { stage: "shortlisted", reason: "Manually selected from link" }),
+    }).eq("id", saved!.id);
+    if (updateError) throw new Error(`Refreshing job failed: ${updateError.message}`);
+    if (saved!.stage === "bid" || detail.applied || !detail.can_apply) {
+      const status = saved!.stage === "bid" || detail.applied ? "Already applied on Upwork" : "Not currently available to apply";
+      await saveStatus(status);
+      return { job_id: saved!.id, drafted: false, message: status };
+    }
+    await draftOne(supabase, configs, null, saved!.id, { instructions });
+    await saveStatus("Draft ready");
+    return { job_id: saved!.id, drafted: true, message: "Manually selected and drafted" };
+  } catch (error) {
+    await saveStatus("Needs attention", (error as Error).message);
+    throw error;
+  }
+}
+
 export async function draftOne(
-  supabase: SupabaseClient, configs: AgentConfig[] | null, profile: string | null, upworkIdOrRowId: string, opts: { signal?: AbortSignal } = {},
+  supabase: SupabaseClient, configs: AgentConfig[] | null, profile: string | null, upworkIdOrRowId: string, opts: { signal?: AbortSignal; instructions?: string } = {},
 ) {
   const col = /^[0-9a-f-]{36}$/.test(upworkIdOrRowId) ? "id" : "upwork_id";
-  const { data, error } = await supabase.from("jobs").select("upwork_id, title, url, summary, detail, suggested_bid, stage").eq(col, upworkIdOrRowId).single();
+  const { data, error } = await supabase.from("jobs").select("upwork_id, title, url, summary, detail, suggested_bid, stage, draft").eq(col, upworkIdOrRowId).single();
   if (error || !data) throw new Error(`Job not found: ${error?.message ?? upworkIdOrRowId}`);
-  const job = data as { upwork_id: string; title: string; summary: JobSummary; detail: JobDetail | null; suggested_bid: SuggestedBid | null; stage: string };
+  const job = data as { upwork_id: string; title: string; summary: JobSummary; detail: JobDetail | null; suggested_bid: SuggestedBid | null; stage: string; draft: JobDraft | null };
   const cfgs = configs ?? (await loadAgentConfigs(supabase));
   const brief = profile ?? (await loadProfileBrief(supabase));
   const writer = agentCfg(cfgs, "writer");
   const r = await runAgent<JobDraft>(writer, withRules(draftPrompt(brief, {
     ...job.summary, ...(job.detail ?? {}), title: job.title, suggested_bid: job.suggested_bid,
-  }), writer), DRAFT_SCHEMA, { signal: opts.signal });
+  }, opts.instructions, job.draft), writer), DRAFT_SCHEMA, { signal: opts.signal });
   const patch: Record<string, unknown> = { draft: r.data };
   if (job.stage !== "shortlisted" && job.stage !== "bid") Object.assign(patch, { stage: "shortlisted", reason: "Drafted on request" });
   const { error: upErr } = await supabase.from("jobs").update(patch).eq("upwork_id", job.upwork_id);

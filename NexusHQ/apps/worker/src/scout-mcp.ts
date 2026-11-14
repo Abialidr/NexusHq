@@ -5,6 +5,7 @@
 // accept_job saves a job, reject_job remembers a reject (never shown as a job). Upwork stays a separate, read-only server.
 import http from "node:http";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { matchesJobTime } from "@nexushq/shared";
 import type { Gates, JobSummary } from "@nexushq/shared";
 
 export const SCOUT_SERVER = "nexushq";
@@ -19,6 +20,8 @@ export interface ScoutRun {
   supabase: SupabaseClient;
   runId: string;
   target: number;
+  postedAfter?: string;
+  postedBefore?: string;
   gates: Gates;
   gate: (j: JobSummary, g: Gates) => string | null;
   lessons: () => Promise<string>;
@@ -122,6 +125,7 @@ const TOOLS: { name: string; description: string; inputSchema: unknown; run: (a:
       if (!job?.id || !UPWORK_ID.test(String(job.id))) return fail("job.id must be the real Upwork job id from find_jobs.");
       if (r.stats.accepted >= r.target) return fail(`Target of ${r.target} already reached. Stop searching and write your lessons.`);
       if ((await seenIds(r.supabase, [job.id])).has(job.id)) return fail("Already seen in an earlier run; skip it.");
+      if (!matchesJobTime(job.published_date, r.postedAfter, r.postedBefore)) return fail("Outside the requested posting window or missing published_date. Skip without reject_job; this job may match a later search.");
       const gate = r.gate(job, r.gates);
       if (gate) {
         await reject(r, a.search_id, job.id, job.title, `Hard gate: ${gate}`, a.client?.key, "gates");

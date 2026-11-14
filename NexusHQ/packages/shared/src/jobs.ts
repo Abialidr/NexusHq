@@ -12,6 +12,13 @@ export const JOB_STAGE_LABEL: Record<JobStage, string> = {
 };
 
 // Fields kept from a search result (find_jobs search / smart_search) and from the job detail (find_jobs get).
+/** Tests an ISO timestamp against inclusive start and exclusive end bounds. Unknown dates never match an active filter. */
+export function matchesJobTime(value: string | null | undefined, after?: string, before?: string): boolean {
+  if (!after && !before) return true;
+  const time = value ? Date.parse(value) : NaN;
+  return Number.isFinite(time) && (!after || time >= Date.parse(after)) && (!before || time < Date.parse(before));
+}
+
 export interface JobSummary {
   id: string;
   title: string;
@@ -26,6 +33,20 @@ export interface JobSummary {
   client_verified?: boolean;
   published_date?: string;
   found_by?: string; // why Search picked it up: "Upwork recommended" or the query that found it
+  manual_selected?: boolean;
+  manual_status?: string;
+  manual_error?: string;
+}
+
+export function parseUpworkJobLink(value: unknown): { id: string; url: string } | null {
+  if (typeof value !== "string" || value.length > 2000) return null;
+  try {
+    const link = new URL(value.trim());
+    if (link.protocol !== "https:" || !["upwork.com", "www.upwork.com"].includes(link.hostname) || link.username || link.password || link.port) return null;
+    const match = link.pathname.match(/(?:^|[/_])(~\d{6,30})\/?$/);
+    if (!match || !/^\/(?:jobs\/|freelance-jobs\/apply\/|nx\/search\/jobs\/details\/)/.test(link.pathname)) return null;
+    return { id: match[1], url: `https://www.upwork.com/jobs/${match[1]}/` };
+  } catch { return null; }
 }
 
 // The Filter & rank agent's verdict on one job (public.jobs.assessment).
@@ -51,6 +72,7 @@ export interface JobDetail {
   applied?: boolean;
   can_apply?: boolean;
   bid_stats?: string | null; // only on Freelancer Plus
+  screening_questions?: string[]; // the client's questions the proposal must answer
 }
 
 export interface SuggestedBid {
@@ -63,6 +85,8 @@ export interface JobDraft {
   cover_letter: string;
   resume_highlights: string[];
   questions?: string[];
+  answers?: { question: string; answer: string }[]; // one answer per screening question of the job
+  bid?: { amount: number; unit: "hour" | "fixed"; reason: string }; // the Writer's final bid
   resume?: TailoredResume; // roadmap H3: the resume tailored to this job (drafts written before H have none)
 }
 

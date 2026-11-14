@@ -1,0 +1,16 @@
+.job-date-range { min-width: min(310px, 100%); }
+.job-date-range .react-datepicker-wrapper,
+.job-date-range .react-datepicker__input-container { width: 100%; }
+.job-date-range .input { width: 100%; padding-right: 34px; }
+.job-date-range .react-datepicker__close-icon::after { background: var(--accent); }
+.react-datepicker-popper:has(.job-range-calendar) { z-index: 30; }
+.job-range-calendar { font-family: inherit; background: var(--surface); color: var(--text); border-color: var(--border); border-radius: 12px; box-shadow: 0 12px 36px #0002; }
+.job-range-calendar .react-datepicker__header { background: var(--surface-2); border-color: var(--border); border-radius: 12px 12px 0 0; }
+.job-range-calendar .react-datepicker__current-month,
+.job-range-calendar .react-datepicker__day-name,
+.job-range-calendar .react-datepicker__day { color: var(--text); }
+.job-range-calendar .react-datepicker__day--in-range,
+.job-range-calendar .react-datepicker__day--in-selecting-range,
+.job-range-calendar .react-datepicker__day--selected { background: var(--accent); color: #fff; }
+.job-range-calendar .react-datepicker__day:hover { background: var(--surface-2); color: var(--text); }
+@media (max-width: 480px) { .job-date-range { width: 100%; min-width: 0; } }

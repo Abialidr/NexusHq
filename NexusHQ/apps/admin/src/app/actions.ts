@@ -1,5 +1,7 @@
 "use server";
 
+import { parseUpworkJobLink } from "@nexushq/shared";
+
 // Every admin write goes through here. Each action re-checks the admin role (requireAdmin) before touching data,
 // and the database enforces the same rule again through RLS, so a forged request cannot write either way.
 import { revalidatePath } from "next/cache";
@@ -11,7 +13,7 @@ import { LIST_SECTIONS, allFields, slugify, type Field, type ListTable } from "@
 import type { Database, Json } from "@/lib/database.types";
 import {
   AGENTS, COMING_LATER, COST_LIMITS, INSTRUCTIONS_MAX, LISTINGS_LIMITS, MESSAGE_MAX, PROFILE_ACTIONS, SHORTLIST_LIMITS,
-  checkProfileParams, isProfileAction, isBackend, isMcpCli, isMcpServerId, isModeEnabled, isProviderEnabled, isProviderId, isSecretName, PROVIDERS, V1_COMMANDS,
+  checkProfileParams, isInviteDuration, isProfileAction, isBackend, isMcpCli, isMcpServerId, isModeEnabled, isProviderEnabled, isProviderId, isSecretName, PROVIDERS, V1_COMMANDS,
   type AgentId, type CommandKind, type ProviderChoice,
 } from "@nexushq/shared";
 
@@ -281,13 +283,32 @@ export async function queueCommand(kind: string, payload: Values = {}): Promise<
     if (!isMcpCli(payload.cli) || !isMcpServerId(payload.server)) return { ok: false, error: "Unknown CLI or MCP server." };
     clean = { cli: payload.cli, server: payload.server };
   } else if (kind === "run_now") {
-    clean = { focus: str(payload.focus).slice(0, 200) };
+    const after = payload.posted_after, before = payload.posted_before;
+    if ((after != null && (typeof after !== "string" || !Number.isFinite(Date.parse(after)))) ||
+        (before != null && (typeof before !== "string" || !Number.isFinite(Date.parse(before))))) {
+      return { ok: false, error: "Invalid posting date filter." };
+    }
+    if (after && before && Date.parse(String(after)) >= Date.parse(String(before))) {
+      return { ok: false, error: "The end date must be after the start date." };
+    }
+    clean = { focus: str(payload.focus).slice(0, 200),
+      ...(after ? { posted_after: new Date(String(after)).toISOString() } : {}),
+      ...(before ? { posted_before: new Date(String(before)).toISOString() } : {}),
+    };
   } else if (kind === "draft_job") {
-    if (!UUID_RE.test(str(payload.job_id))) return { ok: false, error: "Unknown job." };
-    clean = { job_id: str(payload.job_id) };
+    const link = payload.job_url != null ? parseUpworkJobLink(payload.job_url) : null;
+    if (payload.job_url != null && !link) return { ok: false, error: "Paste a valid HTTPS Upwork job link." };
+    if (!link && !UUID_RE.test(str(payload.job_id))) return { ok: false, error: "Unknown job." };
+    if (payload.instructions != null && typeof payload.instructions !== "string") return { ok: false, error: "Draft instructions must be text." };
+    const instructions = str(payload.instructions);
+    if (instructions.length > 4000) return { ok: false, error: "Keep draft instructions under 4,000 characters." };
+    clean = { ...(link ? { job_url: link.url } : { job_id: str(payload.job_id) }), ...(instructions ? { instructions } : {}) };
   } else if (kind === "invitation_draft") {
     if (!/^\d{6,30}$/.test(str(payload.invitation_id))) return { ok: false, error: "Unknown invitation." };
     clean = { invitation_id: str(payload.invitation_id) };
+  } else if (kind === "proposal_prepare") {
+    if (!UUID_RE.test(str(payload.job_id))) return { ok: false, error: "Unknown job." };
+    clean = { job_id: str(payload.job_id) };
   } else if (kind === "upwork_preview" || kind === "upwork_confirm") {
     // Upwork writes are queued only by the actions below, after their status checks.
     return { ok: false, error: "Use the Preview / Confirm buttons." };
@@ -388,7 +409,7 @@ export async function previewProfileAction(id: string): Promise<ActionResult> {
   if (!UUID_RE.test(id)) return { ok: false, error: "Unknown update." };
   const supabase = await createClient();
   const { data: act } = await supabase.from("upwork_actions").select("status, kind").eq("id", id).maybeSingle();
-  if (!act || !["profile_update", "invitation"].includes(act.kind)) return { ok: false, error: "Unknown update." };
+  if (!act || !["profile_update", "invitation", "proposal"].includes(act.kind)) return { ok: false, error: "Unknown update." };
   if (!["draft", "preview_ready", "error"].includes(act.status)) return { ok: false, error: `This update is ${act.status}.` };
   return queueUpwork("upwork_preview", id);
 }
@@ -400,14 +421,14 @@ export async function confirmProfileAction(id: string): Promise<ActionResult> {
   if (!UUID_RE.test(id)) return { ok: false, error: "Unknown update." };
   const supabase = await createClient();
   const { data, error } = await supabase.from("upwork_actions").update({ status: "confirming" })
-    .eq("id", id).in("kind", ["profile_update", "invitation"]).eq("status", "preview_ready").select("id");
+    .eq("id", id).in("kind", ["profile_update", "invitation", "proposal"]).eq("status", "preview_ready").select("id");
   if (error) return fail(error);
   if (!data?.length) return { ok: false, error: "Preview it on Upwork first." };
   return queueUpwork("upwork_confirm", id);
 }
 
 // Your edits to an invitation reply (cover letter, bid, screening answers). A changed reply needs a new preview.
-export async function saveInvitationDraft(id: string, values: { cover_letter: string; bid: string; answers: { question: string; answer: string }[] }): Promise<ActionResult> {
+export async function saveInvitationDraft(id: string, values: { cover_letter: string; bid: string; estimated_duration?: string; answers: { question: string; answer: string }[] }): Promise<ActionResult> {
   await requireAdmin();
   if (!UUID_RE.test(id)) return { ok: false, error: "Unknown reply." };
   const cover = str(values.cover_letter);
@@ -417,9 +438,16 @@ export async function saveInvitationDraft(id: string, values: { cover_letter: st
   const answers = (Array.isArray(values.answers) ? values.answers : []).slice(0, 30).map((a) => ({ question: str(a.question).slice(0, 1000), answer: str(a.answer).slice(0, 5000) }));
   const supabase = await createClient();
   const { data: act } = await supabase.from("upwork_actions").select("params, status, kind, action").eq("id", id).maybeSingle();
-  if (!act || act.kind !== "invitation" || act.action !== "accept") return { ok: false, error: "Unknown reply." };
+  const editable = act && ((act.kind === "invitation" && act.action === "accept") || (act.kind === "proposal" && act.action === "create"));
+  if (!act || !editable) return { ok: false, error: "Unknown reply." };
   if (!["draft", "preview_ready", "error"].includes(act.status)) return { ok: false, error: `This reply is ${act.status}.` };
-  const params = { ...(act.params as Record<string, unknown>), cover_letter: cover, bid, answers };
+  const duration = str(values.estimated_duration);
+  if (duration && !isInviteDuration(duration)) return { ok: false, error: "Pick a valid project length." };
+  // Fixed-price terms: a length turns the job into a fixed-price one, which Upwork needs the payment mode for as well.
+  const params = {
+    ...(act.params as Record<string, unknown>), cover_letter: cover, bid, answers,
+    estimated_duration: duration, payment_mode: duration ? "by_project" : "", ...(duration ? { job_type: "fixed" } : {}),
+  };
   const { error } = await supabase.from("upwork_actions").update({ params: params as Json, status: "draft", preview: null, preview_id: null, error: null }).eq("id", id);
   revalidatePath("/upwork");
   return error ? fail(error) : { ok: true };
@@ -475,7 +503,10 @@ export async function saveDraft(id: string, values: Values): Promise<ActionResul
   const lines = (v: unknown) => strList(v).slice(0, 12).map((s) => s.slice(0, 500));
   const draft = { cover_letter, resume_highlights: lines(values.resume_highlights), questions: lines(values.questions) };
   const supabase = await createClient();
-  const { error } = await supabase.from("jobs").update({ draft: draft as unknown as Json }).eq("id", id);
+  const { data: existing, error: readError } = await supabase.from("jobs").select("draft").eq("id", id).single();
+  if (readError) return fail(readError);
+  const previous = existing.draft && typeof existing.draft === "object" && !Array.isArray(existing.draft) ? existing.draft : {};
+  const { error } = await supabase.from("jobs").update({ draft: { ...previous, ...draft } as unknown as Json }).eq("id", id);
   revalidatePath("/jobs");
   return error ? fail(error) : { ok: true };
 }

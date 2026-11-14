@@ -1,4 +1,5 @@
 ﻿import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* beforeInteractive: Next inlines it into the server HTML, so it still runs before first paint */}
         <Script id="theme" strategy="beforeInteractive">{themeScript}</Script>
         {children}
+        <Analytics />
       </body>
     </html>
   );

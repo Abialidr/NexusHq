@@ -24,7 +24,7 @@ export const ACTION_STATUSES = ["draft", "previewing", "preview_ready", "confirm
 export type ActionStatus = (typeof ACTION_STATUSES)[number];
 
 export interface UpworkAction {
-  id: string; kind: "profile_update" | "message" | "invitation"; action: string; params: Record<string, unknown>;
+  id: string; kind: "profile_update" | "message" | "invitation" | "proposal"; action: string; params: Record<string, unknown>;
   label: string; reason: string; current: string; preview: unknown; preview_id: string | null;
   status: ActionStatus; error: string | null; result: unknown; created_at: string; updated_at: string;
 }
@@ -40,6 +40,10 @@ export const PROFILE_ACTIONS = {
 export type ProfileAction = keyof typeof PROFILE_ACTIONS;
 export const AVAILABILITY = ["fullTime", "partTime", "lessThen", "notSure", "none"] as const;
 export const MESSAGE_MAX = 10_240; // send_message limit
+// Fixed-price invitations need these terms before Upwork will build a preview (manage_proposals accept_invitation).
+export const INVITE_DURATIONS = { less_than_1_month: "Less than 1 month", "1_to_3_months": "1 to 3 months", "3_to_6_months": "3 to 6 months", more_than_6_months: "More than 6 months" } as const;
+export type InviteDuration = keyof typeof INVITE_DURATIONS;
+export const isInviteDuration = (v: unknown): v is InviteDuration => typeof v === "string" && v in INVITE_DURATIONS;
 
 export const isProfileAction = (v: unknown): v is ProfileAction => typeof v === "string" && v in PROFILE_ACTIONS;
 

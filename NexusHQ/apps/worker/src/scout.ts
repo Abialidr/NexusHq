@@ -74,13 +74,14 @@ export async function loadLessons(supabase: SupabaseClient): Promise<string> {
   return parts.join("\n\n").slice(0, 20_000);
 }
 
-function scoutPrompt(o: { target: number; accepted: number; focus: string; resumed: number }) {
+function scoutPrompt(o: { target: number; accepted: number; focus: string; resumed: number; postingWindow?: string }) {
   const t = (n: string) => `${SCOUT_SERVER}__${n}`;
   return `You are the scout: the Search agent of a freelancer's Upwork job finder. Your job decides everything after you:
 only jobs you save reach the Filter agent (Claude), who picks the finest to bid on. Save NO garbage. Quality over speed;
 take as long as you need.
 
 GOAL: ${o.target - o.accepted} more good, never-seen jobs (target ${o.target}, ${o.accepted} saved so far)${o.focus ? `, focused on: "${o.focus}"` : ""}.
+${o.postingWindow || "Only consider jobs posted within the last 7 days."}
 ${o.resumed ? `This is session ${o.resumed + 1}: an earlier session stopped. Read the scratchpad and continue where it left off; do not repeat searches it lists unless they may have new jobs.\n` : ""}
 TOOLS: NexusHQ tools (${t("…")}) for the freelancer's data, your scratchpad and your decisions; Upwork tools (read-only)
 for searching. Call tools directly, one at a time. No shell commands, scripts or files. Never call a tool just to test
@@ -98,8 +99,9 @@ STEPS
 3. Plan searches (2-5 keyword queries each) from the fit card + lessons: reuse winners, avoid wasters, always explore some new.
 4. For each search: ${t("start_search")} → Upwork list_accounts (once, for org_uid) → find_jobs ("search" with the query, or
    "smart_search" for recommended; page through results) → ${t("check_seen")} on the ids (ALWAYS, before judging; never
-   judge a seen id) → first a quick pass on the list data: a job that is closed, already hired/filled, or posted more than
-   7 days ago gets ${t("reject_job")} right away ("closed" / "already hired" / "older than 7 days") WITHOUT opening it.
+   judge a seen id) → first skip jobs outside the posting window above (or whose posting date is unknown when a window is specified),
+   without accept_job or reject_job: they may fit a later search. A job that is closed or already hired/filled gets
+   ${t("reject_job")} right away ("closed" / "already hired") WITHOUT opening it.
    Then judge every remaining UNSEEN job:
    a) Can the freelancer do it? Name the project(s)/role that prove it. If unsure, ${t("get_project")} to check.
    b) Is it real work? Clear scope; not spam, not a disguised free "test task", not vague.
@@ -130,6 +132,7 @@ export interface ScoutResult { accepted: number; rejected: number; searches: num
 export async function runScout(supabase: SupabaseClient, o: {
   runId: string; focus: string; target: number; hours: number; progressMin: number; gates: Gates;
   searchCfg: AgentConfig; signal: AbortSignal; log: (line: string) => Promise<void>;
+  postedAfter?: string; postedBefore?: string; postingWindow?: string;
 }): Promise<ScoutResult> {
   await startScoutServer();
   await ensureRegistered(o.searchCfg.provider);
@@ -140,7 +143,7 @@ export async function runScout(supabase: SupabaseClient, o: {
   const started = Date.now();
   const stats: ScoutRun["stats"] = { accepted: 0, rejected: 0, judged: 0, searches: 0, query: "", reasons: new Map(), lastAgentAt: Date.now(), lastAgentLine: "" };
   const log = async (line: string) => { stats.lastAgentLine = line; await o.log(line); };
-  setScoutRun({ supabase, runId: o.runId, target: o.target, gates: o.gates, gate: gateSummary, lessons: () => loadLessons(supabase), log, stats });
+  setScoutRun({ supabase, runId: o.runId, target: o.target, gates: o.gates, gate: gateSummary, postedAfter: o.postedAfter, postedBefore: o.postedBefore, lessons: () => loadLessons(supabase), log, stats });
 
   const mins = () => Math.round((Date.now() - started) / 60_000);
   const heartbeat = setInterval(() => {
@@ -159,7 +162,7 @@ export async function runScout(supabase: SupabaseClient, o: {
       await o.log(`🤖 scout session ${session + 1} starting (${stats.accepted}/${o.target} accepted)`);
       try {
         const r = await adapterFor(cfg.provider).complete<{ status: string; summary: string }>(
-          scoutPrompt({ target: o.target, accepted: stats.accepted, focus: o.focus, resumed: session }), SCOUT_SCHEMA, cfg, { signal: o.signal });
+          scoutPrompt({ target: o.target, accepted: stats.accepted, focus: o.focus, resumed: session, postingWindow: o.postingWindow }), SCOUT_SCHEMA, cfg, { signal: o.signal });
         status = r.data.status;
         await o.log(`🤖 session ${session + 1} ended: ${status} — ${r.data.summary.slice(0, 400)}`);
       } catch (e) {

@@ -6,4 +6,5 @@ export * from "./commands.ts";
 export * from "./secrets.ts";
 export * from "./mcp.ts";
 export * from "./jobs.ts";
+export * from "./job-chat.ts";
 export * from "./upwork.ts";

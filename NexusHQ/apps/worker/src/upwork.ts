@@ -8,7 +8,7 @@
 // Each write call allows exactly one write tool (UPWORK_CONFIRMED_TOOLS) and every other write tool stays denied.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
-  PROFILE_ACTIONS, ROOM_RETENTION_DAYS, UPWORK_ACTIVITY_TOOLS, UPWORK_WRITE_TOOLS, checkProfileParams, isProfileAction,
+  PROFILE_ACTIONS, ROOM_RETENTION_DAYS, UPWORK_ACTIVITY_TOOLS, UPWORK_WRITE_TOOLS, checkProfileParams, isInviteDuration, isProfileAction,
   type AgentConfig, type AgentId, type UpworkAction, type UpworkMessage,
 } from "@nexushq/shared";
 import { loadAgentConfigs, runAgent } from "./agents.ts";
@@ -224,7 +224,7 @@ const PREVIEW_SCHEMA = obj({ preview_id: str, params_sent: str, preview_text: st
 // "Preview on Upwork": update_profile only creates a preview (Upwork keeps it server-side); nothing changes yet.
 export async function previewAction(supabase: SupabaseClient, id: string) {
   const act = await loadAction(supabase, id);
-  if (act.kind === "invitation") return previewInvitation(supabase, act);
+  if (act.kind === "invitation" || act.kind === "proposal") return previewInvitation(supabase, act);
   if (act.kind !== "profile_update" || !isProfileAction(act.action)) throw new Error("Only profile updates and invitations have an Upwork preview.");
   if (!["draft", "preview_ready", "error"].includes(act.status)) throw new Error(`This update is ${act.status}.`);
   const bad = checkProfileParams(act.action, act.params);
@@ -257,8 +257,11 @@ the preview says will change (as returned), warnings = any rejected values or no
 // ---------------------------------------------------------------------------------------------------------
 
 type Invitation = { id?: string; job_id?: string; job_title?: string; client?: string; note?: string };
-const INVITE_DRAFT_SCHEMA = obj({ cover_letter: str, bid: str, notes: str, answers: arr(obj({ question: str, answer: str })) });
-const INVITE_CONFIRM_TYPE: Record<string, string> = { accept: "proposal_accept_invitation", decline: "proposal_decline_invitation" };
+const INVITE_DRAFT_SCHEMA = obj({
+  cover_letter: str, bid: str, notes: str, job_type: str, estimated_duration: str, payment_mode: str,
+  answers: arr(obj({ question: str, answer: str })),
+});
+const INVITE_CONFIRM_TYPE: Record<string, string> = { accept: "proposal_accept_invitation", decline: "proposal_decline_invitation", create: "proposal" };
 
 // "Draft reply" on an invitation: reads the invited job and writes a cover letter, a bid and answers to the screening
 // questions from your profile. Read-only: it stores a draft action; nothing is sent or accepted.
@@ -275,24 +278,94 @@ they are read-only. ${TOOLS_ONLY}
 3. Write the proposal the freelancer would submit when accepting the invitation (client: ${inv.client ?? ""}):
    - cover_letter: max 4500 characters, first person, specific to THIS job, built ONLY from the freelancer profile below
      (real projects and skills; never invent facts, clients or numbers). If client_feedback names a contact, greet them by name.
+     Include the Portfolio URL from the freelancer profile below exactly once, naturally near the end, as a link to relevant work.
    - bid: the hourly rate (e.g. "35") or fixed price as a plain number string, inside the job's budget when it has one; "" if unclear.
+   - job_type: "fixed" or "hourly" (contractTerms.contractType of the job).
+   - estimated_duration: ONLY for fixed-price jobs, the best fit for the scope, exactly one of less_than_1_month, 1_to_3_months,
+     3_to_6_months, more_than_6_months (Upwork refuses to build the proposal without it). "" for hourly jobs.
+   - payment_mode: ONLY for fixed-price jobs: "by_project" (use this unless the job clearly needs milestones). "" for hourly jobs.
    - answers: one entry per screening question, using the question text exactly; [] when there are none.
    - notes: one or two sentences for the freelancer (e.g. what to double-check, or why you would skip this job).
 ${UNTRUSTED}
 
 ${profile}`;
-  const r = (await runAgent<{ cover_letter: string; bid: string; notes: string; answers: { question: string; answer: string }[] }>(
-    cfg, withRules(prompt, cfg), INVITE_DRAFT_SCHEMA)).data;
+  const r = (await runAgent<{
+    cover_letter: string; bid: string; notes: string; job_type: string; estimated_duration: string; payment_mode: string;
+    answers: { question: string; answer: string }[];
+  }>(cfg, withRules(prompt, cfg), INVITE_DRAFT_SCHEMA)).data;
+  const fixed = r.job_type === "fixed";
   if (!r.cover_letter.trim()) throw new Error("The agent returned no cover letter. Try again.");
   // A new draft replaces an older unsent one for the same invitation.
   await supabase.from("upwork_actions").update({ status: "cancelled" })
     .eq("kind", "invitation").eq("params->>invitation_uid", invitationId).in("status", ["draft", "preview_ready", "error"]);
   const { error } = await supabase.from("upwork_actions").insert({
     kind: "invitation", action: "accept", label: inv.job_title || "Invitation", reason: r.notes, current: inv.note ?? "", status: "draft",
-    params: { invitation_uid: invitationId, job_id: inv.job_id, client: inv.client ?? "", cover_letter: r.cover_letter.slice(0, 5000), bid: r.bid, answers: r.answers },
+    params: { invitation_uid: invitationId, job_id: inv.job_id, client: inv.client ?? "", cover_letter: r.cover_letter.slice(0, 5000), bid: r.bid, answers: r.answers,
+      job_type: fixed ? "fixed" : "hourly",
+      estimated_duration: fixed && isInviteDuration(r.estimated_duration) ? r.estimated_duration : "",
+      payment_mode: fixed ? "by_project" : "" },
   });
   if (error) throw new Error(`Saving the draft failed: ${error.message}`);
   return { drafted: true, chars: r.cover_letter.length, answers: r.answers.length };
+}
+
+const PROPOSAL_PREP_SCHEMA = obj({
+  job_reference: str, already_applied: bool, has_invitation: bool, bid: str, job_type: str, estimated_duration: str, payment_mode: str, notes: str,
+  answers: arr(obj({ question: str, answer: str })),
+});
+
+// Job radar "Apply on Upwork": takes the job's saved cover letter and stages a proposal action (kind "proposal", action
+// "create") with the screening answers and fixed-price terms Upwork needs. Read-only: nothing is previewed or submitted;
+// that happens only after "Preview on Upwork" and Confirm in the Upwork inbox. Upwork has no saved drafts.
+export async function prepareProposal(supabase: SupabaseClient, jobRowId: string) {
+  const { data: job, error: jErr } = await supabase.from("jobs").select("upwork_id, title, draft, suggested_bid, summary").eq("id", jobRowId).single();
+  if (jErr || !job) throw new Error(`Job not found: ${jErr?.message ?? jobRowId}`);
+  const draft = job.draft as { cover_letter?: string; answers?: { question: string; answer: string }[]; bid?: { amount: number; unit: string } } | null;
+  if (!draft?.cover_letter?.trim()) throw new Error("This job has no cover letter yet. Draft it first.");
+  const bidHint = (draft.bid?.amount ? draft.bid : job.suggested_bid) as { amount?: number; unit?: string } | null;
+  const savedAnswers = (draft.answers ?? []).filter((a) => a.question && a.answer?.trim());
+  const cfg = await upworkCfg(supabase, "inbox");
+  const profile = await loadProfileBrief(supabase);
+  const prompt = `You prepare the terms of an Upwork proposal for a freelancer. Use only the Upwork tools available to you; they are
+read-only and you submit nothing. ${TOOLS_ONLY}
+1. Call list_accounts (Freelancer org_uid).
+2. Call list_freelancer_proposals action "invitations" (status pending) and action "list": already_applied = true if a proposal
+   for job ${job.upwork_id} exists (pending, active or declined); has_invitation = true if a pending invitation for it exists.
+3. Call find_jobs action "get" with params {"id": "${job.upwork_id}"}. Return:
+   - job_reference: the NUMERIC job id from the response (not the ~02… ciphertext).
+   - job_type: "fixed" or "hourly". estimated_duration (fixed only): one of less_than_1_month, 1_to_3_months, 3_to_6_months,
+     more_than_6_months; payment_mode (fixed only): "by_project". "" for hourly.
+   - bid: a plain number string inside the job's budget${bidHint?.amount ? ` (the freelancer's suggested bid is ${bidHint.amount} per ${bidHint.unit ?? "hour"})` : ""}; "" if unclear.
+   - answers: one entry for EVERY screening question the job has, question text exactly as Upwork has it. Where one of the
+     already-written answers below matches the question, reuse it (fix the question text to match); answer any other question
+     in first person from the profile and cover letter below (never invent facts); [] when the job has none.
+   ${savedAnswers.length ? `\n## Answers already written by the Writer\n${JSON.stringify(savedAnswers)}\n` : ""}
+   - notes: one sentence for the freelancer (what to double-check).
+${UNTRUSTED}
+
+## Cover letter already written for this job
+${draft.cover_letter}
+
+${profile}`;
+  const r = (await runAgent<{
+    job_reference: string; already_applied: boolean; has_invitation: boolean; bid: string; job_type: string; estimated_duration: string;
+    payment_mode: string; notes: string; answers: { question: string; answer: string }[];
+  }>(cfg, withRules(prompt, cfg), PROPOSAL_PREP_SCHEMA)).data;
+  if (r.already_applied) throw new Error("You already have a proposal on this job (see Your recent proposals).");
+  if (r.has_invitation) throw new Error("The client invited you to this job: answer it from Invitations instead.");
+  if (!/^\d{6,30}$/.test(r.job_reference)) throw new Error("Upwork returned no numeric job id for this job. Try again.");
+  const fixed = r.job_type === "fixed";
+  await supabase.from("upwork_actions").update({ status: "cancelled" })
+    .eq("kind", "proposal").eq("params->>job_reference", r.job_reference).in("status", ["draft", "preview_ready", "error"]);
+  const { error } = await supabase.from("upwork_actions").insert({
+    kind: "proposal", action: "create", label: job.title || "Job proposal", reason: r.notes, current: "", status: "draft",
+    params: { job_reference: r.job_reference, job_id: jobRowId, cover_letter: draft.cover_letter.slice(0, 5000), bid: r.bid, answers: r.answers,
+      job_type: fixed ? "fixed" : "hourly",
+      estimated_duration: fixed && isInviteDuration(r.estimated_duration) ? r.estimated_duration : "",
+      payment_mode: fixed ? "by_project" : "" },
+  });
+  if (error) throw new Error(`Saving the proposal failed: ${error.message}`);
+  return { staged: true, answers: r.answers.length };
 }
 
 // The manage_proposals call for one invitation action. Decline sends no message (a message needs a canned reason id).
@@ -301,17 +374,35 @@ function inviteCall(act: UpworkAction) {
   if (act.action === "decline") return { action: "decline_invitation", params: { invitation_uid: uid } as Record<string, unknown> };
   const bid = Number.parseFloat(String(p.bid ?? ""));
   const answers = Array.isArray(p.answers) ? (p.answers as { question: string; answer: string }[]).filter((a) => a.question && a.answer?.trim()) : [];
+  // Fixed-price jobs: Upwork won't build a preview without estimated_duration and payment_mode.
+  const fixed = isInviteDuration(p.estimated_duration);
+  if (act.action === "create") {
+    // A job proposal (not an invitation): charged_amount is required.
+    return {
+      action: "create",
+      params: {
+        job_reference: String(p.job_reference ?? ""), cover_letter: String(p.cover_letter ?? ""), charged_amount: Number.isFinite(bid) && bid > 0 ? bid : 0,
+        ...(answers.length ? { answers } : {}),
+        ...(fixed ? { estimated_duration: p.estimated_duration, payment_mode: "by_project" } : {}),
+      } as Record<string, unknown>,
+    };
+  }
   return {
     action: "accept_invitation",
-    params: { invitation_uid: uid, cover_letter: String(p.cover_letter ?? ""), ...(Number.isFinite(bid) && bid > 0 ? { bid } : {}), ...(answers.length ? { answers } : {}) } as Record<string, unknown>,
+    params: {
+      invitation_uid: uid, cover_letter: String(p.cover_letter ?? ""), ...(Number.isFinite(bid) && bid > 0 ? { bid } : {}), ...(answers.length ? { answers } : {}),
+      ...(fixed ? { estimated_duration: p.estimated_duration, payment_mode: p.payment_mode === "by_milestone" ? "by_project" : String(p.payment_mode || "by_project") } : {}),
+    } as Record<string, unknown>,
   };
 }
 
 async function previewInvitation(supabase: SupabaseClient, act: UpworkAction) {
   if (!["draft", "preview_ready", "error"].includes(act.status)) throw new Error(`This invitation reply is ${act.status}.`);
   const call = inviteCall(act);
-  if (!call.params.invitation_uid) throw new Error("Missing invitation id.");
-  if (act.action === "accept" && !String(call.params.cover_letter).trim()) throw new Error("Write a cover letter first.");
+  const idKey = act.action === "create" ? "job_reference" : "invitation_uid";
+  if (!call.params[idKey]) throw new Error(act.action === "create" ? "Missing job id." : "Missing invitation id.");
+  if (act.action !== "decline" && !String(call.params.cover_letter).trim()) throw new Error("Write a cover letter first.");
+  if (act.action === "create" && !(Number(call.params.charged_amount) > 0)) throw new Error("Enter your bid (a number above 0) first.");
   await setAction(supabase, act.id, { status: "previewing", error: null });
   try {
     const cfg = await upworkCfg(supabase, "inbox", "manage_proposals");
@@ -327,8 +418,8 @@ preview says will happen (include the Connects cost and balance when shown), war
     let sent: Record<string, unknown> | null = null;
     try { sent = JSON.parse(r.params_sent); } catch { /* checked below */ }
     if (!r.preview_id) throw new Error(`Upwork returned no preview. ${r.warnings.join(" ")}`.trim());
-    const sameLetter = act.action !== "accept" || norm(String(sent?.cover_letter ?? "")) === norm(String(call.params.cover_letter));
-    if (!sent || sent.invitation_uid !== call.params.invitation_uid || !sameLetter) throw new Error("The preview was made with different values than yours, so it was not kept. Try again.");
+    const sameLetter = act.action === "decline" || norm(String(sent?.cover_letter ?? "")) === norm(String(call.params.cover_letter));
+    if (!sent || String(sent[idKey]) !== String(call.params[idKey]) || !sameLetter) throw new Error("The preview was made with different values than yours, so it was not kept. Try again.");
     await setAction(supabase, act.id, { status: "preview_ready", preview_id: r.preview_id, preview: { text: r.preview_text, warnings: r.warnings } });
     return { preview_id: r.preview_id };
   } catch (e) {
@@ -350,6 +441,12 @@ approval. ${TOOLS_ONLY}
     const r = (await runAgent<{ ok: boolean; detail: string }>(cfg, prompt, CONFIRM_SCHEMA)).data;
     if (!r.ok) throw new Error(`Upwork didn't do it: ${r.detail}`);
     await setAction(supabase, act.id, { status: "done", result: r });
+    if (act.kind === "proposal") {
+      // Applied from the Job radar: mark that job as bid on (kept past the 30-day cleanup).
+      const jobId = String(act.params.job_id ?? "");
+      if (jobId) await supabase.from("jobs").update({ stage: "bid" }).eq("id", jobId);
+      return r;
+    }
     // The invitation is answered: drop it from the saved list until the next Check Upwork.
     const { data: snap } = await supabase.from("upwork_snapshots").select("data").eq("kind", "invitations").maybeSingle();
     if (Array.isArray(snap?.data)) {
@@ -370,7 +467,7 @@ const SEND_SCHEMA = obj({ ok: bool, detail: str, newest_own_message: str });
 export async function confirmAction(supabase: SupabaseClient, id: string) {
   const act = await loadAction(supabase, id);
   if (act.status !== "confirming") throw new Error(`This update is ${act.status}; press Confirm in the admin first.`);
-  if (act.kind === "invitation") return confirmInvitation(supabase, act);
+  if (act.kind === "invitation" || act.kind === "proposal") return confirmInvitation(supabase, act);
   try {
     if (act.kind === "profile_update") {
       if (!act.preview_id || !CONFIRM_TYPE[act.action]) throw new Error("Make a preview first.");
@@ -406,7 +503,13 @@ MESSAGE>>>`;
       status: exact ? "done" : "error", result: r,
       error: exact ? null : "Sent, but the text on Upwork differs from yours. Check the conversation on Upwork.",
     });
-    if (exact) await supabase.from("upwork_rooms").update({ reply_draft: "", awaiting_reply_from: "them" }).eq("room_id", roomId);
+    if (exact) {
+      // Show the sent reply in the saved thread right away (the saved messages only refresh on Check Upwork).
+      const { data: room } = await supabase.from("upwork_rooms").select("messages").eq("room_id", roomId).maybeSingle();
+      const now = new Date().toISOString();
+      const messages = [...((room?.messages ?? []) as UpworkMessage[]), { from: "You", from_self: true, at: now, text }].slice(-15);
+      await supabase.from("upwork_rooms").update({ reply_draft: "", awaiting_reply_from: "them", messages, last_message_at: now, unread: false }).eq("room_id", roomId);
+    }
     return { ...r, exact };
   } catch (e) {
     await setAction(supabase, id, { status: "error", error: (e as Error).message.slice(0, 1000) });

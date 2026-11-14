@@ -12,7 +12,7 @@ import {
   addSkillToGroup, cancelUpworkAction, confirmProfileAction, previewProfileAction, queueCommand, saveInvitationDraft, saveProfileAction,
   saveReplyDraft, sendReply, startDeclineInvitation,
 } from "@/app/actions";
-import { AVAILABILITY, MESSAGE_MAX, PROFILE_ACTIONS, type ActionStatus, type ProfileAction, type UpworkAction, type UpworkRoom } from "@nexushq/shared";
+import { AVAILABILITY, INVITE_DURATIONS, MESSAGE_MAX, PROFILE_ACTIONS, type ActionStatus, type ProfileAction, type UpworkAction, type UpworkRoom } from "@nexushq/shared";
 
 export interface Snapshot { kind: string; data: Record<string, unknown> & unknown[]; brief: string; fetched_at: string }
 export interface SkillSuggestions {
@@ -256,6 +256,7 @@ function Proposals({ snapshots, actions, pending, online }: { snapshots: Record<
           </div>
         )}
       </div>
+      <JobProposals actions={actions} pending={pending} online={online} />
       <Rows title="Your recent proposals" rows={list(snapshots.proposals)} empty="No submitted proposals found."
         cols={[["job_title", "Job"], ["status_label", "Status"], ["viewed_by_client", "Client viewed"], ["bid", "Bid"], ["created", "Sent"]]} />
       <p className="faint" style={{ fontSize: 13 }}>Invitations: Draft reply writes a cover letter, bid and answers for you to edit, then Preview on Upwork and Confirm. Nothing is sent until you press Confirm. New jobs to bid on come from the Job radar.</p>
@@ -303,10 +304,31 @@ function Invitation({ inv, acts, pending, online }: { inv: Record<string, unknow
   );
 }
 
+// Proposals staged from the Job radar's "Apply on Upwork": edit, Preview on Upwork, then Confirm submits it (no saved drafts on Upwork).
+function JobProposals({ actions, pending, online }: { actions: UpworkAction[]; pending: Pending[]; online: boolean }) {
+  const mine = actions.filter((a) => a.kind === "proposal" && a.status !== "cancelled");
+  if (!mine.length) return null;
+  return (
+    <div className="card card-pad" style={{ marginBottom: 12 }}>
+      <b>Ready to apply (from Job radar)</b>
+      <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 10 }}>
+        {mine.map((a) => (
+          <div key={a.id} className="fieldset" style={{ gap: 10 }}>
+            <b>{a.label}</b>
+            {a.status === "done"
+              ? <p style={{ margin: 0 }}><span className="chip pub plain">Proposal sent</span></p>
+              : <InviteReply key={`${a.id}-${a.updated_at}`} act={a} online={online} queued={pending.some((p) => p.payload.action_id === a.id)} />}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function InviteSteps({ act, online, queued, dirty, onSave }: { act: UpworkAction; online: boolean; queued: boolean; dirty?: boolean; onSave?: () => void }) {
   const { busy, go } = useRun();
   const working = queued || act.status === "previewing" || act.status === "confirming";
-  const accept = act.action === "accept";
+  const accept = act.action !== "decline";
   const preview = act.preview as { text?: string; warnings?: string[] } | null;
   return (
     <>
@@ -348,8 +370,10 @@ function InviteReply({ act, online, queued }: { act: UpworkAction; online: boole
   };
   const [letter, setLetter] = useState(saved.letter);
   const [bid, setBid] = useState(saved.bid);
+  const [duration, setDuration] = useState(txt(act.params.estimated_duration));
   const [answers, setAnswers] = useState(saved.answers);
-  const dirty = letter !== saved.letter || bid !== saved.bid || JSON.stringify(answers) !== JSON.stringify(saved.answers);
+  const dirty = letter !== saved.letter || bid !== saved.bid || duration !== txt(act.params.estimated_duration)
+    || JSON.stringify(answers) !== JSON.stringify(saved.answers);
   const locked = queued || act.status === "previewing" || act.status === "confirming";
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -362,6 +386,14 @@ function InviteReply({ act, online, queued }: { act: UpworkAction; online: boole
         <label htmlFor={`bid-${act.id}`}>Your bid (hourly rate or fixed price)</label>
         <input id={`bid-${act.id}`} inputMode="decimal" value={bid} disabled={locked} onChange={(e) => setBid(e.target.value)} placeholder="e.g. 35" />
       </div>
+      <div className="field">
+        <label htmlFor={`dur-${act.id}`}>Project length (fixed-price jobs only)</label>
+        <select id={`dur-${act.id}`} value={duration} disabled={locked} onChange={(e) => setDuration(e.target.value)}>
+          <option value="">Not a fixed-price job (hourly)</option>
+          {Object.entries(INVITE_DURATIONS).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+        </select>
+        <span className="hint">Upwork won&rsquo;t build a preview for a fixed-price job without this. Payment is by project, not milestones.</span>
+      </div>
       {answers.map((a, i) => (
         <div className="field full" key={i}>
           <label htmlFor={`an-${act.id}-${i}`}>{a.question}</label>
@@ -371,7 +403,7 @@ function InviteReply({ act, online, queued }: { act: UpworkAction; online: boole
       ))}
       <p className="faint" style={{ margin: 0, fontSize: 13 }}>No files are attached and the proposal isn&rsquo;t boosted.</p>
       <InviteSteps act={act} online={online} queued={queued} dirty={dirty}
-        onSave={() => go(() => saveInvitationDraft(act.id, { cover_letter: letter, bid, answers }), "Saved. Preview it on Upwork next.")} />
+        onSave={() => go(() => saveInvitationDraft(act.id, { cover_letter: letter, bid, estimated_duration: duration, answers }), "Saved. Preview it on Upwork next.")} />
       {busy && <span className="faint" style={{ fontSize: 12 }}>Saving…</span>}
     </div>
   );
