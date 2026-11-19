@@ -262,10 +262,14 @@ export async function setAgentSecret(name: string, value: string): Promise<Actio
   return fail(error);
 }
 
+const LOCAL_ONLY_COMMANDS: CommandKind[] = ["test_agent", "refresh_models", "pull_model", "mcp_check", "mcp_add", "mcp_login", "mcp_remove"];
+
 // Admin -> worker request. Only the kinds the v1 worker handles can be queued from the UI.
 export async function queueCommand(kind: string, payload: Values = {}): Promise<ActionResult> {
   await requireAdmin();
-  if (HOSTED) return { ok: false, error: HOSTED_ONLY_LOCAL };
+  // Job and Upwork commands just queue a row the worker on your PC picks up, so they work from the hosted admin too.
+  // Commands that change the PC's own setup (CLI logins, MCP installs, model downloads) stay local.
+  if (HOSTED && LOCAL_ONLY_COMMANDS.includes(kind as CommandKind)) return { ok: false, error: HOSTED_ONLY_LOCAL };
   if (!V1_COMMANDS.includes(kind as CommandKind)) return { ok: false, error: "Unknown command." };
   let clean: Values = {};
   if (kind === "test_agent") {
@@ -306,6 +310,10 @@ export async function queueCommand(kind: string, payload: Values = {}): Promise<
   } else if (kind === "invitation_draft") {
     if (!/^\d{6,30}$/.test(str(payload.invitation_id))) return { ok: false, error: "Unknown invitation." };
     clean = { invitation_id: str(payload.invitation_id) };
+  } else if (kind === "refresh_job_stats") {
+    const ids = Array.isArray(payload.job_ids) ? [...new Set(payload.job_ids.map((v) => str(v)))] : [];
+    if (!ids.length || ids.length > 60 || !ids.every((id) => UUID_RE.test(id))) return { ok: false, error: "Pick 1 to 60 jobs to compare." };
+    clean = { job_ids: ids };
   } else if (kind === "proposal_prepare") {
     if (!UUID_RE.test(str(payload.job_id))) return { ok: false, error: "Unknown job." };
     clean = { job_id: str(payload.job_id) };
@@ -335,7 +343,6 @@ export async function setJobStage(id: string, stage: "bid" | "skipped" | "shortl
 // Stop button: asks the worker to end a running Find jobs run (it checks every few seconds and kills the agent).
 export async function stopRun(id: string): Promise<ActionResult> {
   await requireAdmin();
-  if (HOSTED) return { ok: false, error: HOSTED_ONLY_LOCAL };
   if (!UUID_RE.test(id)) return { ok: false, error: "Unknown run." };
   const supabase = await createClient();
   const { error } = await supabase.from("job_runs").update({ status: "stopping" }).eq("id", id).eq("status", "running");
@@ -347,7 +354,6 @@ export async function stopRun(id: string): Promise<ActionResult> {
 // next status, and only then is the worker command queued. The worker checks the status again before acting.
 
 async function queueUpwork(kind: "upwork_preview" | "upwork_confirm", actionId: string) {
-  if (HOSTED) return { ok: false, error: HOSTED_ONLY_LOCAL } as ActionResult;
   const supabase = await createClient();
   const { error } = await supabase.from("commands").insert({ kind, payload: { action_id: actionId } as Json });
   revalidatePath("/upwork");
@@ -368,7 +374,6 @@ export async function saveReplyDraft(roomId: string, text: string): Promise<Acti
 // You pressed Send on a reply: the exact text is stored and the worker sends it (send_message has no Upwork preview).
 export async function sendReply(roomId: string, text: string): Promise<ActionResult> {
   await requireAdmin();
-  if (HOSTED) return { ok: false, error: HOSTED_ONLY_LOCAL };
   const message = text.trim();
   if (!message) return { ok: false, error: "The reply is empty." };
   if (message.length > MESSAGE_MAX) return { ok: false, error: `Too long (${MESSAGE_MAX} characters max).` };
@@ -405,7 +410,6 @@ export async function saveProfileAction(id: string, values: Values): Promise<Act
 // "Preview on Upwork": Upwork prepares the change and shows what it will do. Nothing changes yet.
 export async function previewProfileAction(id: string): Promise<ActionResult> {
   await requireAdmin();
-  if (HOSTED) return { ok: false, error: HOSTED_ONLY_LOCAL };
   if (!UUID_RE.test(id)) return { ok: false, error: "Unknown update." };
   const supabase = await createClient();
   const { data: act } = await supabase.from("upwork_actions").select("status, kind").eq("id", id).maybeSingle();
@@ -417,7 +421,6 @@ export async function previewProfileAction(id: string): Promise<ActionResult> {
 // Confirm: applies the previewed change on Upwork. Only after a preview.
 export async function confirmProfileAction(id: string): Promise<ActionResult> {
   await requireAdmin();
-  if (HOSTED) return { ok: false, error: HOSTED_ONLY_LOCAL };
   if (!UUID_RE.test(id)) return { ok: false, error: "Unknown update." };
   const supabase = await createClient();
   const { data, error } = await supabase.from("upwork_actions").update({ status: "confirming" })
@@ -456,7 +459,6 @@ export async function saveInvitationDraft(id: string, values: { cover_letter: st
 // "Decline invitation": creates a decline row that still needs Preview on Upwork and Confirm before anything happens.
 export async function startDeclineInvitation(invitationId: string, jobTitle: string, client: string): Promise<ActionResult> {
   await requireAdmin();
-  if (HOSTED) return { ok: false, error: HOSTED_ONLY_LOCAL };
   if (!/^\d{6,30}$/.test(invitationId)) return { ok: false, error: "Unknown invitation." };
   const supabase = await createClient();
   await supabase.from("upwork_actions").update({ status: "cancelled" })

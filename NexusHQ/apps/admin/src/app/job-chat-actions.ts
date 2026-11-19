@@ -3,7 +3,6 @@
 import { JOB_CHAT_HISTORY_LIMIT, JOB_CHAT_MESSAGE_LIMIT, type JobChatTurn } from "@nexushq/shared";
 import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { HOSTED, HOSTED_ONLY_LOCAL } from "@/lib/hosted";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -26,7 +25,6 @@ export async function loadJobChat(jobId: string): Promise<{ ok: true; turns: Job
 
 export async function sendJobChat(jobId: string, message: string) {
   const user = await requireAdmin();
-  if (HOSTED) return { ok: false as const, error: HOSTED_ONLY_LOCAL };
   if (!UUID.test(jobId)) return { ok: false as const, error: "Unknown job." };
   if (typeof message !== "string" || !message.trim() || message.trim().length > JOB_CHAT_MESSAGE_LIMIT) {
     return { ok: false as const, error: "Write a message between 1 and 4,000 characters." };

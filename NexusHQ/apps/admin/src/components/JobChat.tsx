@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { JOB_CHAT_HISTORY_LIMIT, JOB_CHAT_MESSAGE_LIMIT, type JobChatTurn } from "@nexushq/shared";
 import { deleteJobChat, loadJobChat, sendJobChat } from "@/app/job-chat-actions";
 import { Modal } from "@/components/ui";
-import { HOSTED } from "@/lib/hosted";
 
 export default function JobChat({ job, online, onClose }: {
   job: { id: string; title: string }; online: boolean; onClose: () => void;
@@ -94,18 +93,17 @@ export default function JobChat({ job, online, onClose }: {
       </div>)}
     </div>
     {!online && <p className="faint">The worker is offline. You can read saved chats; start the worker to get replies.</p>}
-    {HOSTED && <p className="faint">Open the local admin to send messages. Saved conversations are available here.</p>}
     {error && <p className="err" role="alert">{error}</p>}
     <form onSubmit={(event) => { event.preventDefault(); void send(); }}>
       <label className="field"><span>Your question</span>
         <textarea className="input" rows={3} autoFocus maxLength={JOB_CHAT_MESSAGE_LIMIT} value={input}
-          disabled={busy || loading || pending || !online || HOSTED}
+          disabled={busy || loading || pending || !online}
           onChange={(event) => setInput(event.target.value)}
           placeholder="Should I bid on this? What are the risks for me?" />
       </label>
       <div className="row-flex" style={{ marginTop: 8, gap: 8, justifyContent: "space-between" }}>
         <span className="faint" style={{ fontSize: 12 }}>{input.length}/{JOB_CHAT_MESSAGE_LIMIT}</span>
-        <button type="submit" className="btn sm primary" disabled={busy || loading || !!loadError || pending || !online || HOSTED || !input.trim()}>
+        <button type="submit" className="btn sm primary" disabled={busy || loading || !!loadError || pending || !online || !input.trim()}>
           {busy ? "Saving…" : pending ? "Waiting for reply…" : "Send"}
         </button>
       </div>

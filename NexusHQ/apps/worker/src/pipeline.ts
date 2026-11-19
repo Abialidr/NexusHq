@@ -279,6 +279,30 @@ ${profile}
 ${JSON.stringify(jobs)}`;
 }
 
+// A single job the freelancer pasted a link to: say whether it is worth a proposal. No quota, no comparing with others.
+function linkVerdictPrompt(profile: string, job: Record<string, unknown>) {
+  return `You are the Filter & rank agent. The freelancer pasted the link of ONE Upwork job and wants a fast, honest verdict:
+is it worth spending Connects on? Return exactly one entry in "ranked" for this job (same id).
+- keep=true when it is a good bet: real fit with the profile, a client that looks genuine and hires, a fair budget, and
+  competition that still leaves a realistic chance (proposals_tier, invites/interviews, bid_stats if present).
+  keep=false when the fit is weak, the client looks risky or never hires, the budget is far too low, it is crowded with no
+  edge for this freelancer, or it looks like a scam. Be honest, not encouraging.
+- fit_score 0-100, win_chance 0-100, competition (e.g. "5 to 10 proposals, 1 interviewing"), matched_skills / missing_skills.
+- trust_score 0-100 / trust_reason: how safe the client is. If the client names a company or website and you have web
+  search, check that it exists and matches the job, and look for scam or bad-payer reports. Say what you found. Low trust
+  means keep=false.
+- why: ONE or TWO plain sentences stating the verdict and the main reason ("Strong fit, client has hired 12 times, only 5 to 10
+  proposals" or "Skip: the client has a 0% hire rate and 50+ proposals").
+- Suggested bid: bid_unit "hour" or "fixed", amount from the budget, the client's history and the freelancer's experience;
+  bid_reason is one sentence. Never guess other applicants' bids.
+${UNTRUSTED}
+
+${profile}
+
+## Job (JSON)
+${JSON.stringify([job])}`;
+}
+
 function draftPrompt(profile: string, job: Record<string, unknown>, instructions = "", currentDraft?: JobDraft | null) {
   return `You are the Writer agent. Write a proposal for this Upwork job for the freelancer below.
 The freelancer context consists of the profile plus any personal facts in Freelancer instructions. Those instructions take priority for requested edits and emphasis; use this combined context wherever the rules below say profile.
@@ -832,9 +856,35 @@ ${UNTRUSTED}`;
       await saveStatus(status);
       return { job_id: saved!.id, drafted: false, message: status };
     }
-    await draftOne(supabase, configs, null, saved!.id, { instructions });
-    await saveStatus("Draft ready");
-    return { job_id: saved!.id, drafted: true, message: "Manually selected and drafted" };
+    // Speed matters (first proposals win): judge feasibility and write the draft AT THE SAME TIME. A "not a good bet"
+    // verdict discards the draft, so you only ever see a proposal for a job worth bidding on.
+    await saveStatus("Judging fit and drafting");
+    const brief = await loadProfileBrief(supabase);
+    const filterCfg = agentCfg(configs, "filter");
+    const judgeCfg: AgentConfig = filterCfg.provider === "claude_cli" ? { ...filterCfg, builtinTools: ["WebSearch", "WebFetch"] } : filterCfg;
+    const judged = { ...summary, ...detail, description: (detail.description ?? "").slice(0, 1500) };
+    const [verdictRun, draft] = await Promise.all([
+      runAgent<{ ranked: Ranked[] }>(judgeCfg, withRules(linkVerdictPrompt(brief, judged), judgeCfg), RANK_SCHEMA),
+      draftOne(supabase, configs, brief, saved!.id, { instructions }),
+    ]);
+    const v = verdictRun.data.ranked[0];
+    if (v) {
+      const patch: Record<string, unknown> = {
+        score: v.fit_score,
+        suggested_bid: v.bid_amount > 0 ? { amount: v.bid_amount, unit: v.bid_unit, reason: v.bid_reason } satisfies SuggestedBid : null,
+        assessment: { fit_score: v.fit_score, win_chance: v.win_chance, competition: v.competition, why: v.why,
+          matched_skills: v.matched_skills, missing_skills: v.missing_skills, stage: "final" } satisfies JobAssessment,
+      };
+      if (!v.keep) {
+        await supabase.from("jobs").update({ ...patch, draft: null, stage: "filtered_out", reason: `Not a good bet: ${v.why}` }).eq("id", saved!.id);
+        await saveStatus(`Not recommended: ${v.why}`);
+        return { job_id: saved!.id, drafted: false, verdict: "skip", message: `Not recommended: ${v.why}`, fit_score: v.fit_score, win_chance: v.win_chance };
+      }
+      await supabase.from("jobs").update({ ...patch, reason: v.why }).eq("id", saved!.id);
+    }
+    await saveStatus(v ? `Good bet (fit ${v.fit_score}, win chance ${v.win_chance}%): ${v.why}` : "Draft ready");
+    return { job_id: saved!.id, drafted: true, verdict: "go", message: v?.why ?? "Manually selected and drafted", chars: draft.cover_letter.length,
+      fit_score: v?.fit_score, win_chance: v?.win_chance };
   } catch (error) {
     await saveStatus("Needs attention", (error as Error).message);
     throw error;

@@ -9,6 +9,7 @@ import { adapterFor } from "./adapters/index.ts";
 import { ollamaPull } from "./adapters/local.ts";
 import { loadAgentConfigs } from "./agents.ts";
 import { discussJob } from "./job-chat.ts";
+import { refreshJobStats } from "./job-stats.ts";
 import { mcpAdd, mcpLogin, mcpRemove } from "./mcp.ts";
 import { draftOne, importManualJob, runFindJobs } from "./pipeline.ts";
 import type { Status } from "./status.ts";
@@ -138,6 +139,11 @@ const handlers: Partial<Record<CommandKind, (p: Record<string, unknown>, ctx: Ct
   async proposal_prepare(p, { supabase }) {
     if (typeof p.job_id !== "string" || !p.job_id) throw new Error("Missing job_id");
     return prepareProposal(supabase, p.job_id);
+  },
+  // Job radar "Compare competition": fresh Upwork stats for the jobs on screen, saved and ranked against each other.
+  async refresh_job_stats(p, { supabase }) {
+    if (!Array.isArray(p.job_ids) || !p.job_ids.length || p.job_ids.some((id) => typeof id !== "string")) throw new Error("Missing job_ids");
+    return refreshJobStats(supabase, p.job_ids as string[]);
   },
   async upwork_preview(p, { supabase }) {
     if (typeof p.action_id !== "string" || !p.action_id) throw new Error("Missing action_id");

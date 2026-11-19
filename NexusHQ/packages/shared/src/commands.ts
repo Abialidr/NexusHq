@@ -7,7 +7,7 @@ export type CommandKind =
   | "test_agent" | "refresh_models" | "pull_model"
   | "mcp_check" | "mcp_add" | "mcp_login" | "mcp_remove"
   | "run_now" | "pause" | "resume" | "regenerate_draft" | "draft_job"
-  | "upwork_sync" | "profile_sync" | "upwork_preview" | "upwork_confirm" | "invitation_draft" | "proposal_prepare";
+  | "upwork_sync" | "profile_sync" | "upwork_preview" | "upwork_confirm" | "invitation_draft" | "proposal_prepare" | "refresh_job_stats";
 
 export interface CommandPayloads {
   test_agent: { agent: AgentId };
@@ -29,13 +29,14 @@ export interface CommandPayloads {
   upwork_confirm: { action_id: string }; // you pressed Confirm: run the previewed update / send the reply
   invitation_draft: { invitation_id: string }; // write a cover letter / bid / answers for one invitation (read-only)
   proposal_prepare: { job_id: string };        // Job radar "Apply on Upwork": stage the job's cover letter + screening answers (read-only)
+  refresh_job_stats: { job_ids: string[] };    // Job radar "Compare competition": re-read live Upwork stats for these jobs and rank them (read-only)
 }
 
 // Kinds the v1 worker actually handles. The rest exist in the schema for the job pipeline and fail with a clear
 // "not in v1" error until it's built.
 export const V1_COMMANDS: CommandKind[] = [
   "test_agent", "refresh_models", "pull_model", "mcp_check", "mcp_add", "mcp_login", "mcp_remove", "run_now", "draft_job",
-  "upwork_sync", "profile_sync", "upwork_preview", "upwork_confirm", "invitation_draft", "proposal_prepare",
+  "upwork_sync", "profile_sync", "upwork_preview", "upwork_confirm", "invitation_draft", "proposal_prepare", "refresh_job_stats",
 ];
 
 // An OAuth login waits for you to finish signing in in the browser.

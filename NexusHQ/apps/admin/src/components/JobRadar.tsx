@@ -4,7 +4,7 @@
 // every job it saw is listed under the stage it reached, with the reason, score, suggested bid and draft. You decide
 // and bid on upwork.com yourself; Bid / Skip here only records what you did.
 import { matchesJobTime } from "@nexushq/shared";
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import DatePicker from "react-datepicker";
 import JobChat from "@/components/JobChat";
@@ -12,14 +12,13 @@ import "react-datepicker/dist/react-datepicker.css";
 import "./job-date-range.css";
 import Icon from "@/components/Icon";
 import { useToast } from "@/components/ui";
-import { HOSTED } from "@/lib/hosted";
 import { queueCommand, saveDraft, setJobStage, stopRun } from "@/app/actions";
-import { JOB_STAGE_LABEL, type JobAssessment, type JobDetail, type JobDraft, type JobStage, type JobSummary, type SuggestedBid } from "@nexushq/shared";
+import { JOB_STAGE_LABEL, type JobAssessment, type JobDetail, type JobDraft, type JobStage, type JobStats, type JobSummary, type SuggestedBid } from "@nexushq/shared";
 
 export interface JobRow {
   id: string; upwork_id: string; title: string; url: string; summary: JobSummary; detail: JobDetail | null; stage: JobStage;
   reason: string; score: number | null; rank: number | null; suggested_bid: SuggestedBid | null; draft: JobDraft | null; found_at: string;
-  assessment: JobAssessment | null;
+  assessment: JobAssessment | null; stats?: JobStats | null; stats_at?: string | null;
 }
 export interface RunRow {
   id: string; focus: string; status: "running" | "stopping" | "stopped" | "done" | "error"; counts: Record<string, number>; log: string[];
@@ -103,11 +102,32 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
     return c;
   }, [timeJobs]);
 
+  const [sortBy, setSortBy] = useState<"default" | "competition">("default");
   const list = useMemo(() => {
     const rows = tab === "all" ? timeJobs : timeJobs.filter((j) => j.stage === tab);
+    // Least competition first: re-sorts only, nothing is hidden. Jobs never compared go last, in their usual order.
+    if (sortBy === "competition") return [...rows].sort((a, b) => (b.stats?.competition_score ?? -1) - (a.stats?.competition_score ?? -1));
     // Shortlist best first; everything else newest first.
     return tab === "shortlisted" ? [...rows].sort((a, b) => (b.score ?? -1) - (a.score ?? -1)) : rows;
-  }, [timeJobs, tab]);
+  }, [timeJobs, tab, sortBy]);
+
+  // "Compare competition": the jobs on screen (this tab + date range) get fresh Upwork stats and are ranked against each other.
+  const comparing = pending.some((p) => p.kind === "refresh_job_stats");
+  const wasComparing = useRef(false);
+  useEffect(() => {
+    if (wasComparing.current && !comparing) { setSortBy("competition"); toast("Competition compared. Sorted from least to most competition."); }
+    wasComparing.current = comparing;
+  }, [comparing, toast]);
+  const compare = () => start(async () => {
+    const ids = list.map((j) => j.id).slice(0, 60);
+    if (!ids.length) { toast("No jobs on screen to compare."); return; }
+    const r = await queueCommand("refresh_job_stats", { job_ids: ids });
+    if (r.ok) { toast(`Reading live Upwork stats for ${ids.length} jobs… this takes a few minutes`); router.refresh(); } else toast(r.error);
+  });
+  const statsAge = useMemo(() => {
+    const at = list.map((j) => j.stats_at).filter((v): v is string => !!v).sort();
+    return at.length ? at[at.length - 1] : null;
+  }, [list]);
 
   const findJobs = () => start(async () => {
     if (invalidRange) { toast("The end date must be on or after the start date"); return; }
@@ -163,7 +183,7 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
           <p>Open a job below to copy its cover letter, bid and screening answers into Upwork.</p>
           <button className="btn sm ghost" onClick={() => router.refresh()}>Refresh drafts</button>
         </div>
-        {!HOSTED && <div className="actions">
+        {<div className="actions">
           <input className="input" style={{ minWidth: 220 }} placeholder="Focus (optional), e.g. Next.js dashboards" value={focus}
             onChange={(e) => setFocus(e.target.value)} disabled={running} />
           <button className="btn primary" onClick={findJobs} disabled={!online || running || busy || needsMigration || invalidRange}
@@ -173,7 +193,7 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
         </div>}
       </div>
 
-      {!HOSTED && <div className="card card-pad" style={{ marginBottom: 16 }}>
+      {<div className="card card-pad" style={{ marginBottom: 16 }}>
         <b>Add job by link</b>
         <p className="faint" style={{ fontSize: 13 }}>Paste an Upwork job link to shortlist your own selection and prepare a draft. Existing jobs are reused.</p>
         <form onSubmit={(e) => { e.preventDefault(); addManualJob(); }}>
@@ -215,9 +235,7 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
         <div className="notice"><Icon name="info" /><div>The Job radar needs new database migrations. Open <a href="/setup">Setup</a>, add a Supabase access token and press Finish.</div></div>
       )}
       {!online && !needsMigration && (
-        <div className="notice"><Icon name="info" /><div>{HOSTED
-          ? "The worker on your PC is offline, so no run is in progress."
-          : <>The worker is offline. Start it with <code className="mono">yarn dev</code> to find jobs.</>}</div></div>
+        <div className="notice"><Icon name="info" /><div>The worker on your PC is offline. Start it with <code className="mono">yarn dev</code>; buttons here queue work for it and it picks them up when it is back.</div></div>
       )}
 
       {run && (
@@ -226,7 +244,7 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
             <span className={`chip ${run.status === "done" ? "pub" : run.status === "error" ? "draft" : run.status === "stopped" ? "hidden" : "pending"}`}>
               {RUN_LABEL[run.status]}
             </span>
-            {run.status === "running" && !HOSTED && (
+            {run.status === "running" && (
               <button className="btn sm ghost" disabled={busy} onClick={stop} title="Ends the agent that's running now; jobs not checked yet are marked as such">
                 <Icon name="x" /> Stop
               </button>
@@ -277,7 +295,21 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
             />
           </div>
           <span className="faint" aria-live="polite">{timeJobs.length} of {jobs.length} loaded jobs</span>
+          {<button className="btn sm primary" onClick={compare} disabled={!online || comparing || busy || needsMigration || invalidRange || !list.length}
+            title={!online ? "The worker is offline" : "Reads live Upwork stats for the jobs shown below and sorts them from least to most competition. Nothing is hidden."}>
+            <Icon name="search" /> {comparing ? "Comparing competition…" : `Compare competition (${Math.min(list.length, 60)})`}
+          </button>}
+          <label className="field">
+            <span>Sort by</span>
+            <select className="input" value={sortBy} onChange={(e) => setSortBy(e.target.value as "default" | "competition")}>
+              <option value="default">{tab === "shortlisted" ? "Fit score" : "Newest"}</option>
+              <option value="competition">Least competition</option>
+            </select>
+          </label>
         </div>
+        {statsAge && <p className="faint" style={{ margin: "8px 0 0", fontSize: 13 }}>
+          Competition stats last read {ago(statsAge)}. They change within hours, so press Compare competition again before you bid.
+        </p>}
         <p className={invalidRange ? "err" : "faint"} style={{ margin: "10px 0 0", fontSize: 13 }}>
           {invalidRange ? "The end date must be on or after the start date." : timeField === "posted"
             ? !fromDate && !toDate
@@ -316,6 +348,10 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
                   </span>
                   <span className="row-flex job-chips" style={{ gap: 6, flexWrap: "wrap", justifyContent: "flex-end" }}>
                     {j.summary.manual_selected && <span className="chip label plain">Manually selected</span>}
+                    {j.stats?.competition_rank != null && <span className="chip pending plain"
+                      title={`${j.stats.competition_why ?? ""} · read ${ago(j.stats_at)}`}>
+                      #{j.stats.competition_rank} of {j.stats.compared_with}{j.stats.proposals != null ? ` · ${j.stats.proposals} proposals` : ""}
+                    </span>}
                     {j.assessment?.win_chance != null && <span className="chip pending plain" title="Estimated chance of winning">Win {j.assessment.win_chance}%</span>}
                     {(j.draft?.bid ?? j.suggested_bid) && <span className="chip label plain">Bid {bidText((j.draft?.bid ?? j.suggested_bid)!)}</span>}
                     {j.draft && <span className="chip pub plain">View draft · {j.draft.answers?.length ?? 0} screening answers</span>}
@@ -333,19 +369,19 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
                       {j.stage !== "bid" && <button className="btn sm primary" disabled={busy} onClick={() => mark(j.id, "bid", "Marked as bid")}>I bid on this</button>}
                       {j.stage !== "skipped" && <button className="btn sm ghost" disabled={busy} onClick={() => mark(j.id, "skipped", "Skipped")}>Skip</button>}
                       {(j.stage === "skipped" || j.stage === "bid") && <button className="btn sm ghost" disabled={busy} onClick={() => mark(j.id, "shortlisted", "Back on the shortlist")}>Back to shortlist</button>}
-                      {!HOSTED && j.draft && j.stage !== "bid" && (
+                      {j.draft && j.stage !== "bid" && (
                         <button className="btn sm primary" disabled={busy || applying || !online}
                           title="Stages this cover letter as a proposal. Nothing is submitted until you preview and Confirm in Upwork inbox → Proposals."
                           onClick={() => apply(j.id)}>
                           {applying ? "Preparing…" : "Apply on Upwork"}
                         </button>
                       )}
-                      {!HOSTED && <button className="btn sm ghost" disabled={busy || drafting || !online} aria-expanded={draftEditor === j.id} aria-controls={`draft-instructions-${j.id}`} onClick={() => setDraftEditor(draftEditor === j.id ? null : j.id)}>
+                      {<button className="btn sm ghost" disabled={busy || drafting || !online} aria-expanded={draftEditor === j.id} aria-controls={`draft-instructions-${j.id}`} onClick={() => setDraftEditor(draftEditor === j.id ? null : j.id)}>
                         {drafting ? "Writing…" : j.draft ? "Rewrite draft" : "Draft this anyway"}
                       </button>}
                     </div>
 
-                    {!HOSTED && draftEditor === j.id && (
+                    {draftEditor === j.id && (
                       <div id={`draft-instructions-${j.id}`} className="card card-pad">
                         <label className="field">
                           <span>{j.draft ? "What should the AI change?" : "What should the AI include?"} (optional)</span>

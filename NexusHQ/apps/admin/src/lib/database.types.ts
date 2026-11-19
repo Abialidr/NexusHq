@@ -36,7 +36,7 @@ export type Database = {
       jobs: Table<{
         id: string; upwork_id: string; run_id: string | null; title: string; url: string; summary: Json; detail: Json | null;
         stage: Database["public"]["Enums"]["job_stage"]; reason: string; score: number | null; rank: number | null;
-        suggested_bid: Json | null; draft: Json | null; assessment: Json | null; found_at: string; updated_at: string;
+        suggested_bid: Json | null; draft: Json | null; assessment: Json | null; stats: Json | null; stats_at: string | null; found_at: string; updated_at: string;
       }, "upwork_id">;
       commands: Table<{
         claimed_at: string | null; created_at: string; created_by: string | null; error: string | null;

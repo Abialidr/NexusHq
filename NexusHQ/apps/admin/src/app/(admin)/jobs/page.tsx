@@ -10,11 +10,11 @@ export default async function JobsPage() {
   await requireAdmin();
   const supabase = await createClient();
   const load = () => Promise.all([
-    supabase.from("jobs").select("id, upwork_id, title, url, summary, detail, stage, reason, score, rank, suggested_bid, draft, assessment, found_at")
+    supabase.from("jobs").select("id, upwork_id, title, url, summary, detail, stage, reason, score, rank, suggested_bid, draft, assessment, stats, stats_at, found_at")
       .order("found_at", { ascending: false }).limit(400),
     supabase.from("job_runs").select("*").order("started_at", { ascending: false }).limit(5),
     supabase.from("worker_status").select("last_seen_at").eq("id", 1).maybeSingle(),
-    supabase.from("commands").select("kind, payload, status").in("status", ["queued", "running"]).in("kind", ["run_now", "draft_job"]),
+    supabase.from("commands").select("kind, payload, status").in("status", ["queued", "running"]).in("kind", ["run_now", "draft_job", "refresh_job_stats"]),
     supabase.from("commands").select("id, payload, status, error, result").eq("kind", "draft_job")
       .not("payload->>job_url", "is", null).order("created_at", { ascending: false }).limit(5),
   ]);

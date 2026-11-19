@@ -60,6 +60,86 @@ export interface JobAssessment {
   stage: "pre" | "final";   // pre = list data only, final = with job details
 }
 
+// Live competition stats the "Compare competition" button reads from Upwork for one job (public.jobs.stats).
+// Unknown values are null. The rank fields are relative to the batch that was compared together.
+export interface JobStats {
+  proposals: number | null;        // exact count (Freelancer Plus); null when Upwork only gave a tier
+  proposals_tier: string | null;   // e.g. "20 to 50"
+  invites_sent: number | null;
+  interviewing: number | null;
+  offered: number | null;
+  hired: number | null;
+  bid_avg: number | null;          // what other applicants bid (unit not specified by Upwork)
+  bid_min: number | null;
+  bid_max: number | null;
+  client_hire_rate: number | null; // %
+  client_feedback: number | null;  // 0-5
+  client_spend: number | null;     // USD
+  closed: boolean;                 // the job is no longer open to proposals
+  checked_at: string;
+  competition_score?: number;      // 0-100, higher = easier to stand out, relative to the compared batch
+  competition_rank?: number;       // 1 = least competition in the batch
+  compared_with?: number;          // batch size
+  competition_why?: string;
+}
+
+const TIER_GUESS: [RegExp, number][] = [
+  [/fewer than 5|less than 5/i, 3], [/^5 to 10/i, 7.5], [/10 to 15/i, 12.5], [/15 to 20/i, 17.5], [/20 to 50/i, 35], [/50\+|more than 50/i, 75],
+];
+
+// Higher percentile = better. Equal values share their average position, so ties never decide a ranking by order alone.
+function percentiles(values: (number | null)[], lowerIsBetter: boolean): (number | null)[] {
+  const known = values.filter((v): v is number => v != null);
+  if (known.length < 2) return values.map((v) => (v == null ? null : 1));
+  return values.map((v) => {
+    if (v == null) return null;
+    const below = known.filter((k) => (lowerIsBetter ? k > v : k < v)).length;
+    const equal = known.filter((k) => k === v).length;
+    return (below + (equal - 1) / 2) / (known.length - 1);
+  });
+}
+
+/**
+ * Ranks jobs against each other (best = least competition). It judges by comparison, not thresholds: everything in the
+ * batch may be good, the question is which stands out. Weights: crowding 55%, how far hiring has progressed 25%, client
+ * quality 20%. Jobs that are closed or already hired/offered are pushed to the bottom. Returns stats with the score fields set.
+ */
+export function rankByCompetition(items: { id: string; stats: JobStats }[]): Map<string, JobStats> {
+  const crowd = items.map(({ stats: s }) => s.proposals ?? (s.proposals_tier ? TIER_GUESS.find(([re]) => re.test(s.proposals_tier!))?.[1] ?? null : null));
+  const pressure = items.map(({ stats: s }) => s.hired == null && s.offered == null && s.interviewing == null && s.invites_sent == null ? null
+    : (s.hired ?? 0) * 3 + (s.offered ?? 0) * 3 + (s.interviewing ?? 0) + (s.invites_sent ?? 0) * 0.5);
+  const hire = percentiles(items.map(({ stats: s }) => s.client_hire_rate), false);
+  const feedback = percentiles(items.map(({ stats: s }) => s.client_feedback), false);
+  const pCrowd = percentiles(crowd, true), pPressure = percentiles(pressure, true);
+  const weighted = (parts: [number | null, number][]) => {
+    const used = parts.filter(([v]) => v != null) as [number, number][];
+    const total = used.reduce((a, [, w]) => a + w, 0);
+    return total ? used.reduce((a, [v, w]) => a + v * w, 0) / total : 0.5;
+  };
+  const scored = items.map((it, i) => {
+    const s = it.stats;
+    const clientQ = weighted([[hire[i], 1], [feedback[i], 1]]);
+    let raw = weighted([[pCrowd[i], 0.55], [pPressure[i], 0.25], [hire[i] == null && feedback[i] == null ? null : clientQ, 0.2]]);
+    if (s.closed || (s.hired ?? 0) > 0 || (s.offered ?? 0) > 0) raw *= 0.25; // already moving: a weaker bet than an untouched job
+    return { id: it.id, stats: s, raw, crowd: crowd[i] };
+  });
+  scored.sort((a, b) => b.raw - a.raw || (a.crowd ?? 1e9) - (b.crowd ?? 1e9));
+  const out = new Map<string, JobStats>();
+  scored.forEach((x, i) => {
+    const s = x.stats;
+    const why = [
+      s.closed ? "closed" : null,
+      s.proposals != null ? `${s.proposals} proposals` : s.proposals_tier ? `${s.proposals_tier} proposals` : "proposal count unknown",
+      s.interviewing ? `${s.interviewing} interviewing` : null,
+      s.hired ? `${s.hired} hired` : null,
+      s.offered ? `${s.offered} offered` : null,
+      s.client_hire_rate != null ? `client hires ${Math.round(s.client_hire_rate)}%` : null,
+    ].filter(Boolean).join(" · ");
+    out.set(x.id, { ...s, competition_score: Math.round(x.raw * 100), competition_rank: i + 1, compared_with: scored.length, competition_why: why });
+  });
+  return out;
+}
+
 export interface JobDetail {
   description?: string;
   client_spend_total?: number | null;

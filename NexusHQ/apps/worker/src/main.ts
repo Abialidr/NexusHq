@@ -27,6 +27,7 @@ import { Status } from "./status.ts";
 import { connect, workerLogin } from "./supabase.ts";
 
 const POLL_MS = 3_000;
+const FAST_POLL_MS = 1_000; // the link-check lane polls faster
 const HEARTBEAT_MS = 30_000;
 const VERSION = (JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string }).version;
 
@@ -192,30 +193,49 @@ async function runWorker() {
   process.on("SIGINT", stop);
   process.on("SIGTERM", stop);
 
+  const execute = async (cmd: CommandRow) => {
+    log(`→ ${cmd.kind}`, JSON.stringify(cmd.payload));
+    let update: Record<string, unknown>;
+    // Long commands (a Find jobs run takes minutes) keep the heartbeat going so the admin shows us online.
+    const beat = setInterval(() => { status.save().catch(() => {}); }, HEARTBEAT_MS);
+    try {
+      await syncSecrets(supabase); // pick up keys changed in the admin since the last command
+      const result = await handleCommand(cmd, { supabase, status });
+      update = { status: "done", result, error: null };
+      log(`✓ ${cmd.kind}`);
+    } catch (e) {
+      update = { status: "error", error: (e as Error).message.slice(0, 2000) };
+      log(`✗ ${cmd.kind}: ${(e as Error).message}`);
+    } finally {
+      clearInterval(beat);
+    }
+    await supabase.from("commands").update({ ...update, finished_at: new Date().toISOString() }).eq("id", cmd.id);
+    await status.save();
+    lastBeat = Date.now();
+  };
+
+  // Fast lane: a pasted Upwork link is checked and drafted right away, even while a long Find jobs run is busy in the
+  // main loop below (being among the first proposals is the whole point). It only ever claims link commands.
+  void (async () => {
+    while (!stopping) {
+      try {
+        const { data } = await supabase.rpc("claim_fast_command");
+        const cmd = (data as CommandRow[] | null)?.[0];
+        if (cmd) { await execute(cmd); continue; }
+      } catch (e) {
+        log(`fast lane error: ${(e as Error).message}`);
+      }
+      await new Promise((r) => setTimeout(r, FAST_POLL_MS));
+    }
+  })();
+
   while (!stopping) {
     try {
       const { data, error } = await supabase.rpc("claim_next_command");
       if (error) throw new Error(`claim_next_command: ${error.message}`);
       const cmd = (data as CommandRow[] | null)?.[0];
       if (cmd) {
-        log(`→ ${cmd.kind}`, JSON.stringify(cmd.payload));
-        let update: Record<string, unknown>;
-        // Long commands (a Find jobs run takes minutes) keep the heartbeat going so the admin shows us online.
-        const beat = setInterval(() => { status.save().catch(() => {}); }, HEARTBEAT_MS);
-        try {
-          await syncSecrets(supabase); // pick up keys changed in the admin since the last command
-          const result = await handleCommand(cmd, { supabase, status });
-          update = { status: "done", result, error: null };
-          log(`✓ ${cmd.kind}`);
-        } catch (e) {
-          update = { status: "error", error: (e as Error).message.slice(0, 2000) };
-          log(`✗ ${cmd.kind}: ${(e as Error).message}`);
-        } finally {
-          clearInterval(beat);
-        }
-        await supabase.from("commands").update({ ...update, finished_at: new Date().toISOString() }).eq("id", cmd.id);
-        await status.save();
-        lastBeat = Date.now();
+        await execute(cmd);
         continue; // drain the queue before sleeping
       }
       if (Date.now() - lastBeat > HEARTBEAT_MS) {
