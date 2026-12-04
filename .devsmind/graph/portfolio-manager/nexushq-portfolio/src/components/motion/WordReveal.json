@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/motion/WordReveal.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/motion/WordReveal.tsx#WordReveal",
+      "name": "WordReveal",
+      "type": "function",
+      "signature": "export default function WordReveal({ lines }: { lines: string[] }) {",
+      "description": "Splits a headline into per-word spans with an increasing --w index so the hero heading animates in word by word (CSS .motion .hw), supporting multiple lines separated by line breaks.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

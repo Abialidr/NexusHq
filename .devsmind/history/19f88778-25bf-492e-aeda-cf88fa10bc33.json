@@ -1,0 +1,23 @@
+{
+  "id": "19f88778-25bf-492e-aeda-cf88fa10bc33",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#detailPrompt",
+  "node_metadata": {
+    "name": "detailPrompt",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts",
+    "signature": "function detailPrompt(orgUid: string | null, ids: string[]) {"
+  },
+  "session_id": "a094c7e3-4ea4-46c9-8930-a2ead9f91cd7",
+  "created_at": "2026-11-10T10:05:01.928Z",
+  "updated_at": "2026-11-10T10:05:01.928Z",
+  "code_snapshot": "function detailPrompt(orgUid: string | null, ids: string[]) {\n  return `Use only the Upwork tools available to you; they are read-only. ${TOOLS_ONLY}\n${orgUid ? `With org_uid \"${orgUid}\",` : \"First call list_accounts and use the org_uid of the Freelancer account; then\"} call find_jobs with action \"get\"\nfor each of these job ids: ${ids.join(\", \")}.\nFor each job return: the description (first 1500 characters), the client's total spend, hire rate %, feedback score, jobs posted,\nthe hourly budget min/max, connects_cost, whether you already applied, can_apply, and bid_stats (what other applicants bid,\nas a short text) only if the response includes it, else \"\", and screening_questions (every question the client asks applicants, exact text, [] if none).\nUse -1 for any unknown number.\n${UNTRUSTED}`;\n}",
+  "reasoning": "What changed: Job detail fetch now captures the client's screening_questions; Writer schema/prompt now also return answers (one per screening question) and a final bid (amount, hour/fixed, reason), stored in jobs.draft; prepareProposal reuses those saved answers and bid when staging the Upwork proposal; Job radar draft view shows the bid and answers.\nWhy: Writer only produced a cover letter, so client questions and the bid were left for the user. Upwork's manage_proposals has no save-draft action (create only previews), so the real fix is to make the draft complete.\nGoal: Every drafted job carries cover letter, all screening answers and a bid so the user only presses Apply on Upwork, then Preview and Confirm.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-10T10:05:01.928Z",
+      "before": "function detailPrompt(orgUid: string | null, ids: string[]) {\n  return `Use only the Upwork tools available to you; they are read-only. ${TOOLS_ONLY}\n${orgUid ? `With org_uid \"${orgUid}\",` : \"First call list_accounts and use the org_uid of the Freelancer account; then\"} call find_jobs with action \"get\"\nfor each of these job ids: ${ids.join(\", \")}.\nFor each job return: the description (first 1500 characters), the client's total spend, hire rate %, feedback score, jobs posted,\nthe hourly budget min/max, connects_cost, whether you already applied, can_apply, and bid_stats (what other applicants bid,\nas a short text) only if the response includes it, else \"\". Use -1 for any unknown number.\n${UNTRUSTED}`;\n}",
+      "after": "function detailPrompt(orgUid: string | null, ids: string[]) {\n  return `Use only the Upwork tools available to you; they are read-only. ${TOOLS_ONLY}\n${orgUid ? `With org_uid \"${orgUid}\",` : \"First call list_accounts and use the org_uid of the Freelancer account; then\"} call find_jobs with action \"get\"\nfor each of these job ids: ${ids.join(\", \")}.\nFor each job return: the description (first 1500 characters), the client's total spend, hire rate %, feedback score, jobs posted,\nthe hourly budget min/max, connects_cost, whether you already applied, can_apply, and bid_stats (what other applicants bid,\nas a short text) only if the response includes it, else \"\", and screening_questions (every question the client asks applicants, exact text, [] if none).\nUse -1 for any unknown number.\n${UNTRUSTED}`;\n}",
+      "reasoning": "What changed: Job detail fetch now captures the client's screening_questions; Writer schema/prompt now also return answers (one per screening question) and a final bid (amount, hour/fixed, reason), stored in jobs.draft; prepareProposal reuses those saved answers and bid when staging the Upwork proposal; Job radar draft view shows the bid and answers.\nWhy: Writer only produced a cover letter, so client questions and the bid were left for the user. Upwork's manage_proposals has no save-draft action (create only previews), so the real fix is to make the draft complete.\nGoal: Every drafted job carries cover letter, all screening answers and a bid so the user only presses Apply on Upwork, then Preview and Confirm.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

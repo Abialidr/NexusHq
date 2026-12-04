@@ -1,0 +1,19 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/hardware.ts",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/NexusHQ/apps/worker/src/hardware.ts#GB": {
+      "h": "a57130b574c99969",
+      "v": "AgL0Bfz4/wgAAv7+/f7t/gX9/QYP+f3+AP/+AQj7+wUM/gf5B/b/+wYEAw4CCAEC9wUCAvsKAPf9APsL9vz9BQYKBvsA//X8/Qb6AP8EBvf5+wD/C/gFBP74+wEI//kG+/n/AwIGBwn79AIM+wcLCfj/E/rzBwYABfj5/f8A/QAEBQYD/Az9BgUK/AkEAQcJ/gv++gYCAvgN+Pr7/gAA/AT+CfgA+QIABQAH7ff//fb4/wUH/QUJAAb8DRn7/w0B+gQEBvb+/fUJ+vr8AfXyCPQBAAb7/QQE+AUGA/78+AD3AgII+fkDAAkBAAL++/sK+PsCBQL+CP/9AwT9/P8A8Pf8/vUJAAgIBQf/BgX9/vQJ9wcGBP78AfYIBP4G/vwB+AEE/PwGB/7+//UEBfYFDfkK/fr++wQD/Pz5AvL9/wAC9AH9CP7//AYEEfj2/QMB//f5+gIIAvoC9wgK/v4E+QT8CQUHBgsF+vgHBQIE8gT1AAID/AsAAfj9+wgBAv/8"
+    },
+    "{portfolio-manager}/NexusHQ/apps/worker/src/hardware.ts#round": {
+      "h": "c5588fda352d5fe5",
+      "v": "BQPx/fj7AQoJ/f7//QT+9PwEBgEO//7+BgH8AAn6/hAABAD8Af8BAAYEDgQBBPkFAAAJBfcI+f8F/v4H+QH9/wj7BvL9//0ABAL7/PP9CgH7AAsACPsO/wX59QP+CgUFAAYCAwcABgf//ggG/fkABgP/Bfjx/f7++f/+/Pj/+gD4/QQD/ATv/gQEAQQGCAj2Aw3/9wEDAfwLDPgE/wUD/vv4CAEI+wICBAf89PIDAQAAAPsB+f4I8wj5AwoDBf389AMJAvoE+QEGAfX7CPz1Bwf//vj7/gH29vkF+gYE8gDzA/sT+wEG+gn4AAX8+wT7//n7Awj++QECCf75+wX+8AcC/PQN/f75DAb///0FBf8F+AEDAwX6AfQLDP8D/AX5+wP8APkABwgLAvL4AfkCAP8C/P78AQL++AD3AP4F+AAB9wkABAQBAQkAE/n8/wsDAQH8/PoGD/j/BgAWAvz//wUCAgYEDw36+PUBBQIF+QP4/QEK+w369ff5+Av++fkC"
+    },
+    "{portfolio-manager}/NexusHQ/apps/worker/src/hardware.ts#detectHardware": {
+      "h": "a628c55ca176b9a7",
+      "v": "AgH0/wkEAv/+Af4A+Pz49Q39Cv0K+vUD+wIIAQcG/f8IBw3/A/j7+wH9+wcLCv/4+PcF/wAI9gAD8/gG/Pn4AgMGBPsI7v4C//r3//n3B/AEAQEDBwj7AAj4/P/0+QT8B/39A/0ADwX+AvUGAP3/Cf8DDP/9A/cD+fwJ/fz+7wD/AQX9AgT8+woO+wcHEAT+/gb9BwMJAPwG/u/+AgL+APMBAgP7+AT7CPsE8PX7+v4GAQMD/wP/AgkEDwv/9/8D//4GAQAJ+AICB/0E+P7sBAMABQMCA/r//vsAAf0J+gD1/fwEA/r8/vr6CAL9BQUG+fb+BvYGBPcABf76CP4A//4IBf4F/wYHCAr6BfoD/fwB/QX/Awf/+/0BBvgK9fgA/wYGBPv+CgIAA/j8+/YA9//1/v38/Pz++vP1/P4F9gAD9Aj4Av4A/wIDCu8A/xAN/xH99AMEBAYD/gULAA4EBgP8BhIABA38+fr5AQcD/Pn9/wEFBQ30///7C//7CAb7"
+    }
+  }
+}

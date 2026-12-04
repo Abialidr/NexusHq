@@ -1,0 +1,31 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/projects/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/projects/page.tsx#metadata.title",
+      "name": "title",
+      "type": "constant",
+      "signature": "title: \"Projects\"",
+      "description": "Browser tab / SEO title for the projects listing page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/projects/page.tsx#ProjectsPage",
+      "name": "ProjectsPage",
+      "type": "function",
+      "signature": "export default async function ProjectsPage() {",
+      "description": "The /projects page: heading, a large featured case-study card and the filterable grid of all other projects.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/projects/page.tsx#ProjectsPage",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/TestimonialCards.tsx#TestimonialCards"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/projects/page.tsx#ProjectsPage",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-portfolio-content.ts#getPortfolioContent"
+    }
+  ]
+}

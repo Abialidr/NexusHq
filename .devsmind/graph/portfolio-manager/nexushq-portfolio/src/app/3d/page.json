@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/app/3d/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/3d/page.tsx#Portfolio3DPage",
+      "name": "Portfolio3DPage",
+      "type": "function",
+      "signature": "export default function Portfolio3DPage() {",
+      "description": "Server component for the /3d route: fetches the dummy Scene3DContent via getScene3DContent and renders the Scene3DRoot client tree (the first-person 3D coffee-shop portfolio scene).",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/NexusHqPortfolio/src/components/site/SiteFooter.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHqPortfolio/src/components/site/SiteFooter.tsx#SiteFooter",
+      "name": "SiteFooter",
+      "type": "function",
+      "signature": "export default async function SiteFooter({ name, socials }: { name: string; socials: SocialLink[] }) {",
+      "description": "Provides site-wide navigation, a 3D cafe entry, social profiles and copyright in the portfolio footer.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

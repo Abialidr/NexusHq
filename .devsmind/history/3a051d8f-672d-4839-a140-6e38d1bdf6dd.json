@@ -1,0 +1,23 @@
+{
+  "id": "3a051d8f-672d-4839-a140-6e38d1bdf6dd",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx#Code",
+  "node_metadata": {
+    "name": "Code",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx",
+    "signature": "function Code({ text }: { text: string }) {"
+  },
+  "session_id": "6b8d97a3-e517-476b-b5e3-3a7f05ba9a68",
+  "created_at": "2026-10-23T14:31:57.781Z",
+  "updated_at": "2026-10-23T14:31:57.781Z",
+  "code_snapshot": "function Code({ text }: { text: string }) {\n  return <>{text.split(/(`[^`]+`)/).map((part, i) => (part.startsWith(\"`\") ? <code key={i} className=\"mono\">{part.slice(1, -1)}</code> : part))}</>;\n}",
+  "reasoning": "What changed: AI agents page restructured: the Connections card now has a CLIs part (Claude Code, Codex, Antigravity: connected/not connected from provider status, Check button, install/login steps when not connected) above the Upwork MCP part. Filter/Judge/Writer cards are select-only: removed Test connection button, Fallback picker, test result and setup steps; added a ConnectionSign chip (green Connected / red Not connected → connect in Connections). fromRow drops any saved fallback so Save clears it. Removed unused ProviderLine, FallbackPicker, TestResult; Code helper moved to McpConnections.\nWhy: User wants one pre-connected Connections section on the same page (like the API keys section) and agent cards that only select a provider/model, showing a red sign if not connected; fallback removed.\nGoal: Simpler agents page: connect once in Connections, then just pick per agent.\nRequirement: \nPrevious state: \nDecision: Readiness = worker's providers[cli].available (installed + logged in), which refresh_models already checks; no separate per-agent test. Worker runAgent still supports fallback, but saved rows will have none after the next save. Typecheck (incl. noUnusedLocals for these files) and admin build pass.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-23T14:31:57.781Z",
+      "before": "",
+      "after": "function Code({ text }: { text: string }) {\n  return <>{text.split(/(`[^`]+`)/).map((part, i) => (part.startsWith(\"`\") ? <code key={i} className=\"mono\">{part.slice(1, -1)}</code> : part))}</>;\n}",
+      "reasoning": "What changed: AI agents page restructured: the Connections card now has a CLIs part (Claude Code, Codex, Antigravity: connected/not connected from provider status, Check button, install/login steps when not connected) above the Upwork MCP part. Filter/Judge/Writer cards are select-only: removed Test connection button, Fallback picker, test result and setup steps; added a ConnectionSign chip (green Connected / red Not connected → connect in Connections). fromRow drops any saved fallback so Save clears it. Removed unused ProviderLine, FallbackPicker, TestResult; Code helper moved to McpConnections.\nWhy: User wants one pre-connected Connections section on the same page (like the API keys section) and agent cards that only select a provider/model, showing a red sign if not connected; fallback removed.\nGoal: Simpler agents page: connect once in Connections, then just pick per agent.\nRequirement: \nPrevious state: \nDecision: Readiness = worker's providers[cli].available (installed + logged in), which refresh_models already checks; no separate per-agent test. Worker runAgent still supports fallback, but saved rows will have none after the next save. Typecheck (incl. noUnusedLocals for these files) and admin build pass.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

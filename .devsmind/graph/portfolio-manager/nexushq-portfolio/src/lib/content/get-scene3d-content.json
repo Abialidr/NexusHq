@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-scene3d-content.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-scene3d-content.ts#getScene3DContent",
+      "name": "getScene3DContent",
+      "type": "function",
+      "signature": "export async function getScene3DContent(): Promise<Scene3DContent> {",
+      "description": "Temporary local data source for the 3D coffee-shop scene (all 9 zones + dummy articles), standing in for a future Supabase-backed reader.",
+      "deprecated": 1
+    }
+  ],
+  "connections": []
+}

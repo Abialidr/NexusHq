@@ -1,0 +1,51 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CollectForm.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CollectForm.tsx#Kind",
+      "name": "Kind",
+      "type": "type_alias",
+      "signature": "type Kind = \"video\" | \"audio\" | \"text\";",
+      "description": "Testimonial format a visitor can submit: video, audio voice note or text.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CollectForm.tsx#MAX_SECONDS",
+      "name": "MAX_SECONDS",
+      "type": "variable",
+      "signature": "MAX_SECONDS = 120",
+      "description": "Maximum video or voice-note recording length (2 minutes) on the public testimonial form.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CollectForm.tsx#extFor",
+      "name": "extFor",
+      "type": "function",
+      "signature": "function extFor(type: string) {",
+      "description": "Chooses a file extension for an uploaded or recorded media blob from its MIME type.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CollectForm.tsx#CollectForm",
+      "name": "CollectForm",
+      "type": "function",
+      "signature": "export default function CollectForm({ token, clientName, projectName, allowed }: {",
+      "description": "Public testimonial submission form: MediaRecorder video/voice recording or file upload or text, rating, headshot and consent, uploading to the private bucket and inserting a pending testimonial.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CollectForm.tsx#CollectForm",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CollectForm.tsx#Kind"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CollectForm.tsx#CollectForm",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CollectForm.tsx#MAX_SECONDS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CollectForm.tsx#CollectForm",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CollectForm.tsx#extFor"
+    }
+  ]
+}

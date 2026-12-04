@@ -1,0 +1,11 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/site/TestimonialCards.tsx",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/nexushq-portfolio/src/components/site/TestimonialCards.tsx#TestimonialCards": {
+      "h": "6fd65ee946a43513",
+      "v": "9QX3AQYD//0AAv8KBQH4/g0ADwr4/wMB/Pz6AgL0Bgr9Bfn/BP4BAf0EAAoG+Pn++AL79wL5+fz29/4DCQD+CgQG+vz4+/4ABvn+Av75AfX/AQMH/vkH//sBBAP//fr9+/L/EP8FCf4B/f8KBQL2Bvb7//oE/AwCAAIA+QT+AwACA/4JBAQB9fH1CgkHEQb8AA4E9Pj8B///BPgD+wX++wP5AgX79An/+wX8//YK+/4BBfcDAwf68wMFB/0GBPHs+fv5/wL6/QYNAfn88gEAAPYA+PsB+wr/+v76CgsABQDy9/oH/vj4Bwv/Afr7APr/+gD8+RAIAQsKCw37AfsG+P8IAf/+Bf8HCf/8Afz5/gEC+vP/Bv/3/v8HDgAEBfn8APwHBAEF/Qf6AwgCEAQF/voA//8M8QP29vYAAwgBAgD69/8L/v8J+v4ADvv99gUB/BD3AQMEC/77Awr/+QMDCQD8Bgn7AgAL+/37/wkFAQL/9fr1Bgb+/wQCBwUMBAYF"
+    }
+  }
+}

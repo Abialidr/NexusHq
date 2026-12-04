@@ -1,0 +1,251 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#JobRow",
+      "name": "JobRow",
+      "type": "interface",
+      "signature": "export interface JobRow {",
+      "description": "Shape of one stored Upwork job as shown in the Job radar list and detail card.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#RunRow",
+      "name": "RunRow",
+      "type": "interface",
+      "signature": "export interface RunRow {",
+      "description": "Pipeline run row (job_runs) shown in the Job radar: status, counts, log.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#Tab",
+      "name": "Tab",
+      "type": "type_alias",
+      "signature": "type Tab = \"shortlisted\" | \"all\" | \"gated_out\" | \"filtered_out\" | \"bid\" | \"skipped\";",
+      "description": "Job radar tab identifiers: the pipeline stages plus an 'all jobs found' tab.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#TABS",
+      "name": "TABS",
+      "type": "variable",
+      "signature": "TABS: { id: Tab; label: string }[] = [",
+      "description": "Job radar tabs: Shortlist, Found, Gated out, Filtered out, Bid, Skipped.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#STAGE_CHIP.found",
+      "name": "found",
+      "type": "variable",
+      "signature": "found: \"plain\"",
+      "description": "Neutral chip style for jobs that are only found, in the Job radar Found tab.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#STAGE_CHIP.gated_out",
+      "name": "gated_out",
+      "type": "variable",
+      "signature": "gated_out: \"hidden\"",
+      "description": "Muted chip style for jobs dropped by the free code gates in the Job radar.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#STAGE_CHIP.filtered_out",
+      "name": "filtered_out",
+      "type": "variable",
+      "signature": "filtered_out: \"hidden\"",
+      "description": "Muted chip style for jobs the Filter & rank agent did not keep, in the Job radar.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#STAGE_CHIP.shortlisted",
+      "name": "shortlisted",
+      "type": "variable",
+      "signature": "shortlisted: \"pub\"",
+      "description": "Green chip style for shortlisted jobs with drafts in the Job radar Found tab.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#STAGE_CHIP.bid",
+      "name": "bid",
+      "type": "variable",
+      "signature": "bid: \"label\"",
+      "description": "Label chip style for jobs the user marked as bid on, in the Job radar.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#STAGE_CHIP.skipped",
+      "name": "skipped",
+      "type": "variable",
+      "signature": "skipped: \"draft\"",
+      "description": "Warning chip style for jobs the user skipped, in the Job radar Found tab.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#ago",
+      "name": "ago",
+      "type": "function",
+      "signature": "function ago(iso: string | null | undefined) {",
+      "description": "Relative time formatting for job and run timestamps.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#money",
+      "name": "money",
+      "type": "function",
+      "signature": "money = (n: number | null | undefined) => (n == null ? \"?\" : `$${Math.round(n).toLocaleString(\"en-US\")}`)",
+      "description": "USD formatting for client spend and bids.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#bidText",
+      "name": "bidText",
+      "type": "function",
+      "signature": "bidText = (b: SuggestedBid) => `${money(b.amount)}${b.unit === \"hour\" ? \"/hr\" : \" fixed\"}`",
+      "description": "Formats a suggested bid as $X/hr or $X fixed.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#JobRadar",
+      "name": "JobRadar",
+      "type": "function",
+      "signature": "export default function JobRadar({ jobs, runs, pending, online, needsMigration, loadError = false, manualRequests = [] }: {",
+      "description": "Job radar UI: Find jobs button with optional focus, last run status and log, stage tabs with counts, expandable job cards with reason, score, suggested bid, client stats, description, draft and Bid/Skip/Draft actions.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#DraftView",
+      "name": "DraftView",
+      "type": "function",
+      "signature": "function DraftView({ jobId, draft }: { jobId: string; draft: JobDraft }) {",
+      "description": "Shows the Writer's cover letter (with Copy), tailored resume highlights and client questions for a job.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#AssessmentView",
+      "name": "AssessmentView",
+      "type": "function",
+      "signature": "function AssessmentView({ job }: { job: JobRow }) {",
+      "description": "Job radar panel explaining a job: which search found it, the Filter & rank agent's fit score, win chance, applicant count, why it was kept or dropped, and matched vs missing skills.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#RUN_LABEL.running",
+      "name": "running",
+      "type": "variable",
+      "signature": "running: \"Running\"",
+      "description": "Job radar run status label for a Find jobs run in progress.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#RUN_LABEL.stopping",
+      "name": "stopping",
+      "type": "variable",
+      "signature": "stopping: \"Stopping…\"",
+      "description": "Job radar run status label shown after Stop was pressed, until the worker ends the run.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#RUN_LABEL.stopped",
+      "name": "stopped",
+      "type": "variable",
+      "signature": "stopped: \"Last run stopped\"",
+      "description": "Job radar run status label for a run the user stopped.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#RUN_LABEL.done",
+      "name": "done",
+      "type": "variable",
+      "signature": "done: \"Last run done\"",
+      "description": "Job radar run status label for a finished Find jobs run.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#RUN_LABEL.error",
+      "name": "error",
+      "type": "variable",
+      "signature": "error: \"Last run failed\"",
+      "description": "Job radar run status label for a failed Find jobs run.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#toLines",
+      "name": "toLines",
+      "type": "function",
+      "signature": "toLines = (s: string) => s.split(\"\\n\").map((l) => l.trim()).filter(Boolean)",
+      "description": "Splits a textarea into trimmed non-empty lines for draft resume highlights and questions.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#TABS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#Tab"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#bidText",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#money"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#JobRadar",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#AssessmentView"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#JobRadar",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#DraftView"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#JobRadar",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#JobRow"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#JobRadar",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#RUN_LABEL.error"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#JobRadar",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#RunRow"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#JobRadar",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#STAGE_CHIP.bid"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#JobRadar",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#TABS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#JobRadar",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#Tab"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#JobRadar",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#ago"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#JobRadar",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#bidText"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#JobRadar",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#money"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#DraftView",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#RUN_LABEL.error"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#DraftView",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#STAGE_CHIP.bid"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#DraftView",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#toLines"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#AssessmentView",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#JobRow"
+    }
+  ]
+}

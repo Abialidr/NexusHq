@@ -1,0 +1,23 @@
+{
+  "id": "2084c362-cfec-482c-9f05-1cf7b9f30319",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setAgentSecret",
+  "node_metadata": {
+    "name": "setAgentSecret",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts",
+    "signature": "export async function setAgentSecret(name: string, value: string): Promise<ActionResult> {"
+  },
+  "session_id": "0a9f292a-b7cc-4f9a-a607-183d493147db",
+  "created_at": "2026-11-03T12:28:16.555Z",
+  "updated_at": "2026-11-03T12:28:16.555Z",
+  "code_snapshot": "export async function setAgentSecret(name: string, value: string): Promise<ActionResult> {\n  await requireAdmin();\n  if (HOSTED) return { ok: false, error: HOSTED_ONLY_LOCAL };\n  if (!isModeEnabled(\"cloud\")) return { ok: false, error: COMING_LATER }; // keys are unused in the CLI-only version\n  if (!isSecretName(name)) return { ok: false, error: \"Unknown key.\" };\n  const v = str(value);\n  if (v.length > 8000) return { ok: false, error: \"That value is too long.\" };\n  const supabase = await createClient();\n  const { error } = await supabase.rpc(\"set_agent_secret\", { p_name: name, p_value: v });\n  revalidatePath(\"/agents\");\n  return fail(error);\n}",
+  "reasoning": "What changed: Admin hosted mode via NEXT_PUBLIC_NEXUSHQ_HOSTED=1 (lib/hosted.ts): /setup and /agents return 404, AI agents nav item hidden, Job radar hides Find jobs/focus, Stop and Draft buttons and shows a hosted offline notice; server actions queueCommand, stopRun, queueUpwork, sendReply, previewProfileAction, confirmProfileAction, saveAgentSettings, setAgentSecret refuse in hosted mode. Bid/Skip marking and all data/log views stay. .env.example documents the flag.\nWhy: User wants to deploy the admin (Vercel) to watch runs and results from their phone while the worker runs on the home PC, with no setup or worker controls on the hosted copy.\nGoal: A safe view-only hosted admin reading the same Supabase data the home worker writes.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-03T12:28:16.555Z",
+      "before": "export async function setAgentSecret(name: string, value: string): Promise<ActionResult> {\n  await requireAdmin();\n  if (!isModeEnabled(\"cloud\")) return { ok: false, error: COMING_LATER }; // keys are unused in the CLI-only version\n  if (!isSecretName(name)) return { ok: false, error: \"Unknown key.\" };\n  const v = str(value);\n  if (v.length > 8000) return { ok: false, error: \"That value is too long.\" };\n  const supabase = await createClient();\n  const { error } = await supabase.rpc(\"set_agent_secret\", { p_name: name, p_value: v });\n  revalidatePath(\"/agents\");\n  return fail(error);\n}",
+      "after": "export async function setAgentSecret(name: string, value: string): Promise<ActionResult> {\n  await requireAdmin();\n  if (HOSTED) return { ok: false, error: HOSTED_ONLY_LOCAL };\n  if (!isModeEnabled(\"cloud\")) return { ok: false, error: COMING_LATER }; // keys are unused in the CLI-only version\n  if (!isSecretName(name)) return { ok: false, error: \"Unknown key.\" };\n  const v = str(value);\n  if (v.length > 8000) return { ok: false, error: \"That value is too long.\" };\n  const supabase = await createClient();\n  const { error } = await supabase.rpc(\"set_agent_secret\", { p_name: name, p_value: v });\n  revalidatePath(\"/agents\");\n  return fail(error);\n}",
+      "reasoning": "What changed: Admin hosted mode via NEXT_PUBLIC_NEXUSHQ_HOSTED=1 (lib/hosted.ts): /setup and /agents return 404, AI agents nav item hidden, Job radar hides Find jobs/focus, Stop and Draft buttons and shows a hosted offline notice; server actions queueCommand, stopRun, queueUpwork, sendReply, previewProfileAction, confirmProfileAction, saveAgentSettings, setAgentSecret refuse in hosted mode. Bid/Skip marking and all data/log views stay. .env.example documents the flag.\nWhy: User wants to deploy the admin (Vercel) to watch runs and results from their phone while the worker runs on the home PC, with no setup or worker controls on the hosted copy.\nGoal: A safe view-only hosted admin reading the same Supabase data the home worker writes.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

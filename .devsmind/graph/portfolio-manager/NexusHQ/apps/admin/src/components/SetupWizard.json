@@ -1,0 +1,107 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SetupWizard.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SetupWizard.tsx#Defaults",
+      "name": "Defaults",
+      "type": "interface",
+      "signature": "interface Defaults {",
+      "description": "Prefilled values for the setup wizard form (Supabase URL, publishable key, worker email).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SetupWizard.tsx#DB_CHIP.ready",
+      "name": "ready",
+      "type": "variable",
+      "signature": "ready: [\"pub\", \"Ready\"]",
+      "description": "Chip style/label for a database that needs no migrations.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SetupWizard.tsx#DB_CHIP.pending",
+      "name": "pending",
+      "type": "variable",
+      "signature": "pending: [\"pending\", \"Will install\"]",
+      "description": "Chip style/label for a database with migrations to install.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SetupWizard.tsx#DB_CHIP.needs_token",
+      "name": "needs_token",
+      "type": "variable",
+      "signature": "needs_token: [\"draft\", \"Needs access token\"]",
+      "description": "Chip style/label when a Supabase access token is required to install migrations.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SetupWizard.tsx#DB_CHIP.manual",
+      "name": "manual",
+      "type": "variable",
+      "signature": "manual: [\"draft\", \"Manual step\"]",
+      "description": "Chip style/label when migrations must be run manually (non supabase.co project).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SetupWizard.tsx#STEP_CHIP.done",
+      "name": "done",
+      "type": "variable",
+      "signature": "done: [\"pub\", \"Done\"]",
+      "description": "Chip style/label for a completed setup step.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SetupWizard.tsx#STEP_CHIP.skipped",
+      "name": "skipped",
+      "type": "variable",
+      "signature": "skipped: [\"plain\", \"Skipped\"]",
+      "description": "Chip style/label for a skipped setup step.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SetupWizard.tsx#STEP_CHIP.error",
+      "name": "error",
+      "type": "variable",
+      "signature": "error: [\"draft\", \"Failed\"]",
+      "description": "Chip style/label for a failed setup step.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SetupWizard.tsx#SetupWizard",
+      "name": "SetupWizard",
+      "type": "function",
+      "signature": "export default function SetupWizard({ defaults, rerun }: { defaults: Defaults; rerun: boolean }) {",
+      "description": "Client UI of the first-run setup wizard: Supabase URL and keys, database migration status with optional access token, admin and worker accounts, then Finish setup with step results.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SetupWizard.tsx#StepList",
+      "name": "StepList",
+      "type": "function",
+      "signature": "function StepList({ steps }: { steps: SetupStep[] }) {",
+      "description": "Renders setup run results as a list of steps with done/skipped/failed chips and details.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SetupWizard.tsx#SetupWizard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/setup/actions.ts#checkSetupAction"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SetupWizard.tsx#SetupWizard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SetupWizard.tsx#DB_CHIP.pending"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SetupWizard.tsx#SetupWizard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SetupWizard.tsx#Defaults"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SetupWizard.tsx#SetupWizard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SetupWizard.tsx#STEP_CHIP.error"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SetupWizard.tsx#SetupWizard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SetupWizard.tsx#StepList"
+    }
+  ]
+}

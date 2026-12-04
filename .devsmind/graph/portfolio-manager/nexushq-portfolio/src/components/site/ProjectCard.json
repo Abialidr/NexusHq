@@ -1,0 +1,19 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/site/ProjectCard.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/site/ProjectCard.tsx#ProjectCard",
+      "name": "ProjectCard",
+      "type": "function",
+      "signature": "export default function ProjectCard({ project, showYear = false }: { project: PortfolioProject; showYear?: boolean }) {",
+      "description": "Clickable project card used on the home and projects pages: cover placeholder, project kind (and optionally year), name, one-line summary and up to three tech chips, linking to the project's case-study page.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/ProjectCard.tsx#ProjectCard",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioProject"
+    }
+  ]
+}

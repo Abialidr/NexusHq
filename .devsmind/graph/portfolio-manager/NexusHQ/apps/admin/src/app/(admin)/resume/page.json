@@ -1,0 +1,39 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/resume/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/resume/page.tsx#metadata.title",
+      "name": "title",
+      "type": "variable",
+      "signature": "title: \"Resume\"",
+      "description": "Browser tab title for the admin Resume page (base and job-tailored resumes).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/resume/page.tsx#UUID_RE",
+      "name": "UUID_RE",
+      "type": "variable",
+      "signature": "UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i",
+      "description": "Validates the ?job= id on the Resume page before loading a tailored resume.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/resume/page.tsx#ResumePage",
+      "name": "ResumePage",
+      "type": "function",
+      "signature": "export default async function ResumePage({ searchParams }: { searchParams: Promise<{ job?: string }> }) {",
+      "description": "Admin resume builder page: base resume from published profile, experience, projects, skills, education, or the Writer's job-tailored version with print to PDF.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/resume/page.tsx#ResumePage",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/resume/page.tsx#UUID_RE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/resume/page.tsx#ResumePage",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/resume/page.tsx#metadata.title"
+    }
+  ]
+}

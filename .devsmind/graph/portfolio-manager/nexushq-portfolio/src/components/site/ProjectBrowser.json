@@ -1,0 +1,39 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/site/ProjectBrowser.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/site/ProjectBrowser.tsx#FILTERS",
+      "name": "FILTERS",
+      "type": "constant",
+      "signature": "FILTERS: Array<{ id: \"all\" | PortfolioProject[\"category\"]; label: string }> = [",
+      "description": "Project category filter options for the projects page: all, web apps, AI & agents, cloud & platform.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/site/ProjectBrowser.tsx#ProjectBrowser",
+      "name": "ProjectBrowser",
+      "type": "react_component",
+      "signature": "export default function ProjectBrowser({ projects }: { projects: PortfolioProject[] }) {",
+      "description": "Client-side project grid with category filter buttons that narrow the visible project cards without reloading the /projects page.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/ProjectBrowser.tsx#FILTERS",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioProject"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/ProjectBrowser.tsx#ProjectBrowser",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/ProjectBrowser.tsx#FILTERS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/ProjectBrowser.tsx#ProjectBrowser",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/ProjectCard.tsx#ProjectCard"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/ProjectBrowser.tsx#ProjectBrowser",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioProject"
+    }
+  ]
+}

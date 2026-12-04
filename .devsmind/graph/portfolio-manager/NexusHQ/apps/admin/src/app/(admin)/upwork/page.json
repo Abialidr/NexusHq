@@ -1,0 +1,47 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/upwork/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/upwork/page.tsx#metadata.title",
+      "name": "title",
+      "type": "variable",
+      "signature": "title: \"Upwork inbox\"",
+      "description": "Browser tab title for the admin Upwork inbox page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/upwork/page.tsx#UpworkPage",
+      "name": "UpworkPage",
+      "type": "function",
+      "signature": "export default async function UpworkPage() {",
+      "description": "Server page loading Upwork snapshots, message rooms, pending writes and worker status for the Upwork inbox.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/upwork/page.tsx#skillSuggestions",
+      "name": "skillSuggestions",
+      "type": "function",
+      "signature": "async function skillSuggestions(supabase: Awaited<ReturnType<typeof createClient>>, profile: unknown): Promise<SkillSuggestions> {",
+      "description": "Collects skills from the Upwork profile snapshot, scraped job listings and the Filter's missing skills that are not yet in any admin skill group, counted and sorted for the Skills to add tab.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/upwork/page.tsx#UpworkPage",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/upwork/page.tsx#skillSuggestions"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/upwork/page.tsx#UpworkPage",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts#WORKER_ONLINE_MS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/upwork/page.tsx#skillSuggestions",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/upwork/page.tsx#metadata.title"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/upwork/page.tsx#skillSuggestions",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#SkillSuggestions"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeProp.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeProp.tsx#CafePropProps",
+      "name": "CafePropProps",
+      "type": "interface",
+      "signature": "interface CafePropProps {",
+      "description": "Props for CafeProp: which zone's object to render, its placeholder accent color, and whether it is currently hovered/selected (controls emissive glow).",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeProp.tsx#WOOD",
+      "name": "WOOD",
+      "type": "variable",
+      "signature": "WOOD = \"#8a6a4a\"",
+      "description": "Base wood tone used across café prop geometry (counter, shelf, stands) in CafeProp.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeProp.tsx#WOOD_DARK",
+      "name": "WOOD_DARK",
+      "type": "variable",
+      "signature": "WOOD_DARK = \"#5b4330\"",
+      "description": "Darker wood/trim tone used for frames, shelf dividers and accents in CafeProp.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeProp.tsx#METAL",
+      "name": "METAL",
+      "type": "variable",
+      "signature": "METAL = \"#8c8a82\"",
+      "description": "Metal accent tone reserved for future café prop detailing in CafeProp (currently unused by any case).",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeProp.tsx#CafeProp",
+      "name": "CafeProp",
+      "type": "function",
+      "signature": "export default function CafeProp({ zoneId, color, highlighted }: CafePropProps) {",
+      "description": "Renders the clickable marker for the \"about\" portfolio zone on the café counter front — a small plaque rather than a duplicate counter/barista, since those already exist in CafeRoom's back bar.",
+      "deprecated": 1
+    }
+  ],
+  "connections": []
+}

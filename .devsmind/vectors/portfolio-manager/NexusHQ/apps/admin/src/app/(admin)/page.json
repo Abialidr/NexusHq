@@ -1,0 +1,15 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/page.tsx",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/page.tsx#ago": {
+      "h": "5cf27221348801e0",
+      "v": "AAv4+goI9QgGAf3/AAj6+f38/f8E/vwEBgX/AgQI9P8CAfz2AwQD9AAA/gX3+gL7AQz5Aff5/xT6BgED/P8BAAb++gH/BP78+/z+AP8L+fUBBf4LDfoN/f76AfkH/vf7BRMLCPkC+AwD/PwH+AcBA/UA/vvy9v4IAwL2/gQIDwD5AP37BgbxAQcDCwP/+/cDAQUC+AP5+vwQAQQD/AAD/AL/CwX9+gMHAP74+wME/gAIA/r/Bvj6/Qv5+fgD/AHy9gMABQX8AgAGCAH6DAj+Af3x+gML9gcK/Pv3Af0H+wAFAv8HCQQADwEHA/35+vcO//HzAPX3A/8NABH8/AHy9/r3BwMC9gIF+wP7BP0LBQT8Agr8BgX+/gQFAf/7/gL9/vcJ/vgCCwL4/vz6Awb+9QUE/AH2BvoFBAH4AfoP+AAHAQgHCAEB/QL/C/z5+Pv6/QL//v4DCfoD/PYKAvf8CAX5+Pz6BfsGAwH0AAH9Bv3+///0CQIA/QYADP33EvoA"
+    },
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/page.tsx#Dashboard": {
+      "h": "4564978b03505ed3",
+      "v": "Af76AwcC+AD3CP4DAv77/gH8Afr7AgAGCQj0/AL++/cOAQL7AQIE+QX5/Ab/+fb2Awr/8wMD/Q0A+QT9B/n1/wABAQIJAgQIBQYA/Pr+AvIDAfsI/wAG/wAABgAI9O3//wD+DPwABP0BAAEG9Q8A+/n+BQD7AwEEEQYI+wkF+wAO+/4LBwT5BQD9Chf9Av4C+wkD/gL0+AsG+wID/wT//wb4/v728QH9/QL7APgABAITAf399f/9/gQABgEDAv4B9gP5Awv6+v0BAff+/Pz0AQPy9QcOAwYA8f33BQQF9QD3/wAECQf6BQQB/wIBA/gB/PP3/vYJ/wQFAAUBBAMC+P0CAv4IAPUEAv8EAf0D+gTzAgD8/QL///4CB/0CCPQJBPsG/+0LAvT9+gQDA/n9/foAAP8EBP4FBwzz/foBBwABBAMCDvv/Cf4FBPz0/gH8Bwz58fsACfv+/gEK+P8E/w39Bgf9/f8FA/YDCPkGAP0E8P/wCgj/DQYBCgMRBfcE"
+    }
+  }
+}

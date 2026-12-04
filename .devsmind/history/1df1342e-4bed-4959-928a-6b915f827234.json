@@ -1,0 +1,23 @@
+{
+  "id": "1df1342e-4bed-4959-928a-6b915f827234",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#SecretStatus",
+  "node_metadata": {
+    "name": "SecretStatus",
+    "type": "interface",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx",
+    "signature": "export interface SecretStatus { name: string; is_set: boolean; updated_at: string | null }"
+  },
+  "session_id": "3db124a2-6bd5-4ce1-bd11-4b543ca681e0",
+  "created_at": "2026-10-21T14:16:40.206Z",
+  "updated_at": "2026-10-21T14:16:40.206Z",
+  "code_snapshot": "export interface SecretStatus { name: string; is_set: boolean; updated_at: string | null }",
+  "reasoning": "What changed: Provider API keys and cloud credentials move from the worker-local DPAPI file to Supabase Vault and are managed in the admin. Migration 20261021150000 (applied): set_agent_secret() (admin only, write-only), agent_secret_status() (set/not set) and get_agent_secrets() (worker only), all on vault.secrets named nexushq_agent:*. Shared secrets catalog added. Worker: syncSecrets() pulls keys at start, before each command and on heartbeat; the local file keeps only worker_password; keys CLI is limited to that. Admin: an API keys & credentials card with grouped password inputs, Save/Clear and set status, plus a setAgentSecret action and DB types. Setup steps, error messages, README and .env.example now point to the admin.\nWhy: The user wants the admin panel to be the single place that holds all keys and config, with no per-key env on the worker.\nGoal: One admin flow: configure agents and their credentials from the admin, while the worker only needs its own sign-in.\nRequirement: \nPrevious state: \nDecision: Vault rather than a plain table, so values are encrypted at rest. The admin path is write-only (no function returns values to the admin) to limit exposure if an admin session leaks; only the worker role can decrypt. The worker password stays local because the worker needs it to reach Supabase. This reverses plan §5.8/§7 'secrets never in Supabase' at the user's request. Verified with role-simulated SQL: the worker reads, the admin gets 'worker only', anon is denied; the test value was rolled back.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-21T14:16:40.206Z",
+      "before": "",
+      "after": "export interface SecretStatus { name: string; is_set: boolean; updated_at: string | null }",
+      "reasoning": "What changed: Provider API keys and cloud credentials move from the worker-local DPAPI file to Supabase Vault and are managed in the admin. Migration 20261021150000 (applied): set_agent_secret() (admin only, write-only), agent_secret_status() (set/not set) and get_agent_secrets() (worker only), all on vault.secrets named nexushq_agent:*. Shared secrets catalog added. Worker: syncSecrets() pulls keys at start, before each command and on heartbeat; the local file keeps only worker_password; keys CLI is limited to that. Admin: an API keys & credentials card with grouped password inputs, Save/Clear and set status, plus a setAgentSecret action and DB types. Setup steps, error messages, README and .env.example now point to the admin.\nWhy: The user wants the admin panel to be the single place that holds all keys and config, with no per-key env on the worker.\nGoal: One admin flow: configure agents and their credentials from the admin, while the worker only needs its own sign-in.\nRequirement: \nPrevious state: \nDecision: Vault rather than a plain table, so values are encrypted at rest. The admin path is write-only (no function returns values to the admin) to limit exposure if an admin session leaks; only the worker role can decrypt. The worker password stays local because the worker needs it to reach Supabase. This reverses plan §5.8/§7 'secrets never in Supabase' at the user's request. Verified with role-simulated SQL: the worker reads, the admin gets 'worker only', anon is denied; the test value was rolled back.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

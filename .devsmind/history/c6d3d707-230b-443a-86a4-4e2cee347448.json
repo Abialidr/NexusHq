@@ -1,0 +1,23 @@
+{
+  "id": "c6d3d707-230b-443a-86a4-4e2cee347448",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.run_now",
+  "node_metadata": {
+    "name": "run_now",
+    "type": "method",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts",
+    "signature": "async run_now(p, { supabase }) {\r"
+  },
+  "session_id": "f681bf26-faaf-47b1-ac96-51d102cde8f7",
+  "created_at": "2026-11-11T06:48:59.639Z",
+  "updated_at": "2026-11-11T06:48:59.639Z",
+  "code_snapshot": "async run_now(p, { supabase }) {\r\n    const after = p.posted_after, before = p.posted_before;\n    if ((after !== undefined && (typeof after !== \"string\" || !Number.isFinite(Date.parse(after)))) ||\n        (before !== undefined && (typeof before !== \"string\" || !Number.isFinite(Date.parse(before))))) {\n      throw new Error(\"Invalid posting date filter\");\n    }\n    if (after && before && Date.parse(after) >= Date.parse(before)) throw new Error(\"Posting date range must end after it starts\");\n    return runFindJobs(supabase, typeof p.focus === \"string\" ? p.focus.trim().slice(0, 200) : \"\", {\n      postedAfter: after, postedBefore: before,\n    });\r\n  }",
+  "reasoning": "What changed: Added Job Radar posting/discovery time filters with hourly/day presets, custom local calendar dates, clear control, filtered tab counts and posting timestamps. Passed validated normalized posting bounds from queueCommand through run_now to classic search and scout prompts, enforced dates in classic results and scout acceptance, and avoided permanent rejection for temporary date exclusions. Added shared matchesJobTime helper.\nWhy: The user needs to browse saved jobs and search Upwork within a selected time window instead of only the scout's hardcoded seven-day window.\nGoal: Enable time-based Job Radar search with clear date semantics and matching results.\nRequirement: \nPrevious state: \nDecision: Use inclusive start and exclusive end bounds; a custom end date includes its entire local day. Unknown posting dates are excluded only for active windows. Keep the existing seven-day default for searches with no window. Validation: admin and worker typechecks passed; eight date boundary/timezone/missing-date assertions passed; git diff --check passed. No live Upwork search launched.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-11T06:48:59.639Z",
+      "before": "async run_now(p, { supabase }) {\r\n    return runFindJobs(supabase, typeof p.focus === \"string\" ? p.focus.trim().slice(0, 200) : \"\");\r\n  }",
+      "after": "async run_now(p, { supabase }) {\r\n    const after = p.posted_after, before = p.posted_before;\n    if ((after !== undefined && (typeof after !== \"string\" || !Number.isFinite(Date.parse(after)))) ||\n        (before !== undefined && (typeof before !== \"string\" || !Number.isFinite(Date.parse(before))))) {\n      throw new Error(\"Invalid posting date filter\");\n    }\n    if (after && before && Date.parse(after) >= Date.parse(before)) throw new Error(\"Posting date range must end after it starts\");\n    return runFindJobs(supabase, typeof p.focus === \"string\" ? p.focus.trim().slice(0, 200) : \"\", {\n      postedAfter: after, postedBefore: before,\n    });\r\n  }",
+      "reasoning": "What changed: Added Job Radar posting/discovery time filters with hourly/day presets, custom local calendar dates, clear control, filtered tab counts and posting timestamps. Passed validated normalized posting bounds from queueCommand through run_now to classic search and scout prompts, enforced dates in classic results and scout acceptance, and avoided permanent rejection for temporary date exclusions. Added shared matchesJobTime helper.\nWhy: The user needs to browse saved jobs and search Upwork within a selected time window instead of only the scout's hardcoded seven-day window.\nGoal: Enable time-based Job Radar search with clear date semantics and matching results.\nRequirement: \nPrevious state: \nDecision: Use inclusive start and exclusive end bounds; a custom end date includes its entire local day. Unknown posting dates are excluded only for active windows. Keep the existing seven-day default for searches with no window. Validation: admin and worker typechecks passed; eight date boundary/timezone/missing-date assertions passed; git diff --check passed. No live Upwork search launched.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

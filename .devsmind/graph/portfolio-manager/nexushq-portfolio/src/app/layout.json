@@ -1,0 +1,159 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#Bricolage_Grotesque.variable",
+      "name": "variable",
+      "type": "constant",
+      "signature": "variable: \"--font-display\"",
+      "description": "Font option exposing Bricolage Grotesque, the display/heading typeface, as the --font-display CSS variable.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#Bricolage_Grotesque.subsets",
+      "name": "subsets",
+      "type": "constant",
+      "signature": "subsets: [\"latin\"]",
+      "description": "Font option limiting the Bricolage Grotesque heading font download to the Latin character subset.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#Bricolage_Grotesque.weight",
+      "name": "weight",
+      "type": "constant",
+      "signature": "weight: [\"500\", \"700\", \"800\"]",
+      "description": "Font option loading only the 500/700/800 weights of the Bricolage Grotesque heading font.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#Instrument_Sans.variable",
+      "name": "variable",
+      "type": "constant",
+      "signature": "variable: \"--font-sans\"",
+      "description": "Font option exposing Instrument Sans, the body text typeface, as the --font-sans CSS variable.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#Instrument_Sans.subsets",
+      "name": "subsets",
+      "type": "constant",
+      "signature": "subsets: [\"latin\"]",
+      "description": "Font option limiting the Instrument Sans body font download to the Latin character subset.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#Instrument_Sans.weight",
+      "name": "weight",
+      "type": "constant",
+      "signature": "weight: [\"400\", \"500\", \"600\"]",
+      "description": "Font option loading the 400/500/600 weights of the Instrument Sans body font.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#JetBrains_Mono.variable",
+      "name": "variable",
+      "type": "constant",
+      "signature": "variable: \"--font-mono\"",
+      "description": "Font option exposing JetBrains Mono, used for dates and code, as the --font-mono CSS variable.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#JetBrains_Mono.subsets",
+      "name": "subsets",
+      "type": "constant",
+      "signature": "subsets: [\"latin\"]",
+      "description": "Font option limiting the JetBrains Mono monospace font download to the Latin character subset.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#JetBrains_Mono.weight",
+      "name": "weight",
+      "type": "constant",
+      "signature": "weight: [\"500\"]",
+      "description": "Font option loading only the 500 weight of the JetBrains Mono monospace font.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#metadata.title",
+      "name": "title",
+      "type": "constant",
+      "signature": "title: { default: \"coffee & code — portfolio\", template: \"%s · coffee & code\" }",
+      "description": "Site-wide page title (SEO / browser tab): 'coffee & code — portfolio' by default, with a '%s · coffee & code' template for inner pages.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#metadata.description",
+      "name": "description",
+      "type": "constant",
+      "signature": "description: \"Full-stack, AI and cloud engineer. Products, AI agents and the cloud they run on — as a fast 2D site or a 3D coffee shop.\"",
+      "description": "Site-wide meta description for search engines and link previews of the portfolio.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#themeScript",
+      "name": "themeScript",
+      "type": "variable",
+      "signature": "themeScript = `try{var d=document.documentElement,t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.ad",
+      "description": "Inline script run before first paint: applies the saved light/dark theme from localStorage (no wrong-theme flash) and adds the html.motion class unless the visitor prefers reduced motion, so entrance animations start with the first frame.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#RootLayout",
+      "name": "RootLayout",
+      "type": "function",
+      "signature": "export default function RootLayout({ children }: LayoutProps<\"/\">) {",
+      "description": "Root HTML document for the whole portfolio app (2D site and /3d café): loads the three Google fonts as CSS variables, global styles, site metadata and the pre-paint theme/motion script.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#localFont.src",
+      "name": "src",
+      "type": "variable",
+      "signature": "src: \"./fonts/BricolageGrotesque-latin.woff2\"",
+      "description": "Path to the self-hosted Latin woff2 font file loaded by next/font/local for the site's typography (Bricolage Grotesque headings, Instrument Sans body, JetBrains Mono code).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#localFont.variable",
+      "name": "variable",
+      "type": "variable",
+      "signature": "variable: \"--font-display\"",
+      "description": "CSS custom property (--font-display / --font-sans / --font-mono) that next/font/local exposes on <html> so globals.css can reference the self-hosted typefaces.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#localFont.weight",
+      "name": "weight",
+      "type": "variable",
+      "signature": "weight: \"500 800\"",
+      "description": "Font weight range declared for a self-hosted variable font file (e.g. 500 800 for headings) so the browser picks weights from one woff2.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#localFont.display",
+      "name": "display",
+      "type": "variable",
+      "signature": "display: \"swap\"",
+      "description": "font-display: swap for the self-hosted fonts, showing fallback text immediately while the woff2 loads (no invisible text).",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#RootLayout",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#Bricolage_Grotesque.variable"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#RootLayout",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#Instrument_Sans.variable"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#RootLayout",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#JetBrains_Mono.variable"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#RootLayout",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#themeScript"
+    }
+  ]
+}

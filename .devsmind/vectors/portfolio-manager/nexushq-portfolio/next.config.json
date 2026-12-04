@@ -1,0 +1,19 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/next.config.ts",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/nexushq-portfolio/next.config.ts#nextConfig.rewrites": {
+      "h": "3b5dbb66c0d23544",
+      "v": "8wME+P/86vwBCP4S+/z7/QMIEQgK/gP1/v8IBgL5B/7u8QADBQMF/vwF/ggG//f1/gDz7v3yAgP9/AQADAEMAwgG9wgG+wIACfn//AAC//kB9gUDAgAC/AEEA/wCCPQE/P//AP/9D/sD/QkHBgb9Avn9+/wH/xABCQ0DAQr+/gAGCgMDB/cE/PYCAAD8CfX2/fv+AvkBBQIECPwF9wP+BPr//wIG/v0CAfb3BQH4AwME/vsCAwoA7/r9BwgFA/gC7gH9+QP7/gQG//j98wME/wD9+wgK9gUCAf38A/wFBgD9/vkN9fz9/wz+AgIF/v8GAfQA+QgC/wD9CAb/9QMF9wj/DAP5/gr+BQEHCPoD/vwD+/37BfL8+/EH/w4M//73/v31/wcC8wf6AAL1DAIKAPsK/PoJBPgI+Pz9CQMHAQABBgn7+wMEAfv+AwcKCv0DAwT59/gH/QD8CQTy+v75Av3/9wQBAwcB/PoIA/36A/r4//z5+P0IB/oH/wIJAf8D"
+    },
+    "{portfolio-manager}/nexushq-portfolio/next.config.ts#nextConfig.redirects": {
+      "h": "2c796bdd60f6329c",
+      "v": "/vkA+QH47/4DAwMO9QX6DPoIBwoG+QT8BQAEBf8DBAv3+QwGBgP4/QQHAvr8/gP4CPwC8vf4+Qr+CQkDDwAJAQEA+wr+A/7++vIK+Pr+APoO/AcGBAMF/gv5/vkJCfjw/wX8Bvv6AwEGCggKAwQABPwD+fzyBf39/v8C/vT8/gAHDgMAAvsFDAH8Dv3+Af3xAwAJ+fwL/PoL+wEB9AQDBP8D/AIC+QIF+fv//P36CAQH/f4B/wn+/PT+//4DBf/7+xL7AgYB/PwJ//n99Qf+Bvj59wkJ/gf4BQMB+vYBCQAA/vMB/Pv+//oGAwgA/vwF+vrz/gH+AAADBwn8/QYA//r1BAjv+QL5BPoFCQIACAkB+wURB/gG/v4E8wIH+foF+vb3Cvv/+g39+P30CAMHAfoGAvoB+Pz/+fgGBQD++wAAEAkEAf36DgYE+gb7//j+BQD9/Pz//QT1AAbzAAX/BfgC/gMDA/v4+vwLA/v/CAcE+/b++/wMC/P/+AMFAPwA"
+    },
+    "{portfolio-manager}/nexushq-portfolio/next.config.ts#nextConfig.allowedDevOrigins": {
+      "h": "6e315d443baa6529",
+      "v": "+AMI/QX0+/n8BgcIAwIA+wLyDvgJEAb5AvgC/AX9AAbzAAH8AwP4/QL/CAj5//j3/PoH/gL9+vwABAkECQP9AQMBAgb9Af4HB/wMAf32/Pv//AEK/gUFDAQDAP/1BfQAAffw//wEAQAA/Qb+CgP4CAH7/fkIBAP6/gT4+A4G/wAQ/fn7CvgIBPYBCfj/+gYACfwHBvbzAgYADfkOBAL6/v0H/QH89AYB9/j3AQT68fsABvUD/fsHAPoAAwcFA/gE+vsD/QL+/f4HCvYE+vsFAAf++goI9f/3Agn4BgP8+gAB/vT++fMDAAL4AQT89QAJ/PYEAf8MCgb7+/sD8fcGBQYBBgj/BwQEDQD8Avv7Avr4AAr9A/MBCP30BQMQ9/oI/wb+DgwD+PkDBAP7+v76AgAO9/kJ+fsGAgD0AP4LAAD/Av73+AAL+wgL/f/+FAQF/wr3Afv+/AQAAv34+gv/+PsABA37+AEE9///BQP39QQB/f38AfgJAQX9AP0BCQf9"
+    }
+  }
+}

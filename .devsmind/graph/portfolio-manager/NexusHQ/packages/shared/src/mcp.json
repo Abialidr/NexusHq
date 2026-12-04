@@ -1,0 +1,207 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#MCP_SERVER_IDS",
+      "name": "MCP_SERVER_IDS",
+      "type": "variable",
+      "signature": "MCP_SERVER_IDS = [\"upwork\"] as const",
+      "description": "IDs of MCP servers the agents can connect to (currently the official Upwork MCP).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#McpServerId",
+      "name": "McpServerId",
+      "type": "type_alias",
+      "signature": "export type McpServerId = (typeof MCP_SERVER_IDS)[number];",
+      "description": "Union of known MCP server ids such as upwork.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#McpServerDef",
+      "name": "McpServerDef",
+      "type": "interface",
+      "signature": "export interface McpServerDef {",
+      "description": "Catalog entry for an MCP server: label, URL, description and safety warning shown on the admin Connections card.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#MCP_SERVERS.upwork",
+      "name": "upwork",
+      "type": "variable",
+      "signature": "upwork: {",
+      "description": "Official Upwork MCP server (mcp.upwork.com) for job search and job details, with OAuth sign-in and a warning about full account scope and Upwork terms on monitoring.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#MCP_CLIS",
+      "name": "MCP_CLIS",
+      "type": "variable",
+      "signature": "MCP_CLIS = [\"claude_cli\", \"codex_cli\", \"agy_cli\"] as const satisfies readonly ProviderId[]",
+      "description": "Local CLI providers (Claude Code, Codex, Antigravity) that can have MCP servers added and signed in.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#McpCli",
+      "name": "McpCli",
+      "type": "type_alias",
+      "signature": "export type McpCli = (typeof MCP_CLIS)[number];",
+      "description": "Union of CLI provider ids that support MCP connections.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#McpCliCaps",
+      "name": "McpCliCaps",
+      "type": "interface",
+      "signature": "export interface McpCliCaps {",
+      "description": "What a CLI can do with MCP from a script: OAuth login command available, whether status reports sign-in, and a manual login hint.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#MCP_CLI_CAPS.claude_cli",
+      "name": "claude_cli",
+      "type": "variable",
+      "signature": "claude_cli: { label: \"Claude Code\", canLogin: true, reportsAuth: true, loginHint: \"\" }",
+      "description": "Claude Code MCP capabilities: scriptable `claude mcp login` OAuth and status via `claude mcp get`.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#MCP_CLI_CAPS.codex_cli",
+      "name": "codex_cli",
+      "type": "variable",
+      "signature": "codex_cli: { label: \"Codex\", canLogin: true, reportsAuth: true, loginHint: \"\" }",
+      "description": "Codex MCP capabilities: scriptable `codex mcp login` OAuth and auth_status via `codex mcp list --json`.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#MCP_CLI_CAPS.agy_cli",
+      "name": "agy_cli",
+      "type": "variable",
+      "signature": "agy_cli: {",
+      "description": "Antigravity MCP capabilities: can add/list servers but has no login command, so OAuth sign-in happens inside agy.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#McpAuth",
+      "name": "McpAuth",
+      "type": "type_alias",
+      "signature": "export type McpAuth = \"connected\" | \"needs_auth\" | \"failed\" | \"not_added\" | \"unknown\";",
+      "description": "MCP connection state per CLI: connected, needs sign-in, failed, not added, or unknown.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#McpEntryStatus",
+      "name": "McpEntryStatus",
+      "type": "interface",
+      "signature": "export interface McpEntryStatus {",
+      "description": "Status of one MCP server in one CLI as reported by the worker: added, auth state, detail, checked time.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#McpStatusMap",
+      "name": "McpStatusMap",
+      "type": "type_alias",
+      "signature": "export type McpStatusMap = Partial<Record<McpCli, Partial<Record<McpServerId, McpEntryStatus>>>>;",
+      "description": "worker_status.mcp shape: per CLI, per MCP server connection status.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#isMcpCli",
+      "name": "isMcpCli",
+      "type": "function",
+      "signature": "isMcpCli = (v: unknown): v is McpCli => (MCP_CLIS as readonly unknown[]).includes(v)",
+      "description": "Validates a CLI id from command payloads or admin input for MCP actions.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#isMcpServerId",
+      "name": "isMcpServerId",
+      "type": "function",
+      "signature": "isMcpServerId = (v: unknown): v is McpServerId => (MCP_SERVER_IDS as readonly unknown[]).includes(v)",
+      "description": "Validates an MCP server id from command payloads or admin input.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#UPWORK_READ_TOOLS",
+      "name": "UPWORK_READ_TOOLS",
+      "type": "variable",
+      "signature": "UPWORK_READ_TOOLS = [\"list_accounts\", \"get_tool_help\", \"find_jobs\", \"get_profile\", \"list_freelancer_proposals\"] as const",
+      "description": "Read-only Upwork MCP tools agents may call (list_accounts, get_tool_help, find_jobs, get_profile, list_freelancer_proposals): the Search agent allowlist.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#UPWORK_WRITE_TOOLS",
+      "name": "UPWORK_WRITE_TOOLS",
+      "type": "variable",
+      "signature": "UPWORK_WRITE_TOOLS = [",
+      "description": "Upwork MCP write tools always blocked for agents (confirm_preview, send_message, manage_proposals, update_profile, set_tool_permission, ...), passed as an explicit deny list on top of the allowlist.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#UPWORK_ACTIVITY_TOOLS",
+      "name": "UPWORK_ACTIVITY_TOOLS",
+      "type": "variable",
+      "signature": "UPWORK_ACTIVITY_TOOLS = [",
+      "description": "Read-only Upwork MCP tools the Upwork inbox and Profile sync agents may call: accounts, profile, proposals, messages, dashboard, offers, contracts.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#UPWORK_CONFIRMED_TOOLS",
+      "name": "UPWORK_CONFIRMED_TOOLS",
+      "type": "variable",
+      "signature": "UPWORK_CONFIRMED_TOOLS = [\"update_profile\", \"confirm_preview\", \"send_message\", \"manage_proposals\"] as const",
+      "description": "The only Upwork write tools the worker ever allows (update_profile preview, confirm_preview, send_message), each alone in a call made after the user's Confirm/Send click.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#McpServerId",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#MCP_SERVER_IDS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#McpServerDef",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#McpServerId"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#MCP_CLIS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ProviderId"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#McpCli",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#MCP_CLIS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#McpEntryStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#McpAuth"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#McpStatusMap",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#McpCli"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#McpStatusMap",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#McpEntryStatus"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#McpStatusMap",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#McpServerId"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#isMcpCli",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#MCP_CLIS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#isMcpCli",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#McpCli"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#isMcpServerId",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#MCP_SERVER_IDS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#isMcpServerId",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#McpServerId"
+    }
+  ]
+}

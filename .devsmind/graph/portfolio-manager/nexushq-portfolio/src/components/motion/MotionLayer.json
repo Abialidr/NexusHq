@@ -1,0 +1,27 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/motion/MotionLayer.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/motion/MotionLayer.tsx#REVEAL",
+      "name": "REVEAL",
+      "type": "constant",
+      "signature": "REVEAL = \".page-head > *, .card, .tl-item, .list-row, .figure, .band, .stat, .section > h2, .section > .row, .facts, .prose > *, .marquee\"",
+      "description": "CSS selector list of the elements that fade up on scroll (page heading parts, cards, timeline rows, list rows, figures, banners, stats, prose blocks).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/motion/MotionLayer.tsx#MotionLayer",
+      "name": "MotionLayer",
+      "type": "function",
+      "signature": "export default function MotionLayer() {",
+      "description": "Reveals page elements on scroll using Web Animations and IntersectionObserver without mutating React-owned attributes. Watches streamed content additions, staggers sibling animations, honors reduced motion and cancels observers/animations on route changes.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/motion/MotionLayer.tsx#MotionLayer",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/motion/MotionLayer.tsx#REVEAL"
+    }
+  ]
+}

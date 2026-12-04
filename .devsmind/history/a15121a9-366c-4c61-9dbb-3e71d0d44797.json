@@ -1,0 +1,23 @@
+{
+  "id": "a15121a9-366c-4c61-9dbb-3e71d0d44797",
+  "node_id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#CORK",
+  "node_metadata": {
+    "name": "CORK",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx",
+    "signature": "CORK = \"#a87c52\""
+  },
+  "session_id": "c21b6bc6-e9bc-4b29-9950-d616d1d7fe11",
+  "created_at": "2026-10-16T09:29:04.275Z",
+  "updated_at": "2026-10-16T09:29:04.275Z",
+  "code_snapshot": "CORK = \"#a87c52\"",
+  "reasoning": "What changed: Added src/components/scene3d/CafeRoom.tsx: a fixed room shell (floor, back/side walls, ceiling) plus furniture (front service counter with 4 stools, back bar with espresso machine, open shelving with cups, menu board, a neon-style sign plaque, pendant lights) built from the palette (pink/lilac plywood, cork, steel, terracotta) and layout described in the user's own original first-person cafe prototype. Wired CafeRoom into Scene.tsx in place of the bare floor/side-wall planes used previously. Widened the camera's overview framing in CameraRig.tsx to suit the larger room.\nWhy: User said the scene still didn't read as an actual coffee shop - it needed the real room and furniture, not just floating zone props on an open floor. Their original prototype (which I read in full this session) specifies a concrete room shell and furniture set; replicating that composition in R3F primitives (their own design, not third-party content) gets much closer to 'a whole coffee shop' without needing GLB assets yet.\nGoal: Make /3d look and feel like an actual enclosed cafe interior - walls, floor, a real service counter with stools, a back bar with an espresso machine and shelving, signage and lighting - with the 9 interactive zone props sitting inside that space.\nRequirement: \nPrevious state: \nDecision: Kept everything as composed primitive Three.js geometry with flat colors (no procedural canvas textures, no full procedural human rig) to stay within reasonable scope for this pass; the room shell is a fixed background component separate from the interactive ZoneHotspot/CafeProp system, so it can be swapped for GLB assets independently later.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-16T09:29:04.275Z",
+      "before": "",
+      "after": "CORK = \"#a87c52\"",
+      "reasoning": "What changed: Added src/components/scene3d/CafeRoom.tsx: a fixed room shell (floor, back/side walls, ceiling) plus furniture (front service counter with 4 stools, back bar with espresso machine, open shelving with cups, menu board, a neon-style sign plaque, pendant lights) built from the palette (pink/lilac plywood, cork, steel, terracotta) and layout described in the user's own original first-person cafe prototype. Wired CafeRoom into Scene.tsx in place of the bare floor/side-wall planes used previously. Widened the camera's overview framing in CameraRig.tsx to suit the larger room.\nWhy: User said the scene still didn't read as an actual coffee shop - it needed the real room and furniture, not just floating zone props on an open floor. Their original prototype (which I read in full this session) specifies a concrete room shell and furniture set; replicating that composition in R3F primitives (their own design, not third-party content) gets much closer to 'a whole coffee shop' without needing GLB assets yet.\nGoal: Make /3d look and feel like an actual enclosed cafe interior - walls, floor, a real service counter with stools, a back bar with an espresso machine and shelving, signage and lighting - with the 9 interactive zone props sitting inside that space.\nRequirement: \nPrevious state: \nDecision: Kept everything as composed primitive Three.js geometry with flat colors (no procedural canvas textures, no full procedural human rig) to stay within reasonable scope for this pass; the room shell is a fixed background component separate from the interactive ZoneHotspot/CafeProp system, so it can be swapped for GLB assets independently later.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

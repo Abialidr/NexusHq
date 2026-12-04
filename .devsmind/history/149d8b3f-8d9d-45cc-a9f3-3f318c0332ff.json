@@ -1,0 +1,23 @@
+{
+  "id": "149d8b3f-8d9d-45cc-a9f3-3f318c0332ff",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#addSkillToGroup",
+  "node_metadata": {
+    "name": "addSkillToGroup",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts",
+    "signature": "export async function addSkillToGroup(groupId: string, skill: string): Promise<ActionResult> {"
+  },
+  "session_id": "5d355d77-0969-4baa-8838-c61cb64f27f5",
+  "created_at": "2026-10-26T14:58:13.809Z",
+  "updated_at": "2026-10-26T14:58:13.809Z",
+  "code_snapshot": "export async function addSkillToGroup(groupId: string, skill: string): Promise<ActionResult> {\n  await requireAdmin();\n  const name = str(skill).slice(0, 60);\n  if (!UUID_RE.test(groupId) || !name) return { ok: false, error: \"Pick a skill group.\" };\n  const supabase = await createClient();\n  const { data: group, error: gErr } = await supabase.from(\"skill_groups\").select(\"skills\").eq(\"id\", groupId).maybeSingle();\n  if (gErr || !group) return gErr ? fail(gErr) : { ok: false, error: \"Skill group not found.\" };\n  if ((group.skills ?? []).some((s) => s.toLowerCase() === name.toLowerCase())) return { ok: true };\n  const { error } = await supabase.from(\"skill_groups\").update({ skills: [...(group.skills ?? []), name] }).eq(\"id\", groupId);\n  revalidatePath(\"/upwork\");\n  revalidatePath(\"/skills\");\n  return error ? fail(error) : { ok: true };\n}",
+  "reasoning": "What changed: Upwork inbox gets a 'Skills to add' tab: skillSuggestions (page.tsx) gathers skills from the Upwork profile snapshot, job listings' skills and assessments' missing_skills, excluding ones already in skill_groups (case-insensitive), sorted Upwork-first then by frequency (max 120). SkillsToAdd renders clickable chips with a group picker and filter; addSkillToGroup server action appends to the chosen skill group, skipping duplicates.\nWhy: User sees many skills they have on Upwork/in jobs that aren't in the admin profile, which makes fit scores and profile sync wrong.\nGoal: One-click way to grow the admin skill list from what Upwork and the job scrape show.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-26T14:58:13.809Z",
+      "before": "",
+      "after": "export async function addSkillToGroup(groupId: string, skill: string): Promise<ActionResult> {\n  await requireAdmin();\n  const name = str(skill).slice(0, 60);\n  if (!UUID_RE.test(groupId) || !name) return { ok: false, error: \"Pick a skill group.\" };\n  const supabase = await createClient();\n  const { data: group, error: gErr } = await supabase.from(\"skill_groups\").select(\"skills\").eq(\"id\", groupId).maybeSingle();\n  if (gErr || !group) return gErr ? fail(gErr) : { ok: false, error: \"Skill group not found.\" };\n  if ((group.skills ?? []).some((s) => s.toLowerCase() === name.toLowerCase())) return { ok: true };\n  const { error } = await supabase.from(\"skill_groups\").update({ skills: [...(group.skills ?? []), name] }).eq(\"id\", groupId);\n  revalidatePath(\"/upwork\");\n  revalidatePath(\"/skills\");\n  return error ? fail(error) : { ok: true };\n}",
+      "reasoning": "What changed: Upwork inbox gets a 'Skills to add' tab: skillSuggestions (page.tsx) gathers skills from the Upwork profile snapshot, job listings' skills and assessments' missing_skills, excluding ones already in skill_groups (case-insensitive), sorted Upwork-first then by frequency (max 120). SkillsToAdd renders clickable chips with a group picker and filter; addSkillToGroup server action appends to the chosen skill group, skipping duplicates.\nWhy: User sees many skills they have on Upwork/in jobs that aren't in the admin profile, which makes fit scores and profile sync wrong.\nGoal: One-click way to grow the admin skill list from what Upwork and the job scrape show.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

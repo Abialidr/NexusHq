@@ -1,0 +1,31 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/site/SiteHeader.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/site/SiteHeader.tsx#NAV",
+      "name": "NAV",
+      "type": "constant",
+      "signature": "NAV = [",
+      "description": "The main navigation entries of the 2D portfolio (home, about, experience, projects, skills, open source, articles, contact) with their routes.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/site/SiteHeader.tsx#SiteHeader",
+      "name": "SiteHeader",
+      "type": "function",
+      "signature": "export default function SiteHeader({ name, role }: { name: string; role: string }) {",
+      "description": "Sticky top navigation for the 2D portfolio: brand, page links with the current one highlighted, a link to the 3D café, the theme toggle and a collapsible mobile menu that closes after navigating.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/SiteHeader.tsx#SiteHeader",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/SiteHeader.tsx#NAV"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/SiteHeader.tsx#SiteHeader",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/ThemeToggle.tsx#ThemeToggle"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/motion/Page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/motion/Page.tsx#Page",
+      "name": "Page",
+      "type": "function",
+      "signature": "export default function Page({ children, className = \"wrap\" }: { children: React.ReactNode; className?: string }) {",
+      "description": "Per-page wrapper that gives every 2D portfolio route a view-transition page change: the old page fades out and the new one rises in during client navigation, via React's ViewTransition component.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

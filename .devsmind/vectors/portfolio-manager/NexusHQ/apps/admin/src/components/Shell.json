@@ -1,0 +1,11 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Shell.tsx",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/NexusHQ/apps/admin/src/components/Shell.tsx#Shell": {
+      "h": "52f9d4c93ee46d4d",
+      "v": "8wD+CQYBAP/7AgUJCP0B/vsABPn4+/gF9wX39wEC/fwA/Pf4Bf75A/4H/v8C8/sC/gEP/P0C+Qnz9wcHAgIBAf4K/gH/Bgj9CQIE9gAB+fj7+/QDA/v7/vkC+wAC9fn7/gH3BwACDPn8BwMFAg8BAQD0+AH8BA4KBQkC/Az+/gD//PoFEAAG//kCAxf8AQv6/P8B8/j+/QUECwIA+Af8Bfz7AAL59wr8+fX7/+4CEvwC/P/9/Pz48gAMAwIFAv38+AEBAAHw+gMLBPv/Avv9AP7zBAYHAwsB9v/wBQ0I/AD4/Pn+AgD+Cv3/BAUCAv0KAf//+fgBBAcDAwX+BwED/QT7AAH9BP0CA/8NCQIMBwHuAQP+A/z8Bf/+CP0GA/gFAQQBA/QFBvT5+/sFD/v49QD6Bfb7/vYFAQr9AAIAAAAIA/70Avz9CAD/BfnzBP8R+hUA/vr9BAMDBP4GAP75///9DAX1+AD8AgAACPsHBgMG9fj3Bfn3BQP4A/YHCvkH"
+    }
+  }
+}

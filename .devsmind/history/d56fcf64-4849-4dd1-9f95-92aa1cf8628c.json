@@ -1,0 +1,23 @@
+{
+  "id": "d56fcf64-4849-4dd1-9f95-92aa1cf8628c",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#FAST_POLL_MS",
+  "node_metadata": {
+    "name": "FAST_POLL_MS",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts",
+    "signature": "FAST_POLL_MS = 1_000"
+  },
+  "session_id": "d38d65e9-70c3-43d3-88c6-a0f084512886",
+  "created_at": "2026-11-19T05:39:31.198Z",
+  "updated_at": "2026-11-19T05:39:31.198Z",
+  "code_snapshot": "FAST_POLL_MS = 1_000",
+  "reasoning": "What changed: Pasted-link checks now have a priority fast lane: migration 20261119120000_link_fast_lane adds claim_fast_command and makes claim_next_command serve link commands first; worker main.ts runs a second 1s-poll loop that only claims link commands, concurrently with the main loop (execute() extracted). importManualJob now judges feasibility (new linkVerdictPrompt, RANK_SCHEMA, web search for client) in parallel with drafting, and drops the draft with a reason when the job is not a good bet.\nWhy: User wants to react within minutes of an Upwork Plus alert so they are among the first ~10 proposals; a link check previously waited behind long Find jobs runs and only drafted, with no go/skip verdict.\nGoal: Fastest possible path from pasted link to a verdict plus a draft, without needing a public tunnel.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-19T05:39:31.198Z",
+      "before": "",
+      "after": "FAST_POLL_MS = 1_000",
+      "reasoning": "What changed: Pasted-link checks now have a priority fast lane: migration 20261119120000_link_fast_lane adds claim_fast_command and makes claim_next_command serve link commands first; worker main.ts runs a second 1s-poll loop that only claims link commands, concurrently with the main loop (execute() extracted). importManualJob now judges feasibility (new linkVerdictPrompt, RANK_SCHEMA, web search for client) in parallel with drafting, and drops the draft with a reason when the job is not a good bet.\nWhy: User wants to react within minutes of an Upwork Plus alert so they are among the first ~10 proposals; a link check previously waited behind long Find jobs runs and only drafted, with no go/skip verdict.\nGoal: Fastest possible path from pasted link to a verdict plus a draft, without needing a public tunnel.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/motion/TiltCard.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/motion/TiltCard.tsx#TiltCard",
+      "name": "TiltCard",
+      "type": "function",
+      "signature": "export default function TiltCard({ children }: { children: React.ReactNode }) {",
+      "description": "Hero portrait card on the 2D home and about pages that tilts slightly toward the mouse pointer with a moving light highlight, using CSS custom properties; inert for reduced-motion visitors.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

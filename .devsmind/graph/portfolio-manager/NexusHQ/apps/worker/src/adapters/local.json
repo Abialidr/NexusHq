@@ -1,0 +1,235 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#trimSlash",
+      "name": "trimSlash",
+      "type": "function",
+      "signature": "trimSlash = (s: string) => s.replace(/\\/+$/, \"\")",
+      "description": "Strips trailing slashes from a server base URL.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#ollamaBase",
+      "name": "ollamaBase",
+      "type": "function",
+      "signature": "ollamaBase = (cfg: ProviderChoice) => trimSlash(cfg.base_url || PROVIDERS.ollama.defaultBaseUrl!)",
+      "description": "Resolves the Ollama server URL from agent settings or the localhost default.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#ollama.id",
+      "name": "id",
+      "type": "variable",
+      "signature": "id: \"ollama\"",
+      "description": "Provider id 'ollama' tying this adapter to the Ollama catalog entry and agent_settings rows.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#ollama.check",
+      "name": "check",
+      "type": "method",
+      "signature": "async check(cfg) {",
+      "description": "Checks the local Ollama server is running via /api/version.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#ollama.listModels",
+      "name": "listModels",
+      "type": "method",
+      "signature": "async listModels(cfg) {",
+      "description": "Lists models installed in Ollama (/api/tags) with sizes.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#ollama.complete",
+      "name": "complete",
+      "type": "method",
+      "signature": "async complete<T>(prompt: string, schema: Schema, cfg: AgentConfig): Promise<CallResult<T>> {",
+      "description": "Runs a schema-constrained chat on a local Ollama model (format=JSON schema, thinking off) for the filter agent.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#ollamaPull",
+      "name": "ollamaPull",
+      "type": "function",
+      "signature": "export async function ollamaPull(model: string, baseUrl?: string | null) {",
+      "description": "Downloads a model into Ollama via /api/pull for the admin's Pull button.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiModels",
+      "name": "openaiModels",
+      "type": "function",
+      "signature": "export async function openaiModels(base: string, key?: string): Promise<ModelInfo[]> {",
+      "description": "Lists models from an OpenAI-style /models endpoint (OpenAI API, LM Studio).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiChat",
+      "name": "openaiChat",
+      "type": "function",
+      "signature": "export async function openaiChat<T>(base: string, key: string | undefined, prompt: string, schema: Schema, cfg: AgentConfig): Promise<CallResult<T>> {",
+      "description": "Chat Completions call with strict json_schema response_format, shared by OpenAI API and OpenAI-compatible local servers.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#compatBase",
+      "name": "compatBase",
+      "type": "function",
+      "signature": "compatBase = (cfg: ProviderChoice) => cfg.base_url || PROVIDERS.openai_compat.defaultBaseUrl!",
+      "description": "Resolves the OpenAI-compatible server URL (LM Studio default localhost:1234/v1).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiCompat.id",
+      "name": "id",
+      "type": "variable",
+      "signature": "id: \"openai_compat\"",
+      "description": "Provider id of the OpenAI-compatible local adapter.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiCompat.check",
+      "name": "check",
+      "type": "method",
+      "signature": "async check(cfg) {",
+      "description": "Checks an LM Studio/OpenAI-compatible server responds with models.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiCompat.listModels",
+      "name": "listModels",
+      "type": "variable",
+      "signature": "listModels: (cfg) => openaiModels(compatBase(cfg))",
+      "description": "Lists models offered by the OpenAI-compatible local server.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiCompat.complete",
+      "name": "complete",
+      "type": "variable",
+      "signature": "complete: (prompt, schema, cfg) => openaiChat(compatBase(cfg), undefined, prompt, schema, cfg)",
+      "description": "Structured completion against the OpenAI-compatible local server.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#ollamaBase",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#trimSlash"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#ollama.check",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#ollamaBase"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#ollama.check",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#fetchJson"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#ollama.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#ollamaBase"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#ollama.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#fetchJson"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#ollama.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#ollamaBase"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#ollama.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#CallResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#ollama.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#fetchJson"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#ollama.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#timeoutOf"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#ollama.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#ollama.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#parseAndValidate"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#ollamaPull",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#trimSlash"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#ollamaPull",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#fetchJson"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#ollama.id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiCompat.id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#trimSlash"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#fetchJson"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiChat",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#trimSlash"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiChat",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#CallResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiChat",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#fetchJson"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiChat",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#timeoutOf"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiChat",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiChat",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#parseAndValidate"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiCompat.check",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#compatBase"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiCompat.check",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiModels"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiCompat.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#compatBase"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiCompat.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiModels"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiCompat.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#compatBase"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiCompat.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiChat"
+    }
+  ]
+}

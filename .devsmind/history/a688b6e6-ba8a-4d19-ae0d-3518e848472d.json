@@ -1,0 +1,23 @@
+{
+  "id": "a688b6e6-ba8a-4d19-ae0d-3518e848472d",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#stopRun",
+  "node_metadata": {
+    "name": "stopRun",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts",
+    "signature": "export async function stopRun(id: string): Promise<ActionResult> {"
+  },
+  "session_id": "0a9f292a-b7cc-4f9a-a607-183d493147db",
+  "created_at": "2026-11-03T12:28:16.456Z",
+  "updated_at": "2026-11-03T12:28:16.456Z",
+  "code_snapshot": "export async function stopRun(id: string): Promise<ActionResult> {\n  await requireAdmin();\n  if (HOSTED) return { ok: false, error: HOSTED_ONLY_LOCAL };\n  if (!UUID_RE.test(id)) return { ok: false, error: \"Unknown run.\" };\n  const supabase = await createClient();\n  const { error } = await supabase.from(\"job_runs\").update({ status: \"stopping\" }).eq(\"id\", id).eq(\"status\", \"running\");\n  revalidatePath(\"/jobs\");\n  return error ? fail(error) : { ok: true };\n}",
+  "reasoning": "What changed: Admin hosted mode via NEXT_PUBLIC_NEXUSHQ_HOSTED=1 (lib/hosted.ts): /setup and /agents return 404, AI agents nav item hidden, Job radar hides Find jobs/focus, Stop and Draft buttons and shows a hosted offline notice; server actions queueCommand, stopRun, queueUpwork, sendReply, previewProfileAction, confirmProfileAction, saveAgentSettings, setAgentSecret refuse in hosted mode. Bid/Skip marking and all data/log views stay. .env.example documents the flag.\nWhy: User wants to deploy the admin (Vercel) to watch runs and results from their phone while the worker runs on the home PC, with no setup or worker controls on the hosted copy.\nGoal: A safe view-only hosted admin reading the same Supabase data the home worker writes.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-03T12:28:16.456Z",
+      "before": "export async function stopRun(id: string): Promise<ActionResult> {\n  await requireAdmin();\n  if (!UUID_RE.test(id)) return { ok: false, error: \"Unknown run.\" };\n  const supabase = await createClient();\n  const { error } = await supabase.from(\"job_runs\").update({ status: \"stopping\" }).eq(\"id\", id).eq(\"status\", \"running\");\n  revalidatePath(\"/jobs\");\n  return error ? fail(error) : { ok: true };\n}",
+      "after": "export async function stopRun(id: string): Promise<ActionResult> {\n  await requireAdmin();\n  if (HOSTED) return { ok: false, error: HOSTED_ONLY_LOCAL };\n  if (!UUID_RE.test(id)) return { ok: false, error: \"Unknown run.\" };\n  const supabase = await createClient();\n  const { error } = await supabase.from(\"job_runs\").update({ status: \"stopping\" }).eq(\"id\", id).eq(\"status\", \"running\");\n  revalidatePath(\"/jobs\");\n  return error ? fail(error) : { ok: true };\n}",
+      "reasoning": "What changed: Admin hosted mode via NEXT_PUBLIC_NEXUSHQ_HOSTED=1 (lib/hosted.ts): /setup and /agents return 404, AI agents nav item hidden, Job radar hides Find jobs/focus, Stop and Draft buttons and shows a hosted offline notice; server actions queueCommand, stopRun, queueUpwork, sendReply, previewProfileAction, confirmProfileAction, saveAgentSettings, setAgentSecret refuse in hosted mode. Bid/Skip marking and all data/log views stay. .env.example documents the flag.\nWhy: User wants to deploy the admin (Vercel) to watch runs and results from their phone while the worker runs on the home PC, with no setup or worker controls on the hosted copy.\nGoal: A safe view-only hosted admin reading the same Supabase data the home worker writes.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Scene3DHud.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Scene3DHud.tsx#Scene3DHudProps",
+      "name": "Scene3DHudProps",
+      "type": "interface",
+      "signature": "interface Scene3DHudProps {",
+      "description": "Props for Scene3DHud: the dummy 3D content payload, the active zone id, and the callback to change or clear zone selection.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Scene3DHud.tsx#Scene3DHud",
+      "name": "Scene3DHud",
+      "type": "react_component",
+      "signature": "export default function Scene3DHud({ content, activeZoneId, onSelectZone }: Scene3DHudProps) {",
+      "description": "DOM HUD overlay for the 3D café scene: persistent nav list of the 9 portfolio zones, a zone detail panel, and the articles/record-library zone's list-to-detail-to-back click flow.",
+      "deprecated": 1
+    }
+  ],
+  "connections": []
+}

@@ -1,0 +1,19 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/upwork/page.tsx",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/upwork/page.tsx#metadata.title": {
+      "h": "e67379536c5e4660",
+      "v": "9gL/AAL4CPj6/fcN+QT6BP/+CQD9AAH9/QD1APf7Af0C+QYA+gcM/v39Av/++gH4AgEB/vsE/Qj49/wO/AIABwQG/gLz+QcAAQoH8v0F/gQDAPkGBgoBAAMA/PgEDPb+Awr3BQT6B/4D/QoGAf79+Pn39v37BBAACvz0//X+AQAGAwMIFgP8BP3/AgT/+fj7+AsB/fkJ9wgFBPsC+gcF9fj49f75/PwHAvcA/fgAAwYKAQH6Bf7+Bv8OAwT7+vwF7/wBAAP69P8BCv3++f7+AAD+A/8FAwYE/gP7Cf4L/AAA8fT7BxAXCQn+BQf8BgAG9P35/PoB/wEB/wUACAUD/fMLBgX/7wEIAQMEBv0CAf76DgD3BPz9AfYHAv79+gEJ+QQCB/8AAfv0+QgAD/r49/wE/Pz6/wIJ/P4HBP8B/QD9A/r+Cf0GAQT8Bfz8AQQC+A8A/AsIBv/5B/QC+g77/vP6/gL+9QACC/IG/fsL+wcD9wMDCvv3BQf7//oHDwgH"
+    },
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/upwork/page.tsx#UpworkPage": {
+      "h": "4505df7b728bb774",
+      "v": "8gL8AgL5/PH/BfwS+/33/Qf3AgD6+/4CBQL6AP77/f8B/gkFBgIK+gD6AAn7Afz4/QEB+QQP/v77+vcFBv79BA0J/gD69PsE+wMH8ADzA/v5/PsHAP3/CwUB/wH9A/UC+wv9AwP9D/sA+QcC/gP2APgAAv0BBf7/Dfz3+vn6AgAMAwIMD/z//gb//g8EBgH1Aw4LBAH18wwKCwAF9wIL+/sD+/389/8BAP71/vn89vwJCAL9AwH6CQEDDAcD9QH5/f73/f0A+f8IBwAM8v34BAD6AvgIAf8F+AT8BwUCAAD4+u8ACA8HBgMF//71BfoDBPz6BvwK/wP/CPj/BP4C/v0JBwEA/f8DEQH5Cvr6+//zBgf8BwEBBfv6AQX9/P4B+vcH/P4D+f/+/Qv7B/QAAvgE9gUC/f0H//b8APsJAAD+/wP2B/sLBgX+CfEF/wn/AQf2/AwCAwECAwIG9gT5B//6+wYB9/0FCfwCAQUA8f/09Pv8DQr5Agr8DAUOBf8D"
+    },
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/upwork/page.tsx#skillSuggestions": {
+      "h": "eb759bc6cb5a24bb",
+      "v": "+fv3BAYGB/Xw/gL+APvy//j9/ur+/wD1AQf4/AP/9gf/AwEAAwcE+/38/Pz8/gHxAAL7AwAD/Qf69fj89vj6Bv0B9wIC+P3+9AQJ9wAB//P9/fgQAQQA/woEAf////n/BA3/Bvb9BQP4AwMI////Cfr+CQP+/vcFBw0CA/sH+AAPBgEACAMGCgsD9Q/4BQIC/wX+AgQB+gUDCf8FBQUD+/z6AwwB/gkD//z8+/T5BgMJFgj3Bv/2BP8GBA0F/voH/AIIAhL49wMCBgb8+/j5BQf9//gDBAv6AAAAAP8C/QD8+v79CQgPAwf+A/z9+QEG7wD/AAEDAQb7Bv34CQUN+PcFAf73Av8I/gH5CPwCA//0/Qn7+gP+BAn6/P38A/wHAv4GAvMD/P0C7AEB9gL5/fr7AAP8BwMEAP7+/vgGAQD9CPYCDP/8E/r+Bvb6+goEBA38+gkE/wT+AvYE/QcE+P74C///8PYAAP4HAwEB9f4D+f36AP/1CQX5AfoCAwEN"
+    }
+  }
+}

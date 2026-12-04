@@ -1,0 +1,59 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/publicConfig.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/publicConfig.ts#PublicConfig",
+      "name": "PublicConfig",
+      "type": "interface",
+      "signature": "export interface PublicConfig {",
+      "description": "Public runtime config visible to browser code: Supabase URL, publishable key, portfolio link.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/publicConfig.ts#current",
+      "name": "current",
+      "type": "variable",
+      "signature": "current: PublicConfig | null = null",
+      "description": "Process-wide holder of the current public runtime config set by ConfigBridge or getConfig.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/publicConfig.ts#setPublicConfig",
+      "name": "setPublicConfig",
+      "type": "function",
+      "signature": "export function setPublicConfig(config: PublicConfig | null) {",
+      "description": "Sets the runtime public Supabase config used by client code, replacing build-time NEXT_PUBLIC env vars.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/publicConfig.ts#publicConfig",
+      "name": "publicConfig",
+      "type": "function",
+      "signature": "export function publicConfig(): PublicConfig {",
+      "description": "Returns the runtime Supabase URL, publishable key and portfolio link for browser Supabase client, storage public URLs and links; falls back to NEXT_PUBLIC env.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/publicConfig.ts#current",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/publicConfig.ts#PublicConfig"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/publicConfig.ts#setPublicConfig",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/publicConfig.ts#PublicConfig"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/publicConfig.ts#setPublicConfig",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/publicConfig.ts#current"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/publicConfig.ts#publicConfig",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/publicConfig.ts#PublicConfig"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/publicConfig.ts#publicConfig",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/publicConfig.ts#current"
+    }
+  ]
+}

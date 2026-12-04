@@ -1,0 +1,115 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx#PendingCommand",
+      "name": "PendingCommand",
+      "type": "interface",
+      "signature": "interface PendingCommand {",
+      "description": "Minimal command row used to show in-flight MCP actions on the Connections card.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx#Send",
+      "name": "Send",
+      "type": "type_alias",
+      "signature": "type Send = (kind: string, payload: Record<string, unknown>, done: string) => Promise<void>;",
+      "description": "Callback that queues a worker command from the Connections card and shows a toast.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx#AUTH_CHIP.connected",
+      "name": "connected",
+      "type": "variable",
+      "signature": "connected: [\"pub\", \"Connected\"]",
+      "description": "Chip style/label for a signed-in MCP connection.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx#AUTH_CHIP.needs_auth",
+      "name": "needs_auth",
+      "type": "variable",
+      "signature": "needs_auth: [\"pending\", \"Sign-in needed\"]",
+      "description": "Chip style/label for an MCP server added but needing OAuth sign-in.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx#AUTH_CHIP.failed",
+      "name": "failed",
+      "type": "variable",
+      "signature": "failed: [\"draft\", \"Error\"]",
+      "description": "Chip style/label for an MCP connection error.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx#AUTH_CHIP.not_added",
+      "name": "not_added",
+      "type": "variable",
+      "signature": "not_added: [\"hidden\", \"Not added\"]",
+      "description": "Chip style/label for an MCP server not yet added to the CLI.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx#AUTH_CHIP.unknown",
+      "name": "unknown",
+      "type": "variable",
+      "signature": "unknown: [\"plain\", \"Added\"]",
+      "description": "Chip style/label for an MCP server added with unknown sign-in state (e.g. Antigravity).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx#McpConnections",
+      "name": "McpConnections",
+      "type": "function",
+      "signature": "export default function McpConnections({ mcp, cliStatus, online, usedBy, commands, send, now }: {",
+      "description": "Admin AI agents Connections card: per CLI shows Upwork MCP status with Add, Connect (OAuth sign-in), Check and Remove buttons that queue worker commands; already-connected rows need nothing.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx#cliUsers",
+      "name": "cliUsers",
+      "type": "function",
+      "signature": "export function cliUsers(settings: { agent: string; provider: ProviderId }[]): Partial<Record<ProviderId, string[]>> {",
+      "description": "Maps each CLI provider to the agents (Filter, Judge, Writer) configured to use it, for the Used by chips.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx#ago",
+      "name": "ago",
+      "type": "function",
+      "signature": "function ago(iso: string, now: number) {",
+      "description": "Formats how long ago an MCP status was checked.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx#Code",
+      "name": "Code",
+      "type": "function",
+      "signature": "function Code({ text }: { text: string }) {",
+      "description": "Renders backtick inline-code spans in CLI install/login setup steps on the Connections card.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx#McpConnections",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx#Code"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx#McpConnections",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx#PendingCommand"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx#McpConnections",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx#Send"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx#McpConnections",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx#ago"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx#McpConnections",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts#MCP_LOGIN_TIMEOUT_MS"
+    }
+  ]
+}

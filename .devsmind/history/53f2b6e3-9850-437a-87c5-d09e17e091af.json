@@ -1,0 +1,23 @@
+{
+  "id": "53f2b6e3-9850-437a-87c5-d09e17e091af",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#stopRun",
+  "node_metadata": {
+    "name": "stopRun",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts",
+    "signature": "export async function stopRun(id: string): Promise<ActionResult> {"
+  },
+  "session_id": "d38d65e9-70c3-43d3-88c6-a0f084512886",
+  "created_at": "2026-11-19T05:44:00.831Z",
+  "updated_at": "2026-11-19T05:44:00.831Z",
+  "code_snapshot": "export async function stopRun(id: string): Promise<ActionResult> {\n  await requireAdmin();\n  if (!UUID_RE.test(id)) return { ok: false, error: \"Unknown run.\" };\n  const supabase = await createClient();\n  const { error } = await supabase.from(\"job_runs\").update({ status: \"stopping\" }).eq(\"id\", id).eq(\"status\", \"running\");\n  revalidatePath(\"/jobs\");\n  return error ? fail(error) : { ok: true };\n}",
+  "reasoning": "What changed: Hosted admin now allows everything that only queues work for the worker: queueCommand blocks only LOCAL_ONLY_COMMANDS (agent tests, model refresh/pull, MCP check/add/login/remove); stopRun, Upwork preview/confirm, sendReply, profile actions, decline invitation and sendJobChat no longer refuse in hosted mode; JobRadar (Find jobs, Add job by link, Compare competition, Apply, Draft/Rewrite, Stop) and JobChat controls are shown on hosted; offline notice reworded; hosted.ts comment updated. Setup wizard, AI agents page, saveAgentSettings and setAgentSecret stay hidden.\nWhy: The worker is reached through the Supabase commands queue, so the hosted phone site can drive it without a tunnel; the user wants to paste links and run jobs from their phone.\nGoal: Full job workflow from the hosted admin on mobile while keeping PC-setup and API-key controls local.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-19T05:44:00.831Z",
+      "before": "export async function stopRun(id: string): Promise<ActionResult> {\n  await requireAdmin();\n  if (HOSTED) return { ok: false, error: HOSTED_ONLY_LOCAL };\n  if (!UUID_RE.test(id)) return { ok: false, error: \"Unknown run.\" };\n  const supabase = await createClient();\n  const { error } = await supabase.from(\"job_runs\").update({ status: \"stopping\" }).eq(\"id\", id).eq(\"status\", \"running\");\n  revalidatePath(\"/jobs\");\n  return error ? fail(error) : { ok: true };\n}",
+      "after": "export async function stopRun(id: string): Promise<ActionResult> {\n  await requireAdmin();\n  if (!UUID_RE.test(id)) return { ok: false, error: \"Unknown run.\" };\n  const supabase = await createClient();\n  const { error } = await supabase.from(\"job_runs\").update({ status: \"stopping\" }).eq(\"id\", id).eq(\"status\", \"running\");\n  revalidatePath(\"/jobs\");\n  return error ? fail(error) : { ok: true };\n}",
+      "reasoning": "What changed: Hosted admin now allows everything that only queues work for the worker: queueCommand blocks only LOCAL_ONLY_COMMANDS (agent tests, model refresh/pull, MCP check/add/login/remove); stopRun, Upwork preview/confirm, sendReply, profile actions, decline invitation and sendJobChat no longer refuse in hosted mode; JobRadar (Find jobs, Add job by link, Compare competition, Apply, Draft/Rewrite, Stop) and JobChat controls are shown on hosted; offline notice reworded; hosted.ts comment updated. Setup wizard, AI agents page, saveAgentSettings and setAgentSecret stay hidden.\nWhy: The worker is reached through the Supabase commands queue, so the hosted phone site can drive it without a tunnel; the user wants to paste links and run jobs from their phone.\nGoal: Full job workflow from the hosted admin on mobile while keeping PC-setup and API-key controls local.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

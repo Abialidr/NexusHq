@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CollectPage.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CollectPage.tsx#CollectPage",
+      "name": "CollectPage",
+      "type": "function",
+      "signature": "export default function CollectPage({ ownerName, ownerInitials, token, clientName, projectName, allowed, closed }: {",
+      "description": "Layout for the public testimonial collection pages (open and personal request links): greeting, intro copy, the collection form, or an inactive-link notice.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

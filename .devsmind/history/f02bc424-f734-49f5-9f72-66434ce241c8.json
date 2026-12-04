@@ -1,0 +1,23 @@
+{
+  "id": "f02bc424-f734-49f5-9f72-66434ce241c8",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#MAX_SEARCH_ROUNDS",
+  "node_metadata": {
+    "name": "MAX_SEARCH_ROUNDS",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts",
+    "signature": "MAX_SEARCH_ROUNDS = 12"
+  },
+  "session_id": "0a9f292a-b7cc-4f9a-a607-183d493147db",
+  "created_at": "2026-11-03T08:32:47.029Z",
+  "updated_at": "2026-11-03T08:32:47.029Z",
+  "code_snapshot": "MAX_SEARCH_ROUNDS = 12",
+  "reasoning": "What changed: Find jobs search loop now targets maxJobs NEW listings: each round's results are checked against the jobs table immediately; only unseen jobs count; rounds request 2x the remaining need (10-50); at least 3 queries planned (one per ~10 wanted); when queries run out it replans up to 3 times with the run's tried queries excluded; capped at 12 rounds. job_searches found/new written per round. Shortlist size is now a % of new listings. queriesPrompt takes a tried list.\nWhy: A 20-listing run returned 18 already-seen jobs and only 2 new; user needs 20 unique listings every run.\nGoal: Every run delivers the requested number of never-seen listings (or says why it couldn't).\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-03T08:32:47.029Z",
+      "before": "",
+      "after": "MAX_SEARCH_ROUNDS = 12",
+      "reasoning": "What changed: Find jobs search loop now targets maxJobs NEW listings: each round's results are checked against the jobs table immediately; only unseen jobs count; rounds request 2x the remaining need (10-50); at least 3 queries planned (one per ~10 wanted); when queries run out it replans up to 3 times with the run's tried queries excluded; capped at 12 rounds. job_searches found/new written per round. Shortlist size is now a % of new listings. queriesPrompt takes a tried list.\nWhy: A 20-listing run returned 18 already-seen jobs and only 2 new; user needs 20 unique listings every run.\nGoal: Every run delivers the requested number of never-seen listings (or says why it couldn't).\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#CHECK_TIMEOUT_MS",
+      "name": "CHECK_TIMEOUT_MS",
+      "type": "variable",
+      "signature": "CHECK_TIMEOUT_MS = 90_000",
+      "description": "Timeout for CLI MCP status/health checks.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#EDIT_TIMEOUT_MS",
+      "name": "EDIT_TIMEOUT_MS",
+      "type": "variable",
+      "signature": "EDIT_TIMEOUT_MS = 60_000",
+      "description": "Timeout for CLI MCP add/remove commands.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#command",
+      "name": "command",
+      "type": "function",
+      "signature": "function command(cli: McpCli): Resolved | null {",
+      "description": "Resolves the executable for a CLI (claude, codex, agy) to run its mcp subcommands.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#exec",
+      "name": "exec",
+      "type": "function",
+      "signature": "function exec(cmd: Resolved, args: string[], timeoutMs: number): Promise<RunResult> {",
+      "description": "Runs a CLI mcp subcommand from an empty temp directory so project .mcp.json files don't interfere.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#output",
+      "name": "output",
+      "type": "function",
+      "signature": "output = (r: RunResult) => `${r.stdout}\\n${r.stderr}`.trim()",
+      "description": "Combined stdout and stderr of a CLI run for parsing and error messages.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#ensureOk",
+      "name": "ensureOk",
+      "type": "function",
+      "signature": "function ensureOk(what: string, r: RunResult) {",
+      "description": "Throws a readable error when a CLI mcp command timed out or exited non-zero.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#entry",
+      "name": "entry",
+      "type": "function",
+      "signature": "entry = (added: boolean, auth: McpAuth, detail: string): McpEntryStatus => ({ added, auth, detail, checkedAt: new Date().toISOString() })",
+      "description": "Builds an MCP status record with the current check time.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#claudeStatus",
+      "name": "claudeStatus",
+      "type": "function",
+      "signature": "async function claudeStatus(cmd: Resolved, server: McpServerId): Promise<McpEntryStatus> {",
+      "description": "Parses `claude mcp get <server>` output into added/connected/needs-auth/failed status for Claude Code.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#codexStatus",
+      "name": "codexStatus",
+      "type": "function",
+      "signature": "async function codexStatus(cmd: Resolved, server: McpServerId): Promise<McpEntryStatus> {",
+      "description": "Reads `codex mcp list --json` auth_status to tell whether Codex has the MCP server added and OAuth signed in.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#agyStatus",
+      "name": "agyStatus",
+      "type": "function",
+      "signature": "async function agyStatus(cmd: Resolved, server: McpServerId): Promise<McpEntryStatus> {",
+      "description": "Parses the `agy mcp list` table to see whether Antigravity has the MCP server added and enabled.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpStatus",
+      "name": "mcpStatus",
+      "type": "function",
+      "signature": "export async function mcpStatus(cli: McpCli, server: McpServerId): Promise<McpEntryStatus> {",
+      "description": "Checks one MCP server's connection status in one CLI, handling CLIs that are not installed.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#need",
+      "name": "need",
+      "type": "function",
+      "signature": "function need(cli: McpCli): Resolved {",
+      "description": "Returns a CLI executable or throws that it is not installed.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpAdd",
+      "name": "mcpAdd",
+      "type": "function",
+      "signature": "export async function mcpAdd(cli: McpCli, server: McpServerId) {",
+      "description": "Adds an MCP server (e.g. Upwork) to a CLI's config via its mcp add command (Claude Code at user scope); no-op if already added.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpLogin",
+      "name": "mcpLogin",
+      "type": "function",
+      "signature": "export async function mcpLogin(cli: McpCli, server: McpServerId) {",
+      "description": "Runs the CLI's `mcp login` OAuth flow, opening the browser on the worker machine and waiting for the sign-in to finish; adds the server first if needed.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpRemove",
+      "name": "mcpRemove",
+      "type": "function",
+      "signature": "export async function mcpRemove(cli: McpCli, server: McpServerId) {",
+      "description": "Removes an MCP server from a CLI's config; tolerates it already being gone.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#cliName",
+      "name": "cliName",
+      "type": "function",
+      "signature": "cliName = (cli: McpCli) => (cli === \"claude_cli\" ? \"claude\" : cli === \"codex_cli\" ? \"codex\" : \"agy\")",
+      "description": "Terminal command name of a CLI provider (claude, codex, agy) for user-facing instructions.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#inTerminalWindow",
+      "name": "inTerminalWindow",
+      "type": "function",
+      "signature": "async function inTerminalWindow(cmd: Resolved, args: string[], title: string): Promise<RunResult> {",
+      "description": "Runs a CLI command in its own visible console window on Windows (PowerShell Start-Process) and waits for it, because `claude mcp login` refuses to run without a real terminal; used for the Upwork MCP OAuth sign-in from the admin.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#agySignedIn",
+      "name": "agySignedIn",
+      "type": "function",
+      "signature": "function agySignedIn(url: string): boolean {",
+      "description": "Detects whether Antigravity (agy) is signed in to an MCP server via OAuth by checking for a token entry for the server URL in ~/.gemini/antigravity-cli/mcp_oauth_tokens.json, without reading out the token value.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#command",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCommand"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#command",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#Resolved"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#command",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#resolveCommand"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#exec",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#Resolved"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#exec",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#RunResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#exec",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#inTempDir"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#exec",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#run"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#output",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#RunResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#ensureOk",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#output"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#ensureOk",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#RunResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#claudeStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#CHECK_TIMEOUT_MS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#claudeStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#entry"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#claudeStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#exec"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#claudeStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#output"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#claudeStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#Resolved"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#codexStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#CHECK_TIMEOUT_MS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#codexStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#ensureOk"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#codexStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#entry"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#codexStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#exec"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#codexStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#Resolved"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#agyStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#CHECK_TIMEOUT_MS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#agyStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#agySignedIn"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#agyStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#ensureOk"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#agyStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#entry"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#agyStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#exec"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#agyStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#Resolved"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#agyStatus"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#claudeStatus"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#codexStatus"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#command"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#entry"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#need",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#command"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#need",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#Resolved"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpAdd",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#EDIT_TIMEOUT_MS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpAdd",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#ensureOk"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpAdd",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#exec"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpAdd",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpStatus"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpAdd",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#need"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpLogin",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#cliName"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpLogin",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#inTerminalWindow"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpLogin",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpAdd"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpLogin",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpStatus"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpLogin",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#need"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpLogin",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts#MCP_LOGIN_TIMEOUT_MS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpRemove",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#EDIT_TIMEOUT_MS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpRemove",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#ensureOk"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpRemove",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#exec"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpRemove",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#need"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpRemove",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#output"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#inTerminalWindow",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#Resolved"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#inTerminalWindow",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#RunResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#inTerminalWindow",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#resolveCommand"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#inTerminalWindow",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#run"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#inTerminalWindow",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts#MCP_LOGIN_TIMEOUT_MS"
+    }
+  ]
+}

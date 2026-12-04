@@ -1,0 +1,31 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/experience/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/experience/page.tsx#metadata.title",
+      "name": "title",
+      "type": "constant",
+      "signature": "title: \"Experience\"",
+      "description": "Browser tab / SEO title for the work experience page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/experience/page.tsx#ExperiencePage",
+      "name": "ExperiencePage",
+      "type": "function",
+      "signature": "export default async function ExperiencePage() {",
+      "description": "The /experience page: work history timeline with highlights and skills per job, a résumé download button, and education/certification cards.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/experience/page.tsx#ExperiencePage",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/experience/page.tsx#metadata.title"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/experience/page.tsx#ExperiencePage",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-portfolio-content.ts#getPortfolioContent"
+    }
+  ]
+}

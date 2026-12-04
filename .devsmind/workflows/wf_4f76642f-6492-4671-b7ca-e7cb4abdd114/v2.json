@@ -1,0 +1,201 @@
+{
+  "schema_version": 2,
+  "archived": 0,
+  "steps": {
+    "383a3554-fd8c-45e5-9548-19f1f2285691": {
+      "reasoning": "Read the existing prototype at \"Coffee shop — first-person 3D (drag, scroll, click)-html (1)/Main.dc.html\": a hand-rolled raw WebGL2 engine (custom PBR shader, shadow mapping, bloom post-processing, procedural rounded-box/lathe/capsule geometry) with no real 3D models, which is why visuals look rough. It implements a first-person café with drag/scroll/click navigation into 9 zones mapped to portfolio sections: Barista->About, Menu board->Skills, Newspaper->Projects, Framed photos->Experience, Record library->Articles, DJ booth->Hobbies, Cookie jar->Open source, Business cards->Contact, Photo wall->Gallery. The HUD/panel overlay structure (nav list, zone panels, toasts) is solid content-wise and worth keeping.\n\nDecision: rebuild the 3D layer in React Three Fiber (`@react-three/fiber` + `@react-three/drei` + `@react-three/postprocessing` for bloom/SSAO/ACES tonemapping) instead of continuing the custom WebGL2 engine. Considered modeling in Blender from scratch vs. using free/open-source assets vs. primitive placeholders; user chose to use free/open-license coffee shop GLB assets (Sketchfab CC0, Poly Haven, Kenney, etc.) rather than hand-modeling in Blender, to get Blender-quality visuals faster. Interaction model (drag-to-look, scroll-to-zoom, click-to-focus-zone) and the HUD/panel content structure will be preserved and rebuilt with R3F pointer events + camera tweening (gsap or @react-spring/three). Scene will live under nexushq-portfolio/app/3d/ per the project architecture doc.",
+      "node_ids": null,
+      "doc_paths": "[\"{portfolio-manager}/Coffee shop — first-person 3D (drag, scroll, click)-html (1)/Main.dc.html\",\"{portfolio-manager}/NexusHQ/docs/ARCHITECTURE.md\"]"
+    },
+    "26aa90fc-91f9-4a04-b463-8209c3e5211b": {
+      "reasoning": "Explored current nexushq-portfolio state (bare Next.js 16 + React 19, no UI/validation libs, no \"use client\" components yet, CSS Modules with a specific palette/button conventions, stub /3d and /2d pages, placeholder portfolio content layer). Decided: (1) Entry gate modal on the home page asks for name+email and a mandatory 3D/2D mode choice before proceeding - no skip/close. Name+email persist in localStorage (asked once ever per browser, then pre-filled); the mode choice persists only in sessionStorage so it is re-asked every new browser session. No backend/API call yet - local storage only, matching the project's later-Supabase-wiring plan from ARCHITECTURE.md. No new validation dependency (zod) added since there is only one form in the app - plain HTML5 + manual email regex check is enough for now. (2) First /3d page round is scaffolding only: add React Three Fiber + drei + postprocessing + three, a new scene3d dummy content type/data file covering all 9 zones (Barista->About, Menu board->Skills, Newspaper->Projects, Framed photos->Experience, Record library->Articles with list->detail article pattern, DJ booth->Hobbies, Cookie jar->Open source, Business cards->Contact, Photo wall->Gallery), and a component tree (Scene3DRoot, Scene, ZoneHotspot as placeholder boxes, CameraRig using drei CameraControls.setLookAt for click-to-focus tweening, Scene3DHud for nav + detail panel + articles list/detail). Real GLB asset sourcing/swap-in and Supabase wiring are explicitly out of scope for this round. Full plan with file-by-file detail, CSS Module values, data shapes, and a 5-milestone implementation order is saved at C:\\Users\\Abiali\\.claude\\plans\\ok-lets-plan-now-woolly-kite-agent-aacffbb19832d8b3d.md.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "bf62f693-71bb-4723-b809-728ce78dbcdb": {
+      "reasoning": "Why: Site needs a mandatory entry gate before visitors can browse: capture name+email once per browser (localStorage) and always ask which experience to enter, 3D or 2D (sessionStorage, re-asked every session), then route accordingly. No backend call yet per the approved plan - local storage only.\nGoal: Implement Part A of the approved plan (entry gate modal) as the first milestone before building the 3D scene scaffold.\nDecision: Two separate storage keys (nexushq_mode_chosen in sessionStorage, nexushq_visitor in localStorage) so the mode choice is re-asked every session while name/email are asked only once per device. No new validation dependency added - plain HTML5 + a manual email regex check, since this is the only form in the app.",
+      "node_ids": "[\"{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#MODE_CHOSEN_KEY\",\"{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#VISITOR_KEY\",\"{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#Mode\",\"{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#StoredVisitor\",\"{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#Errors\",\"{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#EMAIL_PATTERN\",\"{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#EntryGateModal\",\"{portfolio-manager}/nexushq-portfolio/src/app/page.tsx#Home\"]",
+      "doc_paths": null
+    },
+    "f6b3216d-4c55-4d91-b6c4-0c7b6cfa805f": {
+      "reasoning": "Checked npm peer dependency ranges before installing: @react-three/fiber requires react/react-dom >=19 <19.4 (project is on 19.3.0, compatible) and @react-three/drei requires react ^19 + @react-three/fiber ^9. Running npm install for three, @react-three/fiber, @react-three/drei, @react-three/postprocessing, @types/three in nexushq-portfolio per the approved plan's Part B dependency step; install is running in the background due to npm's usual time cost.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "e6986e84-1a9c-49ce-8773-0a348780a16e": {
+      "reasoning": "Why: Approved plan Part B: scaffold the first-person 3D coffee-shop portfolio scene in React Three Fiber (replacing the old hand-rolled WebGL2 prototype kept only as a content/zone reference) using free/open-source assets later - for this round, placeholder box geometry proves out the camera rig, click-to-zone interaction, and HUD/panel content flow, including the articles zone's list-to-detail pattern the user specifically asked for.\nGoal: A working, clickable 3D zone layout at /3d: 9 hotspots mapped to portfolio sections, drag-to-look/scroll-to-zoom/click-to-focus camera tweening via drei CameraControls.setLookAt, and a HUD panel showing dummy zone content, with articles supporting list -> detail -> back navigation.\nDecision: Used drei CameraControls (not plain OrbitControls) specifically for its built-in setLookAt tweening, avoiding hand-rolled per-frame lerping for the click-to-focus requirement. Lifted activeZoneId state in Scene3DRoot so both in-scene hotspot clicks and HUD nav clicks drive the same selection. Confirmed @react-three/fiber (react/react-dom >=19 <19.4) and @react-three/drei (react ^19) support the project's installed React 19.3.0 before installing. Real GLB asset sourcing/swap-in and Supabase wiring remain explicitly out of scope for this round.",
+      "node_ids": "[\"{portfolio-manager}/nexushq-portfolio/src/types/scene3d.ts#ZoneId\",\"{portfolio-manager}/nexushq-portfolio/src/types/scene3d.ts#ZoneHotspot\",\"{portfolio-manager}/nexushq-portfolio/src/types/scene3d.ts#ZoneDetailContent\",\"{portfolio-manager}/nexushq-portfolio/src/types/scene3d.ts#ArticleSummary\",\"{portfolio-manager}/nexushq-portfolio/src/types/scene3d.ts#ArticleDetail\",\"{portfolio-manager}/nexushq-portfolio/src/types/scene3d.ts#ArticlesZoneContent\",\"{portfolio-manager}/nexushq-portfolio/src/types/scene3d.ts#Scene3DContent\",\"{portfolio-manager}/nexushq-portfolio/src/lib/content/get-scene3d-content.ts#getScene3DContent\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/ZoneHotspot.tsx#ZoneHotspotProps\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/ZoneHotspot.tsx#ZoneHotspot\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CameraRig.tsx#CameraRigProps\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CameraRig.tsx#OVERVIEW_POSITION\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CameraRig.tsx#OVERVIEW_TARGET\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CameraRig.tsx#CameraRig\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Scene.tsx#SceneProps\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Scene.tsx#Scene\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Scene3DHud.tsx#Scene3DHudProps\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Scene3DHud.tsx#Scene3DHud\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Scene3DRoot.tsx#Scene3DRootProps\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Scene3DRoot.tsx#Scene3DRoot\",\"{portfolio-manager}/nexushq-portfolio/src/app/3d/page.tsx#Portfolio3DPage\"]",
+      "doc_paths": null
+    },
+    "0cdc9a34-5659-404b-bcbe-905fa3700fd1": {
+      "reasoning": "Why: User's own original prototype (their prior WebGL2 coffee-shop illustration) describes specific recognizable props per zone - plain colored boxes didn't read as a cafe. Replicating that design's objects (not copying any code, just the shapes/composition of counter/board/shelf/booth/jar/stand/wall) using Three.js primitive geometry gets much closer to the real thing without needing GLB assets yet.\nGoal: Make the 3D scene visually resemble an actual coffee shop - each zone's prop should be recognizable as the object it represents (counter, menu board, newspaper, frames, shelf, DJ booth, jar, card stand, wall) - as a step before swapping in real GLB assets.\nDecision: Kept geometry as composed Three.js primitives (boxGeometry/cylinderGeometry/sphereGeometry/capsuleGeometry) rather than jumping straight to GLB models, since real asset sourcing is a separate later round per the approved plan; this gets the recognizable silhouette and room enclosure now with zero new dependencies.",
+      "node_ids": "[\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeProp.tsx#CafePropProps\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeProp.tsx#WOOD\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeProp.tsx#WOOD_DARK\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeProp.tsx#METAL\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeProp.tsx#CafeProp\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/ZoneHotspot.tsx#ZoneHotspot\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Scene.tsx#Scene\"]",
+      "doc_paths": null
+    },
+    "ee4d1e00-06a2-4ccc-ae1a-e6a23e11b506": {
+      "reasoning": "Why: User said the scene still didn't read as an actual coffee shop - it needed the real room and furniture, not just floating zone props on an open floor. Their original prototype (which I read in full this session) specifies a concrete room shell and furniture set; replicating that composition in R3F primitives (their own design, not third-party content) gets much closer to 'a whole coffee shop' without needing GLB assets yet.\nGoal: Make /3d look and feel like an actual enclosed cafe interior - walls, floor, a real service counter with stools, a back bar with an espresso machine and shelving, signage and lighting - with the 9 interactive zone props sitting inside that space.\nDecision: Kept everything as composed primitive Three.js geometry with flat colors (no procedural canvas textures, no full procedural human rig) to stay within reasonable scope for this pass; the room shell is a fixed background component separate from the interactive ZoneHotspot/CafeProp system, so it can be swapped for GLB assets independently later.",
+      "node_ids": "[\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#PINK\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#LILAC\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#PLY_DARK\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#CORK\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#STEEL\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#CERAMIC\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#TERRACOTTA\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#BLACK\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#Stool\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#Cup\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#CafeRoom\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Scene.tsx#Scene\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CameraRig.tsx#OVERVIEW_POSITION\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CameraRig.tsx#OVERVIEW_TARGET\"]",
+      "doc_paths": null
+    },
+    "e0960b73-2627-47ec-b5b3-f09bd3752bbd": {
+      "reasoning": "Why: Continuing the cafe-realism pass: the original prototype has a visible barista character behind the counter, and the previous light flat background/fog was tuned for the old open-floor scene, not the new enclosed room with walls and overhead pendant lighting.\nGoal: Make the 'about' zone have a visible figure to click toward, and make the enclosed room read with proper atmosphere (warm light pools against a darker ambient background) instead of looking washed out.\nDecision: Kept the barista as simple stylized primitive geometry (capsule/sphere), not a detailed procedural human rig, consistent with prior scope decisions for this pass; GLB character swap-in remains a later round.",
+      "node_ids": "[\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Barista.tsx#SKIN\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Barista.tsx#HOODIE\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Barista.tsx#APRON\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Barista.tsx#Barista\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#CafeRoom\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Scene3DRoot.tsx#Scene3DRoot\"]",
+      "doc_paths": null
+    },
+    "8fa2eaee-6dad-48e9-b48e-558e0aeeb64e": {
+      "reasoning": "Why: User compared the R3F scene unfavorably to an old hand-rolled WebGL2 mockup; investigating that mockup showed its advantage wasn't scene composition but procedurally painted material textures (wood grain, cork speckle, chalkboard text) versus this scene's flat meshStandardMaterial colors. User chose to rebuild the mockup's visual design in code (textures) rather than copy it wholesale, and separately asked for the hotspot layout to read as one integrated café instead of floating islands.\nGoal: Make the R3F café scene read as a real, cohesive coffee shop by porting the mockup's procedural-texture technique onto existing geometry and fixing prop placement, without copying the mockup's code.",
+      "node_ids": "[\"{portfolio-manager}/nexushq-portfolio/src/types/scene3d.ts#ZoneHotspot\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/ZoneHotspot.tsx#ZoneHotspot\",\"{portfolio-manager}/nexushq-portfolio/src/lib/content/get-scene3d-content.ts#getScene3DContent\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeProp.tsx#CafeProp\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/cafeTextures.ts#seed\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/cafeTextures.ts#rnd\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/cafeTextures.ts#hexRgb\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/cafeTextures.ts#shade\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/cafeTextures.ts#canvas2d\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/cafeTextures.ts#grain\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/cafeTextures.ts#toTexture\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/cafeTextures.ts#plyDraw\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/cafeTextures.ts#plywoodTexture\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/cafeTextures.ts#corkTexture\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/cafeTextures.ts#chalkboardMenuTexture\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#CafeRoom\"]",
+      "doc_paths": null
+    },
+    "897a74a5-d621-45a0-a302-d6cd1a0dd749": {
+      "reasoning": "Why: User reported the view was outside the room looking in, while the original mockup puts you inside the café in a first-person POV. The old camera sat 5 units beyond the front wall at a 7-unit height — a dollhouse view.\nGoal: Match the reference mockup's first-person, inside-the-café viewpoint.",
+      "node_ids": "[\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CameraRig.tsx#OVERVIEW_POSITION\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CameraRig.tsx#OVERVIEW_TARGET\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CameraRig.tsx#CameraRig\",\"{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Scene3DRoot.tsx#Scene3DRoot\"]",
+      "doc_paths": null
+    },
+    "3a9278bc-6b70-4f56-9b0e-20aff5b2d70e": {
+      "reasoning": "Why: The user wants the exact mechanics and look of their own mockup. The mockup is a hand-written WebGL2 engine, not R3F, so an R3F port could never be an exact copy; running the original file unchanged is the only way to get it exactly.\nGoal: Show the user's own first-person café mockup, exactly as built, at /3d.\nDecision: Used an iframe to the static copy rather than inlining the engine into a React component: the mockup relies on its own design-tool runtime (support.js + x-dc template bindings), and isolating it in an iframe avoids clashes with the app's React/Next versions.",
+      "node_ids": "[\"{portfolio-manager}/nexushq-portfolio/src/app/3d/page.tsx#Portfolio3DPage\"]",
+      "doc_paths": null
+    },
+    "7f97a7ba-989c-46df-abc0-347485a50af3": {
+      "reasoning": "Why: User wanted the primitive espresso machine replaced with a real open-licence model. No CC0 espresso machine or grinder was available (Poly Haven has neither; Kenney's is a blocky drip machine), so the user picked J-Toastie's CC-BY machine; no free grinder model was found, so the grinder stays as-is.\nGoal: Start replacing the mockup's primitive props with real modelled assets, one at a time, inside the original WebGL2 engine.\nDecision: Wrote a small loader into the existing engine instead of switching renderers, because the engine already has generic mesh/material builders (mk, M, N) and redraws the whole scene graph (including shadows) every frame, so an asynchronously loaded model needs no special handling. The loader ignores node transforms and textures since this model has neither; extend it when a model needs them.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "f2151eef-f385-4002-b8ef-320ec1b3c873": {
+      "reasoning": "Why: The user supplied their own Blender file for the machine and grinder. The source was a 113 MB, ~6M-triangle 2014 product-render scene (backdrop, camera, light panels, two 2.6M-tri embossed labels, legacy Diffuse/Glossy shaders the glTF exporter can't translate). Exported with a headless Blender 4.5 script: studio objects, boolean/bevel helpers and the labels dropped; materials rebuilt as Principled from the file's colours; each part decimated by size; curve resolution lowered; each group joined, baked to bottom-centre origin, front facing +Z.\nGoal: Use the user's own realistic espresso machine and grinder in the café at a web-friendly download size.\nDecision: Kept the existing minimal loader (flat PBR colours, no node transforms) by baking transforms and joining each group into one mesh in Blender instead of extending the loader. Left the tamper, tamping mat and knock box from the .blend out, since only the machine and grinder were requested.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "d63658d0-2db5-4c28-9b3b-0a3c6143a0e9": {
+      "reasoning": "Why: User asked to apply all the downloaded props to the site. Models were pre-processed in headless Blender (packs split, cars un-rotated and paired with their own wheels, extra texture maps stripped, textures shrunk, transforms baked, bottom-centre origin) from ~57 MB to ~8 MB.\nGoal: Replace the café's primitive props with real textured models while keeping the old primitives as an automatic fallback.\nDecision: Fit-to-footprint scaling instead of hand-tuned scales, because the downloads use inconsistent units (cm, metres, arbitrary). Old geometry is hidden, not deleted, so a failed load degrades to the previous look.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "a36f7832-8f51-4ba4-9498-20a19350d565": {
+      "reasoning": "Why: User pointed out props still built from primitives (stools, shelf cups and jars, customers' cups, record shelf), said the previous jar read as a rice jar, and asked for walk mode to be removed.\nGoal: Finish replacing the visible primitive props with real models.\nDecision: Kept the front bar counter and the menu letterboard: the counter is the café's signature pink fluted bar and the downloadable counters were dark saloon styles; the menu board's text is the user's skills content. Avoided branded cups (Starbucks, McDonald's).",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "0dc9c4e8-cc0b-4543-9a08-9e356d9c0fa7": {
+      "reasoning": "Why: User said the centre counter and back cabinets still looked bad. The full reception desk includes low wooden wings that would sit at seat height under the counter-top props, so only its marble block is used.\nGoal: Give the two main counters a real modern-café finish before starting on the people.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "07e6301f-9e72-4bf2-9abe-6ba429d8f994": {
+      "reasoning": "Why: User asked to add real people. All three downloaded characters use the Mixamo skeleton, and the engine already animates its primitive people procedurally (walk, order, sit, sip, barista espresso/grind/wipe), so driving the Mixamo bones from those joints keeps every existing behaviour without needing per-action animation clips.\nGoal: Replace the primitive barista, customers and pedestrians with real rigged characters driven by the existing animation logic.\nDecision: Women use the Kim model because the female base mesh is in underwear (removed person-female.glb). Bone palette capped at 32 for WebGL2's minimum uniform budget, made possible by collapsing finger/extra bones.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "b9831e01-2284-4c39-a0a7-0f5bc51d29d3": {
+      "reasoning": "Why: User reported broken hands, repetitive people, wanted a real barista who introduces them rather than the purple figure, and a separate 'me' character working at a side table.\nGoal: Varied, believable people with a distinct barista host and an owner character.\nDecision: Kept only rigs with Mixamo-style bone names (or prefixed variants); skipped Biped/Rigify rigs and an old-man model baked in a seated bind pose. Wrote a GLB shrinker that drops animations/morphs and recompresses images instead of round-tripping through Blender, which would strip skins.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "5aabf289-619f-423a-be2f-475263efae77": {
+      "reasoning": "Why: User asked for modern room materials and lights, a more modern bookshelf, and a clickable credits spot; they chose a notice board by the door and the modern-warm style.\nGoal: Finish the requested visual refresh and satisfy CC-BY attribution in-world.\nDecision: Restyled through the existing material helpers and texture palette rather than touching every prop, so all surfaces stay consistent; credits text built from each download's embedded asset metadata.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "546bc4a8-eb20-4b77-9fe9-ef3eec4de502": {
+      "reasoning": "Why: User clarified the concept: a calm work-café where they are the barista-developer at the front, two regulars working, rare customers, a light street, and about ten distinct people.\nGoal: Make the owner the focal point and calm the scene so it reads as a portfolio rather than a busy café sim.\nDecision: Reused the existing barista state machine with a facing flag rather than writing a new owner controller; walk-ins kept but forced to take-away so seated regulars never get displaced.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "b114c747-7879-48c9-8faa-b0cc9bf0e45d": {
+      "reasoning": "Why: User asked for a brighter ambience, new machine/grinder and plant models, deletion of the heavy blend file, and earlier agreed to a calm café with only themselves inside.\nGoal: Calm, bright, owner-only café ready for real Mixamo animations.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "5fde79fd-86ba-4638-acf5-34a3f97560ef": {
+      "reasoning": "Why: User supplied Mixamo clips and asked for dimmer light, new wall colours, no pink by the door, removal of the unattended laptop/mug and updated credits.\nGoal: A calm owner-only café where the owner moves with real motion-captured animation.\nDecision: Retargeted in Blender (world-space delta per bone plus a rest-direction alignment so the target's A-pose maps onto Mixamo's T-pose) rather than in the browser, so runtime only plays baked rotations. Clips were exported with the Mixamo 'Beta' mesh because the user animated Mixamo's default character; bone names match, so retargeting replaces re-uploading.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "ba7b42d7-5376-431e-aee1-d4af2ed4a085": {
+      "reasoning": "Why: The rough plaster texture read as grey cement on the side walls.\nGoal: Modern, clean painted walls.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "4d356712-5e54-4222-94de-bfcc0a3088d5": {
+      "reasoning": "Why: User wanted the owner centred, less floaty (hands and sitting), and a bit alive: occasionally getting up to make coffee, and waving to the camera when clicked.\nGoal: A believable, centred, lightly animated owner as the portfolio's focal point.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "2ec88700-b6ee-4c85-ba5f-7f0f8b5e3e4a": {
+      "reasoning": "Why: User reported floating hands, wanted a real screen, a mouse, the cup beside them, newspaper=articles / bookshelf=projects, and asked to finalise: remove all people, old code and unused assets, and fix stutter.\nGoal: Final, lean version of the owner-only portfolio café.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "d571fad7-701f-46b3-9904-62dcbfc5d622": {
+      "reasoning": "Why: User said the menu buttons looked uneven and easy to ignore, and the floor looked cheap.\nGoal: Final polish: a clearly visible, tidy navigation and a premium floor.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "967eeea1-9c95-4e3d-ba98-5b50e84b809c": {
+      "reasoning": "Why: User preferred the original bottom-left placement with the new, more noticeable design.\nGoal: Final menu placement.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "89fa5142-52ea-4999-985c-b552b4ec9d48": {
+      "reasoning": "Why: The cork backing clashed with the sage/oak palette and the centre pendant blocked the sign from the default view.\nGoal: A clearly visible, on-style signature sign.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "1670e8e6-f34e-4333-a5cc-c8197f0eb56f": {
+      "reasoning": "User declared the 3D café scenario final: one owner/barista (animated owner.glb) mostly typing at the counter laptop, getting up periodically to make an espresso, standing up to wave when clicked; street outside keeps moving cars, swaying trees and drifting clouds. Nothing more is to be added to the scene; the only future work is replacing dummy panel/texture content with real Supabase data. Removed from public/cafe/index.html: hidden primitive barista + its procedural animation, the disabled walk-in customer simulation (and takeaway-cup.glb), first-person walk mode with order/sip HUD, every primitive fallback shape behind the .glb models, the old procedural street blocks, unused textures/materials. Rejected keeping fallbacks: user said models popping in looks ugly, so instead the loading screen now waits on Promise.allSettled of every model/texture load. The React Three Fiber rebuild (src/components/scene3d etc.) was abandoned at step 11 in favour of the original WebGL2 engine and is now deprecated and moved out; its npm deps (three, @react-three/*, @types/three) removed. Note for whoever continues: steps 12-28 earlier in this workflow were logged without reasoning, and they included the now-removed customer/walk-mode features.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "ba8d0ad2-0af7-40b3-9499-d0260acac5cf": {
+      "reasoning": "Why: The user found the toast badly aligned (it overlapped the neon sign) and chose to drop it rather than spend time fixing its layout.\nGoal: Keep the finalised café free of UI the user does not want, while keeping the owner's wave animation.\nDecision: Removed the whole toast mechanism rather than hiding it with CSS, consistent with the earlier no-dead-code cleanup.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "4d04bb17-8b9a-4faf-b165-9c7bac4fa9bc": {
+      "reasoning": "Why: User wants their own businessman character as the café barista. The Tripo rig uses Mixamo bone names but carries no animations, so borrowing owner.glb's clips through the engine's existing clipsFrom retargeting keeps every behaviour (typing, espresso trip, wave on click) without re-exporting clips in Blender.\nGoal: Swap the barista's look to the user's own model while keeping the finalised owner behaviour unchanged.\nDecision: Used clipsFrom retargeting instead of baking Mixamo clips into the new GLB (Blender not installed). Credits line 'Cool Man (the owner)' left in place for now since its rig/clips are still used; user to decide. Textures left at Tripo export size (6.5 MB file); can be shrunk later.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "b5dcd6db-2238-460c-9030-19cd12b10883": {
+      "reasoning": "Tripo retopology of the full-body model scattered the texture into hundreds of tiny UV islands, so the face was blocky and smeared in the café (a 4K re-export was no better). Tripo has no multi-model merge, so a Blender 4.2 background script took the head from 'professional man 3d model.glb' (cut at z>0.47, scaled 0.286 to match head height top-to-neck, aligned on head centroid/top, decimated to 24k tris), deleted the body's own head above z=0.845, skinned the new head to mixamorig:Head blending to mixamorig:Neck over a 3 cm band, and removed a stray Icosphere left in businessman (2).glb. Output: models/businessman.glb (2 meshes, 1 skin, 10.7 MB; copy kept in Blender assets/businessman merged head.glb). Clips still come from owner.glb via clipsFrom. Known: faint seam under the chin; textures still 4K (shrink later). Script lives in the session scratchpad (merge.py), not the repo.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "13fd101d-5447-4760-9241-517bc9f80446": {
+      "reasoning": "The head-swap merge (step 32) looked turned to one side because the bust's face was angled. User regenerated a full-body model in Tripo from a better front-facing source: clean straight face, one mesh (no chin seam), Tripo-rigged with 65 mixamorig joints, 89k tris. Installed as models/businessman.glb after a Python repack of the embedded images to 2048px JPEG; clips still come from owner.glb via clipsFrom. Risk noted to the user: the model's hands are modelled inside the trouser pockets, so arm animations (typing, waving, cup grab) may stretch or tear the hand/hip mesh; fix would be regenerating with hands free (A-pose).",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "94dbfa6e-07d9-4bfc-b843-f366161556dd": {
+      "reasoning": "Previous suit model had hands modelled in the pockets, which would tear under the typing/waving/grab arm clips. User regenerated with arms free. The Blender-exported file had unshared vertices (182k verts for 91k tris, plus extra wrapper nodes), so a Blender script welded duplicates (remove_doubles 1e-5, smooth shading, UV seams kept) and re-exported only armature + skinned mesh; then embedded images repacked to 2048px JPEG. Visual check via Workbench render matched the original. Installed as models/businessman.glb; clips still borrowed from owner.glb via clipsFrom.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "8bba60cd-013e-4f6b-ace1-8c93831a78fc": {
+      "reasoning": "User preferred the face of the first suit model but that body has hands in pockets; the (1) body has free arms. Both are Tripo-rigged with identical mixamorig names, so the swap (Blender script swap.py in session scratchpad) aligns on bones instead of mesh profiles: body keeps verts below Neck + 0.55*(Head-Neck), head keeps verts above its Neck + 0.15*(Head-Neck) (overlap hides seam), head scaled 1.15 so its Neck->Head span matches, then JOINED into the body mesh so its own vertex-group weights carry over by name. Gotchas fixed: the (1) file wraps its armature in RootNode/node_0 empties that use_selection export drops, so armatures are detached keeping world transform; keeping the head as a separate parented object exported it upside down at the feet, joining avoids that. Result: 1 skinned mesh (2 materials/primitives), 62k verts, textures 2K; copy at Blender assets/man in suit merged.glb.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "f27e59fb-8fbb-4feb-b3cf-36e45a3b880a": {
+      "reasoning": "User saw thin white lines on the jacket in the café. Magenta-background render showed no mesh cracks, and Blender renders show no lines, so the cause is assumed to be mipmap bleed across Tripo's fragmented UV islands (white shoe islands next to jacket islands), made worse by my 4K->2K resize halving Tripo's island padding. Tried re-baking the body onto a Smart UV Project layout with 24px margins: rejected, it produced hundreds of tiny diamond islands (noisy Tripo normals), which bleeds worse. Installed instead: merged model with original 4K base colour; the engine only reads baseColorTexture (index.html loadGlb ~line 1098), so normal/metallicRoughness images were stripped (strip.py), 6 images -> 2. Unconfirmed until the user checks in the café; next lever if lines persist is per-island UV-mask dilation or capping mip levels for character textures.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "6a4691eb-2cda-4062-96b2-770feb65b8c8": {
+      "reasoning": "Why: He stands up at OUT, the same spot the pulled-out stool sits on, so with the new businessman body the stool showed through his legs while standing, waving and walking.\nGoal: The stool should look pushed aside whenever he is on his feet and return under him as he sits down.\nDecision: Parking spot is behind-left so it stays clear of the diagonal walk from OUT to ESPRESSO (+x, -z). Eased motion rather than a new step type, so every existing sequence (getUp, backToSeat, coffeeBreak, orders, ?pose testing aid) works unchanged; slide steps still drive the stool directly.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "1ef9f93d-dd07-49c9-8384-5f9a8a633e6a": {
+      "reasoning": "Why: The owner expects visitors not to realise the bottom-left menu and the 3D objects are the way to navigate the portfolio.\nGoal: A short happy-path onboarding that teaches menu → objects → camera controls, then hands the visitor straight into the first topic.\nDecision: Cards hide while a panel is open (tour shown only when !zone) and opening a topic ends the tour, so it never stacks on top of content. localStorage only for the per-browser seen flag, wrapped in try/catch so private windows still work (they just see the guide again). Card coordinates are fixed beside the navlist (236px wide at left 24) and above the HUD row, matching the existing absolute layout inside the scaled stage.",
+      "node_ids": null,
+      "doc_paths": null
+    },
+    "af40f47c-fb2a-4907-9635-8f9a4b290c6a": {
+      "reasoning": "Why: On small or scaled-down screens the side menu had no height limit, so its lower items ran off the screen with no way to scroll; and on phones the stage is rotated 90deg to force landscape, so a vertical finger swipe reaches the rotated panel as a horizontal pan, which touch-action pan-y blocked (side panels such as projects could not be scrolled).\nGoal: Every list in the 3D café (side menu, topic panels, contact dialog) scrolls at any size and orientation.\nDecision: CSS only: the only wheel/touch preventDefault is on the canvas, so scrolling the HTML overlays needs no JS change. 140px leaves room for the top title card so the menu never runs under it.",
+      "node_ids": null,
+      "doc_paths": null
+    }
+  }
+}

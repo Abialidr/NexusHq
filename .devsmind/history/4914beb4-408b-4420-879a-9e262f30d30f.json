@@ -1,0 +1,23 @@
+{
+  "id": "4914beb4-408b-4420-879a-9e262f30d30f",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findLimits.shortlistPercent",
+  "node_metadata": {
+    "name": "shortlistPercent",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts",
+    "signature": "shortlistPercent: numFlag(\"shortlist\")"
+  },
+  "session_id": "0a9f292a-b7cc-4f9a-a607-183d493147db",
+  "created_at": "2026-11-03T06:20:54.816Z",
+  "updated_at": "2026-11-03T06:20:54.816Z",
+  "code_snapshot": "shortlistPercent: numFlag(\"shortlist\")",
+  "reasoning": "What changed: New `check` worker command (root `npm run check`): checkConnections verifies all 3 CLIs (Claude Code, Codex, Antigravity) are available and each has the Upwork MCP connected, prints results, saves worker_status, exits 0/1. --find-jobs now runs that check first and skips the run if anything fails. New --listings=N and --shortlist=P flags override maxJobs/shortlistPercent for that run via runFindJobs limits. Generic flag/numFlag parsing replaces the single find-jobs parser.\nWhy: User wants a one-shot connectivity check from the terminal, an automatic preflight before Find jobs, and per-run size settings without editing them in the admin.\nGoal: Run and tune Find jobs entirely from the terminal.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-03T06:20:54.816Z",
+      "before": "",
+      "after": "shortlistPercent: numFlag(\"shortlist\")",
+      "reasoning": "What changed: New `check` worker command (root `npm run check`): checkConnections verifies all 3 CLIs (Claude Code, Codex, Antigravity) are available and each has the Upwork MCP connected, prints results, saves worker_status, exits 0/1. --find-jobs now runs that check first and skips the run if anything fails. New --listings=N and --shortlist=P flags override maxJobs/shortlistPercent for that run via runFindJobs limits. Generic flag/numFlag parsing replaces the single find-jobs parser.\nWhy: User wants a one-shot connectivity check from the terminal, an automatic preflight before Find jobs, and per-run size settings without editing them in the admin.\nGoal: Run and tune Find jobs entirely from the terminal.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

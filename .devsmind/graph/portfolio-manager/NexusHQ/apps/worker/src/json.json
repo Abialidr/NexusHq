@@ -1,0 +1,55 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema",
+      "name": "Schema",
+      "type": "type_alias",
+      "signature": "export type Schema = {",
+      "description": "Minimal JSON Schema shape used for agent structured outputs.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#extractJson",
+      "name": "extractJson",
+      "type": "function",
+      "signature": "export function extractJson(text: string): unknown {",
+      "description": "Parses JSON out of model text output, tolerating code fences or surrounding prose.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#validate",
+      "name": "validate",
+      "type": "function",
+      "signature": "export function validate(schema: Schema, value: unknown, at = \"$\"): string[] {",
+      "description": "Lightweight JSON Schema validator (types, required, enum, arrays, nested objects) returning error paths for model outputs.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#parseAndValidate",
+      "name": "parseAndValidate",
+      "type": "function",
+      "signature": "export function parseAndValidate<T>(schema: Schema, raw: unknown): T {",
+      "description": "Extracts JSON from a model response and throws if it doesn't match the agent's schema; every adapter result passes through it.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#validate",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#parseAndValidate",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#parseAndValidate",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#extractJson"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#parseAndValidate",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#validate"
+    }
+  ]
+}

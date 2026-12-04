@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/NexusHqPortfolio/src/app/(site)/projects/[slug]/loading.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHqPortfolio/src/app/(site)/projects/[slug]/loading.tsx#Loading",
+      "name": "Loading",
+      "type": "function",
+      "signature": "export default function Loading() {",
+      "description": "Shows a quiet accessible project preview skeleton while the project route streams its content.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

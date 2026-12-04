@@ -1,0 +1,39 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/projects/[slug]/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/projects/[slug]/page.tsx#generateStaticParams",
+      "name": "generateStaticParams",
+      "type": "function",
+      "signature": "export async function generateStaticParams() {",
+      "description": "Lists every project slug so each project case-study page is prerendered as static HTML at build time.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/projects/[slug]/page.tsx#generateMetadata",
+      "name": "generateMetadata",
+      "type": "function",
+      "signature": "export async function generateMetadata({ params }: PageProps<\"/projects/[slug]\">): Promise<Metadata> {",
+      "description": "Sets the browser tab / SEO title of a project case-study page to the project's name.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/projects/[slug]/page.tsx#ProjectPage",
+      "name": "ProjectPage",
+      "type": "function",
+      "signature": "export default async function ProjectPage({ params }: PageProps<\"/projects/[slug]\">) {",
+      "description": "Project case-study page at /projects/[slug]: summary, live/source links, hero screenshot, role/timeline/team/stack facts, problem, what was built, decisions, pull quote, results and links to more projects. 404s for unknown slugs.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/projects/[slug]/page.tsx#ProjectPage",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/TestimonialCards.tsx#TestimonialCards"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/projects/[slug]/page.tsx#ProjectPage",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-portfolio-content.ts#getPortfolioContent"
+    }
+  ]
+}

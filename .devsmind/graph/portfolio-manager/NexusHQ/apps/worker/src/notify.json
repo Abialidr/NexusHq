@@ -1,0 +1,191 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#Channel",
+      "name": "Channel",
+      "type": "type_alias",
+      "signature": "type Channel = (text: string, buttons?: Button[]) => Promise<void>;",
+      "description": "Type of a notification channel function that delivers an alert text, e.g. Telegram push message.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#telegram",
+      "name": "telegram",
+      "type": "function",
+      "signature": "telegram: Channel = async (text, buttons) => {",
+      "description": "Sends an alert text to the configured Telegram bot chat using the bot token and chat id from the admin vault secrets; silently skips when Telegram is not set up.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#CHANNELS",
+      "name": "CHANNELS",
+      "type": "variable",
+      "signature": "CHANNELS: { name: string; send: Channel }[] = [{ name: \"telegram\", send: telegram }]",
+      "description": "List of enabled notification channels (Telegram now); add web push or email here to alert on every draft.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify",
+      "name": "notify",
+      "type": "function",
+      "signature": "export async function notify(text: string, buttons?: Button[]): Promise<void> {",
+      "description": "Broadcasts a notification text to all channels and never throws, so a broken Telegram bot cannot fail a proposal draft.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#DraftAlert",
+      "name": "DraftAlert",
+      "type": "interface",
+      "signature": "export interface DraftAlert {",
+      "description": "Fields of a draft-ready alert: job title, link, bid, go/skip verdict and whether it was triggered by an Upwork email (priority).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft",
+      "name": "notifyDraft",
+      "type": "function",
+      "signature": "export function notifyDraft(a: DraftAlert): Promise<void> {",
+      "description": "Formats and sends the 'draft ready' Telegram notification (title, verdict, bid, job link, review link) whenever a proposal or invitation reply draft is created.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc",
+      "name": "esc",
+      "type": "function",
+      "signature": "esc = (s: string) => s.replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\")",
+      "description": "Escapes text for Telegram HTML messages (ampersand, less-than, greater-than) so job titles, cover letters and answers cannot break the alert markup.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#unesc",
+      "name": "unesc",
+      "type": "function",
+      "signature": "unesc = (s: string) => s.replace(/&lt;/g, \"<\").replace(/&gt;/g, \">\").replace(/&amp;/g, \"&\")",
+      "description": "Reverses esc() when a Telegram HTML message is resent as plain text after Telegram rejected the markup.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#chunk",
+      "name": "chunk",
+      "type": "function",
+      "signature": "function chunk(text: string, max = 2800): string[] {",
+      "description": "Splits a long cover letter on line boundaries into pieces under Telegram's 4096-character message limit.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#Button",
+      "name": "Button",
+      "type": "type_alias",
+      "signature": "export type Button = [label: string, data: string];",
+      "description": "A Telegram inline-keyboard button (label and callback data) attached to the last message of a draft alert, such as I will bid or Skip.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#updateOffset",
+      "name": "updateOffset",
+      "type": "variable",
+      "signature": "updateOffset = 0",
+      "description": "Telegram getUpdates offset so each button tap is handled once while the worker long-polls.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#STAGE_FOR.bid",
+      "name": "bid",
+      "type": "variable",
+      "signature": "bid: { stage: \"bid\", done: \"✅ Marked as bid\" }",
+      "description": "Maps the I will bid Telegram button to the job stage bid, the same stage the admin's I bid on this button sets.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#STAGE_FOR.skip",
+      "name": "skip",
+      "type": "variable",
+      "signature": "skip: { stage: \"skipped\", done: \"⏭ Skipped\" }",
+      "description": "Maps the Skip Telegram button to the job stage skipped, the same stage the admin's Skip button sets.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#STAGE_FOR.undo",
+      "name": "undo",
+      "type": "variable",
+      "signature": "undo: { stage: \"shortlisted\", done: \"↩ Back on the shortlist\" }",
+      "description": "Maps the Undo Telegram button after a bid or skip tap back to the shortlisted stage.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#pollTelegramButtons",
+      "name": "pollTelegramButtons",
+      "type": "function",
+      "signature": "export async function pollTelegramButtons(supabase: SupabaseClient): Promise<boolean> {",
+      "description": "One long-poll round of Telegram getUpdates that handles taps on I will bid, Skip and Undo under a draft alert: only from the configured chat, updates the job stage in Supabase, answers the tap and swaps the buttons for the result. Returns false when the Telegram bot is not configured.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#Channel",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#Button"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#telegram",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#Channel"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#telegram",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#unesc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#telegram",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#getSecret"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#CHANNELS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#Channel"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#CHANNELS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#telegram"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#Button"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#CHANNELS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#Button"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#DraftAlert"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#STAGE_FOR.bid"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#chunk"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#pollTelegramButtons",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#updateOffset"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#pollTelegramButtons",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#getSecret"
+    }
+  ]
+}

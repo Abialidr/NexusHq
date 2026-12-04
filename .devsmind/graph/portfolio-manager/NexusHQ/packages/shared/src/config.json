@@ -1,0 +1,111 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#NexusConfig",
+      "name": "NexusConfig",
+      "type": "interface",
+      "signature": "export interface NexusConfig {",
+      "description": "Shape of the per-install runtime config file nexushq.config.json: Supabase project URL, publishable key, worker account email/name and portfolio link. Public values only, no secrets.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#root",
+      "name": "root",
+      "type": "variable",
+      "signature": "root: string | null = null",
+      "description": "Memoized NexusHQ monorepo root directory found by repoRoot().",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#repoRoot",
+      "name": "repoRoot",
+      "type": "function",
+      "signature": "export function repoRoot(): string {",
+      "description": "Finds the NexusHQ monorepo root by walking up from the current working directory to the package.json that declares workspaces, so admin, api and worker resolve the same config and secrets paths.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#configPath",
+      "name": "configPath",
+      "type": "function",
+      "signature": "configPath = () => path.join(repoRoot(), \"nexushq.config.json\")",
+      "description": "Absolute path of nexushq.config.json at the repo root, the runtime config written by the setup wizard.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#configFileExists",
+      "name": "configFileExists",
+      "type": "function",
+      "signature": "configFileExists = () => existsSync(configPath())",
+      "description": "Whether the setup wizard has written nexushq.config.json yet.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#cache",
+      "name": "cache",
+      "type": "variable",
+      "signature": "cache: { mtime: number; data: Partial<NexusConfig> } | null = null",
+      "description": "mtime-keyed cache of the parsed nexushq.config.json so readConfig re-reads only when the file changes.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#readConfig",
+      "name": "readConfig",
+      "type": "function",
+      "signature": "export function readConfig(): NexusConfig | null {",
+      "description": "Loads the runtime Supabase connection config (URL, publishable key, worker email) from nexushq.config.json, falling back to .env.local variables; returns null when the install is not set up yet. Used by admin proxy/layout and worker sign-in.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#writeConfig",
+      "name": "writeConfig",
+      "type": "function",
+      "signature": "export function writeConfig(config: NexusConfig) {",
+      "description": "Saves nexushq.config.json at the repo root; called by the admin setup wizard as its final step.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#repoRoot",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#root"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#configPath",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#repoRoot"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#configFileExists",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#configPath"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#cache",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#NexusConfig"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#readConfig",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#NexusConfig"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#readConfig",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#cache"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#readConfig",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#configPath"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#writeConfig",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#NexusConfig"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#writeConfig",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#cache"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#writeConfig",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/config.ts#configPath"
+    }
+  ]
+}

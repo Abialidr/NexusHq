@@ -1,0 +1,23 @@
+{
+  "id": "209ca1e8-1f36-44d8-b832-69545fbe5fd1",
+  "node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#MCP_CLI_CAPS.agy_cli",
+  "node_metadata": {
+    "name": "agy_cli",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts",
+    "signature": "agy_cli: {"
+  },
+  "session_id": "6b8d97a3-e517-476b-b5e3-3a7f05ba9a68",
+  "created_at": "2026-10-23T15:45:01.352Z",
+  "updated_at": "2026-10-23T15:45:01.352Z",
+  "code_snapshot": "agy_cli: {\n    label: \"Antigravity\",\n    canLogin: false,\n    reportsAuth: true, // read from agy's token file, see worker mcp.ts agySignedIn\n    loginHint: \"Not signed in yet: agy has no login command, so open agy in a terminal, type /mcp and sign in to upwork.\",\n  }",
+  "reasoning": "What changed: agyStatus now reports connected/needs_auth by checking for a token entry for the server URL in ~/.gemini/antigravity-cli/mcp_oauth_tokens.json (agySignedIn); agy caps reportsAuth true with a clearer /mcp hint; removed the duplicate hint line under the agy row. Also added Upwork to agy (`agy mcp add upwork https://mcp.upwork.com/mcp`) at the user's request.\nWhy: User signed in to Upwork inside agy ([Authed] in agy's /mcp) but the admin could only say 'Added' and repeated the login hint twice; the earlier plugin entry named upwork_upwork wasn't detected.\nGoal: Admin shows the true Upwork sign-in state for all three CLIs.\nRequirement: \nPrevious state: \nDecision: Presence check only, token values never read out. Verified live: claude_cli, codex_cli and agy_cli all report connected for upwork; worker and admin typecheck pass.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-23T15:45:01.352Z",
+      "before": "agy_cli: {\n    label: \"Antigravity\",\n    canLogin: false,\n    reportsAuth: false,\n    loginHint: \"agy has no login command. Open agy in a terminal and ask it to use Upwork once; it asks you to sign in.\",\n  }",
+      "after": "agy_cli: {\n    label: \"Antigravity\",\n    canLogin: false,\n    reportsAuth: true, // read from agy's token file, see worker mcp.ts agySignedIn\n    loginHint: \"Not signed in yet: agy has no login command, so open agy in a terminal, type /mcp and sign in to upwork.\",\n  }",
+      "reasoning": "What changed: agyStatus now reports connected/needs_auth by checking for a token entry for the server URL in ~/.gemini/antigravity-cli/mcp_oauth_tokens.json (agySignedIn); agy caps reportsAuth true with a clearer /mcp hint; removed the duplicate hint line under the agy row. Also added Upwork to agy (`agy mcp add upwork https://mcp.upwork.com/mcp`) at the user's request.\nWhy: User signed in to Upwork inside agy ([Authed] in agy's /mcp) but the admin could only say 'Added' and repeated the login hint twice; the earlier plugin entry named upwork_upwork wasn't detected.\nGoal: Admin shows the true Upwork sign-in state for all three CLIs.\nRequirement: \nPrevious state: \nDecision: Presence check only, token values never read out. Verified live: claude_cli, codex_cli and agy_cli all report connected for upwork; worker and admin typecheck pass.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

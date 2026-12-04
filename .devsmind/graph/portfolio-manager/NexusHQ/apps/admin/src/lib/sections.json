@@ -1,0 +1,187 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#FieldType",
+      "name": "FieldType",
+      "type": "type_alias",
+      "signature": "export type FieldType =",
+      "description": "Editor input kinds for admin forms: text, textarea, markdown, select, tags, lines, links, toggle, image upload, date, number, publish status.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#Field",
+      "name": "Field",
+      "type": "interface",
+      "signature": "export interface Field {",
+      "description": "One editable column in an admin section editor: column key, label, input type, options, hints and required flag.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#FieldGroup",
+      "name": "FieldGroup",
+      "type": "type_alias",
+      "signature": "export type FieldGroup = { group: string; fields: Field[] };",
+      "description": "Titled group of editor fields rendered as a fieldset in the admin edit drawer.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#Column",
+      "name": "Column",
+      "type": "type_alias",
+      "signature": "export type Column =",
+      "description": "Declarative list-table column spec for admin section lists (main title/subtitle/thumbnail, date range, chip, featured flag, status).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#SectionDef",
+      "name": "SectionDef",
+      "type": "interface",
+      "signature": "export interface SectionDef {",
+      "description": "Full definition of an admin content section: Supabase table, labels, icon, slug behaviour, list columns and editor field groups.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#publishing.group",
+      "name": "group",
+      "type": "variable",
+      "signature": "group: \"Publishing\"",
+      "description": "Name of the shared Publishing fieldset appended to every section editor.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#publishing.fields",
+      "name": "fields",
+      "type": "variable",
+      "signature": "fields: [{ k: \"status\", label: \"Visibility\", type: \"status\" }]",
+      "description": "Shared visibility (published/draft/hidden) field used by every portfolio content section editor.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#LIST_SECTIONS.education",
+      "name": "education",
+      "type": "variable",
+      "signature": "education: {",
+      "description": "Admin section config for education, degrees and certifications (education table) with certificate upload.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#LIST_SECTIONS.projects",
+      "name": "projects",
+      "type": "variable",
+      "signature": "projects: {",
+      "description": "Admin section config for portfolio projects and case studies (projects table): card, cover, stack, links, problem/built/decisions/results and linked client testimonial quote.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#LIST_SECTIONS.opensource",
+      "name": "opensource",
+      "type": "variable",
+      "signature": "opensource: {",
+      "description": "Admin section config for open-source repositories and contributions (open_source table).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#LIST_SECTIONS.articles",
+      "name": "articles",
+      "type": "variable",
+      "signature": "articles: {",
+      "description": "Admin section config for blog articles (articles table) with markdown body, cover image and publish date.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#LIST_SECTIONS.skills",
+      "name": "skills",
+      "type": "variable",
+      "signature": "skills: {",
+      "description": "Admin section config for grouped skills / tech stack chips (skill_groups table), also the café menu board.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#LIST_SECTIONS.gallery",
+      "name": "gallery",
+      "type": "variable",
+      "signature": "gallery: {",
+      "description": "Admin section config for About-page photo gallery uploads (gallery_photos table) with caption and alt text.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#allFields",
+      "name": "allFields",
+      "type": "function",
+      "signature": "export function allFields(def: SectionDef): Field[] {",
+      "description": "Flattens a section's field groups into one list; used for blank forms and the server-side write whitelist.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#NAV",
+      "name": "NAV",
+      "type": "variable",
+      "signature": "NAV = [",
+      "description": "Admin sidebar navigation structure: Dashboard plus collapsible Portfolio, Inbox, Upwork cockpit and Settings groups with route segments and labels.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#slugify",
+      "name": "slugify",
+      "type": "function",
+      "signature": "export function slugify(s: string) {",
+      "description": "Turns a title into a URL slug for projects, articles and experience entries.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#ListTable",
+      "name": "ListTable",
+      "type": "type_alias",
+      "signature": "export type ListTable = \"projects\";",
+      "description": "Representative table type used to cast runtime-selected section tables, since all list tables share id, status and sort_order columns.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#LIST_SECTIONS.experience",
+      "name": "experience",
+      "type": "variable",
+      "signature": "experience: {",
+      "description": "Admin section config for work experience / jobs timeline (experiences table): role, company, dates, highlights, skills.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#LIST_SECTIONS.hobbies",
+      "name": "hobbies",
+      "type": "variable",
+      "signature": "hobbies: {",
+      "description": "Admin section config for hobby cards on the About page (hobbies table).",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#Field",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#FieldType"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#FieldGroup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#Field"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#SectionDef",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#Column"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#SectionDef",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#FieldGroup"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#allFields",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#Field"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#allFields",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#SectionDef"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#allFields",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#publishing.fields"
+    }
+  ]
+}

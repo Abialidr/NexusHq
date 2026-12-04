@@ -1,0 +1,15 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/testimonials/page.tsx",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/testimonials/page.tsx#metadata.title": {
+      "h": "5f02e2991357b3b4",
+      "v": "+AL6//z5Bvr6AAID+gP8APsBCwQEAgQA/QL3Af71BfwF+gn6+AQFBAP4AAP7+v/4BAX99/z9+QQA+v8L/wH8CP8G/AD6/gUBBwMA9/0A//kD+P4HBBIG+gED/vcKCvICBv38CgP+AgQCAAgCCP39Avz79vz7CRX/DP74+gAA/gAJAfsIEgn9/fX7Bfz8/fgC9AcD9/0H/gEBAvoG9wn//Pz7BAj89/gF/fn7A/r+BP4MCfz9CPj+APoG/AP8Av4H9AAE+Qn0+AAHBfL4+gL+AAn8+gQGAAf3/fsACv0I+wD89fwC/AALCgIDBgn9AfsG9/f1/P4J/f4K+Q4DBPgIA+4BCgUG9QEC/wUI/QIOBvgCCv71BAEC+vMK+/oEAfsSAQT/BvwHA/z5+QUECf309gAAAfwBAgUKAAcFAgEDBQD8A/kBB/8D+fz+/gb//gH/+gwD+AEEDvr5BvwD9wX/Afb2Bwj5/AADAfMMBvgK+ggK7gj7Bv75Cw0G+f0OEQAA"
+    },
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/testimonials/page.tsx#TestimonialsPage": {
+      "h": "1bdbbebae08cddf9",
+      "v": "/P369wP+/fsH/wUI+wQB9/8BAwT//AEE/fsBAAb4B/0C/gj9Avr7+wv6AAPyA/8A+gH78vwC8vIABAIFAvb7AAURAgUHAPcEBQAG8f74//MF8wH9/QQF/QQK+gH+/PcD/v8IBQIGBPgE+wMDBgX0A/oABwP2C/72Bv35+vf9/AALBfcABAEBAPj+DAUHAQAF9woM/AL8Ag0LAQAABP4BAAX9EAgC+QUAAf3yAvL/+vwLC/0G+v75BwD7/f8J/wj69wD9+A30/fsI9fcC8QUDCwL//QsDAf759QL3C/0G/gD9/gAKA/sECQIGAPz+/fL5///5AvsJCAoGAPwAAvULBPfvBwEOC/39CQj+//sCAAT3Bwj6Dfr/B/H8AwcQAvT+//4MB/4L/fkC/v78/PUAAPsC+f4OAAj7/AIC/QAHAgD8/wn+A/4HAAMABvMDAP/+Awb4+Pb9BvwD/A4D+QT1AQL5/Ar3/v8M//8LBv8C+wP++Pz4BAkGCg4NBAkLBfv9"
+    }
+  }
+}

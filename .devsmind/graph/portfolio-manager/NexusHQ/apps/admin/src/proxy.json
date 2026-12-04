@@ -1,0 +1,22 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/proxy.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/proxy.ts#proxy",
+      "name": "proxy",
+      "type": "function",
+      "signature": "export async function proxy(request: NextRequest) {",
+      "description": "Next.js 16 proxy (middleware) entry that delegates to the Supabase session refresh and sign-in redirect.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/proxy.ts#config.matcher",
+      "name": "matcher",
+      "type": "variable",
+      "signature": "matcher: [\"/((?!_next/static|_next/image|favicon.ico|.*\\\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)\"]",
+      "description": "Proxy matcher excluding Next static assets and images so session refresh runs only on page and action requests.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

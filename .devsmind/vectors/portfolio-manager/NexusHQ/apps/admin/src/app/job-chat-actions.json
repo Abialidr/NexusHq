@@ -1,0 +1,23 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/job-chat-actions.ts",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/job-chat-actions.ts#UUID": {
+      "h": "07e667004f1a3acf",
+      "v": "8QcC/f7/EfAC8/YCAAT4+wEG/fkICf79/PsHBgQBCwAD/gwMAgIF/v7wAAkIAfsC/gQE/QMNAgv6/wf/B/YK/Pv+9/wF+fwB9gn9EPz2Avj5/AgFBAP6/AIC/vIDAwT+/QwOA/sA9QQCBf0C/gP5BgkEAgQBBfYBBgH+//8FBAAEDP7//gL2A/wL+f0A+P0I/wcHAfj89wYEBv/3DgT69gECBwYA+/n89gIDBAT6/P8GAwEEBPz88f8FAf/2AfcGBvIEA/79CgP+APb9CQ/3AgEC9P0BBQb6AggABPkF+AAE/AAAAvgPAf76CPgC/AEH+f78CwcH8AwGA/oG/AcDAfwH/PcBAAcHAwHvCvz+/wD6/AH9BAEF9QEC+gUKBA0FAfkECAH2Cvn2CQL0BPz7D/YACgsDBQQM+f/6/Pj7AgD3+Qb1BPv0/QH6BPr98gL6/gP6AwER+vv7BQf8+QP6APz6AQMF9//+BAD4/P76//n4/Qb2BwYA/AL7AAIKCAr6"
+    },
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/job-chat-actions.ts#loadJobChat": {
+      "h": "aeceb7a6f4c3f073",
+      "v": "/vcBAgMCBfgB//YK8AUBA/z5/PoDAv79+//9BAMDAQD+//8G/AII/f79+fv9Afr+CAr9Af8LCBEDBPkB+vX/AfsG/PoA+AIG/PYEAfr6+fcI+Pn+Af0A9wgH/fsBAvv8CBcCBQcEBf36BAMG/AL5AgoMCwL6DfkFCf0CAAEEAQAHAPwJCAT1BQEABgj+/P38+gv/AQIH+goPCA4BAAD2BP4EBggE+gL6/f0C9/7z+gUI/vgC9QD28fb/+wcFBPwCAAQDBgL8/wX//fcM9gsCBA3z+P4L9wf9AwL6CAkJ9AD9/PUBAgUDB/n3Av4FBgEAA/7wAgD7AAAH/gEABv4E9/MBC/wF8f4IEv/4//wD8gXz/gb5C/X6AAcCCPn+AwL7AfkLBfcBBfb+AgcC/u36AAD+CP8JBfoMAwP89AAE/QD0/AgFC/kGCAIB/wD6/QL+//kG9Ab5ARD5AP4M9gj6AgD9//75+Qn8AAEFAQT+9vsB9vb+DAUFAwoBAf0FB/j/"
+    },
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/job-chat-actions.ts#sendJobChat": {
+      "h": "dbe742507578784d",
+      "v": "9wP+DQH1DPYGAAAE+v4A/wbzA/8DBQMFBPgBBgH9/w0GBf8MDf7/APn59wf9/fj9BAP+AAEMCAT5Av39+v3+/QQC+QL///j5+AX/Av36+f35+wMD+P0FAQr7+gL/BPYAAA75BgkABvn6+//79//6AgcGCAr8B/gMCPYAAv0BDAAK+/0NCgcGAAH6+PcHC/76/ggLAgID8gkHBwT0AwT4BAIAAgv3Afv3/f39/frz9P3+AgQCBwMA9QX9AAL/APsFEP30/gP9AAEEB/gBAAYEAAb6+u4F/gr4/wPuAAICAwAB/u4L/wIJAf/6+P39BAv4+Pf3Bv37AQwI/AAD/PcC/gD/B/cHAv8JDv/5BQL++vT0Agj5AwUB+f4CAQAD+g75B/QEAwUGCvsHCwf5A/L2Avv/BBH/CQUF+/cC+PcF/wD19/8DCvv79Qr8Bvn++wv9Bv369AoF+gn8AgcM9/7+/gL+AgMD+Ab7BQD7+wP9/vv1AfkDDAcE/Aj+Bf4IAvsD"
+    },
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/job-chat-actions.ts#deleteJobChat": {
+      "h": "6431001d5f500c1a",
+      "v": "+gACAQT7B/EF/f4K+Ab5/fL1/v0EBAAGCv0ABPsEBgILBgEA/AYIAPsG/Pj9CPn4AwcFCv8NAQr+CfwD9/sA+wAB+vsD/gEC+gH/CPv59P0C/f779gH88AgCAfcHBfX4AxT9AgIEAgUAAQMG/Aj2BAAMAgr7DPgKBfgEBvYDBgAG/fkGDwr4BQkD/gMDAAAHAQoK/gYK+wcLDA7++wD1APkCDAkC+P8B//n89QL1AgQDCf8ABAH79Af0Bf8B//oBA/sBAv/6/gQFAPgE+QwEAAP7/f0G+Qz/Bgz4B/sJ8gD7BPT5AgELBvr7BfoEAggLA/jr/Pr+/Af99/sFAwQF/ff8B/oBAQMCDP70+/4D8wD6Bgb3CPr7/QcEC/QBBP8EA/gHCfz9Bv3+AgL8+vj4AAD9BAD8A/sI/gH+8PwEAwD6/wIECvYAFQj7Av70+gb0/PkF+wX9+Qf4/AUL+gwBAQT9APf59f8H/AEA/wH6APoF+fwJAgcE9gv+APkDBf37"
+    }
+  }
+}

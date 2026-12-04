@@ -1,0 +1,62 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/types/scene3d.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/types/scene3d.ts#ZoneId",
+      "name": "ZoneId",
+      "type": "type_alias",
+      "signature": "export type ZoneId =",
+      "description": "Union of the 9 clickable zone identifiers in the 3D coffee-shop portfolio scene, each mapped to a café prop and a portfolio section: about (barista), skills (menu board), projects (newspaper), experience (framed photos), articles (record library), hobbies (DJ booth), open-source (cookie jar), contact (business cards), gallery (photo wall).",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/types/scene3d.ts#ZoneHotspot",
+      "name": "ZoneHotspot",
+      "type": "interface",
+      "signature": "export interface ZoneHotspot {",
+      "description": "Optional per-hotspot rotation for ZoneHotspot entries, so wall-mounted café props (frames, shelves) can face into the room instead of only ever facing +z.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/types/scene3d.ts#ZoneDetailContent",
+      "name": "ZoneDetailContent",
+      "type": "interface",
+      "signature": "export interface ZoneDetailContent {",
+      "description": "Panel content shown in the 3D scene's HUD when one of the 8 non-articles zones is selected: heading, body copy, optional bullet list and links.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/types/scene3d.ts#ArticleSummary",
+      "name": "ArticleSummary",
+      "type": "interface",
+      "signature": "export interface ArticleSummary {",
+      "description": "A single row in the articles/record-library zone's list view: id, title, excerpt and publish date, shown before a reader clicks into the full article.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/types/scene3d.ts#ArticleDetail",
+      "name": "ArticleDetail",
+      "type": "interface",
+      "signature": "export interface ArticleDetail extends ArticleSummary {",
+      "description": "Full article content shown after clicking an ArticleSummary row in the articles zone: adds body text and tags on top of the summary fields.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/types/scene3d.ts#ArticlesZoneContent",
+      "name": "ArticlesZoneContent",
+      "type": "interface",
+      "signature": "export interface ArticlesZoneContent {",
+      "description": "Content for the articles/record-library zone's list view: a heading plus the list of ArticleSummary rows a visitor can click through to an ArticleDetail.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/types/scene3d.ts#Scene3DContent",
+      "name": "Scene3DContent",
+      "type": "interface",
+      "signature": "export interface Scene3DContent {",
+      "description": "Top-level content payload for the 3D coffee-shop scene: all zone hotspots, their detail panel content, the articles zone's list, and the article id-to-detail lookup used for the articles list/detail interaction.",
+      "deprecated": 1
+    }
+  ],
+  "connections": []
+}

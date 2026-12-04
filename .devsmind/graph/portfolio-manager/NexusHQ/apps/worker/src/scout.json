@@ -1,0 +1,251 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#SESSION_MS",
+      "name": "SESSION_MS",
+      "type": "variable",
+      "signature": "SESSION_MS = 60 * 60_000",
+      "description": "Time cap of one scout agent session before it is restarted and resumes from the scratchpad.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#QUOTA_RETRY_MS",
+      "name": "QUOTA_RETRY_MS",
+      "type": "variable",
+      "signature": "QUOTA_RETRY_MS = 5 * 60_000",
+      "description": "Wait between retries while the agy account is out of quota or signed out, so the user can switch accounts.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#SILENT_WARN_MS",
+      "name": "SILENT_WARN_MS",
+      "type": "variable",
+      "signature": "SILENT_WARN_MS = 10 * 60_000",
+      "description": "How long without a scout tool call before the heartbeat warns the agent is silent.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#MAX_IDLE_SESSIONS",
+      "name": "MAX_IDLE_SESSIONS",
+      "type": "variable",
+      "signature": "MAX_IDLE_SESSIONS = 6",
+      "description": "Consecutive scout sessions without any accept/reject decision before the search stops.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#SCOUT_SCHEMA.type",
+      "name": "type",
+      "type": "variable",
+      "signature": "type: \"object\"",
+      "description": "Structured-output schema type of a scout session's final answer (status + summary).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#SCOUT_SCHEMA.additionalProperties",
+      "name": "additionalProperties",
+      "type": "variable",
+      "signature": "additionalProperties: false",
+      "description": "Disallows extra fields in the scout session structured output.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#SCOUT_SCHEMA.required",
+      "name": "required",
+      "type": "variable",
+      "signature": "required: [\"status\", \"summary\"]",
+      "description": "Required fields status and summary in the scout session structured output.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#SCOUT_SCHEMA.properties",
+      "name": "properties",
+      "type": "variable",
+      "signature": "properties: { status: { type: \"string\", enum: [\"target_reached\", \"exhausted\", \"continue\"] }, summary: { type: \"string\" } }",
+      "description": "Scout session result: status target_reached/exhausted/continue and a short summary.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#QUOTA",
+      "name": "QUOTA",
+      "type": "variable",
+      "signature": "QUOTA = /quota|rate.?limit|resource.?exhausted|429|too many requests|unauthenticated|not (signed|logged) in|sign in again|login required|credits/i",
+      "description": "Pattern recognising quota, rate-limit or sign-in errors from the agent CLI, which pause the scout instead of failing.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#ensureRegistered",
+      "name": "ensureRegistered",
+      "type": "function",
+      "signature": "async function ensureRegistered(provider: string) {",
+      "description": "Registers the nexushq scout MCP server in Antigravity CLI or Claude Code user config if not already added.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#loadLessons",
+      "name": "loadLessons",
+      "type": "function",
+      "signature": "export async function loadLessons(supabase: SupabaseClient): Promise<string> {",
+      "description": "Builds the scout's learning context: per-query search history, user bids/skips, Claude shortlist/drop reasons, synced Upwork proposals and earlier days' lessons.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#scoutPrompt",
+      "name": "scoutPrompt",
+      "type": "function",
+      "signature": "function scoutPrompt(o: { target: number; accepted: number; focus: string; resumed: number; postingWindow?: string }) {",
+      "description": "Instructions for the autonomous scout Search agent: build a fit card from the portfolio, plan searches from lessons, vet each job and client for fraud, accept or reject with reasons, log progress, write lessons.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#ScoutResult",
+      "name": "ScoutResult",
+      "type": "interface",
+      "signature": "export interface ScoutResult { accepted: number; rejected: number; searches: number; status: string; minutes: number }",
+      "description": "Outcome of a scout search: accepted, rejected, searches, final status and minutes taken.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout",
+      "name": "runScout",
+      "type": "function",
+      "signature": "export async function runScout(supabase: SupabaseClient, o: {",
+      "description": "Runs the scout Search agent in resumable sessions until the accepted-listings target, exhaustion or time cap; pauses on quota/login errors, prints a progress heartbeat every few minutes.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#sleep",
+      "name": "sleep",
+      "type": "function",
+      "signature": "function sleep(ms: number, signal: AbortSignal) {",
+      "description": "Abortable wait used while the scout pauses for an agy quota/login problem; Stop ends it.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#IDLE_BACKOFF_MAX_MIN",
+      "name": "IDLE_BACKOFF_MAX_MIN",
+      "type": "variable",
+      "signature": "IDLE_BACKOFF_MAX_MIN = 10",
+      "description": "Maximum pause in minutes the job-search scout waits after an empty session (agent hiccup or rate limit) before waking the Upwork search agent again.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#ensureRegistered",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCommand"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#ensureRegistered",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#inTempDir"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#ensureRegistered",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#resolveCommand"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#ensureRegistered",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#run"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#ensureRegistered",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#SCOUT_SERVER"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#ensureRegistered",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#SCOUT_URL"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#loadLessons",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadSearchHistory"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#scoutPrompt",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#scoutPrompt",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#SCOUT_SERVER"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/index.ts#adapterFor"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#gateSummary"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#SCOUT_SERVER"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#SCOUT_TOOLS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#ScoutRun"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#setScoutRun"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#startScoutServer"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#IDLE_BACKOFF_MAX_MIN"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#MAX_IDLE_SESSIONS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#QUOTA"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#QUOTA_RETRY_MS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#SESSION_MS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#SILENT_WARN_MS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#ScoutResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#ensureRegistered"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#loadLessons"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#scoutPrompt"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#sleep"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#UPWORK_READ_TOOLS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#UPWORK_WRITE_TOOLS"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/kind-words/page.tsx",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/kind-words/page.tsx#metadata.title": {
+      "h": "fcd1ef4c894ee721",
+      "v": "/AX4/v3+APwD/AQD9/7+Av0BEQkFBgcB/AD7/gD0CAIF+gv69wH/AwP5/QT9+P/7BQb++fj8AQL89v4JAwH3CgEEAQf69QQECwIA9/3//fv/+v4FBRIF/AAD+fgKCvH+BfwBDQUDBgX8AwQBB/3+/f359/76Bxf6CgD6+vz+/wAO//8IDQT9/vD4Cf/9//sB8gkI9voGAwL+/fkB9AgI/v76AAr58v8G//v+A/j9AP0LCvz+/Pj5AfoF+wP6BwEH9gEC+wX0+/4GAPj5+wIA/gr6/AX/BgX3/QH/CvoG/AD/+AAB/v8LCQMIAwX+Av8B+/bx//4B+vsP+g79APIHAO8BBwYH8gMB/QME+wEIA/0HC/36BQID/vcE/vgEA/UQB/z/BfsEAfn99wAFDP/0/P8ABfoIAQoI/gkCBAIDCQD3//wACP8F/foC/wn+/gAD/QYA+QECEf32BvoE/AT8A/r1Bwn8AQEIAvMJBfgL9wUE9AP2CP35DgsE/P4SCfwD"
+    },
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/kind-words/page.tsx#OpenCollectPage": {
+      "h": "0519b750cd232f99",
+      "v": "+wT4CQEF9PkF/wYA9fr/BPr2CwsGBAkD/vv6/gz8BgAG+hL9AAH++AL9+gb4AwL5BAQA+QX5AAAE9vgFAf7zA/gI/v//7AMJDf4G+vv0BAAEAf36BAsD/AMFAAj+Bfn2+wQIBwoCBQn9+wkBA/4A8gMD8QP1BQL3C/4C9P/6BQARAvoHBAP9AfX6BAMBA/kC/AwC9gcBBvz9A/kA9gT//wAFBAsA7/7+AfwEA/f8/gEHB/wD8fkCAPP9/wf9CQMB+v/1+AT1AAP8//n9+AACBQzy+QQFA/36+AEAB/8A/QAC/AP7BPsIBwAMA/0FBfr9AQD5BPsBBff/9wb5A/UKCvUECgoE9wECAAX++gQD/vgDBPn/Cf8CAvj/AP8OAu8GEvoJCQYH/PYC8wMGAv3/+gL5A/oGAQkB+hP6AwkOBwD5+gX2Cf8F/vf9/QcD/AIB/f3++gL3Bwb4/fkJ9wEABwP7AA4BBwYKA/4GA/oG+gL9/vj8Bgf+BwgD/AIO/fkA"
+    }
+  }
+}

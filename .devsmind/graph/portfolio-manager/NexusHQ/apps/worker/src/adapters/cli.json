@@ -1,0 +1,479 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#ALL_CLAUDE_AUTH",
+      "name": "ALL_CLAUDE_AUTH",
+      "type": "variable",
+      "signature": "ALL_CLAUDE_AUTH = [",
+      "description": "Claude Code auth/provider env variables stripped from the child env so each backend (login, API key, Bedrock, Vertex) is chosen explicitly.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#need",
+      "name": "need",
+      "type": "function",
+      "signature": "function need(name: string): Resolved {",
+      "description": "Resolves a required CLI binary on PATH or throws a setup hint error naming the missing tool.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#versionCheck",
+      "name": "versionCheck",
+      "type": "function",
+      "signature": "async function versionCheck(name: string, label: string, cmd = resolveCommand(name)) {",
+      "description": "Checks a local CLI (claude, codex, gemini) is installed by running --version; result shown as provider status.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#failure",
+      "name": "failure",
+      "type": "function",
+      "signature": "function failure(label: string, r: { code: number | null; stdout: string; stderr: string; timedOut: boolean; ms: number }) {",
+      "description": "Builds a readable error from a failed or timed-out CLI run using the tail of stderr/stdout.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#backendOf",
+      "name": "backendOf",
+      "type": "function",
+      "signature": "backendOf = (cfg: ProviderChoice): Backend => cfg.backend ?? \"login\"",
+      "description": "Returns the CLI backend from agent settings, defaulting to the subscription login.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeEnv",
+      "name": "claudeEnv",
+      "type": "function",
+      "signature": "function claudeEnv(backend: Backend) {",
+      "description": "Builds the Claude Code child environment per backend: ANTHROPIC_API_KEY, CLAUDE_CODE_USE_BEDROCK with AWS creds/region, or CLAUDE_CODE_USE_VERTEX with project/region.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeCli.id",
+      "name": "id",
+      "type": "variable",
+      "signature": "id: \"claude_cli\"",
+      "description": "Provider id 'claude_cli' for the headless Claude Code CLI adapter.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeCli.check",
+      "name": "check",
+      "type": "variable",
+      "signature": "check: () => versionCheck(\"claude\", \"Claude Code\")",
+      "description": "Checks Claude Code CLI is installed on the worker via claude --version.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeCli.listModels",
+      "name": "listModels",
+      "type": "variable",
+      "signature": "listModels: async () => PROVIDERS.claude_cli.curatedModels.map((id) => ({ id }))",
+      "description": "Returns the curated Claude model ids and aliases for the Claude Code CLI dropdown.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeCli.keySet",
+      "name": "keySet",
+      "type": "method",
+      "signature": "keySet(cfg) {",
+      "description": "Reports whether the credential needed by the chosen Claude Code backend (API key, Bedrock region, Vertex project) is stored.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeCli.complete",
+      "name": "complete",
+      "type": "method",
+      "signature": "async complete<T>(prompt: string, schema: Schema, cfg: AgentConfig, opts: { signal?: AbortSignal } = {}): Promise<CallResult<T>> {",
+      "description": "Runs claude -p headless with --json-schema, dontAsk permissions and strict MCP config in an empty temp dir; --bare off the login backend; returns validated structured_output with cost/tokens.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#codexCli.id",
+      "name": "id",
+      "type": "variable",
+      "signature": "id: \"codex_cli\"",
+      "description": "Provider id 'codex_cli' for the OpenAI Codex CLI exec adapter.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#codexCli.check",
+      "name": "check",
+      "type": "variable",
+      "signature": "check: () => versionCheck(\"codex\", \"Codex CLI\")",
+      "description": "Checks Codex CLI is installed on the worker via codex --version.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#codexCli.listModels",
+      "name": "listModels",
+      "type": "variable",
+      "signature": "listModels: async () => PROVIDERS.codex_cli.curatedModels.map((id) => ({ id }))",
+      "description": "Returns curated Codex model ids (empty means use Codex's own default model).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#codexCli.keySet",
+      "name": "keySet",
+      "type": "variable",
+      "signature": "keySet: (cfg) => (backendOf(cfg) === \"api_key\" ? !!getSecret(\"codex\") : undefined)",
+      "description": "Reports whether CODEX_API_KEY is stored when the Codex API key backend is selected.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#codexCli.complete",
+      "name": "complete",
+      "type": "method",
+      "signature": "async complete<T>(prompt: string, schema: Schema, cfg: AgentConfig, opts: { signal?: AbortSignal } = {}): Promise<CallResult<T>> {",
+      "description": "Runs codex exec headless with --output-schema, read-only sandbox, ephemeral session and prompt on stdin; parses token usage from JSONL and the -o output file.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#geminiCli.id",
+      "name": "id",
+      "type": "variable",
+      "signature": "id: \"gemini_cli\"",
+      "description": "Provider id 'gemini_cli' for the Google Gemini CLI headless adapter.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#geminiCli.check",
+      "name": "check",
+      "type": "variable",
+      "signature": "check: () => versionCheck(\"gemini\", \"Gemini CLI\")",
+      "description": "Checks Gemini CLI is installed on the worker via gemini --version.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#geminiCli.listModels",
+      "name": "listModels",
+      "type": "variable",
+      "signature": "listModels: async () => PROVIDERS.gemini_cli.curatedModels.map((id) => ({ id }))",
+      "description": "Returns curated Gemini CLI model ids (empty means the CLI default model).",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#geminiCli.keySet",
+      "name": "keySet",
+      "type": "variable",
+      "signature": "keySet: (cfg) => (backendOf(cfg) === \"api_key\" ? !!getSecret(\"gemini\") : undefined)",
+      "description": "Reports whether GEMINI_API_KEY is stored when the Gemini CLI API key backend is selected.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#geminiCli.complete",
+      "name": "complete",
+      "type": "method",
+      "signature": "async complete<T>(prompt: string, schema: Schema, cfg: AgentConfig): Promise<CallResult<T>> {",
+      "description": "Runs Gemini CLI headless with JSON output and the prompt plus schema hint on stdin, then validates the response text against the schema.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#AGY_MAX_PROMPT",
+      "name": "AGY_MAX_PROMPT",
+      "type": "variable",
+      "signature": "AGY_MAX_PROMPT = 24_000",
+      "description": "Max prompt length for Antigravity CLI, which takes the prompt as a command-line argument under the ~32k Windows command-line limit.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCommand",
+      "name": "agyCommand",
+      "type": "function",
+      "signature": "export function agyCommand(): Resolved | null {",
+      "description": "Locates the Antigravity agy executable on PATH, falling back to %LOCALAPPDATA%\\agy\\bin when the worker started before the installer updated PATH.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyEnv",
+      "name": "agyEnv",
+      "type": "function",
+      "signature": "agyEnv = () => childEnv([\"GEMINI_API_KEY\", \"GOOGLE_API_KEY\", \"ANTIGRAVITY_API_KEY\"])",
+      "description": "Child environment for agy with Gemini/Google/Antigravity API key variables removed so it always uses the Google account login.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCli.id",
+      "name": "id",
+      "type": "variable",
+      "signature": "id: \"agy_cli\"",
+      "description": "Provider id 'agy_cli' for the Google Antigravity CLI headless adapter.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCli.check",
+      "name": "check",
+      "type": "variable",
+      "signature": "check: () => versionCheck(\"agy\", \"Antigravity CLI\", agyCommand())",
+      "description": "Checks Antigravity CLI is installed on the worker by running agy --version.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCli.listModels",
+      "name": "listModels",
+      "type": "method",
+      "signature": "async listModels() {",
+      "description": "Lists models available to the signed-in Google account by parsing `agy models` output, falling back to the curated list.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCli.complete",
+      "name": "complete",
+      "type": "method",
+      "signature": "async complete<T>(prompt: string, schema: Schema, cfg: AgentConfig, opts: { signal?: AbortSignal } = {}): Promise<CallResult<T>> {",
+      "description": "Runs agy -p headless with --json-schema, sandbox and slash commands disabled in an empty temp dir, returning validated structured_output and token usage.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#serverTool",
+      "name": "serverTool",
+      "type": "function",
+      "signature": "serverTool = (server: string, tool: string) => `${server}__${tool}`",
+      "description": "Upwork MCP tool name as the server defines it (server prefix + tool, e.g. upwork__find_jobs).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeToolName",
+      "name": "claudeToolName",
+      "type": "function",
+      "signature": "claudeToolName = (server: string, tool: string) => `mcp__${server}__${serverTool(server, tool)}`",
+      "description": "Claude Code permission name for an MCP tool (mcp__<server>__<tool>) used in --allowedTools/--disallowedTools.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#ensureAgyAllowed",
+      "name": "ensureAgyAllowed",
+      "type": "function",
+      "signature": "export function ensureAgyAllowed(server: string, tools: readonly string[]) {",
+      "description": "Adds mcp(<server>/<tool>) allow rules to Antigravity CLI settings.json so headless agy may call the read-only Upwork tools; all other MCP tools stay auto-denied.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#need",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#Resolved"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#need",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#resolveCommand"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#versionCheck",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#resolveCommand"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#versionCheck",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#run"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeEnv",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#ALL_CLAUDE_AUTH"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeEnv",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#childEnv"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeEnv",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#getSecret"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeCli.check",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#versionCheck"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeCli.keySet",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#backendOf"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeCli.keySet",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#getSecret"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#backendOf"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeEnv"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeToolName"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#failure"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#need"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#CallResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#timeoutOf"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#parseAndValidate"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#inTempDir"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#run"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#codexCli.check",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#versionCheck"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#codexCli.keySet",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#backendOf"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#codexCli.keySet",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#getSecret"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#codexCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#backendOf"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#codexCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#failure"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#codexCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#need"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#codexCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#CallResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#codexCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#timeoutOf"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#codexCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#codexCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#parseAndValidate"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#codexCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#childEnv"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#codexCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#inTempDir"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#codexCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#run"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#codexCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#getSecret"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCommand",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#Resolved"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCommand",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#resolveCommand"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyEnv",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#childEnv"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCli.check",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCommand"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCli.check",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#versionCheck"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCli.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCommand"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCli.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyEnv"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCli.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#run"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#AGY_MAX_PROMPT"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCommand"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyEnv"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#ensureAgyAllowed"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#failure"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#CallResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#timeoutOf"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#parseAndValidate"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#inTempDir"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#run"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#claudeToolName",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#serverTool"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#ensureAgyAllowed",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#serverTool"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/articles/page.tsx",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/nexushq-portfolio/src/app/(site)/articles/page.tsx#metadata.title": {
+      "h": "62a215fd106917f0",
+      "v": "+wP/A/8ABAf6/PsRAwv7+v4HEAIECgL////3+vv1AAAA/gLy9f8GDAT29gD7///5APz4Avf8AADz+f4DAwQBDAQCAAP6/Aj+AAMC9AQE9v0FBfwC/wkH///7+/MHBfUFBP//AgQA/gQDAgoP//oCDPT1+vkLABIJBPv8/foI+gD9Avv9BwH39vIBAfv+APoB+AcC9wYJBgUDA/T99QYE//nz+QT2/gT7APr7/QML+fwDBAD8BQH8BQQA+gsA//j9/AQGCgYBAPgQ/vn79ff9AQsBAv35+Qb3AwADFPwH9wAD9/kA9wYHCP//A/33B/4I//T+CfcF8gIO/QwHAvoJ+Pr8Agv+9wYA/gQM/PsDB/8HAwf2/gL+AfcL+v8AB/oK+ff7+/z7AQP9/P4DCgXz9fkAAfsCAv0H//4D/P0H/QD8/vwEBwYL//4JAAP7CAUJ/wwI//8CBff8Cvb5BgT7Avb5CgUA9vcBBfoFBv4M/f8J/A39CfX8CgH+AgAICgcC"
+    },
+    "{portfolio-manager}/nexushq-portfolio/src/app/(site)/articles/page.tsx#ArticlesPage": {
+      "h": "4aecf807084f5cb7",
+      "v": "/QP8DQcJ+Ab/A/kT+wr7/fwBCv/8CQMA///z8///+gYLBv71BQAECQP/+QX8Avv++wn5/v32AfzuAfj7BAL8B/35BQwD+f0H+wADAAIA/fQABQAA/fsGAP76Af0JAf7/AQADBwAIAgcI+wAM+gUBBvLyBvUIAwoOBvr9+/kIAQABBf8I/QH++fsABQb8CP7/9gcC+wz8CQIHAQT7/f8B/vj4AQn//Af+9AH39goK+f4H//76+Pn89gn8AwEPAPz+9gr+BAMFAwMD//ID/Pn4BAf2+QD+AQkCA/0FDwj9AQD9/vv+/fz3DgQAAfsCCv0DAuz4CvUE+QcIAwkBBOwA6wL6+AMC/gX8BgEI/vf7+gED+/34Afr5A/UEBv/6C/cD9+//8fH/BAr9/f8BBQP/+fsBAQQHBv38/AH87gAJAgD/+/j+CgMIAQAGB//7AQgBA/gBAAP7CPwECfz/BP75Bv/5CwgCAfgCAfYDB/wD+vgA/gX2EAT/Bwb+Cv8HBAML"
+    }
+  }
+}

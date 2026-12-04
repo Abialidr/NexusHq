@@ -1,0 +1,15 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/jobs/page.tsx",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/jobs/page.tsx#metadata.title": {
+      "h": "c02a563671082d1e",
+      "v": "9gH8+wT4CPr28vwL/P78+AH7CfwEAwL/+Aj7Af33AgMABAf9/AgGBAL3+//8/P/1AP/6/f0FAwf/+P8P+gUACAMF+/75/AL8AAEC9AAB+vf+9f0NBgkC/wv7+PD/CfEFBAT7BQPzBwQA/QAIAvv+Bfj3/P34BQgGDQL0/vv/AAAIBAH9E/7/AgEGBAH6APkB+Q3//vwI9wgIC/kD+gkGBf38+wTw/QAEAPj+/P72/gALDAD9C//9BgQG/wP3+PoA/vwHBwD8+v8OBP/+/Qn5AQgBAvcJBAb6AQn8CfcK+QAB+/cA+QcTB/wFBgT6A/oJ/P31A/z59QUO/wwDAfj+/vYDCv3/+QUG/wMMBvgFBgD8AwH5Af4AAPkE+PoHAP8E/f35AQADA/z7+/oAC/rnAAb+APUACAIO+ff/C/cG/wD2A/z5DP4G/wICAvv7AwgB/gYB9wgKBf/7CPsLBAf9Bfj2CQMG9QH/CQH+A/8N+QIB9Qf9B//4CQjx/P8GBgEL"
+    },
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/jobs/page.tsx#JobsPage": {
+      "h": "f35b183999b395b9",
+      "v": "9v30AQT6AfX1/f4L+gD3/AL4A/QABfwB+AX9/fz++/8FBgYDCwYA/gj7/AP6+vzy/QH7/wUKAgn+/PsA+fwCBgIA/v0B9P3+//wE9gP4A+3/+PkL/v/39w8AAfX//vT9BQ0E//38DQb5/AADAAEDCvn5AvruAPULBAD6Av7+/AAK/AEADQP9AwoL+RH5Dv/+/wf+BAX76wQTCP8HAggBBfz+/gL0Avv9A/7//fjz+QURDwP7CAYAAwkDDAL8+v0JBwEF/gMH9wYJBQQE+gPzAQH7AP4PAwH+AQP8AwME9wABAPr//wYKBfn7/gH5AgAI/QD2Af/6+gT+AQMA/AD8/PwF/v/9BQT/AQMEC/T8/wLv+/78/QYAAvz//fwIA/4G/PkG+/gMA/0CBP35+vL5CgP3/gEFDP4K/f36/fUGAwD9BP/2C/YJDP/7DPb5BA0CBAP58wYJAAX+Cv0MAQn/BwD/CQQE8v78BAEAAAUF+gD79f7+Agv6BAf0BAkEAvsB"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/next.config.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/next.config.ts#nextConfig.poweredByHeader",
+      "name": "poweredByHeader",
+      "type": "variable",
+      "signature": "poweredByHeader: false",
+      "description": "Disables the X-Powered-By response header for the admin app.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/next.config.ts#nextConfig.transpilePackages",
+      "name": "transpilePackages",
+      "type": "variable",
+      "signature": "transpilePackages: [\"@nexushq/shared\"]",
+      "description": "Tells Next.js to compile the plain-TypeScript @nexushq/shared workspace package used by the admin.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

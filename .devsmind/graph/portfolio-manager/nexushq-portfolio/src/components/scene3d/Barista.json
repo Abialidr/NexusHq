@@ -1,0 +1,38 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Barista.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Barista.tsx#SKIN",
+      "name": "SKIN",
+      "type": "variable",
+      "signature": "SKIN = \"#b67d55\"",
+      "description": "Skin tone used for the stylized barista figure's head in Barista.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Barista.tsx#HOODIE",
+      "name": "HOODIE",
+      "type": "variable",
+      "signature": "HOODIE = \"#3a2c57\"",
+      "description": "Hoodie color used for the stylized barista figure's torso and arms in Barista.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Barista.tsx#APRON",
+      "name": "APRON",
+      "type": "variable",
+      "signature": "APRON = \"#b8895c\"",
+      "description": "Apron color used on the stylized barista figure's front in Barista.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Barista.tsx#Barista",
+      "name": "Barista",
+      "type": "react_component",
+      "signature": "export default function Barista({ position }: { position: [number, number, number] }) {",
+      "description": "Simple stylized barista figure (capsule torso/arms, sphere head, apron) placed standing behind the back bar in the 3D café scene, giving the 'about' zone a visible character ahead of a future GLB character swap-in.",
+      "deprecated": 1
+    }
+  ],
+  "connections": []
+}

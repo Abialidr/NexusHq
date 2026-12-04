@@ -1,0 +1,23 @@
+{
+  "id": "07a7a055-917d-429e-968c-cdef73fbe877",
+  "node_id": "{portfolio-manager}/NexusHqPortfolio/src/app/layout.tsx#RootLayout",
+  "node_metadata": {
+    "name": "RootLayout",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHqPortfolio/src/app/layout.tsx",
+    "signature": "export default function RootLayout({ children }: LayoutProps<\"/\">) {"
+  },
+  "session_id": "3cfc6b80-3909-48fa-b01e-154b29c6c2a3",
+  "created_at": "2026-11-13T09:05:36.547Z",
+  "updated_at": "2026-11-13T09:05:36.547Z",
+  "code_snapshot": "export default function RootLayout({ children }: LayoutProps<\"/\">) {\n  return (\n    <html lang=\"en\" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>\n      <body>\n        {/* beforeInteractive: Next inlines it into the server HTML, so it still runs before first paint */}\n        <Script id=\"theme\" strategy=\"beforeInteractive\">{themeScript}</Script>\n        {children}\n        <Analytics />\n      </body>\n    </html>\n  );\n}",
+  "reasoning": "What changed: Installed pinned @vercel/analytics 2.0.1 in NexusHqPortfolio and mounted Analytics from @vercel/analytics/next once in the root layout, covering all 2D pages and the /3d route. Recorded npm-generated lockfiles. TypeScript, focused layout ESLint and whitespace checks passed.\nWhy: User wants visitor and page-view statistics with device, browser and operating-system breakdowns.\nGoal: Prepare the portfolio for anonymous Vercel Web Analytics reporting.\nRequirement: \nPrevious state: \nDecision: Used official Next.js SDK integration after verifying current Vercel quickstart. No duplicate tracker inside the cafe iframe. Live analytics requires enabling Web Analytics in the Vercel project and deploying; neither was performed.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-13T09:05:36.547Z",
+      "before": "export default function RootLayout({ children }: LayoutProps<\"/\">) {\n  return (\n    <html lang=\"en\" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>\n      <body>\n        {/* beforeInteractive: Next inlines it into the server HTML, so it still runs before first paint */}\n        <Script id=\"theme\" strategy=\"beforeInteractive\">{themeScript}</Script>\n        {children}\n      </body>\n    </html>\n  );\n}",
+      "after": "export default function RootLayout({ children }: LayoutProps<\"/\">) {\n  return (\n    <html lang=\"en\" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>\n      <body>\n        {/* beforeInteractive: Next inlines it into the server HTML, so it still runs before first paint */}\n        <Script id=\"theme\" strategy=\"beforeInteractive\">{themeScript}</Script>\n        {children}\n        <Analytics />\n      </body>\n    </html>\n  );\n}",
+      "reasoning": "What changed: Installed pinned @vercel/analytics 2.0.1 in NexusHqPortfolio and mounted Analytics from @vercel/analytics/next once in the root layout, covering all 2D pages and the /3d route. Recorded npm-generated lockfiles. TypeScript, focused layout ESLint and whitespace checks passed.\nWhy: User wants visitor and page-view statistics with device, browser and operating-system breakdowns.\nGoal: Prepare the portfolio for anonymous Vercel Web Analytics reporting.\nRequirement: \nPrevious state: \nDecision: Used official Next.js SDK integration after verifying current Vercel quickstart. No duplicate tracker inside the cafe iframe. Live analytics requires enabling Web Analytics in the Vercel project and deploying; neither was performed.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

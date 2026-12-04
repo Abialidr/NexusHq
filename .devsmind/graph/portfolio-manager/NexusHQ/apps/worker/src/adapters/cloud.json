@@ -1,0 +1,531 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#ClaudeClient",
+      "name": "ClaudeClient",
+      "type": "type_alias",
+      "signature": "type ClaudeClient = Pick<Anthropic, \"messages\">;",
+      "description": "Common messages-API shape shared by the Anthropic, Bedrock and Vertex Claude SDK clients.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#claudeCall",
+      "name": "claudeCall",
+      "type": "function",
+      "signature": "async function claudeCall<T>(client: ClaudeClient, prompt: string, schema: Schema, cfg: AgentConfig): Promise<CallResult<T>> {",
+      "description": "Structured Claude call via one forced tool whose input_schema is the agent schema; works identically on Anthropic API, Bedrock and Vertex.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#curated",
+      "name": "curated",
+      "type": "function",
+      "signature": "curated = (id: keyof typeof PROVIDERS) => async () => PROVIDERS[id].curatedModels.map((m) => ({ id: m }))",
+      "description": "Builds a listModels function returning a provider's curated catalog model ids where no live list exists.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#anthropicClient",
+      "name": "anthropicClient",
+      "type": "function",
+      "signature": "function anthropicClient() {",
+      "description": "Creates an Anthropic SDK client from the stored API key or throws with the keys set hint.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#anthropic.id",
+      "name": "id",
+      "type": "variable",
+      "signature": "id: \"anthropic\"",
+      "description": "Provider id 'anthropic' for the direct Anthropic Claude API adapter.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#anthropic.keySet",
+      "name": "keySet",
+      "type": "variable",
+      "signature": "keySet: () => !!getSecret(\"anthropic\")",
+      "description": "Reports whether the Anthropic API key is stored in worker secrets.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#anthropic.check",
+      "name": "check",
+      "type": "method",
+      "signature": "async check() {",
+      "description": "Anthropic API readiness check: confirms an API key is stored on the worker.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#anthropic.listModels",
+      "name": "listModels",
+      "type": "method",
+      "signature": "async listModels() {",
+      "description": "Lists Claude models available to the stored Anthropic API key via the models endpoint.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#anthropic.complete",
+      "name": "complete",
+      "type": "variable",
+      "signature": "complete: (prompt, schema, cfg) => claudeCall(anthropicClient(), prompt, schema, cfg)",
+      "description": "Structured completion on the Anthropic API using the forced-tool Claude call.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#awsRegion",
+      "name": "awsRegion",
+      "type": "function",
+      "signature": "awsRegion = () => getSecret(\"aws_region\") ?? process.env.AWS_REGION ?? process.env.AWS_DEFAULT_REGION",
+      "description": "AWS region for Bedrock from worker secrets or AWS_REGION/AWS_DEFAULT_REGION env.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#bedrock.id",
+      "name": "id",
+      "type": "variable",
+      "signature": "id: \"bedrock\"",
+      "description": "Provider id 'bedrock' for the Claude-on-AWS-Bedrock adapter.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#bedrock.keySet",
+      "name": "keySet",
+      "type": "variable",
+      "signature": "keySet: () => !!awsRegion()",
+      "description": "Reports whether an AWS region is configured for Bedrock (credentials may come from the AWS chain).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#bedrock.check",
+      "name": "check",
+      "type": "method",
+      "signature": "async check() {",
+      "description": "Bedrock readiness check: region set and which credential source (stored keys or AWS profile/SSO) will be used.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#bedrock.listModels",
+      "name": "listModels",
+      "type": "variable",
+      "signature": "listModels: curated(\"bedrock\")",
+      "description": "Returns curated Bedrock Claude inference-profile ids (us.anthropic.*).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#bedrock.complete",
+      "name": "complete",
+      "type": "method",
+      "signature": "complete(prompt, schema, cfg) {",
+      "description": "Structured Claude call on AWS Bedrock with stored access keys or the default AWS credential chain.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#vertexProject",
+      "name": "vertexProject",
+      "type": "function",
+      "signature": "vertexProject = () => getSecret(\"vertex_project\") ?? process.env.ANTHROPIC_VERTEX_PROJECT_ID",
+      "description": "GCP project id for Vertex/Agent Platform from secrets or ANTHROPIC_VERTEX_PROJECT_ID.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#vertexRegion",
+      "name": "vertexRegion",
+      "type": "function",
+      "signature": "vertexRegion = () => getSecret(\"vertex_region\") ?? process.env.CLOUD_ML_REGION ?? \"global\"",
+      "description": "Vertex/Agent Platform region from secrets or CLOUD_ML_REGION, defaulting to global.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#vertex.id",
+      "name": "id",
+      "type": "variable",
+      "signature": "id: \"vertex\"",
+      "description": "Provider id 'vertex' for the Claude-on-Google-Vertex/Agent-Platform adapter.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#vertex.keySet",
+      "name": "keySet",
+      "type": "variable",
+      "signature": "keySet: () => !!vertexProject()",
+      "description": "Reports whether a GCP project id is configured for Vertex Claude calls.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#vertex.check",
+      "name": "check",
+      "type": "method",
+      "signature": "async check() {",
+      "description": "Vertex readiness check: project and region configured, auth via gcloud application-default credentials.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#vertex.listModels",
+      "name": "listModels",
+      "type": "variable",
+      "signature": "listModels: curated(\"vertex\")",
+      "description": "Returns curated Claude model ids for Vertex / Agent Platform.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#vertex.complete",
+      "name": "complete",
+      "type": "method",
+      "signature": "complete(prompt, schema, cfg) {",
+      "description": "Structured Claude call on Google Vertex / Agent Platform via the Anthropic Vertex SDK.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#OPENAI",
+      "name": "OPENAI",
+      "type": "variable",
+      "signature": "OPENAI = \"https://api.openai.com/v1\"",
+      "description": "Base URL of the OpenAI REST API used by the OpenAI cloud adapter.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#openai.id",
+      "name": "id",
+      "type": "variable",
+      "signature": "id: \"openai\"",
+      "description": "Provider id 'openai' for the direct OpenAI API adapter.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#openai.keySet",
+      "name": "keySet",
+      "type": "variable",
+      "signature": "keySet: () => !!getSecret(\"openai\")",
+      "description": "Reports whether the OpenAI API key is stored in worker secrets.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#openai.check",
+      "name": "check",
+      "type": "method",
+      "signature": "async check() {",
+      "description": "OpenAI API readiness check: confirms an API key is stored on the worker.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#openai.listModels",
+      "name": "listModels",
+      "type": "method",
+      "signature": "async listModels() {",
+      "description": "Lists OpenAI chat models (gpt/o-series), filtering out audio, image, realtime and search models.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#openai.complete",
+      "name": "complete",
+      "type": "method",
+      "signature": "complete(prompt, schema, cfg) {",
+      "description": "Structured completion on the OpenAI API with strict json_schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#GEMINI",
+      "name": "GEMINI",
+      "type": "variable",
+      "signature": "GEMINI = \"https://generativelanguage.googleapis.com/v1beta\"",
+      "description": "Base URL of the Google Gemini (Generative Language) v1beta REST API.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#geminiKey",
+      "name": "geminiKey",
+      "type": "function",
+      "signature": "function geminiKey() {",
+      "description": "Returns the stored Gemini API key or throws with the keys set hint.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#gemini.id",
+      "name": "id",
+      "type": "variable",
+      "signature": "id: \"gemini\"",
+      "description": "Provider id 'gemini' for the direct Google Gemini API adapter.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#gemini.keySet",
+      "name": "keySet",
+      "type": "variable",
+      "signature": "keySet: () => !!getSecret(\"gemini\")",
+      "description": "Reports whether the Gemini API key is stored in worker secrets.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#gemini.check",
+      "name": "check",
+      "type": "method",
+      "signature": "async check() {",
+      "description": "Gemini API readiness check: confirms an API key is stored on the worker.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#gemini.listModels",
+      "name": "listModels",
+      "type": "method",
+      "signature": "async listModels() {",
+      "description": "Lists Gemini models supporting generateContent from the Gemini API.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#gemini.complete",
+      "name": "complete",
+      "type": "method",
+      "signature": "async complete<T>(prompt: string, schema: Schema, cfg: AgentConfig): Promise<CallResult<T>> {",
+      "description": "Structured generateContent call on the Gemini API with JSON mime type and responseJsonSchema, then schema validation.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#claudeCall",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#ClaudeClient"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#claudeCall",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#CallResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#claudeCall",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#timeoutOf"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#claudeCall",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#claudeCall",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#parseAndValidate"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#anthropicClient",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#getSecret"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#anthropic.keySet",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#getSecret"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#anthropic.check",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#getSecret"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#anthropic.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#anthropic.id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#anthropic.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#anthropicClient"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#anthropic.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#bedrock.id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#anthropic.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#gemini.id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#anthropic.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#openai.id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#anthropic.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#vertex.id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#anthropic.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#anthropicClient"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#anthropic.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#claudeCall"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#awsRegion",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#getSecret"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#bedrock.keySet",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#awsRegion"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#bedrock.check",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#awsRegion"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#bedrock.check",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#getSecret"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#bedrock.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#curated"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#bedrock.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#ClaudeClient"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#bedrock.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#awsRegion"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#bedrock.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#claudeCall"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#bedrock.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#getSecret"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#vertexProject",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#getSecret"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#vertexRegion",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#getSecret"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#vertex.keySet",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#vertexProject"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#vertex.check",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#vertexProject"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#vertex.check",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#vertexRegion"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#vertex.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#curated"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#vertex.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#ClaudeClient"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#vertex.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#claudeCall"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#vertex.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#vertexProject"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#vertex.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#vertexRegion"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#openai.keySet",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#getSecret"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#openai.check",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#getSecret"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#openai.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#OPENAI"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#openai.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#anthropic.id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#openai.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#bedrock.id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#openai.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#gemini.id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#openai.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#openai.id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#openai.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#vertex.id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#openai.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiModels"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#openai.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#getSecret"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#openai.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#OPENAI"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#openai.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#openaiChat"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#openai.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#getSecret"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#geminiKey",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#getSecret"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#gemini.keySet",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#getSecret"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#gemini.check",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#getSecret"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#gemini.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#GEMINI"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#gemini.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#geminiKey"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#gemini.listModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#fetchJson"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#gemini.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#GEMINI"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#gemini.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#geminiKey"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#gemini.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#CallResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#gemini.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#fetchJson"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#gemini.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#timeoutOf"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#gemini.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cloud.ts#gemini.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#parseAndValidate"
+    }
+  ]
+}

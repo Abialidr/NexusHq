@@ -1,0 +1,23 @@
+{
+  "id": "1306a6cf-ff43-4353-9f67-845be5c8506a",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#accessToken",
+  "node_metadata": {
+    "name": "accessToken",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts",
+    "signature": "async function accessToken(): Promise<string | null> {"
+  },
+  "session_id": "fc0e6826-18f4-4dcc-8ad0-df5ac428a1e6",
+  "created_at": "2026-11-23T05:31:10.093Z",
+  "updated_at": "2026-11-23T05:31:10.093Z",
+  "code_snapshot": "async function accessToken(): Promise<string | null> {\n  const id = getSecret(\"gmail_client_id\"), secret = getSecret(\"gmail_client_secret\"), refresh = getSecret(\"gmail_refresh_token\");\n  if (!id || !secret || !refresh) return null; // Gmail not connected yet\n  if (access && access.expires > Date.now() + 60_000) return access.token;\n  const res = await fetch(\"https://oauth2.googleapis.com/token\", {\n    method: \"POST\",\n    headers: { \"content-type\": \"application/x-www-form-urlencoded\" },\n    body: new URLSearchParams({ client_id: id, client_secret: secret, refresh_token: refresh, grant_type: \"refresh_token\" }),\n    signal: AbortSignal.timeout(15_000),\n  });\n  if (!res.ok) throw new Error(`Gmail token refresh failed (${res.status}): reconnect Gmail in the admin. ${(await res.text()).slice(0, 150)}`);\n  const j = (await res.json()) as { access_token: string; expires_in: number };\n  access = { token: j.access_token, expires: Date.now() + j.expires_in * 1000 };\n  return access.token;\n}",
+  "reasoning": "What changed: Added Gmail OAuth watcher (worker gmail.ts poll loop in main.ts, admin /api/gmail/connect + callback routes, Integrations card in AgentSettings) that queues priority draft_job link checks from Upwork invitation/job-alert emails via new enqueue_email_job RPC and email_events dedupe table; added Telegram notify.ts and hooked draftOne, importManualJob and draftInvitation to alert on every new draft. New migration 20261123120000_gmail_telegram adds vault secret names, email_events and the RPC; shared secrets catalog extended.\nWhy: User wants emails about Upwork listings checked automatically and drafted first, and a push notification whenever a draft is made. Reuses the existing link fast lane for priority and the Supabase Vault for credentials.\nGoal: Gmail (Google Cloud OAuth, read-only) -> priority draft -> Telegram alert, free at about 20 alerts/day.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-23T05:31:10.093Z",
+      "before": "",
+      "after": "async function accessToken(): Promise<string | null> {\n  const id = getSecret(\"gmail_client_id\"), secret = getSecret(\"gmail_client_secret\"), refresh = getSecret(\"gmail_refresh_token\");\n  if (!id || !secret || !refresh) return null; // Gmail not connected yet\n  if (access && access.expires > Date.now() + 60_000) return access.token;\n  const res = await fetch(\"https://oauth2.googleapis.com/token\", {\n    method: \"POST\",\n    headers: { \"content-type\": \"application/x-www-form-urlencoded\" },\n    body: new URLSearchParams({ client_id: id, client_secret: secret, refresh_token: refresh, grant_type: \"refresh_token\" }),\n    signal: AbortSignal.timeout(15_000),\n  });\n  if (!res.ok) throw new Error(`Gmail token refresh failed (${res.status}): reconnect Gmail in the admin. ${(await res.text()).slice(0, 150)}`);\n  const j = (await res.json()) as { access_token: string; expires_in: number };\n  access = { token: j.access_token, expires: Date.now() + j.expires_in * 1000 };\n  return access.token;\n}",
+      "reasoning": "What changed: Added Gmail OAuth watcher (worker gmail.ts poll loop in main.ts, admin /api/gmail/connect + callback routes, Integrations card in AgentSettings) that queues priority draft_job link checks from Upwork invitation/job-alert emails via new enqueue_email_job RPC and email_events dedupe table; added Telegram notify.ts and hooked draftOne, importManualJob and draftInvitation to alert on every new draft. New migration 20261123120000_gmail_telegram adds vault secret names, email_events and the RPC; shared secrets catalog extended.\nWhy: User wants emails about Upwork listings checked automatically and drafted first, and a push notification whenever a draft is made. Reuses the existing link fast lane for priority and the Supabase Vault for credentials.\nGoal: Gmail (Google Cloud OAuth, read-only) -> priority draft -> Telegram alert, free at about 20 alerts/day.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

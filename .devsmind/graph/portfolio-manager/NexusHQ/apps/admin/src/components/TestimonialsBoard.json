@@ -1,0 +1,87 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/TestimonialsBoard.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/TestimonialsBoard.tsx#TestimonialView",
+      "name": "TestimonialView",
+      "type": "type_alias",
+      "signature": "export type TestimonialView = Row<\"testimonials\"> & { mediaUrl: string; avatarUrl: string };",
+      "description": "Testimonial row plus resolved media and avatar URLs (signed for pending, public for approved).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/TestimonialsBoard.tsx#Edit",
+      "name": "Edit",
+      "type": "type_alias",
+      "signature": "type Edit = Partial<Row<\"testimonials\">> & { id?: string };",
+      "description": "Partial testimonial being edited or manually added in the testimonial drawer.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/TestimonialsBoard.tsx#TABS",
+      "name": "TABS",
+      "type": "variable",
+      "signature": "TABS = [\"pending\", \"approved\", \"archived\", \"rejected\", \"all\"] as const",
+      "description": "Testimonial review queue tabs: pending, approved, archived, rejected and all.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/TestimonialsBoard.tsx#PLACES",
+      "name": "PLACES",
+      "type": "variable",
+      "signature": "PLACES = [[\"home\", \"Home\"], [\"about\", \"About\"], [\"projects\", \"Projects page\"], [\"cafe\", \"3D café\"]] as const",
+      "description": "Places a testimonial can be shown: home, about, projects page and the 3D café.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/TestimonialsBoard.tsx#Media",
+      "name": "Media",
+      "type": "function",
+      "signature": "function Media({ t }: { t: TestimonialView }) {",
+      "description": "Plays a testimonial's video or audio recording with native controls, or notes a missing recording.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/TestimonialsBoard.tsx#TestimonialsBoard",
+      "name": "TestimonialsBoard",
+      "type": "function",
+      "signature": "export default function TestimonialsBoard({ items, requests, projects, openEnabled }: {",
+      "description": "Testimonials admin: stats, review queue of text/video/audio cards with approve/reject, editor with transcript, consent, rating and placements, personal request links and the open collection link toggle.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/TestimonialsBoard.tsx#Media",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/TestimonialsBoard.tsx#TestimonialView"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/TestimonialsBoard.tsx#TestimonialsBoard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#deleteTestimonial"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/TestimonialsBoard.tsx#TestimonialsBoard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setTestimonialState"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/TestimonialsBoard.tsx#TestimonialsBoard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/TestimonialsBoard.tsx#Edit"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/TestimonialsBoard.tsx#TestimonialsBoard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/TestimonialsBoard.tsx#Media"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/TestimonialsBoard.tsx#TestimonialsBoard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/TestimonialsBoard.tsx#PLACES"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/TestimonialsBoard.tsx#TestimonialsBoard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/TestimonialsBoard.tsx#TABS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/TestimonialsBoard.tsx#TestimonialsBoard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/TestimonialsBoard.tsx#TestimonialView"
+    }
+  ]
+}

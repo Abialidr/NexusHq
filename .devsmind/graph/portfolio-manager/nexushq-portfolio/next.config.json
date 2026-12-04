@@ -1,0 +1,30 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/next.config.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/next.config.ts#nextConfig.rewrites",
+      "name": "rewrites",
+      "type": "config_loader",
+      "signature": "async rewrites() {",
+      "description": "Next.js URL rewrite that serves the static 2D design mockup board (public/design/index.html) at the /design route, so the HTML design previews and style guide can be reviewed like a Figma board before building the real pages.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/next.config.ts#nextConfig.redirects",
+      "name": "redirects",
+      "type": "method",
+      "signature": "async redirects() {",
+      "description": "Permanent redirect from the old /2d URLs to the root, since the 2D portfolio now lives at / (/2d/projects → /projects and so on).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/next.config.ts#nextConfig.allowedDevOrigins",
+      "name": "allowedDevOrigins",
+      "type": "variable",
+      "signature": "allowedDevOrigins: [\"192.168.*.*\"]",
+      "description": "Dev-server allowlist for LAN hosts (192.168.*.*) so phones testing the site over Wi-Fi can load /_next scripts and hydrate; without it mobile menu/drawer and other buttons are dead in dev.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

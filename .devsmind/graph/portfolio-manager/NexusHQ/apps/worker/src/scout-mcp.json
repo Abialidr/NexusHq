@@ -1,0 +1,675 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#SCOUT_SERVER",
+      "name": "SCOUT_SERVER",
+      "type": "variable",
+      "signature": "SCOUT_SERVER = \"nexushq\"",
+      "description": "MCP server name 'nexushq' under which the scout's own tools are registered in agy/Claude Code and prefixed in tool names.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#SCOUT_PORT",
+      "name": "SCOUT_PORT",
+      "type": "variable",
+      "signature": "SCOUT_PORT = Number(process.env.SCOUT_MCP_PORT) || 3299",
+      "description": "Localhost port of the scout MCP HTTP server, overridable with SCOUT_MCP_PORT env var (default 3299).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#SCOUT_URL",
+      "name": "SCOUT_URL",
+      "type": "variable",
+      "signature": "SCOUT_URL = `http://127.0.0.1:${SCOUT_PORT}/mcp`",
+      "description": "Streamable-HTTP endpoint URL of the scout MCP server that the Search agent CLI connects to.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#SECTIONS",
+      "name": "SECTIONS",
+      "type": "variable",
+      "signature": "SECTIONS = [\"fit_card\", \"searches\", \"notes\", \"lessons\"] as const",
+      "description": "Allowed sections of the scout's daily scratchpad memory: fit_card, searches, notes, lessons.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#Section",
+      "name": "Section",
+      "type": "type_alias",
+      "signature": "type Section = (typeof SECTIONS)[number];",
+      "description": "Type of a scratchpad section name used by the scout memory tools.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#ScoutRun",
+      "name": "ScoutRun",
+      "type": "interface",
+      "signature": "export interface ScoutRun {",
+      "description": "State of the active Find jobs run bound to the scout MCP tools: Supabase client, run id, accepted-jobs target, hard gates, lessons loader, logger and live stats for progress reports.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#current",
+      "name": "current",
+      "type": "variable",
+      "signature": "current: ScoutRun | null = null",
+      "description": "The run the scout MCP tools currently act on; null outside a run so tool calls are refused.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#setScoutRun",
+      "name": "setScoutRun",
+      "type": "function",
+      "signature": "setScoutRun = (run: ScoutRun | null) => { current = run; }",
+      "description": "Binds or clears the active run for the scout MCP server tools at run start/end.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#today",
+      "name": "today",
+      "type": "function",
+      "signature": "today = () => new Date().toISOString().slice(0, 10)",
+      "description": "Today's date (YYYY-MM-DD) used as the key of the daily scout scratchpad.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#text",
+      "name": "text",
+      "type": "function",
+      "signature": "text = (v: unknown) => ({ content: [{ type: \"text\", text: typeof v === \"string\" ? v : JSON.stringify(v) }] })",
+      "description": "Wraps a value as MCP text content for a tool call result.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#fail",
+      "name": "fail",
+      "type": "function",
+      "signature": "fail = (msg: string) => ({ ...text(msg), isError: true })",
+      "description": "Builds an MCP tool error result (isError) with a message for the agent.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#s",
+      "name": "s",
+      "type": "variable",
+      "signature": "s = { type: \"string\" } as const",
+      "description": "JSON schema shorthand for a string property in scout MCP tool input schemas.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema",
+      "name": "schema",
+      "type": "function",
+      "signature": "schema = (properties: Record<string, unknown>, required: string[] = []) => ({ type: \"object\", properties, required })",
+      "description": "Builds an object JSON schema for a scout MCP tool's inputSchema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.key",
+      "name": "key",
+      "type": "variable",
+      "signature": "key: { ...s, description: \"Upwork client id if shown, else \\\"<client name>|<country>\\\"\" }",
+      "description": "Client dossier key field: Upwork client id or name|country, used to dedupe client research.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.name",
+      "name": "name",
+      "type": "variable",
+      "signature": "name: s",
+      "description": "Client name field of the client dossier input schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.company",
+      "name": "company",
+      "type": "variable",
+      "signature": "company: { ...s, description: \"Company name if the client states one\" }",
+      "description": "Company name the Upwork client states, for Claude's web check of company reliability.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.website",
+      "name": "website",
+      "type": "variable",
+      "signature": "website: s",
+      "description": "Client company website field in the dossier, checked for fraud by Claude.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.facts",
+      "name": "facts",
+      "type": "variable",
+      "signature": "facts: { type: \"object\", description: \"payment_verified, total_spent, hire_rate, jobs_posted, rating, member_since, country, open_jobs, notable review quotes\" }",
+      "description": "Client facts object: payment verification, total spent, hire rate, jobs posted, rating, member since, reviews.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.red_flags",
+      "name": "red_flags",
+      "type": "variable",
+      "signature": "red_flags: { type: \"array\", items: s }",
+      "description": "List of fraud/red-flag observations about an Upwork client recorded by the scout.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.id",
+      "name": "id",
+      "type": "variable",
+      "signature": "id: s",
+      "description": "Upwork job id field in the accept_job job schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.title",
+      "name": "title",
+      "type": "variable",
+      "signature": "title: s",
+      "description": "Upwork job title field in the scout job schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.url",
+      "name": "url",
+      "type": "variable",
+      "signature": "url: s",
+      "description": "Upwork job URL field in the scout job schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.description_snippet",
+      "name": "description_snippet",
+      "type": "variable",
+      "signature": "description_snippet: s",
+      "description": "Short job description excerpt in the scout job schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.skills",
+      "name": "skills",
+      "type": "variable",
+      "signature": "skills: { type: \"array\", items: s }",
+      "description": "Skills the Upwork job asks for, in the scout job schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.budget",
+      "name": "budget",
+      "type": "variable",
+      "signature": "budget: s",
+      "description": "Job budget text (hourly range or fixed price) in the scout job schema, used by hard gates.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.job_type",
+      "name": "job_type",
+      "type": "variable",
+      "signature": "job_type: s",
+      "description": "Hourly or fixed-price job type in the scout job schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.experience_level",
+      "name": "experience_level",
+      "type": "variable",
+      "signature": "experience_level: s",
+      "description": "Upwork experience level (entry/intermediate/expert) in the scout job schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.proposals_tier",
+      "name": "proposals_tier",
+      "type": "variable",
+      "signature": "proposals_tier: s",
+      "description": "Number-of-proposals tier (competition) in the scout job schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.client_country",
+      "name": "client_country",
+      "type": "variable",
+      "signature": "client_country: s",
+      "description": "Country of the Upwork client posting the job, part of the scout job schema and client vetting.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.client_verified",
+      "name": "client_verified",
+      "type": "variable",
+      "signature": "client_verified: { type: \"boolean\" }",
+      "description": "Whether the client's payment method is verified, in the scout job schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.published_date",
+      "name": "published_date",
+      "type": "variable",
+      "signature": "published_date: s",
+      "description": "When the Upwork job was posted, in the scout job schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.section",
+      "name": "section",
+      "type": "variable",
+      "signature": "section: { ...s, enum: [...SECTIONS] }",
+      "description": "Scratchpad section argument for scratchpad_read/scratchpad_write tools.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.text",
+      "name": "text",
+      "type": "variable",
+      "signature": "text: s",
+      "description": "Text argument for scratchpad_write and the log tool that shows the scout's current step in the terminal.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.mode",
+      "name": "mode",
+      "type": "variable",
+      "signature": "mode: { ...s, enum: [\"append\", \"replace\"] }",
+      "description": "Append or replace mode for writing the scout scratchpad.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.query",
+      "name": "query",
+      "type": "variable",
+      "signature": "query: { ...s, description: \"the keywords, or \\\"\\\" for Upwork's recommended jobs\" }",
+      "description": "Upwork search keywords argument of start_search (empty for recommended jobs).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.why",
+      "name": "why",
+      "type": "variable",
+      "signature": "why: s",
+      "description": "Reason argument: why a search was chosen, or why a job was accepted/rejected.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.job_ids",
+      "name": "job_ids",
+      "type": "variable",
+      "signature": "job_ids: { type: \"array\", items: s }",
+      "description": "Upwork job ids argument of check_seen for dedupe against saved and rejected jobs.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.search_id",
+      "name": "search_id",
+      "type": "variable",
+      "signature": "search_id: s",
+      "description": "job_searches id linking an accepted/rejected job to the search query that found it, for search learning.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.job",
+      "name": "job",
+      "type": "variable",
+      "signature": "job: JOB",
+      "description": "Job summary argument of accept_job, stored as the jobs row summary.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.proof",
+      "name": "proof",
+      "type": "variable",
+      "signature": "proof: { type: \"array\", items: s }",
+      "description": "Portfolio projects or roles that prove the freelancer can do an accepted job.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.client",
+      "name": "client",
+      "type": "variable",
+      "signature": "client: CLIENT",
+      "description": "Client dossier argument of accept_job/reject_job, upserted into the clients table.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.job_id",
+      "name": "job_id",
+      "type": "variable",
+      "signature": "job_id: s",
+      "description": "Upwork job id argument of reject_job, stored in job_rejects so the listing is never judged again.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.summary",
+      "name": "summary",
+      "type": "variable",
+      "signature": "summary: s",
+      "description": "Plain-English status argument of the progress tool, printed to the terminal and saved to scratchpad notes.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#SCOUT_TOOLS",
+      "name": "SCOUT_TOOLS",
+      "type": "variable",
+      "signature": "SCOUT_TOOLS = TOOLS.map((t) => t.name)",
+      "description": "Names of all scout MCP tools, used to add agy/Claude allow rules for the Search agent.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#seenIds",
+      "name": "seenIds",
+      "type": "function",
+      "signature": "async function seenIds(supabase: SupabaseClient, ids: string[]) {",
+      "description": "Returns which Upwork job ids already exist as jobs or job_rejects, so listings are never judged or saved twice (uniqueness across runs).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#saveClient",
+      "name": "saveClient",
+      "type": "function",
+      "signature": "async function saveClient(supabase: SupabaseClient, c: Record<string, any> | undefined): Promise<string | null> {",
+      "description": "Upserts an Upwork client dossier (facts, red flags, company, website) into the clients table for reuse and fraud vetting.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#bumpSearch",
+      "name": "bumpSearch",
+      "type": "function",
+      "signature": "async function bumpSearch(supabase: SupabaseClient, searchId: string | undefined, key: string) {",
+      "description": "Increments per-search counters (judged, accepted, screened_out, gated_out) on job_searches for search-quality learning.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#reject",
+      "name": "reject",
+      "type": "function",
+      "signature": "async function reject(r: ScoutRun, searchId: string | undefined, id: string, title: string, why: string, clientKey: string | undefined, by: \"gates\" | \"search\") {",
+      "description": "Records a rejected listing in job_rejects with its reason, updates run stats and search counters, and logs it to the terminal.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#Rpc",
+      "name": "Rpc",
+      "type": "type_alias",
+      "signature": "type Rpc = { jsonrpc: \"2.0\"; id?: string | number | null; method: string; params?: Record<string, any> };",
+      "description": "JSON-RPC 2.0 message shape handled by the scout MCP server.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#handle",
+      "name": "handle",
+      "type": "function",
+      "signature": "async function handle(msg: Rpc): Promise<unknown | undefined> {",
+      "description": "MCP JSON-RPC dispatcher: initialize, ping, tools/list and tools/call against the active scout run.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#server",
+      "name": "server",
+      "type": "variable",
+      "signature": "server: http.Server | null = null",
+      "description": "The single node http server instance hosting the scout MCP endpoint.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#startScoutServer",
+      "name": "startScoutServer",
+      "type": "function",
+      "signature": "export function startScoutServer(): Promise<void> {",
+      "description": "Starts the scout's MCP server once per worker process on 127.0.0.1 (streamable HTTP, JSON responses).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "name": "TOOLS",
+      "type": "variable",
+      "signature": "TOOLS: { name: string; description: string; inputSchema: unknown; run: (a: Record<string, any>, r: ScoutRun) => Promise<unknown> }[] = [",
+      "description": "Definitions of every scout MCP tool (portfolio reading, scratchpad, lessons, search tracking, dedupe, client dossiers, accept/reject decisions, log/progress) with their input schemas and handlers.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#UPWORK_ID",
+      "name": "UPWORK_ID",
+      "type": "variable",
+      "signature": "UPWORK_ID = /^~?\\d{6,}$/",
+      "description": "Pattern of a real Upwork job id (long digits, optional leading ~), used to refuse made-up or test ids in accept_job and reject_job.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#SCOUT_URL",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#SCOUT_PORT"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#Section",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#SECTIONS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#current",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#ScoutRun"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#setScoutRun",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#ScoutRun"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#setScoutRun",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#current"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#fail",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.text"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#fail",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#text"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#SCOUT_TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.name"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#saveClient",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.company"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#saveClient",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.facts"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#saveClient",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.key"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#saveClient",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.name"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#saveClient",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.red_flags"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#saveClient",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.website"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#reject",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#ScoutRun"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#reject",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#bumpSearch"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#handle",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#Rpc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#handle",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#SCOUT_SERVER"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#handle",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#current"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#handle",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#handle",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#handle",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.name"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#handle",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.text"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#handle",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#text"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#startScoutServer",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#Rpc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#startScoutServer",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#SCOUT_PORT"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#startScoutServer",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#handle"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#startScoutServer",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.url"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#startScoutServer",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#server"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#SECTIONS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#ScoutRun"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#Section"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#UPWORK_ID"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#bumpSearch"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#reject"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#s"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#saveClient"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.client"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.job"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.job_id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.job_ids"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.key"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.mode"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.proof"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.published_date"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.query"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.search_id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.section"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.summary"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.text"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.title"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.url"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.why"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#seenIds"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#text"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#today"
+    }
+  ]
+}

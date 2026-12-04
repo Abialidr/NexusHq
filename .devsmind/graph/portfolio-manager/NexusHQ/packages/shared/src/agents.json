@@ -1,0 +1,471 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#AgentId",
+      "name": "AgentId",
+      "type": "type_alias",
+      "signature": "export type AgentId = \"search\" | \"filter\" | \"writer\" | \"inbox\" | \"profile\" | \"judge\";",
+      "description": "Identifies one of the three Upwork pipeline AI agents: filter (stage 1 relevance), judge (stage 2 scoring/shortlist) and writer (stage 3 proposal drafting). Matches the agent_id enum in agent_settings.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#Mode",
+      "name": "Mode",
+      "type": "type_alias",
+      "signature": "export type Mode = \"local\" | \"cli\" | \"cloud\";",
+      "description": "How an agent's model is reached: local model server (Ollama/LM Studio), local CLI (Claude Code/Codex/Gemini CLI logged in on the worker) or cloud API with keys. Drives the first choice on the admin settings card.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ProviderId",
+      "name": "ProviderId",
+      "type": "type_alias",
+      "signature": "export type ProviderId =",
+      "description": "Union of every LLM provider the worker has an adapter for: ollama, openai_compat, claude_cli, codex_cli, gemini_cli, anthropic, bedrock, vertex, openai, gemini. Stored in agent_settings.provider.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#Backend",
+      "name": "Backend",
+      "type": "type_alias",
+      "signature": "export type Backend = \"login\" | \"api_key\" | \"bedrock\" | \"vertex\";",
+      "description": "Authentication backend for CLI providers: subscription login, API key, AWS Bedrock or Google Vertex. Lets Claude Code run on Bedrock/Vertex via env vars.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#AgentOptions",
+      "name": "AgentOptions",
+      "type": "interface",
+      "signature": "export interface AgentOptions {",
+      "description": "Per-agent tuning options saved in agent_settings.options: temperature, max output tokens, timeout in ms and a daily call cap.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ProviderChoice",
+      "name": "ProviderChoice",
+      "type": "interface",
+      "signature": "export interface ProviderChoice {",
+      "description": "A provider + model (+ optional CLI backend and local server base URL) selection; used for an agent's main model and its fallback model.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#AgentConfig",
+      "name": "AgentConfig",
+      "type": "interface",
+      "signature": "export interface AgentConfig extends ProviderChoice {",
+      "description": "Full runtime configuration of one pipeline agent as read from agent_settings: provider/model choice, options and optional fallback. Passed to every adapter call.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ModelInfo",
+      "name": "ModelInfo",
+      "type": "interface",
+      "signature": "export interface ModelInfo {",
+      "description": "One model a provider offers, as listed by the worker (id, display label, size, installed flag for Ollama). Feeds the model dropdown in the admin.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ProviderStatus",
+      "name": "ProviderStatus",
+      "type": "interface",
+      "signature": "export interface ProviderStatus {",
+      "description": "What the worker last found for a provider: reachable/installed, detail message, whether its API key/credential is set, available models and check time. Stored in worker_status.providers.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#AgentTest",
+      "name": "AgentTest",
+      "type": "interface",
+      "signature": "export interface AgentTest {",
+      "description": "Result of the admin's Test connection for an agent: pass/fail, detail, latency, provider/model tested and when. Stored in worker_status.tests.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#AGENTS",
+      "name": "AGENTS",
+      "type": "variable",
+      "signature": "AGENTS: { id: AgentId; label: string; job: string; usesUpwork?: boolean }[] = [",
+      "description": "Display list of the three pipeline agents (filter, judge, writer) with labels and job explanations rendered as cards on the admin AI agents page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#MODES",
+      "name": "MODES",
+      "type": "variable",
+      "signature": "MODES: { id: Mode; label: string; blurb: string }[] = [",
+      "description": "Labels and blurbs for the three provider modes (local model, local CLI, cloud API) shown as the mode selector in agent settings.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ProviderDef",
+      "name": "ProviderDef",
+      "type": "interface",
+      "signature": "export interface ProviderDef {",
+      "description": "Catalog entry describing a provider: mode, label, required secret, supported backends, default local URL, curated model ids, step-by-step setup instructions and caveats.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#CLAUDE",
+      "name": "CLAUDE",
+      "type": "variable",
+      "signature": "CLAUDE = [\"claude-opus-5-5\", \"claude-sonnet-5-5\", \"claude-haiku-5-5\"]",
+      "description": "Curated Claude model ids (Opus/Sonnet/Haiku 5.5) reused by the Anthropic, Bedrock, Vertex and Claude Code CLI provider catalogs.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#PROVIDERS.ollama",
+      "name": "ollama",
+      "type": "variable",
+      "signature": "ollama: {",
+      "description": "Catalog entry for Ollama local model server: default localhost:11434, Qwen3 model suggestions and install/pull setup steps.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#PROVIDERS.openai_compat",
+      "name": "openai_compat",
+      "type": "variable",
+      "signature": "openai_compat: {",
+      "description": "Catalog entry for LM Studio or any OpenAI-compatible local server (/v1 API), with base URL setup steps.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#PROVIDERS.claude_cli",
+      "name": "claude_cli",
+      "type": "variable",
+      "signature": "claude_cli: {",
+      "description": "Catalog entry for running Claude Code CLI headless with login, API key, Bedrock or Vertex backends; install and auth setup steps plus the pin-a-model warning.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#PROVIDERS.codex_cli",
+      "name": "codex_cli",
+      "type": "variable",
+      "signature": "codex_cli: {",
+      "description": "Catalog entry for OpenAI Codex CLI (codex exec) with ChatGPT login or CODEX_API_KEY backends and setup steps.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#PROVIDERS.gemini_cli",
+      "name": "gemini_cli",
+      "type": "variable",
+      "signature": "gemini_cli: {",
+      "description": "Catalog entry for Google Gemini CLI headless with Google login or GEMINI_API_KEY, plus setup steps.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#PROVIDERS.anthropic",
+      "name": "anthropic",
+      "type": "variable",
+      "signature": "anthropic: {",
+      "description": "Catalog entry for the Anthropic API (Claude) using an API key stored on the worker.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#PROVIDERS.bedrock",
+      "name": "bedrock",
+      "type": "variable",
+      "signature": "bedrock: {",
+      "description": "Catalog entry for Claude on AWS Bedrock: use-case form, IAM permissions, credentials/region setup and us.anthropic inference-profile model ids.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#PROVIDERS.vertex",
+      "name": "vertex",
+      "type": "variable",
+      "signature": "vertex: {",
+      "description": "Catalog entry for Claude on Google Cloud Agent Platform / Vertex AI: API enablement, Model Garden access, gcloud ADC auth, project and region.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#PROVIDERS.openai",
+      "name": "openai",
+      "type": "variable",
+      "signature": "openai: {",
+      "description": "Catalog entry for the OpenAI API with key setup steps; models listed live.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#PROVIDERS.gemini",
+      "name": "gemini",
+      "type": "variable",
+      "signature": "gemini: {",
+      "description": "Catalog entry for the Google Gemini API (AI Studio key); models listed live.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#PROVIDER_IDS",
+      "name": "PROVIDER_IDS",
+      "type": "variable",
+      "signature": "PROVIDER_IDS = Object.keys(PROVIDERS) as ProviderId[]",
+      "description": "Array of every provider id in the catalog, used to iterate providers for status checks and dropdowns.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#providersFor",
+      "name": "providersFor",
+      "type": "function",
+      "signature": "export function providersFor(mode: Mode): ProviderDef[] {",
+      "description": "Returns the catalog providers belonging to a mode (local, cli, cloud) for the provider dropdown.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#isProviderId",
+      "name": "isProviderId",
+      "type": "function",
+      "signature": "export function isProviderId(v: unknown): v is ProviderId {",
+      "description": "Type guard validating an untrusted string as a known provider id; used by server actions and the worker when reading settings.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#isBackend",
+      "name": "isBackend",
+      "type": "function",
+      "signature": "export function isBackend(provider: ProviderId, v: unknown): v is Backend {",
+      "description": "Validates that a backend value (login/api_key/bedrock/vertex) is supported by the given provider.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#TEST_SCHEMA",
+      "name": "TEST_SCHEMA",
+      "type": "variable",
+      "signature": "TEST_SCHEMA = {",
+      "description": "Strict JSON schema {ok, note} used for the Test connection structured-output call, compatible with Codex and OpenAI strict mode.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#TEST_PROMPT",
+      "name": "TEST_PROMPT",
+      "type": "variable",
+      "signature": "TEST_PROMPT = 'Connection test. Reply with JSON only: {\"ok\": true, \"note\": \"<the model name you are, in a few words>\"}'",
+      "description": "Tiny prompt sent to a model during Test connection asking for JSON with ok and the model's self-description.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#PROVIDERS.agy_cli",
+      "name": "agy_cli",
+      "type": "variable",
+      "signature": "agy_cli: {",
+      "description": "Catalog entry for Google Antigravity CLI (agy), the Gemini CLI successor: Google-account login with no API key, Gemini/Claude/GPT-OSS models, install and sign-in steps.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ENABLED_MODES",
+      "name": "ENABLED_MODES",
+      "type": "variable",
+      "signature": "ENABLED_MODES: Mode[] = [\"cli\"]",
+      "description": "Feature switch listing which provider modes this version ships: only subscription CLIs; local models and cloud APIs are built but disabled until tested.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#COMING_LATER",
+      "name": "COMING_LATER",
+      "type": "variable",
+      "signature": "COMING_LATER = \"Not available yet: this version runs on the CLI tools (Claude Code, Codex, Antigravity) only. Coming later.\"",
+      "description": "Message shown in the admin and returned by server actions when a disabled (coming later) provider, billing option or API key field is used.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#isModeEnabled",
+      "name": "isModeEnabled",
+      "type": "function",
+      "signature": "export function isModeEnabled(mode: Mode): boolean {",
+      "description": "Whether a provider mode (local model, CLI, cloud API) is enabled in this CLI-only version; drives greyed-out options and server-side rejection.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#isProviderEnabled",
+      "name": "isProviderEnabled",
+      "type": "function",
+      "signature": "export function isProviderEnabled(id: ProviderId): boolean {",
+      "description": "Whether a specific LLM provider may be selected and checked by the worker right now (true only for Claude Code, Codex and Antigravity CLIs).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#LISTINGS_LIMITS.min",
+      "name": "min",
+      "type": "variable",
+      "signature": "min: 10",
+      "description": "Smallest Max listings per run value allowed for the Search agent setting.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#LISTINGS_LIMITS.max",
+      "name": "max",
+      "type": "variable",
+      "signature": "max: 300",
+      "description": "Largest number of Upwork listings one Find jobs run may collect (300).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#LISTINGS_LIMITS.default",
+      "name": "default",
+      "type": "variable",
+      "signature": "default: 40",
+      "description": "Default number of Upwork listings a Find jobs run collects when unset (40).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#SHORTLIST_LIMITS.min",
+      "name": "min",
+      "type": "variable",
+      "signature": "min: 1",
+      "description": "Smallest Shortlist % allowed for the Filter & rank agent setting (1%).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#SHORTLIST_LIMITS.max",
+      "name": "max",
+      "type": "variable",
+      "signature": "max: 25",
+      "description": "Largest Shortlist % allowed for the Filter & rank agent setting (25%).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#SHORTLIST_LIMITS.default",
+      "name": "default",
+      "type": "variable",
+      "signature": "default: 10",
+      "description": "Default Shortlist % of collected listings kept and drafted when unset (10%).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#COST_LIMITS.min",
+      "name": "min",
+      "type": "variable",
+      "signature": "min: 0.1",
+      "description": "Lowest allowed per-run AI cost limit (USD) for the Filter & rank agent's cost cap setting.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#COST_LIMITS.max",
+      "name": "max",
+      "type": "variable",
+      "signature": "max: 50",
+      "description": "Highest allowed per-run AI cost limit (USD) for the Filter & rank agent's cost cap setting.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#INSTRUCTIONS_MAX",
+      "name": "INSTRUCTIONS_MAX",
+      "type": "variable",
+      "signature": "INSTRUCTIONS_MAX = 2000",
+      "description": "Maximum length of the user's extra instructions / custom prompt rules added to an agent's prompt from its admin card.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ProviderChoice",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#Backend"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ProviderChoice",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ProviderId"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#AgentConfig",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#AgentId"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#AgentConfig",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#AgentOptions"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#AgentConfig",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ProviderChoice"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ProviderStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ModelInfo"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#AgentTest",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ProviderId"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#AGENTS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#AgentId"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#MODES",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#Mode"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ProviderDef",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#Backend"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ProviderDef",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#Mode"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ProviderDef",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ProviderId"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#PROVIDERS.claude_cli",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#CLAUDE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#PROVIDERS.anthropic",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#CLAUDE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#PROVIDERS.bedrock",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#CLAUDE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#PROVIDERS.vertex",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#CLAUDE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#PROVIDER_IDS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ProviderId"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#providersFor",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#Mode"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#providersFor",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#PROVIDER_IDS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#providersFor",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ProviderDef"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#isProviderId",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ProviderId"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#isBackend",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#Backend"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#isBackend",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ProviderId"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ENABLED_MODES",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#Mode"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#isModeEnabled",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ENABLED_MODES"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#isModeEnabled",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#Mode"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#isProviderEnabled",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ProviderId"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#isProviderEnabled",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#isModeEnabled"
+    }
+  ]
+}

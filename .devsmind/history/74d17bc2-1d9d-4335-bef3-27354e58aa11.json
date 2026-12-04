@@ -1,0 +1,23 @@
+{
+  "id": "74d17bc2-1d9d-4335-bef3-27354e58aa11",
+  "node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/AvailabilityTable.tsx#SCHEDULES",
+  "node_metadata": {
+    "name": "SCHEDULES",
+    "type": "constant",
+    "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/site/AvailabilityTable.tsx",
+    "signature": "SCHEDULES = ["
+  },
+  "session_id": "60bcdbfb-7bfb-4698-a2a2-d94e8ec2a4cf",
+  "created_at": "2026-10-30T14:43:51.501Z",
+  "updated_at": "2026-10-30T14:43:51.501Z",
+  "code_snapshot": "SCHEDULES = [\n  { hours: 20, weekdayHours: 4, weekdayIst: \"6:00–10:00 PM\", saturdayHours: 0 },\n  { hours: 30, weekdayHours: 4, weekdayIst: \"6:00–10:00 PM\", saturdayHours: 10 },\n  { hours: 40, weekdayHours: 6, weekdayIst: \"6:00 PM–12:00 AM\", saturdayHours: 10 },\n] as const",
+  "reasoning": "What changed: Updated the live Supabase profile copy; added a client-side availability table with 20, 30, and 40 hour schedules, detected/manual IANA timezone selection, and daylight-saving-aware conversion; recorded the state in portfolio refinement notes.\nWhy: The old About copy omitted current Propelius leadership, recent AI/open-source projects, and the transition from employment to full-time freelancing.\nGoal: Refresh the About page with current experience and projects and show freelance hours in each visitor's timezone.\nRequirement: \nPrevious state: \nDecision: Keep Saturday as the owner-confirmed 9 AM–7 PM IST window. Convert against the upcoming week to handle daylight saving changes without storing timezone-specific schedules in the database.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-30T14:43:51.501Z",
+      "before": "",
+      "after": "SCHEDULES = [\n  { hours: 20, weekdayHours: 4, weekdayIst: \"6:00–10:00 PM\", saturdayHours: 0 },\n  { hours: 30, weekdayHours: 4, weekdayIst: \"6:00–10:00 PM\", saturdayHours: 10 },\n  { hours: 40, weekdayHours: 6, weekdayIst: \"6:00 PM–12:00 AM\", saturdayHours: 10 },\n] as const",
+      "reasoning": "What changed: Updated the live Supabase profile copy; added a client-side availability table with 20, 30, and 40 hour schedules, detected/manual IANA timezone selection, and daylight-saving-aware conversion; recorded the state in portfolio refinement notes.\nWhy: The old About copy omitted current Propelius leadership, recent AI/open-source projects, and the transition from employment to full-time freelancing.\nGoal: Refresh the About page with current experience and projects and show freelance hours in each visitor's timezone.\nRequirement: \nPrevious state: \nDecision: Keep Saturday as the owner-confirmed 9 AM–7 PM IST window. Convert against the upcoming week to handle daylight saving changes without storing timezone-specific schedules in the database.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

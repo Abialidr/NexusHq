@@ -1,0 +1,23 @@
+{
+  "id": "c3bab762-1fcc-46ed-88f7-8f2debaae6d6",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#MAX_IDLE_SESSIONS",
+  "node_metadata": {
+    "name": "MAX_IDLE_SESSIONS",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts",
+    "signature": "MAX_IDLE_SESSIONS = 6"
+  },
+  "session_id": "2f7f2ac4-9f2c-4d18-b328-90a6f0c25aae",
+  "created_at": "2026-11-04T10:48:26.817Z",
+  "updated_at": "2026-11-04T10:48:26.817Z",
+  "code_snapshot": "MAX_IDLE_SESSIONS = 6",
+  "reasoning": "What changed: Scout loop: empty sessions now back off (1,2,4,8,10 min) and wake the agent again; MAX_IDLE_SESSIONS raised 3 to 6.\nWhy: Run 7d4b3c0c reached 11/25 after 203 min, then died when three sessions in a row ended in ~20s with no summary (transient agy failures), which counted as 'no progress'.\nGoal: Keep searching until the accepted-jobs target is reached, surviving transient agent failures.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-04T10:48:26.817Z",
+      "before": "MAX_IDLE_SESSIONS = 3",
+      "after": "MAX_IDLE_SESSIONS = 6",
+      "reasoning": "What changed: Scout loop: empty sessions now back off (1,2,4,8,10 min) and wake the agent again; MAX_IDLE_SESSIONS raised 3 to 6.\nWhy: Run 7d4b3c0c reached 11/25 after 203 min, then died when three sessions in a row ended in ~20s with no summary (transient agy failures), which counted as 'no progress'.\nGoal: Keep searching until the accepted-jobs target is reached, surviving transient agent failures.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

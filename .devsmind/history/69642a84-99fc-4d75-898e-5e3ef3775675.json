@@ -1,0 +1,23 @@
+{
+  "id": "69642a84-99fc-4d75-898e-5e3ef3775675",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#resetOrphanedRuns",
+  "node_metadata": {
+    "name": "resetOrphanedRuns",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts",
+    "signature": "async function resetOrphanedRuns(supabase: SupabaseClient) {"
+  },
+  "session_id": "6bdb1f73-b634-4c64-b3b5-01706eeae2a2",
+  "created_at": "2026-11-10T07:25:48.970Z",
+  "updated_at": "2026-11-10T07:25:48.970Z",
+  "code_snapshot": "async function resetOrphanedRuns(supabase: SupabaseClient) {\n  const note = \"Reset: the worker stopped during this run\";\n  await supabase.from(\"commands\").update({ status: \"error\", error: note, finished_at: new Date().toISOString() }).eq(\"status\", \"running\");\n  const { data } = await supabase.from(\"job_runs\")\n    .update({ status: \"error\", error: note, finished_at: new Date().toISOString() })\n    .in(\"status\", [\"running\", \"stopping\"]).select(\"id\");\n  const ids = ((data ?? []) as { id: string }[]).map((r) => r.id);\n  if (!ids.length) return;\n  // Their saved jobs stay in \"found\": the next Find jobs run filters and drafts them first instead of losing them.\n  log(`reset ${ids.length} orphaned run(s); their unfinished jobs stay in Found for the next run`);\n}",
+  "reasoning": "What changed: runFindJobs: steps 3-7 (details, gates, rank, draft) moved into processJobs(); in scout mode a 30s ticker drains saved 'found' jobs in chunks of FLOW_CHUNK=5 while the scout keeps searching, with a final drain after it ends and a recovery drain at run start for leftover found jobs. Pre-rank skipped for small chunks. resetOrphanedRuns no longer marks orphaned runs' found jobs filtered_out.\nWhy: Previously nothing was filtered or drafted until the whole scout finished, so a worker stopping mid-run left every job stuck/lost in Found.\nGoal: Incremental, crash-resilient pipeline: each batch of scouted jobs is filtered and shortlisted jobs get cover letters immediately.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-10T07:25:48.970Z",
+      "before": "async function resetOrphanedRuns(supabase: SupabaseClient) {\n  const note = \"Reset: the worker stopped during this run\";\n  await supabase.from(\"commands\").update({ status: \"error\", error: note, finished_at: new Date().toISOString() }).eq(\"status\", \"running\");\n  const { data } = await supabase.from(\"job_runs\")\n    .update({ status: \"error\", error: note, finished_at: new Date().toISOString() })\n    .in(\"status\", [\"running\", \"stopping\"]).select(\"id\");\n  const ids = ((data ?? []) as { id: string }[]).map((r) => r.id);\n  if (!ids.length) return;\n  await supabase.from(\"jobs\").update({ stage: \"filtered_out\", reason: `Not checked: ${note}` }).in(\"run_id\", ids).eq(\"stage\", \"found\");\n  log(`reset ${ids.length} orphaned run(s)`);\n}",
+      "after": "async function resetOrphanedRuns(supabase: SupabaseClient) {\n  const note = \"Reset: the worker stopped during this run\";\n  await supabase.from(\"commands\").update({ status: \"error\", error: note, finished_at: new Date().toISOString() }).eq(\"status\", \"running\");\n  const { data } = await supabase.from(\"job_runs\")\n    .update({ status: \"error\", error: note, finished_at: new Date().toISOString() })\n    .in(\"status\", [\"running\", \"stopping\"]).select(\"id\");\n  const ids = ((data ?? []) as { id: string }[]).map((r) => r.id);\n  if (!ids.length) return;\n  // Their saved jobs stay in \"found\": the next Find jobs run filters and drafts them first instead of losing them.\n  log(`reset ${ids.length} orphaned run(s); their unfinished jobs stay in Found for the next run`);\n}",
+      "reasoning": "What changed: runFindJobs: steps 3-7 (details, gates, rank, draft) moved into processJobs(); in scout mode a 30s ticker drains saved 'found' jobs in chunks of FLOW_CHUNK=5 while the scout keeps searching, with a final drain after it ends and a recovery drain at run start for leftover found jobs. Pre-rank skipped for small chunks. resetOrphanedRuns no longer marks orphaned runs' found jobs filtered_out.\nWhy: Previously nothing was filtered or drafted until the whole scout finished, so a worker stopping mid-run left every job stuck/lost in Found.\nGoal: Incremental, crash-resilient pipeline: each batch of scouted jobs is filtered and shortlisted jobs get cover letters immediately.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

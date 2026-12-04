@@ -1,0 +1,11 @@
+{
+  "schema_version": 2,
+  "archived": 0,
+  "steps": {
+    "ca4c96dd-da2f-4e82-97c9-c6a8b3bb34ce": {
+      "reasoning": "Baseline doc for anyone (or any new session) getting oriented on portfolio-manager — captures the system architecture up front before any feature work.",
+      "node_ids": null,
+      "doc_paths": "[\"{portfolio-manager}/NexusHQ/docs/ARCHITECTURE.md\"]"
+    }
+  }
+}

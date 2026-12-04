@@ -1,0 +1,23 @@
+{
+  "id": "dc951cc6-76f3-4ae1-80c8-ea5636e209f2",
+  "node_id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Scene3DRoot.tsx#Scene3DRoot",
+  "node_metadata": {
+    "name": "Scene3DRoot",
+    "type": "function",
+    "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Scene3DRoot.tsx",
+    "signature": "export default function Scene3DRoot({ content }: Scene3DRootProps) {"
+  },
+  "session_id": "d34eb2b4-3b43-4f28-9c51-5bcd3aaa2bd4",
+  "created_at": "2026-10-16T11:01:09.566Z",
+  "updated_at": "2026-10-16T11:01:09.566Z",
+  "code_snapshot": "export default function Scene3DRoot({ content }: Scene3DRootProps) {\n  const [activeZoneId, setActiveZoneId] = useState<ZoneId | null>(null);\n\n  return (\n    <div style={{ position: \"relative\", width: \"100%\", height: \"100vh\", minHeight: 560, background: \"#f3f0ea\" }}>\n      <Canvas shadows camera={{ position: [0, 1.6, 5.4], fov: 62 }}>\n        <color attach=\"background\" args={[\"#2a2027\"]} />\n        <fog attach=\"fog\" args={[\"#2a2027\", 16, 30]} />\n        <Scene content={content} activeZoneId={activeZoneId} onSelectZone={setActiveZoneId} />\n      </Canvas>\n      <Scene3DHud content={content} activeZoneId={activeZoneId} onSelectZone={setActiveZoneId} />\n    </div>\n  );\n}",
+  "reasoning": "What changed: Moved the overview camera (CameraRig OVERVIEW_POSITION/TARGET) and the Canvas starting camera from [0,7,13] (outside the room, which spans z -8..8) to [0,1.6,5.4] at eye height near the front counter, looking toward the back bar. Widened FOV to 62. Tightened CameraControls limits in overview mode (maxDistance 12, azimuth ±36°, polar π/3..π/1.9) so dragging/zooming can't pull the camera back out through the walls; hotspot close-ups keep unlimited azimuth since side-wall props need a ~90° approach.\nWhy: User reported the view was outside the room looking in, while the original mockup puts you inside the café in a first-person POV. The old camera sat 5 units beyond the front wall at a 7-unit height — a dollhouse view.\nGoal: Match the reference mockup's first-person, inside-the-café viewpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-16T11:01:09.566Z",
+      "before": "export default function Scene3DRoot({ content }: Scene3DRootProps) {\n  const [activeZoneId, setActiveZoneId] = useState<ZoneId | null>(null);\n\n  return (\n    <div style={{ position: \"relative\", width: \"100%\", height: \"100vh\", minHeight: 560, background: \"#f3f0ea\" }}>\n      <Canvas shadows camera={{ position: [0, 7, 13], fov: 50 }}>\n        <color attach=\"background\" args={[\"#2a2027\"]} />\n        <fog attach=\"fog\" args={[\"#2a2027\", 16, 30]} />\n        <Scene content={content} activeZoneId={activeZoneId} onSelectZone={setActiveZoneId} />\n      </Canvas>\n      <Scene3DHud content={content} activeZoneId={activeZoneId} onSelectZone={setActiveZoneId} />\n    </div>\n  );\n}",
+      "after": "export default function Scene3DRoot({ content }: Scene3DRootProps) {\n  const [activeZoneId, setActiveZoneId] = useState<ZoneId | null>(null);\n\n  return (\n    <div style={{ position: \"relative\", width: \"100%\", height: \"100vh\", minHeight: 560, background: \"#f3f0ea\" }}>\n      <Canvas shadows camera={{ position: [0, 1.6, 5.4], fov: 62 }}>\n        <color attach=\"background\" args={[\"#2a2027\"]} />\n        <fog attach=\"fog\" args={[\"#2a2027\", 16, 30]} />\n        <Scene content={content} activeZoneId={activeZoneId} onSelectZone={setActiveZoneId} />\n      </Canvas>\n      <Scene3DHud content={content} activeZoneId={activeZoneId} onSelectZone={setActiveZoneId} />\n    </div>\n  );\n}",
+      "reasoning": "What changed: Moved the overview camera (CameraRig OVERVIEW_POSITION/TARGET) and the Canvas starting camera from [0,7,13] (outside the room, which spans z -8..8) to [0,1.6,5.4] at eye height near the front counter, looking toward the back bar. Widened FOV to 62. Tightened CameraControls limits in overview mode (maxDistance 12, azimuth ±36°, polar π/3..π/1.9) so dragging/zooming can't pull the camera back out through the walls; hotspot close-ups keep unlimited azimuth since side-wall props need a ~90° approach.\nWhy: User reported the view was outside the room looking in, while the original mockup puts you inside the café in a first-person POV. The old camera sat 5 units beyond the front wall at a 7-unit height — a dollhouse view.\nGoal: Match the reference mockup's first-person, inside-the-café viewpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/app/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/page.tsx#Home",
+      "name": "Home",
+      "type": "next_page",
+      "signature": "export default function Home() {",
+      "description": "Portfolio home/landing page. Renders the EntryGateModal (name/email + 3D/2D mode gate) plus the hero, section index, and footer introducing Abiali's portfolio with links into the 2D and 3D experiences.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

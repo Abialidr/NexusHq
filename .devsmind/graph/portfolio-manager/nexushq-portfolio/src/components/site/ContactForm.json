@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/site/ContactForm.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/site/ContactForm.tsx#ContactForm",
+      "name": "ContactForm",
+      "type": "function",
+      "signature": "export default function ContactForm({ email }: { email: string }) {",
+      "description": "Contact form on the /contact page (name, email, topic, message). Until a server-side messages endpoint exists it opens the visitor's email client via a prefilled mailto link to the portfolio owner.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

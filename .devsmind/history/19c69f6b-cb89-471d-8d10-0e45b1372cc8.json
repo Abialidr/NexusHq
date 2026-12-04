@@ -1,0 +1,23 @@
+{
+  "id": "19c69f6b-cb89-471d-8d10-0e45b1372cc8",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CARD_TITLE.email",
+  "node_metadata": {
+    "name": "email",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx",
+    "signature": "email: \"Email: Gmail watcher\""
+  },
+  "session_id": "fc0e6826-18f4-4dcc-8ad0-df5ac428a1e6",
+  "created_at": "2026-11-23T05:45:22.483Z",
+  "updated_at": "2026-11-23T05:45:22.483Z",
+  "code_snapshot": "email: \"Email: Gmail watcher\"",
+  "reasoning": "What changed: Split the Gmail and Telegram settings into two separate admin cards (SecretsCard kind email / notify / cloud). Google OAuth client id and secret are now entered in the Email card and kept in Supabase Vault only; the connect/callback routes read them through a new admin-only RPC get_gmail_oauth_client (added to the unapplied migration and to database.types.ts) and derive the redirect URI from the request origin. Removed the GOOGLE_OAUTH_* env vars and docs.\nWhy: User wants email and notification settings separate and no env-file configuration on the admin; everything in Supabase.\nGoal: Configure Gmail OAuth client and Telegram bot entirely from the admin UI, stored in Vault.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-23T05:45:22.483Z",
+      "before": "",
+      "after": "email: \"Email: Gmail watcher\"",
+      "reasoning": "What changed: Split the Gmail and Telegram settings into two separate admin cards (SecretsCard kind email / notify / cloud). Google OAuth client id and secret are now entered in the Email card and kept in Supabase Vault only; the connect/callback routes read them through a new admin-only RPC get_gmail_oauth_client (added to the unapplied migration and to database.types.ts) and derive the redirect URI from the request origin. Removed the GOOGLE_OAUTH_* env vars and docs.\nWhy: User wants email and notification settings separate and no env-file configuration on the admin; everything in Supabase.\nGoal: Configure Gmail OAuth client and Telegram bot entirely from the admin UI, stored in Vault.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/job-chat.ts",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/NexusHQ/apps/worker/src/job-chat.ts#discussJob": {
+      "h": "927bccfe055eaf7f",
+      "v": "7wX0CQMFAf36A/gI/QL1BP4AAfX8AgD8DfYBAP3//Qv7AAcC+AUG/fn09Pf5//7+/wP8/P4D+gX8+f0C+vv1CwIA+QL29Pn+8wEL9Aj9Bv0B//QJ/fkH/Q7/BAgBA/79ABD/Cf/7/v36/QgA/AD4CPsBCP/3C/z+Bgj/+P4IBQAMAgQAAQQGCgQAARL8C//7CBL+/QT/9gIEAQH6/gb5//wB+RD4+gP8+ggG9/v8/P8DEQX8/A76/AH8BgL9/f0CAv4KAAf+9wMLAwH8/AYB/gP9//sL+gX7AgD6BfgHCAD+/fcHBgMG/wMA+P/++AMA9vX7/v4I/wQCAP7/Av8B9v0F/wT5/gQUA/kBAfz7+/wG/gUK/QD4+wH4AQQFDAwI/P0G+/P/APYJ+gX5/fn9B/II/gf6BPwBA/wB9vkA+wD9BAQBAfsAEAL/FPX4BAn8BgP29wYI//0AA/wPAQgDCAD9BAf79/gI/QUCAggB/Pz99fP4DwYJA//5BP4C9vQO"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/api/gmail/connect/route.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/api/gmail/connect/route.ts#gmailRedirectUri",
+      "name": "gmailRedirectUri",
+      "type": "function",
+      "signature": "function gmailRedirectUri(req: NextRequest): string {",
+      "description": "Builds the OAuth redirect URI for the Gmail connect flow, from GOOGLE_OAUTH_REDIRECT_URI or the request origin.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/api/gmail/connect/route.ts#GET",
+      "name": "GET",
+      "type": "function",
+      "signature": "export async function GET(req: NextRequest) {",
+      "description": "Connect Gmail endpoint: admin-only redirect to Google OAuth consent with read-only Gmail scope, offline access and a CSRF state cookie.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

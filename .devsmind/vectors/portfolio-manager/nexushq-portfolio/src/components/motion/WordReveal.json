@@ -1,0 +1,11 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/motion/WordReveal.tsx",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/nexushq-portfolio/src/components/motion/WordReveal.tsx#WordReveal": {
+      "h": "909f1f5133c8a59b",
+      "v": "9gcCAAsL/P8BBvoIBAH9BPcK+wEFAggC+wX0AQD6BPgECv0BBgj2AwcB+fwR/fL7+wrw9gUG+wQF+gb9AAwD/gf4/gf3CQD5C/T8/AH2CQED9f4EBQj98fMD+u0OAfgB9vQDBvv1BAH/AP0D+AQGAvX/BQT1AAz/CgT7/wH+EQADBgAHB//zAPMAAvkCBvvr/wL4BvYFAPX5Bf/9/gEBAfj7BP73+wIE9PwA9/8OCQj7CAYC/foI/QoECf8D/QEACgQFCQMCA/oDB/f//f78A/37Bvv++AD5APEFAgb8AAAF//cEAQMACAMA/AH3AAcABv8ACAT5/AYL/wMGAP/8/gEA+wX5+wQC/wEH/P0H+Aj4CvsC//z3/Pj78/wICvoAB//77Pv7AQgA//j/AgEA+P/8Bf79DPoFAAb/AgwF+QD3/wD/9ggB9wX3AgL8Bvz9+Ar9/AEI+wP2CfcBBvsCBfj6CgYCAQcDBQgGBgoF//MG+gT4/vsDCA4I/fv/AAML"
+    }
+  }
+}

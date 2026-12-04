@@ -1,0 +1,303 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JOB_STAGES",
+      "name": "JOB_STAGES",
+      "type": "variable",
+      "signature": "JOB_STAGES = [\"found\", \"gated_out\", \"filtered_out\", \"shortlisted\", \"bid\", \"skipped\"] as const",
+      "description": "Stages a Upwork job reaches in the Find jobs pipeline: found, gated_out, filtered_out, shortlisted, bid, skipped (one Job radar tab each).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JobStage",
+      "name": "JobStage",
+      "type": "type_alias",
+      "signature": "export type JobStage = (typeof JOB_STAGES)[number];",
+      "description": "Union of job pipeline stages stored in public.jobs.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#isJobStage",
+      "name": "isJobStage",
+      "type": "function",
+      "signature": "isJobStage = (v: unknown): v is JobStage => (JOB_STAGES as readonly unknown[]).includes(v)",
+      "description": "Type guard that checks a value is a valid Upwork job pipeline stage name.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JOB_STAGE_LABEL.found",
+      "name": "found",
+      "type": "variable",
+      "signature": "found: \"Found\"",
+      "description": "Display label for every job the Upwork search returned (the Found tab).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JOB_STAGE_LABEL.gated_out",
+      "name": "gated_out",
+      "type": "variable",
+      "signature": "gated_out: \"Gated out\"",
+      "description": "Display label for jobs dropped by the free code gates.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JOB_STAGE_LABEL.filtered_out",
+      "name": "filtered_out",
+      "type": "variable",
+      "signature": "filtered_out: \"Filtered out\"",
+      "description": "Display label for jobs the Filter & rank agent did not keep.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JOB_STAGE_LABEL.shortlisted",
+      "name": "shortlisted",
+      "type": "variable",
+      "signature": "shortlisted: \"Shortlist\"",
+      "description": "Display label for the shortlist (best ranked jobs with drafts).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JOB_STAGE_LABEL.bid",
+      "name": "bid",
+      "type": "variable",
+      "signature": "bid: \"Bid\"",
+      "description": "Display label for jobs the user marked as bid on.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JOB_STAGE_LABEL.skipped",
+      "name": "skipped",
+      "type": "variable",
+      "signature": "skipped: \"Skipped\"",
+      "description": "Display label for jobs the user skipped.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JobSummary",
+      "name": "JobSummary",
+      "type": "interface",
+      "signature": "export interface JobSummary {",
+      "description": "Upwork job fields kept from find_jobs search/smart_search results: title, url, snippet, skills, budget, type, level, proposals tier, client country/verified.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JobDetail",
+      "name": "JobDetail",
+      "type": "interface",
+      "signature": "export interface JobDetail {",
+      "description": "Upwork job detail fields from find_jobs get: description, client spend, hire rate, feedback, jobs posted, hourly range, connects cost, applied/can_apply, bid stats (Freelancer Plus).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#SuggestedBid",
+      "name": "SuggestedBid",
+      "type": "interface",
+      "signature": "export interface SuggestedBid {",
+      "description": "Bid suggestion from the Filter & rank agent: amount, hourly or fixed, one-line reason.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JobDraft",
+      "name": "JobDraft",
+      "type": "interface",
+      "signature": "export interface JobDraft {",
+      "description": "Writer agent output for a job: cover letter, tailored resume highlights, questions for the client.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#GATES.requireVerifiedPayment",
+      "name": "requireVerifiedPayment",
+      "type": "variable",
+      "signature": "requireVerifiedPayment: true",
+      "description": "Gate: drop jobs whose client payment is not verified.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#GATES.maxProposalsTier",
+      "name": "maxProposalsTier",
+      "type": "variable",
+      "signature": "maxProposalsTier: /50\\+|more than 50/i",
+      "description": "Gate: proposals-tier text meaning too many applicants (50+).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#GATES.minHourlyMax",
+      "name": "minHourlyMax",
+      "type": "variable",
+      "signature": "minHourlyMax: 10",
+      "description": "Gate: minimum top hourly rate in USD for hourly jobs.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#GATES.minFixed",
+      "name": "minFixed",
+      "type": "variable",
+      "signature": "minFixed: 30",
+      "description": "Gate: minimum fixed-price budget in USD.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#GATES.minHireRateWhenExperienced",
+      "name": "minHireRateWhenExperienced",
+      "type": "variable",
+      "signature": "minHireRateWhenExperienced: 40",
+      "description": "Gate: minimum client hire rate for clients with 5+ posted jobs.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#shortlistSize",
+      "name": "shortlistSize",
+      "type": "function",
+      "signature": "export function shortlistSize(found: number, percent = 10) {",
+      "description": "Shortlist size: about 10% of jobs found, between 1 and 10.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JOB_RETENTION_DAYS",
+      "name": "JOB_RETENTION_DAYS",
+      "type": "variable",
+      "signature": "JOB_RETENTION_DAYS = 30",
+      "description": "Days stored Upwork jobs are kept before cleanup unless bid on (retention terms unknown).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JobAssessment",
+      "name": "JobAssessment",
+      "type": "interface",
+      "signature": "export interface JobAssessment {",
+      "description": "Filter & rank agent verdict stored per Upwork job: fit score for your skills, win chance, applicant competition, why kept or dropped, matched and missing skills, first-pass or final.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#GATES.skipCrowded",
+      "name": "skipCrowded",
+      "type": "variable",
+      "signature": "skipCrowded: false",
+      "description": "Default for the free gate that drops Upwork jobs with 50+ proposals; off so crowded jobs reach ranking with a low win chance.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#Gates",
+      "name": "Gates",
+      "type": "type_alias",
+      "signature": "export type Gates = typeof GATES;",
+      "description": "Type of the free pre-ranking job checks (verified payment, crowded jobs, minimum hourly/fixed budget, client hire rate).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#gatesFrom",
+      "name": "gatesFrom",
+      "type": "function",
+      "signature": "export function gatesFrom(o: { gateMinHourly?: number; gateMinFixed?: number; gateSkipCrowded?: boolean; gateRequireVerified?: boolean }): Gates {",
+      "description": "Applies the Filter & rank card's free-check overrides (min hourly, min fixed, skip 50+ proposals, require verified payment) on top of the GATES defaults.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#matchesJobTime",
+      "name": "matchesJobTime",
+      "type": "function",
+      "signature": "export function matchesJobTime(value: string | null | undefined, after?: string, before?: string): boolean {",
+      "description": "Filters job posting or discovery timestamps against an optional date window. Missing or invalid dates are excluded only when a time filter is active.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#parseUpworkJobLink",
+      "name": "parseUpworkJobLink",
+      "type": "function",
+      "signature": "export function parseUpworkJobLink(value: unknown): { id: string; url: string } | null {",
+      "description": "Validates pasted Upwork job links and produces a canonical URL and job identifier for manual import and deduplication.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JobStats",
+      "name": "JobStats",
+      "type": "interface",
+      "signature": "export interface JobStats {",
+      "description": "Live Upwork competition stats saved on a job by Compare competition: proposal count, invites, interviewing, hired, offers, bid range, client hire rate, plus the batch ranking score.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#TIER_GUESS",
+      "name": "TIER_GUESS",
+      "type": "variable",
+      "signature": "TIER_GUESS: [RegExp, number][] = [",
+      "description": "Maps Upwork proposal tier text (Fewer than 5, 20 to 50, 50+) to a rough proposal count when the exact count is unavailable.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#percentiles",
+      "name": "percentiles",
+      "type": "function",
+      "signature": "function percentiles(values: (number | null)[], lowerIsBetter: boolean): (number | null)[] {",
+      "description": "Turns a list of numbers into 0-1 percentile positions for comparing jobs against each other, with ties sharing the average position.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#rankByCompetition",
+      "name": "rankByCompetition",
+      "type": "function",
+      "signature": "export function rankByCompetition(items: { id: string; stats: JobStats }[]): Map<string, JobStats> {",
+      "description": "Ranks a batch of jobs from least to most competition by comparison, not thresholds: proposal crowding, hiring progress and client quality. Sorts the Job radar when Compare competition runs.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#GATES.requireHiredBefore",
+      "name": "requireHiredBefore",
+      "type": "variable",
+      "signature": "requireHiredBefore: true",
+      "description": "Free job gate default: drop Upwork jobs from clients who have never hired anyone (ghost or window-shopping postings that waste Connects).",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JobStage",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JOB_STAGES"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#isJobStage",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JOB_STAGES"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#isJobStage",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JobStage"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JobDraft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#TailoredResume"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#gatesFrom",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#GATES.minFixed"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#gatesFrom",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#GATES.minHourlyMax"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#gatesFrom",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#GATES.requireVerifiedPayment"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#gatesFrom",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#GATES.skipCrowded"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#gatesFrom",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#Gates"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#rankByCompetition",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JobStats"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#rankByCompetition",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#TIER_GUESS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#rankByCompetition",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#percentiles"
+    }
+  ]
+}

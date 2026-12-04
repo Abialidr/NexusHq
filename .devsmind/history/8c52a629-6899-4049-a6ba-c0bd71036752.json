@@ -1,0 +1,23 @@
+{
+  "id": "8c52a629-6899-4049-a6ba-c0bd71036752",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#chunk",
+  "node_metadata": {
+    "name": "chunk",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts",
+    "signature": "function chunk(text: string, max = 2800): string[] {"
+  },
+  "session_id": "fc0e6826-18f4-4dcc-8ad0-df5ac428a1e6",
+  "created_at": "2026-11-23T09:20:22.121Z",
+  "updated_at": "2026-11-23T09:20:22.121Z",
+  "code_snapshot": "function chunk(text: string, max = 2800): string[] {\n  const out: string[] = [];\n  let cur = \"\";\n  for (const para of text.split(/\\n/)) {\n    if (cur && cur.length + para.length + 1 > max) { out.push(cur); cur = \"\"; }\n    let rest = para;\n    while (rest.length > max) { out.push(rest.slice(0, max)); rest = rest.slice(max); }\n    cur = cur ? `${cur}\\n${rest}` : rest;\n  }\n  if (cur.trim()) out.push(cur);\n  return out;\n}",
+  "reasoning": "What changed: notify.ts: Telegram messages now send as HTML (with plain-text fallback), and notifyDraft builds a multi-message alert: header (PRIORITY/Draft ready + source, title, verdict, why, bid + reason, notes, Open job / Apply on Upwork / admin links), the cover letter and each screening answer in tap-to-copy <pre> blocks (split under 4096 chars), and resume highlights. Added esc, unesc, chunk helpers. pipeline.ts draftOne/importManualJob and upwork.ts draftInvitation now pass the full draft and a source label (Upwork email, Pasted link, Job radar, Upwork invitation).\nWhy: The first alert was only title/bid/link, so the user had to open the admin to read the draft. They want to bid straight from Telegram.\nGoal: Alerts contain everything needed to bid on Upwork without opening the admin, and say where the job came from.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-23T09:20:22.121Z",
+      "before": "",
+      "after": "function chunk(text: string, max = 2800): string[] {\n  const out: string[] = [];\n  let cur = \"\";\n  for (const para of text.split(/\\n/)) {\n    if (cur && cur.length + para.length + 1 > max) { out.push(cur); cur = \"\"; }\n    let rest = para;\n    while (rest.length > max) { out.push(rest.slice(0, max)); rest = rest.slice(max); }\n    cur = cur ? `${cur}\\n${rest}` : rest;\n  }\n  if (cur.trim()) out.push(cur);\n  return out;\n}",
+      "reasoning": "What changed: notify.ts: Telegram messages now send as HTML (with plain-text fallback), and notifyDraft builds a multi-message alert: header (PRIORITY/Draft ready + source, title, verdict, why, bid + reason, notes, Open job / Apply on Upwork / admin links), the cover letter and each screening answer in tap-to-copy <pre> blocks (split under 4096 chars), and resume highlights. Added esc, unesc, chunk helpers. pipeline.ts draftOne/importManualJob and upwork.ts draftInvitation now pass the full draft and a source label (Upwork email, Pasted link, Job radar, Upwork invitation).\nWhy: The first alert was only title/bid/link, so the user had to open the admin to read the draft. They want to bid straight from Telegram.\nGoal: Alerts contain everything needed to bid on Upwork without opening the admin, and say where the job came from.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

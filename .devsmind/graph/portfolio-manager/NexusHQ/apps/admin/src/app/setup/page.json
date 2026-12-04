@@ -1,0 +1,27 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/setup/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/setup/page.tsx#metadata.title",
+      "name": "title",
+      "type": "variable",
+      "signature": "title: \"Setup\"",
+      "description": "Browser tab title of the admin setup page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/setup/page.tsx#SetupPage",
+      "name": "SetupPage",
+      "type": "function",
+      "signature": "export default async function SetupPage() {",
+      "description": "Admin /setup first-run installation page; open before config exists, admin-only afterwards, renders the SetupWizard prefilled with current Supabase settings.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/setup/page.tsx#SetupPage",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#DEFAULT_WORKER_EMAIL"
+    }
+  ]
+}

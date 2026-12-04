@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ConfigBridge.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ConfigBridge.tsx#ConfigBridge",
+      "name": "ConfigBridge",
+      "type": "function",
+      "signature": "export default function ConfigBridge({ config, children }: { config: PublicConfig | null; children: React.ReactNode }) {",
+      "description": "Client component in the admin root layout that passes the runtime Supabase URL, publishable key and portfolio link (from nexushq.config.json) to browser code and SSR, replacing build-time NEXT_PUBLIC env vars.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

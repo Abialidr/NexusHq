@@ -1,0 +1,595 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#SettingsRow",
+      "name": "SettingsRow",
+      "type": "interface",
+      "signature": "export interface SettingsRow {",
+      "description": "agent_settings row shape used by the admin AI agents UI.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#WorkerStatus",
+      "name": "WorkerStatus",
+      "type": "interface",
+      "signature": "export interface WorkerStatus {",
+      "description": "worker_status row shape (hardware, providers, tests, heartbeat) consumed by the admin AI agents UI.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CommandItem",
+      "name": "CommandItem",
+      "type": "interface",
+      "signature": "export interface CommandItem {",
+      "description": "A recent worker command shown in the admin's command list with status, result and error.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#Send",
+      "name": "Send",
+      "type": "type_alias",
+      "signature": "type Send = (kind: string, payload: Record<string, unknown>, done: string) => Promise<void>;",
+      "description": "Callback type for queueing a worker command from the UI and toasting the outcome.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#Draft",
+      "name": "Draft",
+      "type": "type_alias",
+      "signature": "type Draft = { provider: ProviderId; model: string; backend: Backend | null; base_url: string | null; options: AgentOptions; fallback: ProviderChoice | null };",
+      "description": "Unsaved edit state of one agent card: provider, model, backend, base URL, options and fallback.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#BACKEND_LABEL.login",
+      "name": "login",
+      "type": "variable",
+      "signature": "login: \"Subscription login\"",
+      "description": "UI label 'Subscription login' for the CLI login backend option.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#BACKEND_LABEL.api_key",
+      "name": "api_key",
+      "type": "variable",
+      "signature": "api_key: \"API key\"",
+      "description": "UI label 'API key' for the CLI API-key backend option.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#BACKEND_LABEL.bedrock",
+      "name": "bedrock",
+      "type": "variable",
+      "signature": "bedrock: \"AWS Bedrock\"",
+      "description": "UI label 'AWS Bedrock' for running Claude Code on the Bedrock backend.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#BACKEND_LABEL.vertex",
+      "name": "vertex",
+      "type": "variable",
+      "signature": "vertex: \"Google Vertex\"",
+      "description": "UI label 'Google Vertex' for running Claude Code on the Vertex backend.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#FIT_CHIP.recommended",
+      "name": "recommended",
+      "type": "variable",
+      "signature": "recommended: \"pub\"",
+      "description": "Chip style for a local model recommended for this PC's hardware.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#FIT_CHIP.ok",
+      "name": "ok",
+      "type": "variable",
+      "signature": "ok: \"plain\"",
+      "description": "Chip style for a local model that fits this PC's memory comfortably.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#FIT_CHIP.slow",
+      "name": "slow",
+      "type": "variable",
+      "signature": "slow: \"draft\"",
+      "description": "Chip style warning a local model will run slowly on this PC.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#FIT_CHIP.too_big",
+      "name": "too_big",
+      "type": "variable",
+      "signature": "too_big: \"hidden\"",
+      "description": "Chip style for a local model too large for this PC's memory.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#FIT_LABEL.recommended",
+      "name": "recommended",
+      "type": "variable",
+      "signature": "recommended: \"Recommended\"",
+      "description": "Label text 'Recommended' for the best-fitting local model on this PC.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#FIT_LABEL.ok",
+      "name": "ok",
+      "type": "variable",
+      "signature": "ok: \"Fits\"",
+      "description": "Label text 'Fits' for a local model within this PC's memory budget.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#FIT_LABEL.slow",
+      "name": "slow",
+      "type": "variable",
+      "signature": "slow: \"Slow\"",
+      "description": "Label text 'Slow' for a local model that exceeds the comfortable memory budget.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#FIT_LABEL.too_big",
+      "name": "too_big",
+      "type": "variable",
+      "signature": "too_big: \"Too big\"",
+      "description": "Label text 'Too big' for a local model that won't fit this PC; its Pull button is disabled.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CMD_LABEL.test_agent",
+      "name": "test_agent",
+      "type": "variable",
+      "signature": "test_agent: \"Test connection\"",
+      "description": "Display name 'Test connection' for test_agent rows in the recent commands list.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CMD_LABEL.refresh_models",
+      "name": "refresh_models",
+      "type": "variable",
+      "signature": "refresh_models: \"Refresh models\"",
+      "description": "Display name 'Refresh models' for refresh_models rows in the recent commands list.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CMD_LABEL.pull_model",
+      "name": "pull_model",
+      "type": "variable",
+      "signature": "pull_model: \"Pull model\"",
+      "description": "Display name 'Pull model' for Ollama pull_model rows in the recent commands list.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#ago",
+      "name": "ago",
+      "type": "function",
+      "signature": "function ago(iso: string | null | undefined, now: number) {",
+      "description": "Formats a timestamp as relative time (s/min/h ago) for heartbeats, tests and commands.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#fromRow",
+      "name": "fromRow",
+      "type": "function",
+      "signature": "function fromRow(r: SettingsRow): Draft {",
+      "description": "Converts a saved agent_settings row into the card's editable draft, also used for dirty checking.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#defaultsFor",
+      "name": "defaultsFor",
+      "type": "function",
+      "signature": "function defaultsFor(provider: ProviderId, hw: Hardware | undefined): Pick<Draft, \"provider\" | \"model\" | \"backend\" | \"base_url\"> {",
+      "description": "Default model/backend/URL when switching provider or mode, e.g. the hardware-recommended Ollama model and the login backend for CLIs.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#modelIds",
+      "name": "modelIds",
+      "type": "function",
+      "signature": "function modelIds(provider: ProviderId, status: WorkerStatus | null) {",
+      "description": "Model suggestions for a provider: live list reported by the worker merged with the curated catalog.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentSettings",
+      "name": "AgentSettings",
+      "type": "function",
+      "signature": "export default function AgentSettings({ settings, status, commands, secrets }: {",
+      "description": "Admin AI agents settings screen: worker online status and hardware, one settings card per pipeline agent, re-check providers and recent worker commands, with polling.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentCard",
+      "name": "AgentCard",
+      "type": "function",
+      "signature": "function AgentCard({ agent, row, status, hw, online, send, now }: {",
+      "description": "Settings card for one agent: mode (local/CLI/cloud), provider, model combobox, backend, server URL, recommended local models with Pull, options, fallback, test result and setup steps.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#ProviderLine",
+      "name": "ProviderLine",
+      "type": "function",
+      "signature": "function ProviderLine({ ps, now }: { ps: ProviderStatus | undefined; now: number }) {",
+      "description": "Shows a provider's readiness, key set/missing and the worker's detail message under the provider dropdown.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#FallbackPicker",
+      "name": "FallbackPicker",
+      "type": "function",
+      "signature": "function FallbackPicker({ agent, value, status, onChange }: {",
+      "description": "Picker for an agent's fallback provider, model and backend used when the main model fails twice.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#TestResult",
+      "name": "TestResult",
+      "type": "function",
+      "signature": "function TestResult({ test, saved, now }: { test: AgentTest | undefined; saved: SettingsRow; now: number }) {",
+      "description": "Shows the last Test connection result for an agent, flagging when settings changed since the test.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#Code",
+      "name": "Code",
+      "type": "function",
+      "signature": "function Code({ text }: { text: string }) {",
+      "description": "Renders backtick-quoted commands inside provider setup steps as inline code.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#SecretStatus",
+      "name": "SecretStatus",
+      "type": "interface",
+      "signature": "export interface SecretStatus { name: string; is_set: boolean; updated_at: string | null }",
+      "description": "Set/not-set status and last update time of one Vault-stored API key, as returned by agent_secret_status().",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#SecretsCard",
+      "name": "SecretsCard",
+      "type": "function",
+      "signature": "function SecretsCard({ secrets, now, kind }: { secrets: SecretStatus[]; now: number; kind: CardKind }) {",
+      "description": "Admin 'API keys & credentials' card: grouped write-only inputs to set, replace or clear provider keys and cloud credentials stored in Supabase Vault, showing only whether each is set.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CMD_LABEL.mcp_check",
+      "name": "mcp_check",
+      "type": "variable",
+      "signature": "mcp_check: \"Check MCP\"",
+      "description": "Recent-commands label for MCP status checks.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CMD_LABEL.mcp_add",
+      "name": "mcp_add",
+      "type": "variable",
+      "signature": "mcp_add: \"Add MCP server\"",
+      "description": "Recent-commands label for adding an MCP server.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CMD_LABEL.mcp_login",
+      "name": "mcp_login",
+      "type": "variable",
+      "signature": "mcp_login: \"MCP sign-in\"",
+      "description": "Recent-commands label for MCP OAuth sign-in.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CMD_LABEL.mcp_remove",
+      "name": "mcp_remove",
+      "type": "variable",
+      "signature": "mcp_remove: \"Remove MCP server\"",
+      "description": "Recent-commands label for removing an MCP server.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#ConnectionSign",
+      "name": "ConnectionSign",
+      "type": "function",
+      "signature": "function ConnectionSign({ ps, online, label }: { ps: ProviderStatus | undefined; online: boolean; label: string }) {",
+      "description": "Green Connected / red Not connected chip on the Filter, Judge and Writer agent cards, based on whether the worker reports the selected CLI provider ready; points the user to the Connections section to fix it.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CMD_LABEL.run_now",
+      "name": "run_now",
+      "type": "variable",
+      "signature": "run_now: \"Find jobs\"",
+      "description": "Recent-commands label for Find jobs runs.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CMD_LABEL.draft_job",
+      "name": "draft_job",
+      "type": "variable",
+      "signature": "draft_job: \"Write draft\"",
+      "description": "Recent-commands label for draft writing.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#INSTRUCTION_HINT.search",
+      "name": "search",
+      "type": "variable",
+      "signature": "search: \"e.g. Also search for Supabase and Stripe jobs. Skip WordPress.\"",
+      "description": "Placeholder example for the Search agent's extra instructions box.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#INSTRUCTION_HINT.filter",
+      "name": "filter",
+      "type": "variable",
+      "signature": "filter: \"e.g. Prefer long-term hourly work and clients in the US/EU. Score anything crypto/NFT below 30.\"",
+      "description": "Placeholder example for the Filter & rank agent's extra instructions (scoring rules) box.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#INSTRUCTION_HINT.writer",
+      "name": "writer",
+      "type": "variable",
+      "signature": "writer: \"e.g. Keep it under 900 characters. Mention I can start this week. Sign off with just my first name.\"",
+      "description": "Placeholder example for the Writer agent's extra instructions (cover letter style) box.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CMD_LABEL.upwork_sync",
+      "name": "upwork_sync",
+      "type": "variable",
+      "signature": "upwork_sync: \"Check Upwork\"",
+      "description": "Recent-commands label for the Check Upwork worker command.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CMD_LABEL.profile_sync",
+      "name": "profile_sync",
+      "type": "variable",
+      "signature": "profile_sync: \"Check my profile\"",
+      "description": "Recent-commands label for the Check my profile worker command.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CMD_LABEL.upwork_preview",
+      "name": "upwork_preview",
+      "type": "variable",
+      "signature": "upwork_preview: \"Upwork preview\"",
+      "description": "Recent-commands label for an Upwork profile update preview command.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CMD_LABEL.upwork_confirm",
+      "name": "upwork_confirm",
+      "type": "variable",
+      "signature": "upwork_confirm: \"Upwork change (confirmed)\"",
+      "description": "Recent-commands label for a user-confirmed Upwork write command.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#INSTRUCTION_HINT.inbox",
+      "name": "inbox",
+      "type": "variable",
+      "signature": "inbox: \"e.g. Keep replies short and warm. Always offer a quick call. Never discuss rates in a reply.\"",
+      "description": "Example extra instructions shown on the Upwork inbox agent card (reply tone rules).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#INSTRUCTION_HINT.profile",
+      "name": "profile",
+      "type": "variable",
+      "signature": "profile: \"e.g. Keep my title focused on Next.js and AI apps. Don't propose removing skills.\"",
+      "description": "Example extra instructions shown on the Profile sync agent card (profile focus rules).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CardKind",
+      "name": "CardKind",
+      "type": "type_alias",
+      "signature": "type CardKind = \"email\" | \"notify\" | \"cloud\";",
+      "description": "Which settings card a SecretsCard renders: email (Gmail watcher), notify (Telegram alerts) or cloud (provider API keys).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CARD_TITLE.email",
+      "name": "email",
+      "type": "variable",
+      "signature": "email: \"Email: Gmail watcher\"",
+      "description": "Heading of the Gmail email-watcher settings card.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CARD_TITLE.notify",
+      "name": "notify",
+      "type": "variable",
+      "signature": "notify: \"Notifications: Telegram\"",
+      "description": "Heading of the Telegram notifications settings card.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CARD_TITLE.cloud",
+      "name": "cloud",
+      "type": "variable",
+      "signature": "cloud: \"API keys & credentials\"",
+      "description": "Heading of the cloud provider API keys and credentials settings card.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CARD_BLURB.email",
+      "name": "email",
+      "type": "variable",
+      "signature": "email: \"Reads your Gmail (read-only) for Upwork invitation and job emails, then checks and drafts those jobs first. Stored encrypted in Supabase Vault.\"",
+      "description": "Explanatory subtitle of the Gmail email-watcher settings card: reads Upwork emails and drafts those jobs first.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CARD_BLURB.notify",
+      "name": "notify",
+      "type": "variable",
+      "signature": "notify: \"Sends a Telegram message whenever a draft is made. Stored encrypted in Supabase Vault.\"",
+      "description": "Explanatory subtitle of the Telegram notifications card: message whenever a draft is made.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CARD_BLURB.cloud",
+      "name": "cloud",
+      "type": "variable",
+      "signature": "cloud: \"Stored encrypted in Supabase Vault. Only the worker can read them back; this page only shows whether each is set.\"",
+      "description": "Explanatory subtitle of the cloud API keys card: stored encrypted in Supabase Vault, write-only.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#fromRow",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#Draft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#fromRow",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#SettingsRow"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#defaultsFor",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#Draft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#defaultsFor",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#recommendLocalModels"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#modelIds",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#WorkerStatus"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentCard"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CommandItem"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#FIT_CHIP.ok"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#FIT_LABEL.ok"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#SecretStatus"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#SecretsCard"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#Send"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#SettingsRow"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#WorkerStatus"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#ago"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts#WORKER_ONLINE_MS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#describeHardware"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentCard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveAgentSettings"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentCard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#ConnectionSign"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentCard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#Draft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentCard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#FIT_CHIP.ok"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentCard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#FIT_LABEL.ok"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentCard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#Send"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentCard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#SettingsRow"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentCard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#WorkerStatus"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentCard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#defaultsFor"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentCard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#fromRow"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentCard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#modelIds"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentCard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#INSTRUCTIONS_MAX"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentCard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#recommendLocalModels"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#SecretsCard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CardKind"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#SecretsCard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#FIT_CHIP.ok"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#SecretsCard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#FIT_LABEL.ok"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#SecretsCard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#INSTRUCTION_HINT.filter"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#SecretsCard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#SecretStatus"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#SecretsCard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#ago"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#SecretsCard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/secrets.ts#INTEGRATION_GROUPS"
+    }
+  ]
+}

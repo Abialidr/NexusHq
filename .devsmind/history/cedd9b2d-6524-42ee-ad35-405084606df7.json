@@ -1,0 +1,23 @@
+{
+  "id": "cedd9b2d-6524-42ee-ad35-405084606df7",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/hosted.ts#HOSTED",
+  "node_metadata": {
+    "name": "HOSTED",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/hosted.ts",
+    "signature": "HOSTED = process.env.NEXT_PUBLIC_NEXUSHQ_HOSTED === \"1\""
+  },
+  "session_id": "0a9f292a-b7cc-4f9a-a607-183d493147db",
+  "created_at": "2026-11-03T12:28:16.370Z",
+  "updated_at": "2026-11-03T12:28:16.370Z",
+  "code_snapshot": "HOSTED = process.env.NEXT_PUBLIC_NEXUSHQ_HOSTED === \"1\"",
+  "reasoning": "What changed: Admin hosted mode via NEXT_PUBLIC_NEXUSHQ_HOSTED=1 (lib/hosted.ts): /setup and /agents return 404, AI agents nav item hidden, Job radar hides Find jobs/focus, Stop and Draft buttons and shows a hosted offline notice; server actions queueCommand, stopRun, queueUpwork, sendReply, previewProfileAction, confirmProfileAction, saveAgentSettings, setAgentSecret refuse in hosted mode. Bid/Skip marking and all data/log views stay. .env.example documents the flag.\nWhy: User wants to deploy the admin (Vercel) to watch runs and results from their phone while the worker runs on the home PC, with no setup or worker controls on the hosted copy.\nGoal: A safe view-only hosted admin reading the same Supabase data the home worker writes.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-03T12:28:16.370Z",
+      "before": "",
+      "after": "HOSTED = process.env.NEXT_PUBLIC_NEXUSHQ_HOSTED === \"1\"",
+      "reasoning": "What changed: Admin hosted mode via NEXT_PUBLIC_NEXUSHQ_HOSTED=1 (lib/hosted.ts): /setup and /agents return 404, AI agents nav item hidden, Job radar hides Find jobs/focus, Stop and Draft buttons and shows a hosted offline notice; server actions queueCommand, stopRun, queueUpwork, sendReply, previewProfileAction, confirmProfileAction, saveAgentSettings, setAgentSecret refuse in hosted mode. Bid/Skip marking and all data/log views stay. .env.example documents the flag.\nWhy: User wants to deploy the admin (Vercel) to watch runs and results from their phone while the worker runs on the home PC, with no setup or worker controls on the hosted copy.\nGoal: A safe view-only hosted admin reading the same Supabase data the home worker writes.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

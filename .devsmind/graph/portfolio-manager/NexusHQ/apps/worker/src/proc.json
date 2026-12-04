@@ -1,0 +1,107 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#WIN",
+      "name": "WIN",
+      "type": "variable",
+      "signature": "WIN = process.platform === \"win32\"",
+      "description": "True on Windows; controls .cmd shim resolution and taskkill process-tree killing.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#Resolved",
+      "name": "Resolved",
+      "type": "interface",
+      "signature": "export interface Resolved {",
+      "description": "A resolved executable plus leading args (e.g. node + JS entry of an npm shim) for spawning CLIs without a shell.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#resolveCommand",
+      "name": "resolveCommand",
+      "type": "function",
+      "signature": "export function resolveCommand(name: string): Resolved | null {",
+      "description": "Finds a CLI (claude, codex, gemini) on PATH; on Windows unwraps npm .cmd shims to their JS entry so it can be spawned with shell:false.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#RunResult",
+      "name": "RunResult",
+      "type": "interface",
+      "signature": "export interface RunResult {",
+      "description": "Outcome of a spawned CLI: exit code, stdout, stderr, timeout flag and duration.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#run",
+      "name": "run",
+      "type": "function",
+      "signature": "export function run(cmd: Resolved, args: string[], opts: { input?: string; timeoutMs: number; env?: NodeJS.ProcessEnv; cwd?: string; signal?: AbortSignal }): Promise<RunResult> {",
+      "description": "Spawns a CLI with no shell, writes the prompt to stdin, captures output, enforces a hard timeout and replaces the environment so stray API keys don't leak in.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#killTree",
+      "name": "killTree",
+      "type": "function",
+      "signature": "function killTree(pid: number | undefined) {",
+      "description": "Kills a timed-out CLI and all its children (taskkill /T /F on Windows, process group signal elsewhere).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#inTempDir",
+      "name": "inTempDir",
+      "type": "function",
+      "signature": "export async function inTempDir<T>(fn: (dir: string) => Promise<T>): Promise<T> {",
+      "description": "Runs a function inside a fresh empty temp directory and deletes it afterwards, so CLIs never load project .mcp.json, hooks or CLAUDE.md.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#childEnv",
+      "name": "childEnv",
+      "type": "function",
+      "signature": "export function childEnv(drop: string[], add: Record<string, string | undefined> = {}): NodeJS.ProcessEnv {",
+      "description": "Builds a child-process environment from the worker's env minus dropped auth variables plus added ones, used per CLI backend.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#StoppedError.constructor",
+      "name": "constructor",
+      "type": "variable",
+      "signature": "constructor() { super(\"Stopped by you\"); this.name = \"StoppedError\"; }",
+      "description": "Error thrown when a running agent CLI was killed because the user pressed Stop on a Find jobs run; runAgent never retries it.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#resolveCommand",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#Resolved"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#resolveCommand",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#WIN"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#run",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#Resolved"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#run",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#RunResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#run",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#WIN"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#run",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#killTree"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#killTree",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#WIN"
+    }
+  ]
+}

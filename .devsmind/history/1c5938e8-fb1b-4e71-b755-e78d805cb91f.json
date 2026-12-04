@@ -1,0 +1,23 @@
+{
+  "id": "1c5938e8-fb1b-4e71-b755-e78d805cb91f",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PORTFOLIO_URL",
+  "node_metadata": {
+    "name": "PORTFOLIO_URL",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts",
+    "signature": "PORTFOLIO_URL = process.env.PORTFOLIO_URL || \"https://www.abiali-brews-code.in\""
+  },
+  "session_id": "f681bf26-faaf-47b1-ac96-51d102cde8f7",
+  "created_at": "2026-11-12T13:21:36.238Z",
+  "updated_at": "2026-11-12T13:21:36.238Z",
+  "code_snapshot": "PORTFOLIO_URL = process.env.PORTFOLIO_URL || \"https://www.abiali-brews-code.in\"",
+  "reasoning": "What changed: Updated worker PORTFOLIO_URL default from the Vercel hostname to https://www.abiali-brews-code.in. Invitation draft prompt now explicitly includes the Portfolio URL from the common profile brief exactly once, matching ordinary job cover-letter instructions.\nWhy: User has moved to a custom domain and wants drafted cover letters to link to it consistently.\nGoal: Use the verified custom portfolio domain in future cover-letter and invitation drafts.\nRequirement: \nPrevious state: \nDecision: Verified www HTTPS returns 200 with portfolio title; apex redirects to www. No worker env or process PORTFOLIO_URL override was present. Existing saved drafts are not modified; rewriting uses the new URL. Preserve existing cover-letter tone and other instructions.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-12T13:21:36.238Z",
+      "before": "PORTFOLIO_URL = process.env.PORTFOLIO_URL || \"https://abiali-brews-code.vercel.app\"",
+      "after": "PORTFOLIO_URL = process.env.PORTFOLIO_URL || \"https://www.abiali-brews-code.in\"",
+      "reasoning": "What changed: Updated worker PORTFOLIO_URL default from the Vercel hostname to https://www.abiali-brews-code.in. Invitation draft prompt now explicitly includes the Portfolio URL from the common profile brief exactly once, matching ordinary job cover-letter instructions.\nWhy: User has moved to a custom domain and wants drafted cover letters to link to it consistently.\nGoal: Use the verified custom portfolio domain in future cover-letter and invitation drafts.\nRequirement: \nPrevious state: \nDecision: Verified www HTTPS returns 200 with portfolio title; apex redirects to www. No worker env or process PORTFOLIO_URL override was present. Existing saved drafts are not modified; rewriting uses the new URL. Preserve existing cover-letter tone and other instructions.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

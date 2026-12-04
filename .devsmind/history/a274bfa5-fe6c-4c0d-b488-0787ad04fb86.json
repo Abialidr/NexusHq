@@ -1,0 +1,23 @@
+{
+  "id": "a274bfa5-fe6c-4c0d-b488-0787ad04fb86",
+  "node_id": "{portfolio-manager}/NexusHqPortfolio/src/app/(site)/projects/[slug]/loading.tsx#Loading",
+  "node_metadata": {
+    "name": "Loading",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHqPortfolio/src/app/(site)/projects/[slug]/loading.tsx",
+    "signature": "export default function Loading() {"
+  },
+  "session_id": "277239d7-0a30-4f4d-bb04-e40534f46a4d",
+  "created_at": "2026-11-02T07:42:19.395Z",
+  "updated_at": "2026-11-02T07:42:19.395Z",
+  "code_snapshot": "export default function Loading() {\n  return (\n    <section className=\"project-loading\" role=\"status\" aria-label=\"Loading project\">\n      <span className=\"sr-only\">Loading project</span>\n      <div aria-hidden=\"true\" className=\"stack\">\n        <div className=\"skeleton skeleton-kicker\" />\n        <div className=\"skeleton skeleton-title\" />\n        <div className=\"skeleton skeleton-line\" />\n        <div className=\"skeleton skeleton-cover\" />\n        <div className=\"skeleton skeleton-line\" />\n      </div>\n    </section>\n  );\n}",
+  "reasoning": "What changed: Moved cafe side panels and project detail dialog to the left without a dimmed full-screen backdrop, restored homepage and header cafe links on mobile, added nine footer route links, and replaced plain project loading copy with an accessible skeleton.\nWhy: The centered project dialog obscured the cafe; stale desktop-only classes concealed mobile cafe discovery; footer lacked page navigation and loading text was visually unfinished.\nGoal: Consistent left-side cafe details and discoverable, polished navigation across phone and desktop.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-02T07:42:19.395Z",
+      "before": "export default function Loading() {\n  return <div className=\"wrap\" role=\"status\" style={{ padding: \"72px 0\" }}>Loading project…</div>;\n}",
+      "after": "export default function Loading() {\n  return (\n    <section className=\"project-loading\" role=\"status\" aria-label=\"Loading project\">\n      <span className=\"sr-only\">Loading project</span>\n      <div aria-hidden=\"true\" className=\"stack\">\n        <div className=\"skeleton skeleton-kicker\" />\n        <div className=\"skeleton skeleton-title\" />\n        <div className=\"skeleton skeleton-line\" />\n        <div className=\"skeleton skeleton-cover\" />\n        <div className=\"skeleton skeleton-line\" />\n      </div>\n    </section>\n  );\n}",
+      "reasoning": "What changed: Moved cafe side panels and project detail dialog to the left without a dimmed full-screen backdrop, restored homepage and header cafe links on mobile, added nine footer route links, and replaced plain project loading copy with an accessible skeleton.\nWhy: The centered project dialog obscured the cafe; stale desktop-only classes concealed mobile cafe discovery; footer lacked page navigation and loading text was visually unfinished.\nGoal: Consistent left-side cafe details and discoverable, polished navigation across phone and desktop.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

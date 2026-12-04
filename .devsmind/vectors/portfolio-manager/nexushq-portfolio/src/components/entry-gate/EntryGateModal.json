@@ -1,0 +1,35 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#MODE_CHOSEN_KEY": {
+      "h": "d6c12c5aa239f095",
+      "v": "+gD/Afv8EPwCAP0F+QcIAfv7CgkE9P36AgIHBgX8+hL99Pf6Bv/9/fz9/wj8A/r9BgAMAAMD+AUBBwEHAQMA/wUI/OoB+PoABfAB8Pn8APwD//wJBQP6+vwK8wX5APT9/QoBCgv5AgoA+Af/BAX+AgoF/gv4CxECAvsG9gMACAD8/PoCBgwB+/7yBQD/DAP++gf/+QcDAgoEB/gD/QMI/vv8BgYG/fr7+PX6Aer6/gP3AvoB/fn3//0IAP8ABAX9/foE/wH/9wMH/f36+w8HAf/6//36+P7yAv37//kIAAAB/QAD+QUEA/71CxMIAwcH9/v4AQr49AQDAAP+AgEFAf/6BfwIA/AGAQcAB/4IAgT5Cf8A+vf6/fT+BwEI+AEDAv4DBgIHA/gN/wj0CPn7/QH9Af4CAv0P//UBCPQEAwD5/AH6Cv76CPv4Bfz++AsGBQH7//v4BwD+BfsD/wT5DAH8/RL0/wf6APgBBPwEBQsF+fn5AwIECgIACP0C/PT7"
+    },
+    "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#VISITOR_KEY": {
+      "h": "51c3179e5b3e0ea9",
+      "v": "APsBAAf7DPsL+wIEA/z7Cvb5AAD+9gP/APn7BgT+BQEAB/z98gb7+/z/AAP9AvoFAAMFA/0E9QD/BAgE/v0C/v0F/fIG/wAFAgQE/PIA/QMA+Pz7Dwv7///++v0EAvz//wMBBQAFAAkG7gsDBgYBBQgO/AMFEAsE+fv/7/36CAD+APj9+v8CBAHtBwIJAvwH/wcG/QgBAwsH/QAL/wL+/PcDCwYP+QL3/vkC+Of6/AMBAvYC9PX1/vv4BPr7CAwBAfYLAgL7APsD+fYA+gkFAQT4+QgBAwD0+wkHAf4D8wD/9AEC/AgDBQL+/AoH/gENBv4E+vv/9QcDBv0E+PgCAfv1/fYCBvoSBAQBA/z+AP/9DQv+//b5CQMBCvgG9fsJ+AAG//0AAvYF/gIAA/v9/AIA+/j/8vwLBgQGBPn2/AADCAEL+/gHCAD9DAEC+AMCBPf4/gL7CfsCCAAC/ALyAwMB+gj98v7/CPP+BPoM/wMHAvn3BA//+wkBDvwBC/0A"
+    },
+    "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#Mode": {
+      "h": "f3183017b6739686",
+      "v": "AfT6AfsD//0CAvcA/gUG+QMDCwgK9AD9BP79BAL6/Qv5Af73/wQA/vr///8LBPf+CAAB9fkA9f75AQEEBv4CBgn77wwB+QT7+/QC+QT7+vgACvsDAQD6/PcE9wEJBPn3/gELBQH8BAgD+gcBCv79/f359AT6BhYG9wIG8Pb5AQD+AfwLCQQA+/kFAwX/FgT6/Af7/AAIAAoL//v79AkEBPz/AP/89gP87fn89vQJCQb8BwUD/QMA+/4FC/8BCwAA9gYE+wwA+QQBBwT59gkDCPYB+wD6Awn2BvvyBAMGBQAJ+/71/f4H+gYLBA4FAfz9/fj4BgX0//0EAv7//QH4/gH//f4F+/n9+QUNDvz/+wT/AfgIAP0A//n8+QYI/fkMBPn5/fwCAgAN/Pz3DwEDAv0DCQ4KAPsC+/j/AgIE+QD8/A3+9/fwBgEGA/75/QUBB/78/wD+AwL6C/v5AQH9DAMA/woCBfj1/vgKAAgIAQQC+PP5BgQHCf75BAUL/P3/"
+    },
+    "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#StoredVisitor": {
+      "h": "dba56cc6ddba30f8",
+      "v": "/AABCQT9CvoG+wH9/vv7CPwBAgL49vz+A/8BAwT5BAb/+/8K+AMA9fz9BQL9BAQE/QcI/QEE+QAC/f7//wAA//cA+vQN8wEH+QEH+PUBAgQGBP35Cgj7/f4B/gEBAP70+gYKCwMJAgoH7AsFCAYA+gAOA/f+CQgD/wD98AH+BQD6CP0HAP/8/gH2/wYGBPMG9woB/AYHBwYK/QII+AMD9f4CCAYO8gT3//kBBOn+BgUAAPj/7fny/PsB//QDEAT9//MD+AP4AAH/A/j89QUGBQT38wYBBAjx+AEF/wUD9QD69f3++AEJCgL69AwIB/8KBgMB/f8A9P77BQf9/vkD+f32+PcDA/gLAQQDAfz++gP9CAUBAgD4CwL8Cf799v8L//0E/fz7AfcD+wn8BgEBAQD+AvcL8fkFDAUBCPv5/QD5/woH/vwGBP7/BAIG8wcHB/n3APr8A/wFAvv9/AH4DQUD9gkD+AECCPv/Bf0IBP0D/wD7/hL/9wEHDQX/DQH9"
+    },
+    "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#Errors": {
+      "h": "0c103443d5459eec",
+      "v": "/wIFAgj8/v3//fz7CP/3DPr7+QP9+wED/wf2B/349wQGAAf9/AkF9/r0BAb7+wL3AwH9/wkI+/n4/gABBwP6AvoI/vb7AQMB9wX/Bff8AfYBDfgBDQf8Af8DA/L+E/r4+PgDBAL+/AcJ9gkD+AX9Af8E/wT/CgQC9vj++gnzBAABCgMJAgr1Af74CAH/+gIB/QH5AQcAAAECBAYA/Qb59wwADQQE/f4C8/f/AfYA/w8A+vcG+/b5AgAD/voAA/v6/fb1+wH7+vz+D/b0AwYGA/j6/gEFCAD++QUCAwD+8AAE/AT/BgMHFQkFAgIA/Pb++gQDAQgJ+gzsAgMI/gIJCP4ABPsH+v0JBQ36+P/59Pf8BQD9BAcEAf4FBwD4BP77DAIIAQv6/fL/AgX/CPsI/Qr5Cgn3Bf4L/gQIBQgDAQD89AL8CPcF9wj5BAL58QEE/Qf7AAcBAf4FAPj/9v4AAAb89BIN8gEDCQD/+QAG9wX9/P4F/gj3/QAEB/sMBAkA"
+    },
+    "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#EMAIL_PATTERN": {
+      "h": "1e5ebfb97f5adef2",
+      "v": "+AIMAQ75A/oE/vkAAwX8Bvr9+wMA/P8C//z6BgX9//4E//8D/gL/+vn1BQX//fz9+gME+AQCBP359Ab+CPr6//v69/b//vQB+hD/Avf8BgMDAwAFERH7AAUCCff+CPb9+fn9DAsB9v8I+AgJAPwA+wP//fsFBwkG9/8A8wbwBQABD/sA+gPy/Pz3B/4KAf8H/wEA/AEABgv/BQAEAgb7+P8EDwMG8wQB9Pz9B/n+AQEI9v0D/PrzAwUCAgP6CQL5/fb9/f36Bv/8DfnxBAwHAfr3+gT/AgL5/QQK+fkB9gAEAPsE+gAIBQf9AQoBAv39/f/9AQwC9wb5BQIJ+/4FBvz6A/QFBAEGBxADAPsE8v3//QL+BAf+Av8GAAj1/QsGBwYBAwX3APkA////DQIGBAP8AgD/9/gLBAUHCQb5AAD29wX5/gIF8Af6BAD/9AEFBAH4BgEEAvoHAP3/8v0ABQD/9hcC7f4FC/j/+f0H/vcA9gX5+gz89wP6BQILEA/8"
+    },
+    "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#EntryGateModal": {
+      "h": "4f1bcf6ced04627b",
+      "v": "+gH5AwMACvgG+f0H8f8D/wb7BAIE9gEK/QADAgUBAw73+vz9CP/8/f8B/wQG+fr7BgL/9QH49wb9/wYHB/kACwT88/oE9//4+vUD8v/7/gMHAAIEAwP//QEB/AL+BvP2AAAAEAcCBgkC/QcJBAr6BAEE/QH+BxMAAAIJ8Pn3AwABBfsIBQEA/f0ACQsEDQP0+QYK9QIGAAoJ+/oB+AcI/vj9/gT69AX/7vf99uj7Cgf8BfkC/QL09vr/BP8JA/r9/AT/AAn7+gYR/QLz9QgBDAP5AAgDAAj0/QD2/P4ICgAB+Pn7+v8ABgP7AA8MBf4B/vb4AhP28/n9BAD++gL//QP6AAD8AvkCAwQJBgQLAAUAAvsL+wL8/vn9BP8H/P0JCfz8BgH+AQEJ8/38C/r8/QUACfwE+PoA/gQKCP0EAQD6/wn+AgACBPz6A//4+/8HBQP7/fz6DQL6CP36BQL3CAUB9An6+vz4+/MCAwYN/f0E+vX4BAcFCf4AB/4E/v3/"
+    }
+  }
+}

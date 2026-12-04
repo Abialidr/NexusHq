@@ -1,0 +1,175 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#StatusRow",
+      "name": "StatusRow",
+      "type": "interface",
+      "signature": "export interface StatusRow {",
+      "description": "In-memory shape of the worker_status row: worker name, version, hardware, provider statuses, agent test results and heartbeat times.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.row",
+      "name": "row",
+      "type": "variable",
+      "signature": "row: StatusRow;",
+      "description": "Current worker_status contents kept in memory and written back whole on every save.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.supabase",
+      "name": "supabase",
+      "type": "variable",
+      "signature": "private supabase: SupabaseClient;",
+      "description": "Authenticated worker Supabase client used to upsert the worker_status row.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.constructor",
+      "name": "constructor",
+      "type": "variable",
+      "signature": "constructor(supabase: SupabaseClient, name: string, version: string) {",
+      "description": "Initializes the in-memory worker_status row including empty MCP status.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.load",
+      "name": "load",
+      "type": "method",
+      "signature": "async load() {",
+      "description": "Loads previous provider statuses and test results from worker_status so a restart keeps history.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.save",
+      "name": "save",
+      "type": "method",
+      "signature": "async save() {",
+      "description": "Upserts the worker_status row with a new last_seen_at heartbeat for the admin's online indicator.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.refreshProvider",
+      "name": "refreshProvider",
+      "type": "method",
+      "signature": "async refreshProvider(id: ProviderId, cfg?: ProviderChoice) {",
+      "description": "Re-checks one LLM provider (reachable, key set, live model list) using any agent's base URL/backend and records it in worker_status.providers.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.refreshAll",
+      "name": "refreshAll",
+      "type": "method",
+      "signature": "async refreshAll(configs: AgentConfig[]) {",
+      "description": "Refreshes the status and model lists of every provider in parallel at worker startup.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.setTest",
+      "name": "setTest",
+      "type": "method",
+      "signature": "setTest(agent: AgentId, test: AgentTest) {",
+      "description": "Records the latest Test connection result for an agent in worker_status.tests.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.hasMcpColumn",
+      "name": "hasMcpColumn",
+      "type": "variable",
+      "signature": "private hasMcpColumn = true;",
+      "description": "Tracks whether worker_status.mcp exists so the worker keeps working before the MCP migration is applied.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.mcpReady",
+      "name": "mcpReady",
+      "type": "variable",
+      "signature": "get mcpReady() {",
+      "description": "Whether MCP connection status can be saved (migration applied).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.refreshMcp",
+      "name": "refreshMcp",
+      "type": "method",
+      "signature": "async refreshMcp(cli?: McpCli, server?: McpServerId) {",
+      "description": "Re-checks MCP server connections in the enabled CLIs (all or one CLI/server) and stores the result in worker_status.mcp for the admin.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.row",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#StatusRow"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.constructor",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/index.ts#adapterFor"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.constructor",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpStatus"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.load",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.hasMcpColumn"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.load",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.row"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.load",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.supabase"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.save",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.hasMcpColumn"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.save",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.row"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.save",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.supabase"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.refreshProvider",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/index.ts#adapterFor"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.refreshProvider",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.row"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.refreshAll",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.refreshProvider"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.refreshAll",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#isProviderEnabled"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.setTest",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.row"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.mcpReady",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.hasMcpColumn"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.refreshMcp",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpStatus"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.refreshMcp",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.row"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.refreshMcp",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#isProviderEnabled"
+    }
+  ]
+}

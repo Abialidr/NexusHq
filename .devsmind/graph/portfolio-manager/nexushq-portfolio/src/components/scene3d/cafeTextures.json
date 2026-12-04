@@ -1,0 +1,94 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/cafeTextures.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/cafeTextures.ts#seed",
+      "name": "seed",
+      "type": "variable",
+      "signature": "seed = 11",
+      "description": "PRNG seed state for the deterministic procedural texture generators below, so plywood grain/cork speckle patterns are reproducible across renders.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/cafeTextures.ts#rnd",
+      "name": "rnd",
+      "type": "function",
+      "signature": "function rnd() {",
+      "description": "Deterministic pseudo-random number generator (linear congruential) used by every procedural café texture painter so grain/speckle patterns are reproducible.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/cafeTextures.ts#hexRgb",
+      "name": "hexRgb",
+      "type": "function",
+      "signature": "function hexRgb(hex: string): [number, number, number] {",
+      "description": "Parses a '#rrggbb' hex color string into an [r,g,b] byte triple, used by the shading helper for procedural texture painting.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/cafeTextures.ts#shade",
+      "name": "shade",
+      "type": "function",
+      "signature": "function shade(hex: string, factor: number): string {",
+      "description": "Lightens or darkens a hex color by a multiplier factor, returning an rgb() CSS string; used to vary panel/plank shading when painting procedural wood and cork textures.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/cafeTextures.ts#canvas2d",
+      "name": "canvas2d",
+      "type": "function",
+      "signature": "function canvas2d(w: number, h: number): [HTMLCanvasElement, CanvasRenderingContext2D] {",
+      "description": "Creates an offscreen HTMLCanvasElement + 2D context pair at the given size, used as the drawing surface for every procedural café material texture before it's uploaded to WebGL.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/cafeTextures.ts#grain",
+      "name": "grain",
+      "type": "function",
+      "signature": "function grain(ctx: CanvasRenderingContext2D, w: number, h: number, n: number, alpha: number) {",
+      "description": "Scatters random light/dark speckles over a 2D canvas region to add film-grain style noise, used as a finishing pass on procedural wood/cork/chalkboard textures so they don't look flat.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/cafeTextures.ts#toTexture",
+      "name": "toTexture",
+      "type": "function",
+      "signature": "function toTexture(canvas: HTMLCanvasElement, repeatX = 1, repeatY = 1) {",
+      "description": "Wraps a painted 2D canvas as a Three.js CanvasTexture with sRGB color space, repeat wrapping, and anisotropic filtering, ready to assign to a meshStandardMaterial's map.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/cafeTextures.ts#plyDraw",
+      "name": "plyDraw",
+      "type": "function",
+      "signature": "function plyDraw(ctx: CanvasRenderingContext2D, w: number, h: number, base: string, sheetW: number) {",
+      "description": "Paints a plywood panel texture onto a 2D canvas: per-sheet base shading, sine-wave wood-grain streaks, seam lines and screw holes, used by plywoodTexture for the café's walls and counters.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/cafeTextures.ts#plywoodTexture",
+      "name": "plywoodTexture",
+      "type": "function",
+      "signature": "export function plywoodTexture(base: string, repeatX = 2, repeatY = 2) {",
+      "description": "Builds a procedural plywood CanvasTexture (wood grain, panel seams, screw holes) in a given base color, for the café's walls, counters and bar — replaces flat solid-color materials.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/cafeTextures.ts#corkTexture",
+      "name": "corkTexture",
+      "type": "function",
+      "signature": "export function corkTexture(base: string, repeatX = 4, repeatY = 4) {",
+      "description": "Builds a procedural cork-floor CanvasTexture by scattering thousands of colored specks over a base color, used as the café floor's material map instead of a flat color.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/cafeTextures.ts#chalkboardMenuTexture",
+      "name": "chalkboardMenuTexture",
+      "type": "function",
+      "signature": "export function chalkboardMenuTexture() {",
+      "description": "Builds a procedural chalkboard-style menu-board CanvasTexture with typeset 'MENU' heading and drink rows (Espresso, Cold Brew, Flat White, Mocha), used as the café's menu board material map.",
+      "deprecated": 1
+    }
+  ],
+  "connections": []
+}

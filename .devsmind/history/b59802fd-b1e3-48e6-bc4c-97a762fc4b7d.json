@@ -1,0 +1,23 @@
+{
+  "id": "b59802fd-b1e3-48e6-bc4c-97a762fc4b7d",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#UPWORK_ID",
+  "node_metadata": {
+    "name": "UPWORK_ID",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts",
+    "signature": "UPWORK_ID = /^~?\\d{6,}$/"
+  },
+  "session_id": "0a9f292a-b7cc-4f9a-a607-183d493147db",
+  "created_at": "2026-11-03T11:33:57.411Z",
+  "updated_at": "2026-11-03T11:33:57.411Z",
+  "code_snapshot": "UPWORK_ID = /^~?\\d{6,}$/",
+  "reasoning": "What changed: Applied migration job_rejects (job_rejects, search_scratchpad, clients, jobs.client_key/proof) to the live DB. Scout fixes: log/progress accept message/msg/text args (no more 'undefined'); start_search refuses 'test' queries; accept_job/reject_job require real Upwork ids (UPWORK_ID); reject_job skips already-judged ids without counting/logging; prompt: always check_seen first, reject closed/hired/older-than-7-days jobs from list data without opening, never test tools, max 3 searches per session, always return final JSON; 'no structured_output' session ends logged as a normal continue.\nWhy: First real scout run showed 'undefined' log lines, a fake 'test' reject, duplicate rejects, time wasted opening closed jobs, and agy sessions ending without structured output; the migration was missing so nothing was saved.\nGoal: Scout runs save its decisions, logs readably, and spends its time only on open, unseen jobs.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-03T11:33:57.411Z",
+      "before": "",
+      "after": "UPWORK_ID = /^~?\\d{6,}$/",
+      "reasoning": "What changed: Applied migration job_rejects (job_rejects, search_scratchpad, clients, jobs.client_key/proof) to the live DB. Scout fixes: log/progress accept message/msg/text args (no more 'undefined'); start_search refuses 'test' queries; accept_job/reject_job require real Upwork ids (UPWORK_ID); reject_job skips already-judged ids without counting/logging; prompt: always check_seen first, reject closed/hired/older-than-7-days jobs from list data without opening, never test tools, max 3 searches per session, always return final JSON; 'no structured_output' session ends logged as a normal continue.\nWhy: First real scout run showed 'undefined' log lines, a fake 'test' reject, duplicate rejects, time wasted opening closed jobs, and agy sessions ending without structured output; the migration was missing so nothing was saved.\nGoal: Scout runs save its decisions, logs readably, and spends its time only on open, unseen jobs.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

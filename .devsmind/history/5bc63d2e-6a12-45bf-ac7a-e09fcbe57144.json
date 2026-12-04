@@ -1,0 +1,23 @@
+{
+  "id": "5bc63d2e-6a12-45bf-ac7a-e09fcbe57144",
+  "node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts#CommandKind",
+  "node_metadata": {
+    "name": "CommandKind",
+    "type": "type_alias",
+    "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts",
+    "signature": "export type CommandKind ="
+  },
+  "session_id": "d1c464b9-c9df-4aa9-8177-2ed08ce5b625",
+  "created_at": "2026-11-18T07:46:25.996Z",
+  "updated_at": "2026-11-18T07:46:25.996Z",
+  "code_snapshot": "export type CommandKind =\n  | \"test_agent\" | \"refresh_models\" | \"pull_model\"\n  | \"mcp_check\" | \"mcp_add\" | \"mcp_login\" | \"mcp_remove\"\n  | \"run_now\" | \"pause\" | \"resume\" | \"regenerate_draft\" | \"draft_job\"\n  | \"upwork_sync\" | \"profile_sync\" | \"upwork_preview\" | \"upwork_confirm\" | \"invitation_draft\" | \"proposal_prepare\" | \"refresh_job_stats\";",
+  "reasoning": "What changed: Added a Compare competition button to Job radar. It queues a new refresh_job_stats command with the ids of the jobs currently on screen (current tab + date range). Worker job-stats.ts reads live Upwork stats per job (hiring activity, bids, client record, exact proposal count), saves them to new jobs.stats / stats_at columns, then ranks the batch with shared rankByCompetition. Admin adds a Sort by Least competition option, rank chip per job and a last-read note. Migration 20261118120000_job_stats applied.\nWhy: Competition stats change within hours; the user wanted one click to refresh stats for all filtered jobs and see which shine best relative to each other, not a threshold filter.\nGoal: Re-sort filtered Job radar jobs best to worst by comparative competition from fresh Upwork stats, hiding nothing.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-18T07:46:25.996Z",
+      "before": "export type CommandKind =\n  | \"test_agent\" | \"refresh_models\" | \"pull_model\"\n  | \"mcp_check\" | \"mcp_add\" | \"mcp_login\" | \"mcp_remove\"\n  | \"run_now\" | \"pause\" | \"resume\" | \"regenerate_draft\" | \"draft_job\"\n  | \"upwork_sync\" | \"profile_sync\" | \"upwork_preview\" | \"upwork_confirm\" | \"invitation_draft\" | \"proposal_prepare\";",
+      "after": "export type CommandKind =\n  | \"test_agent\" | \"refresh_models\" | \"pull_model\"\n  | \"mcp_check\" | \"mcp_add\" | \"mcp_login\" | \"mcp_remove\"\n  | \"run_now\" | \"pause\" | \"resume\" | \"regenerate_draft\" | \"draft_job\"\n  | \"upwork_sync\" | \"profile_sync\" | \"upwork_preview\" | \"upwork_confirm\" | \"invitation_draft\" | \"proposal_prepare\" | \"refresh_job_stats\";",
+      "reasoning": "What changed: Added a Compare competition button to Job radar. It queues a new refresh_job_stats command with the ids of the jobs currently on screen (current tab + date range). Worker job-stats.ts reads live Upwork stats per job (hiring activity, bids, client record, exact proposal count), saves them to new jobs.stats / stats_at columns, then ranks the batch with shared rankByCompetition. Admin adds a Sort by Least competition option, rank chip per job and a last-read note. Migration 20261118120000_job_stats applied.\nWhy: Competition stats change within hours; the user wanted one click to refresh stats for all filtered jobs and see which shine best relative to each other, not a threshold filter.\nGoal: Re-sort filtered Job radar jobs best to worst by comparative competition from fresh Upwork stats, hiding nothing.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

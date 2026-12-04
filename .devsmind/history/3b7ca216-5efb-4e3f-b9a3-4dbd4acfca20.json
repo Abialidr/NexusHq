@@ -1,0 +1,23 @@
+{
+  "id": "3b7ca216-5efb-4e3f-b9a3-4dbd4acfca20",
+  "node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#matchesJobTime",
+  "node_metadata": {
+    "name": "matchesJobTime",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts",
+    "signature": "export function matchesJobTime(value: string | null | undefined, after?: string, before?: string): boolean {"
+  },
+  "session_id": "f681bf26-faaf-47b1-ac96-51d102cde8f7",
+  "created_at": "2026-11-11T06:48:59.500Z",
+  "updated_at": "2026-11-11T06:48:59.500Z",
+  "code_snapshot": "export function matchesJobTime(value: string | null | undefined, after?: string, before?: string): boolean {\n  if (!after && !before) return true;\n  const time = value ? Date.parse(value) : NaN;\n  return Number.isFinite(time) && (!after || time >= Date.parse(after)) && (!before || time < Date.parse(before));\n}",
+  "reasoning": "What changed: Added Job Radar posting/discovery time filters with hourly/day presets, custom local calendar dates, clear control, filtered tab counts and posting timestamps. Passed validated normalized posting bounds from queueCommand through run_now to classic search and scout prompts, enforced dates in classic results and scout acceptance, and avoided permanent rejection for temporary date exclusions. Added shared matchesJobTime helper.\nWhy: The user needs to browse saved jobs and search Upwork within a selected time window instead of only the scout's hardcoded seven-day window.\nGoal: Enable time-based Job Radar search with clear date semantics and matching results.\nRequirement: \nPrevious state: \nDecision: Use inclusive start and exclusive end bounds; a custom end date includes its entire local day. Unknown posting dates are excluded only for active windows. Keep the existing seven-day default for searches with no window. Validation: admin and worker typechecks passed; eight date boundary/timezone/missing-date assertions passed; git diff --check passed. No live Upwork search launched.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-11T06:48:59.500Z",
+      "before": "",
+      "after": "export function matchesJobTime(value: string | null | undefined, after?: string, before?: string): boolean {\n  if (!after && !before) return true;\n  const time = value ? Date.parse(value) : NaN;\n  return Number.isFinite(time) && (!after || time >= Date.parse(after)) && (!before || time < Date.parse(before));\n}",
+      "reasoning": "What changed: Added Job Radar posting/discovery time filters with hourly/day presets, custom local calendar dates, clear control, filtered tab counts and posting timestamps. Passed validated normalized posting bounds from queueCommand through run_now to classic search and scout prompts, enforced dates in classic results and scout acceptance, and avoided permanent rejection for temporary date exclusions. Added shared matchesJobTime helper.\nWhy: The user needs to browse saved jobs and search Upwork within a selected time window instead of only the scout's hardcoded seven-day window.\nGoal: Enable time-based Job Radar search with clear date semantics and matching results.\nRequirement: \nPrevious state: \nDecision: Use inclusive start and exclusive end bounds; a custom end date includes its entire local day. Unknown posting dates are excluded only for active windows. Keep the existing seven-day default for searches with no window. Validation: admin and worker typechecks passed; eight date boundary/timezone/missing-date assertions passed; git diff --check passed. No live Upwork search launched.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

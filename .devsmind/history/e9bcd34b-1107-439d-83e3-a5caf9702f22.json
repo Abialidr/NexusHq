@@ -1,0 +1,23 @@
+{
+  "id": "e9bcd34b-1107-439d-83e3-a5caf9702f22",
+  "node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/AvailabilityTable.tsx#IST",
+  "node_metadata": {
+    "name": "IST",
+    "type": "constant",
+    "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/site/AvailabilityTable.tsx",
+    "signature": "IST = \"Asia/Kolkata\""
+  },
+  "session_id": "60bcdbfb-7bfb-4698-a2a2-d94e8ec2a4cf",
+  "created_at": "2026-10-30T14:43:51.455Z",
+  "updated_at": "2026-10-30T14:43:51.455Z",
+  "code_snapshot": "IST = \"Asia/Kolkata\"",
+  "reasoning": "What changed: Updated the live Supabase profile copy; added a client-side availability table with 20, 30, and 40 hour schedules, detected/manual IANA timezone selection, and daylight-saving-aware conversion; recorded the state in portfolio refinement notes.\nWhy: The old About copy omitted current Propelius leadership, recent AI/open-source projects, and the transition from employment to full-time freelancing.\nGoal: Refresh the About page with current experience and projects and show freelance hours in each visitor's timezone.\nRequirement: \nPrevious state: \nDecision: Keep Saturday as the owner-confirmed 9 AM–7 PM IST window. Convert against the upcoming week to handle daylight saving changes without storing timezone-specific schedules in the database.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-30T14:43:51.455Z",
+      "before": "",
+      "after": "IST = \"Asia/Kolkata\"",
+      "reasoning": "What changed: Updated the live Supabase profile copy; added a client-side availability table with 20, 30, and 40 hour schedules, detected/manual IANA timezone selection, and daylight-saving-aware conversion; recorded the state in portfolio refinement notes.\nWhy: The old About copy omitted current Propelius leadership, recent AI/open-source projects, and the transition from employment to full-time freelancing.\nGoal: Refresh the About page with current experience and projects and show freelance hours in each visitor's timezone.\nRequirement: \nPrevious state: \nDecision: Keep Saturday as the owner-confirmed 9 AM–7 PM IST window. Convert against the upcoming week to handle daylight saving changes without storing timezone-specific schedules in the database.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/jobs/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/jobs/page.tsx#metadata.title",
+      "name": "title",
+      "type": "variable",
+      "signature": "title: \"Job radar\"",
+      "description": "Browser tab title of the Job radar page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/jobs/page.tsx#JobsPage",
+      "name": "JobsPage",
+      "type": "function",
+      "signature": "export default async function JobsPage() {",
+      "description": "Admin Job radar page (Upwork cockpit): loads stored jobs, recent pipeline runs, worker online state and in-flight commands for the JobRadar component.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/jobs/page.tsx#JobsPage",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts#WORKER_ONLINE_MS"
+    }
+  ]
+}

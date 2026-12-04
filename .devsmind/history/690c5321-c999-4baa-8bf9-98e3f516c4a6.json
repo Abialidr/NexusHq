@@ -1,0 +1,23 @@
+{
+  "id": "690c5321-c999-4baa-8bf9-98e3f516c4a6",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#ConnectionSign",
+  "node_metadata": {
+    "name": "ConnectionSign",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx",
+    "signature": "function ConnectionSign({ ps, online, label }: { ps: ProviderStatus | undefined; online: boolean; label: string }) {"
+  },
+  "session_id": "6b8d97a3-e517-476b-b5e3-3a7f05ba9a68",
+  "created_at": "2026-10-23T14:31:57.687Z",
+  "updated_at": "2026-10-23T14:31:57.687Z",
+  "code_snapshot": "function ConnectionSign({ ps, online, label }: { ps: ProviderStatus | undefined; online: boolean; label: string }) {\n  const ok = online && !!ps?.available;\n  const why = !online ? \"Worker is offline\" : !ps ? \"Not checked yet\" : ps.detail;\n  return (\n    <span className={`chip ${ok ? \"pub\" : \"draft\"}`} title={why}>\n      {ok ? \"Connected\" : `Not connected: connect ${label} in Connections above`}\n    </span>\n  );\n}",
+  "reasoning": "What changed: AI agents page restructured: the Connections card now has a CLIs part (Claude Code, Codex, Antigravity: connected/not connected from provider status, Check button, install/login steps when not connected) above the Upwork MCP part. Filter/Judge/Writer cards are select-only: removed Test connection button, Fallback picker, test result and setup steps; added a ConnectionSign chip (green Connected / red Not connected → connect in Connections). fromRow drops any saved fallback so Save clears it. Removed unused ProviderLine, FallbackPicker, TestResult; Code helper moved to McpConnections.\nWhy: User wants one pre-connected Connections section on the same page (like the API keys section) and agent cards that only select a provider/model, showing a red sign if not connected; fallback removed.\nGoal: Simpler agents page: connect once in Connections, then just pick per agent.\nRequirement: \nPrevious state: \nDecision: Readiness = worker's providers[cli].available (installed + logged in), which refresh_models already checks; no separate per-agent test. Worker runAgent still supports fallback, but saved rows will have none after the next save. Typecheck (incl. noUnusedLocals for these files) and admin build pass.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-23T14:31:57.687Z",
+      "before": "",
+      "after": "function ConnectionSign({ ps, online, label }: { ps: ProviderStatus | undefined; online: boolean; label: string }) {\n  const ok = online && !!ps?.available;\n  const why = !online ? \"Worker is offline\" : !ps ? \"Not checked yet\" : ps.detail;\n  return (\n    <span className={`chip ${ok ? \"pub\" : \"draft\"}`} title={why}>\n      {ok ? \"Connected\" : `Not connected: connect ${label} in Connections above`}\n    </span>\n  );\n}",
+      "reasoning": "What changed: AI agents page restructured: the Connections card now has a CLIs part (Claude Code, Codex, Antigravity: connected/not connected from provider status, Check button, install/login steps when not connected) above the Upwork MCP part. Filter/Judge/Writer cards are select-only: removed Test connection button, Fallback picker, test result and setup steps; added a ConnectionSign chip (green Connected / red Not connected → connect in Connections). fromRow drops any saved fallback so Save clears it. Removed unused ProviderLine, FallbackPicker, TestResult; Code helper moved to McpConnections.\nWhy: User wants one pre-connected Connections section on the same page (like the API keys section) and agent cards that only select a provider/model, showing a red sign if not connected; fallback removed.\nGoal: Simpler agents page: connect once in Connections, then just pick per agent.\nRequirement: \nPrevious state: \nDecision: Readiness = worker's providers[cli].available (installed + logged in), which refresh_models already checks; no separate per-agent test. Worker runAgent still supports fallback, but saved rows will have none after the next save. Typecheck (incl. noUnusedLocals for these files) and admin build pass.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

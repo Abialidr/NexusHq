@@ -1,0 +1,51 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/cafe/Cafe3D.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/cafe/Cafe3D.tsx#Cafe3D",
+      "name": "Cafe3D",
+      "type": "function",
+      "signature": "export default function Cafe3D() {",
+      "description": "Client component for the /3d route: shows the 3D coffee-shop café (public/cafe WebGL2 page) full-screen in an iframe on desktop and mobile; the café page scales itself down and forces landscape on phones.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/cafe/Cafe3D.tsx#SB",
+      "name": "SB",
+      "type": "variable",
+      "signature": "SB = process.env.NEXT_PUBLIC_SUPABASE_URL",
+      "description": "Supabase project URL from env, passed to the 3D café iframe so its testimonial board can read and submit testimonials.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/cafe/Cafe3D.tsx#KEY",
+      "name": "KEY",
+      "type": "variable",
+      "signature": "KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY",
+      "description": "Supabase publishable/anon key from env, handed to the 3D café iframe for testimonial REST calls.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/cafe/Cafe3D.tsx#SRC",
+      "name": "SRC",
+      "type": "variable",
+      "signature": "SRC = SB && KEY ? `/cafe/index.html?sb=${encodeURIComponent(SB)}&k=${encodeURIComponent(KEY)}` : \"/cafe/index.html\"",
+      "description": "3D café iframe URL, with the Supabase URL and key as ?sb=&k= query params when configured.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/cafe/Cafe3D.tsx#Cafe3D",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/cafe/Cafe3D.tsx#SRC"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/cafe/Cafe3D.tsx#SRC",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/cafe/Cafe3D.tsx#KEY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/cafe/Cafe3D.tsx#SRC",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/cafe/Cafe3D.tsx#SB"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/layout.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/layout.tsx#AdminLayout",
+      "name": "AdminLayout",
+      "type": "function",
+      "signature": "export default async function AdminLayout({ children }: { children: React.ReactNode }) {",
+      "description": "Server layout for all admin pages: enforces the admin role via requireAdmin and loads pending-testimonial and unread-message counts for the sidebar badges.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

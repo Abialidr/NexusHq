@@ -1,0 +1,23 @@
+{
+  "id": "0d4f66a0-0795-48f4-bff7-cec87aa47d3b",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#FieldType",
+  "node_metadata": {
+    "name": "FieldType",
+    "type": "type_alias",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts",
+    "signature": "export type FieldType ="
+  },
+  "session_id": "bb175e26-cc02-4cfa-b207-90def3e4608b",
+  "created_at": "2026-10-20T14:59:46.605Z",
+  "updated_at": "2026-10-20T14:59:46.605Z",
+  "code_snapshot": "export type FieldType =\n  | \"text\" | \"textarea\" | \"markdown\" | \"select\" | \"tags\" | \"lines\" | \"links\" | \"toggle\" | \"image\" | \"date\" | \"number\" | \"status\" | \"media\";",
+  "reasoning": "What changed: Imported 230 original assets into Supabase Storage, linked portrait and existing resume to profile, and attached covers plus galleries (151 images and 40 videos) to all 16 draft projects. Added projects.media migration, types, server coercion, editable gallery previews/uploads/order, manifest and verification scripts.\nWhy: User requested reusing the portrait, resume and every project's existing screenshots and videos, and asked to use APIs directly without requesting browser credentials.\nGoal: Make legacy media available in the admin and reusable by the public portfolio through stable shared Storage URLs.\nRequirement: \nPrevious state: \nDecision: Used existing public portfolio bucket; exact-path, expiring capability authenticated signer issued signed upload tokens without browser access or local service-role credentials, then was replaced by a disabled handler with JWT verification. Verified object sizes before atomic database attachment. Preserved original files and draft states. Local migration version matches server-generated version. Typechecks, public HTTP/MIME/length and video range checks passed; no UI browser automation available.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-20T14:59:46.605Z",
+      "before": "export type FieldType =\n  | \"text\" | \"textarea\" | \"markdown\" | \"select\" | \"tags\" | \"lines\" | \"links\" | \"toggle\" | \"image\" | \"date\" | \"number\" | \"status\";",
+      "after": "export type FieldType =\n  | \"text\" | \"textarea\" | \"markdown\" | \"select\" | \"tags\" | \"lines\" | \"links\" | \"toggle\" | \"image\" | \"date\" | \"number\" | \"status\" | \"media\";",
+      "reasoning": "What changed: Imported 230 original assets into Supabase Storage, linked portrait and existing resume to profile, and attached covers plus galleries (151 images and 40 videos) to all 16 draft projects. Added projects.media migration, types, server coercion, editable gallery previews/uploads/order, manifest and verification scripts.\nWhy: User requested reusing the portrait, resume and every project's existing screenshots and videos, and asked to use APIs directly without requesting browser credentials.\nGoal: Make legacy media available in the admin and reusable by the public portfolio through stable shared Storage URLs.\nRequirement: \nPrevious state: \nDecision: Used existing public portfolio bucket; exact-path, expiring capability authenticated signer issued signed upload tokens without browser access or local service-role credentials, then was replaced by a disabled handler with JWT verification. Verified object sizes before atomic database attachment. Preserved original files and draft states. Local migration version matches server-generated version. Typechecks, public HTTP/MIME/length and video range checks passed; no UI browser automation available.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

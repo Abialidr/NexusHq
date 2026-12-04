@@ -1,0 +1,23 @@
+{
+  "id": "d87436ba-708a-4e81-9223-613032a6fcef",
+  "node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/articles/[slug]/page.tsx#ArticleInline",
+  "node_metadata": {
+    "name": "ArticleInline",
+    "type": "function",
+    "file_path": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/articles/[slug]/page.tsx",
+    "signature": "function ArticleInline({ text }: { text: string }) {"
+  },
+  "session_id": "6f08b344-9730-4c0a-a19f-86f657b1f46f",
+  "created_at": "2026-10-31T08:39:34.258Z",
+  "updated_at": "2026-10-31T08:39:34.258Z",
+  "code_snapshot": "function ArticleInline({ text }: { text: string }) {\n  return text.split(/(\\[[^\\]]+\\]\\(https?:\\/\\/[^\\s)]+\\)|\\*[^*\\n]+\\*)/g).map((part, i) => {\n    const link = part.match(/^\\[([^\\]]+)\\]\\((https?:\\/\\/[^\\s)]+)\\)$/);\n    if (link) return <a key={i} href={link[2]} target=\"_blank\" rel=\"noreferrer\">{link[1]}</a>;\n    if (part.startsWith(\"*\") && part.endsWith(\"*\")) return <em key={i}>{part.slice(1, -1)}</em>;\n    return part;\n  });\n}",
+  "reasoning": "What changed: Published why-i-built-devsmind and why-i-built-my-3d-cafe-portfolio in Supabase, dated October 31, 2026, each with six-minute reading time, the existing public project image as cover, and public Storage inline image URLs. Excluded drafting metadata and editorial notes. Added safe inline links, emphasis, and inline image rendering to the 2D and 3D article readers, suppressing duplicate covers. Updated both local Markdown publication statuses.\nWhy: The user approved publishing both articles. Existing readers supported plain blocks only and would display Markdown image/link syntax literally, so publication required completing their presentation.\nGoal: Make both approved articles readable with images and working attribution links through the published content pipeline and preserve an accurate publication record.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-31T08:39:34.258Z",
+      "before": "",
+      "after": "function ArticleInline({ text }: { text: string }) {\n  return text.split(/(\\[[^\\]]+\\]\\(https?:\\/\\/[^\\s)]+\\)|\\*[^*\\n]+\\*)/g).map((part, i) => {\n    const link = part.match(/^\\[([^\\]]+)\\]\\((https?:\\/\\/[^\\s)]+)\\)$/);\n    if (link) return <a key={i} href={link[2]} target=\"_blank\" rel=\"noreferrer\">{link[1]}</a>;\n    if (part.startsWith(\"*\") && part.endsWith(\"*\")) return <em key={i}>{part.slice(1, -1)}</em>;\n    return part;\n  });\n}",
+      "reasoning": "What changed: Published why-i-built-devsmind and why-i-built-my-3d-cafe-portfolio in Supabase, dated October 31, 2026, each with six-minute reading time, the existing public project image as cover, and public Storage inline image URLs. Excluded drafting metadata and editorial notes. Added safe inline links, emphasis, and inline image rendering to the 2D and 3D article readers, suppressing duplicate covers. Updated both local Markdown publication statuses.\nWhy: The user approved publishing both articles. Existing readers supported plain blocks only and would display Markdown image/link syntax literally, so publication required completing their presentation.\nGoal: Make both approved articles readable with images and working attribution links through the published content pipeline and preserve an accurate publication record.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "e6b715b7-8c7c-4441-b146-068826d76c11",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#appliedMigrations",
+  "node_metadata": {
+    "name": "appliedMigrations",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts",
+    "signature": "async function appliedMigrations(ref: string, token: string): Promise<{ versions: Set<string>; names: Set<string> } | null> {"
+  },
+  "session_id": "6b8d97a3-e517-476b-b5e3-3a7f05ba9a68",
+  "created_at": "2026-10-23T14:12:23.388Z",
+  "updated_at": "2026-10-23T14:12:23.388Z",
+  "code_snapshot": "async function appliedMigrations(ref: string, token: string): Promise<{ versions: Set<string>; names: Set<string> } | null> {\n  const [{ has }] = (await managementQuery(ref, token, \"select to_regclass('supabase_migrations.schema_migrations') is not null as has\")) as { has: boolean }[];\n  if (!has) return null;\n  const rows = await managementQuery(ref, token, \"select version, name from supabase_migrations.schema_migrations\");\n  return { versions: new Set(rows.map((r) => String(r.version))), names: new Set(rows.map((r) => String(r.name ?? \"\"))) };\n}",
+  "reasoning": "What changed: Setup wizard: appliedVersions -> appliedMigrations, a migration file counts as applied when its version OR name is in supabase_migrations.schema_migrations.\nWhy: Earlier migrations on this project were applied through the Supabase MCP, which records its own timestamp as version; matching only on file version would make the wizard try to re-run old migrations when the user installs the new mcp_connections migration.\nGoal: Let the user install migration 20261023120000_mcp_connections via /setup without the wizard re-running already-applied files.\nRequirement: \nPrevious state: \nDecision: Match by name as a fallback; each file still runs in its own transaction so any remaining mismatch fails safely. Typecheck passes.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-23T14:12:23.388Z",
+      "before": "",
+      "after": "async function appliedMigrations(ref: string, token: string): Promise<{ versions: Set<string>; names: Set<string> } | null> {\n  const [{ has }] = (await managementQuery(ref, token, \"select to_regclass('supabase_migrations.schema_migrations') is not null as has\")) as { has: boolean }[];\n  if (!has) return null;\n  const rows = await managementQuery(ref, token, \"select version, name from supabase_migrations.schema_migrations\");\n  return { versions: new Set(rows.map((r) => String(r.version))), names: new Set(rows.map((r) => String(r.name ?? \"\"))) };\n}",
+      "reasoning": "What changed: Setup wizard: appliedVersions -> appliedMigrations, a migration file counts as applied when its version OR name is in supabase_migrations.schema_migrations.\nWhy: Earlier migrations on this project were applied through the Supabase MCP, which records its own timestamp as version; matching only on file version would make the wizard try to re-run old migrations when the user installs the new mcp_connections migration.\nGoal: Let the user install migration 20261023120000_mcp_connections via /setup without the wizard re-running already-applied files.\nRequirement: \nPrevious state: \nDecision: Match by name as a fallback; each file still runs in its own transaction so any remaining mismatch fails safely. Typecheck passes.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

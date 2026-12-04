@@ -1,0 +1,47 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/articles/[slug]/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/articles/[slug]/page.tsx#generateStaticParams",
+      "name": "generateStaticParams",
+      "type": "function",
+      "signature": "export async function generateStaticParams() {",
+      "description": "Lists every article slug so each blog post page is prerendered as static HTML at build time.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/articles/[slug]/page.tsx#generateMetadata",
+      "name": "generateMetadata",
+      "type": "function",
+      "signature": "export async function generateMetadata({ params }: PageProps<\"/articles/[slug]\">): Promise<Metadata> {",
+      "description": "Sets the browser tab / SEO title of an article page to the article's title.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/articles/[slug]/page.tsx#ArticlePage",
+      "name": "ArticlePage",
+      "type": "function",
+      "signature": "export default async function ArticlePage({ params }: PageProps<\"/articles/[slug]\">) {",
+      "description": "Single blog post page at /articles/[slug]: date, reading time, title, standfirst, cover, rendered body blocks (paragraphs, headings, quotes, code) and an author card. 404s for unknown slugs.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/articles/[slug]/page.tsx#ArticleInline",
+      "name": "ArticleInline",
+      "type": "function",
+      "signature": "function ArticleInline({ text }: { text: string }) {",
+      "description": "Renders article inline Markdown links and emphasis as React elements, accepting only HTTP and HTTPS link targets.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/articles/[slug]/page.tsx#ArticlePage",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/articles/[slug]/page.tsx#ArticleInline"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/articles/[slug]/page.tsx#ArticlePage",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-portfolio-content.ts#getPortfolioContent"
+    }
+  ]
+}

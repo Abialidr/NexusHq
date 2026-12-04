@@ -1,0 +1,123 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#Row",
+      "name": "Row",
+      "type": "type_alias",
+      "signature": "type Row = Record<string, unknown>;",
+      "description": "Represents raw JSON records returned by Supabase REST before validation and conversion to public portfolio types.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#rows",
+      "name": "rows",
+      "type": "function",
+      "signature": "function rows(value: unknown): Row[] {",
+      "description": "Validates JSON arrays as plain records before reading profile settings, galleries, links or table responses.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#text",
+      "name": "text",
+      "type": "function",
+      "signature": "function text(row: Row, key: string): string {",
+      "description": "Reads textual database fields while treating null or unexpected values as empty content rather than displaying undefined.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#strings",
+      "name": "strings",
+      "type": "function",
+      "signature": "function strings(value: unknown): string[] {",
+      "description": "Validates arrays of text used for portfolio technology stacks, story paragraphs and experience highlights.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#assetUrl",
+      "name": "assetUrl",
+      "type": "function",
+      "signature": "export function assetUrl(value: unknown): string | undefined {",
+      "description": "Resolves profile and project media object paths to public Supabase Storage URLs and rejects non-HTTP URL schemes.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#links",
+      "name": "links",
+      "type": "function",
+      "signature": "function links(value: unknown) {",
+      "description": "Converts stored social and project links to labelled HTTP links for display on the public site.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#readTable",
+      "name": "readTable",
+      "type": "function",
+      "signature": "async function readTable(table: string, filters: Record<string, string> = {}): Promise<Row[]> {",
+      "description": "Fetches portfolio table rows with the public Supabase API key and supplied filters, failing clearly on missing configuration, HTTP errors or invalid responses.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#readPortfolioContent",
+      "name": "readPortfolioContent",
+      "type": "function",
+      "signature": "export async function readPortfolioContent(): Promise<PortfolioContent> {",
+      "description": "Loads published portfolio sections and the public profile in parallel, resolves media, maps snake-case database fields to page types, and includes only consented approved testimonial quotes.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#rows",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#Row"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#text",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#Row"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#links",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#rows"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#links",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#text"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#readTable",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#Row"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#readTable",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#rows"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#readPortfolioContent",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#assetUrl"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#readPortfolioContent",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#links"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#readPortfolioContent",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#readTable"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#readPortfolioContent",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#rows"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#readPortfolioContent",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#strings"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#readPortfolioContent",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#text"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#readPortfolioContent",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioContent"
+    }
+  ]
+}

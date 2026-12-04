@@ -1,0 +1,23 @@
+{
+  "id": "9be1395a-2e8e-4832-ba13-fb1091960ab7",
+  "node_id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#revealCalls",
+  "node_metadata": {
+    "name": "revealCalls",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs",
+    "signature": "revealCalls = await evaluate(\"window.__revealCalls\")"
+  },
+  "session_id": "bb175e26-cc02-4cfa-b207-90def3e4608b",
+  "created_at": "2026-10-21T13:04:00.127Z",
+  "updated_at": "2026-10-21T13:04:00.127Z",
+  "code_snapshot": "revealCalls = await evaluate(\"window.__revealCalls\")",
+  "reasoning": "What changed: Replaced MotionLayer's data-reveal/class/style mutations with Web Animations driven by IntersectionObserver and per-element delay maps. Added child-list observation for late streamed content and route cleanup for observers/animations. Added a real headless Chrome CDP regression check.\nWhy: The shared layout animation component can mount before streamed page content hydrates. Its attribute writes produced exactly the user's mismatch on About's h2 and paragraphs.\nGoal: Preserve scroll reveal and stagger effects without changing React-owned markup before hydration.\nRequirement: \nPrevious state: \nDecision: Use browser animation effects rather than suppressHydrationWarning or timing delays. No React-owned DOM attributes are written. Verified real Chrome hard load and client navigation to Experience and back to About with zero hydration errors, four scroll reveal animations, unchanged prose reveal attributes and zero animations with reduced-motion preference. TypeScript passed; targeted lint result is being checked.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-21T13:04:00.127Z",
+      "before": "",
+      "after": "revealCalls = await evaluate(\"window.__revealCalls\")",
+      "reasoning": "What changed: Replaced MotionLayer's data-reveal/class/style mutations with Web Animations driven by IntersectionObserver and per-element delay maps. Added child-list observation for late streamed content and route cleanup for observers/animations. Added a real headless Chrome CDP regression check.\nWhy: The shared layout animation component can mount before streamed page content hydrates. Its attribute writes produced exactly the user's mismatch on About's h2 and paragraphs.\nGoal: Preserve scroll reveal and stagger effects without changing React-owned markup before hydration.\nRequirement: \nPrevious state: \nDecision: Use browser animation effects rather than suppressHydrationWarning or timing delays. No React-owned DOM attributes are written. Verified real Chrome hard load and client navigation to Experience and back to About with zero hydration errors, four scroll reveal animations, unchanged prose reveal attributes and zero animations with reduced-motion preference. TypeScript passed; targeted lint result is being checked.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

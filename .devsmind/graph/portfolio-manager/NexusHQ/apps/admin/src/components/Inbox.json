@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Inbox.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Inbox.tsx#Inbox",
+      "name": "Inbox",
+      "type": "function",
+      "signature": "export default function Inbox({ messages }: { messages: Row<\"contact_messages\">[] }) {",
+      "description": "Client inbox list for contact-form messages: read/unread state, message drawer, reply by email and delete.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

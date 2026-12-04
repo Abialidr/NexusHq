@@ -1,0 +1,127 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#Link",
+      "name": "Link",
+      "type": "interface",
+      "signature": "export interface Link {",
+      "description": "A labelled external URL (social profile, live site, source repo) used across the portfolio content types.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioProfile",
+      "name": "PortfolioProfile",
+      "type": "interface",
+      "signature": "export interface PortfolioProfile {",
+      "description": "The portfolio owner's public profile: name, role, headline, intro and story, location, availability, email, résumé, socials, home-page stats, working principles, hobbies and gallery photos. Will map to the Supabase profile table.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioProject",
+      "name": "PortfolioProject",
+      "type": "interface",
+      "signature": "export interface PortfolioProject {",
+      "description": "A portfolio project / case study: slug, name, kind and filter category (web, AI, platform), year, summary, featured flag, tech stack, links, role, timeline, team, problem, what was built, key decisions, pull quote and results.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioExperience",
+      "name": "PortfolioExperience",
+      "type": "interface",
+      "signature": "export interface PortfolioExperience {",
+      "description": "One job in the owner's work history (experience timeline): role, company, dates, place, employment type, summary, highlight bullets and skills used.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioEducation",
+      "name": "PortfolioEducation",
+      "type": "interface",
+      "signature": "export interface PortfolioEducation {",
+      "description": "An education entry or certification (degree, university or issuer, dates, subjects) shown on the experience page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioSkillGroup",
+      "name": "PortfolioSkillGroup",
+      "type": "interface",
+      "signature": "export interface PortfolioSkillGroup {",
+      "description": "A titled group of skills or technologies (e.g. Backend, AI & LLMs, Cloud & DevOps) rendered as a card of skill pills on the skills page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioOpenSource",
+      "name": "PortfolioOpenSource",
+      "type": "interface",
+      "signature": "export interface PortfolioOpenSource {",
+      "description": "An open-source repository the owner maintains, contributes to or authored, with a summary, star or pull-request badge and URL.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioArticle",
+      "name": "PortfolioArticle",
+      "type": "interface",
+      "signature": "export interface PortfolioArticle {",
+      "description": "A blog post / article: slug, title, date, reading time, summary, cover image and a simple block body (paragraphs, headings, quotes, code).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioContent",
+      "name": "PortfolioContent",
+      "type": "interface",
+      "signature": "export interface PortfolioContent {",
+      "description": "All public portfolio data in one object (profile, projects, experience, education, skills, open source, articles): the single contract every 2D page reads, to be filled from Supabase later.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioTestimonial",
+      "name": "PortfolioTestimonial",
+      "type": "interface",
+      "signature": "export interface PortfolioTestimonial {",
+      "description": "Public approved testimonial with original review text, excerpt, reviewer portrait, rating, external source attribution, original date, placements, and linked published project.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioProfile",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#Link"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioProject",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#Link"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioContent",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioArticle"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioContent",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioEducation"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioContent",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioExperience"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioContent",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioOpenSource"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioContent",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioProfile"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioContent",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioProject"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioContent",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioSkillGroup"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioContent",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioTestimonial"
+    }
+  ]
+}

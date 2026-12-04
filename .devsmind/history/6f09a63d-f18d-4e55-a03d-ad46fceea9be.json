@@ -1,0 +1,23 @@
+{
+  "id": "6f09a63d-f18d-4e55-a03d-ad46fceea9be",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/layout.tsx#FONTS_URL",
+  "node_metadata": {
+    "name": "FONTS_URL",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/layout.tsx",
+    "signature": "FONTS_URL = \"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800\" +"
+  },
+  "session_id": "0a9f292a-b7cc-4f9a-a607-183d493147db",
+  "created_at": "2026-11-03T13:39:38.003Z",
+  "updated_at": "2026-11-03T13:39:38.003Z",
+  "code_snapshot": "FONTS_URL = \"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800\" +\n  \"&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap\"",
+  "reasoning": "What changed: Admin root layout drops next/font/google and links the same three Google Fonts (Bricolage Grotesque, Instrument Sans, JetBrains Mono) with a stylesheet; globals.css defines --font-display/--font-sans/--font-mono as those family names.\nWhy: Vercel build of the monorepo admin failed in Turbopack resolving next/font's internal Google font loader when building from the repo root.\nGoal: The hosted admin builds on Vercel with the same look.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-03T13:39:38.003Z",
+      "before": "",
+      "after": "FONTS_URL = \"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800\" +\n  \"&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap\"",
+      "reasoning": "What changed: Admin root layout drops next/font/google and links the same three Google Fonts (Bricolage Grotesque, Instrument Sans, JetBrains Mono) with a stylesheet; globals.css defines --font-display/--font-sans/--font-mono as those family names.\nWhy: Vercel build of the monorepo admin failed in Turbopack resolving next/font's internal Google font loader when building from the repo root.\nGoal: The hosted admin builds on Vercel with the same look.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

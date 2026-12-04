@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Shell.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Shell.tsx#Shell",
+      "name": "Shell",
+      "type": "function",
+      "signature": "export default function Shell({ email, badges, children }: { email: string; badges: Record<string, number>; children: ReactNode }) {",
+      "description": "Admin app chrome (client): collapsible sidebar navigation groups with pending-count badges, breadcrumb top bar, light/dark theme toggle, sign-out and the mobile slide-in navigation drawer.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

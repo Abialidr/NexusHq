@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/NexusHqPortfolio/src/app/layout.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHqPortfolio/src/app/layout.tsx#RootLayout",
+      "name": "RootLayout",
+      "type": "function",
+      "signature": "export default function RootLayout({ children }: LayoutProps<\"/\">) {",
+      "description": "Wraps all portfolio routes with local fonts, theme initialization, and Vercel Web Analytics so 2D pages and the 3D route report anonymous visitor traffic.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

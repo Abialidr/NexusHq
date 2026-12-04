@@ -1,0 +1,23 @@
+{
+  "id": "d41c2f0d-233b-49f9-87ff-5a9d4f3d8531",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#SEARCH_HISTORY_DAYS",
+  "node_metadata": {
+    "name": "SEARCH_HISTORY_DAYS",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts",
+    "signature": "SEARCH_HISTORY_DAYS = 60"
+  },
+  "session_id": "0a9f292a-b7cc-4f9a-a607-183d493147db",
+  "created_at": "2026-11-03T07:50:59.024Z",
+  "updated_at": "2026-11-03T07:50:59.024Z",
+  "code_snapshot": "SEARCH_HISTORY_DAYS = 60",
+  "reasoning": "What changed: Migration 20261103090000_job_searches: job_searches table (run, query, why, found, new, stages jsonb), jobs.search_id FK, RLS for admin/worker, trigger private.count_job_search_stage keeping per-search stage counts (survives job retention deletes). Worker: each search round inserts a job_searches row, jobs are tagged with search_id, found/new written per search; loadSearchHistory aggregates the last 60 days by query with Filter-agent drop reasons and user skips; queriesPrompt gets that history and is told to reuse winners, drop wasteful queries, keep exploring.\nWhy: User wants searches to improve over time: every listing linked to the search that found it, Claude's keep/drop reasoning tied back to that search, so queries whose listings never get shortlisted stop wasting time.\nGoal: Self-improving Search agent driven by past search outcomes.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-03T07:50:59.024Z",
+      "before": "",
+      "after": "SEARCH_HISTORY_DAYS = 60",
+      "reasoning": "What changed: Migration 20261103090000_job_searches: job_searches table (run, query, why, found, new, stages jsonb), jobs.search_id FK, RLS for admin/worker, trigger private.count_job_search_stage keeping per-search stage counts (survives job retention deletes). Worker: each search round inserts a job_searches row, jobs are tagged with search_id, found/new written per search; loadSearchHistory aggregates the last 60 days by query with Filter-agent drop reasons and user skips; queriesPrompt gets that history and is told to reuse winners, drop wasteful queries, keep exploring.\nWhy: User wants searches to improve over time: every listing linked to the search that found it, Claude's keep/drop reasoning tied back to that search, so queries whose listings never get shortlisted stop wasting time.\nGoal: Self-improving Search agent driven by past search outcomes.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

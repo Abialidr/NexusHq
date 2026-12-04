@@ -1,0 +1,23 @@
+{
+  "id": "f26964a9-12b0-4328-9dc7-fc09010d6d6a",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#reorderRows",
+  "node_metadata": {
+    "name": "reorderRows",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts",
+    "signature": "export async function reorderRows(section: string, ids: string[]): Promise<ActionResult> {"
+  },
+  "session_id": "6f08b344-9730-4c0a-a19f-86f657b1f46f",
+  "created_at": "2026-10-31T09:48:27.065Z",
+  "updated_at": "2026-10-31T09:48:27.065Z",
+  "code_snapshot": "export async function reorderRows(section: string, ids: string[]): Promise<ActionResult> {\n  await requireAdmin();\n  const table = section === \"testimonials\" ? \"testimonials\" : LIST_SECTIONS[section]?.table;\n  if (!table) return { ok: false, error: \"Unknown section\" };\n  if (new Set(ids).size !== ids.length) return { ok: false, error: \"Each item must appear only once.\" };\n  const supabase = await createClient();\n  const results = await Promise.all(\n    ids.map((id, i) => supabase.from(table as ListTable | \"testimonials\").update({ sort_order: i } as never).eq(\"id\", id)),\n  );\n  revalidatePath(`/${section}`);\n  return fail(results.find((r) => r.error)?.error ?? null);\n}",
+  "reasoning": "What changed: Added position labels and accessible Move up/Move down buttons to approved testimonial cards in the admin. The controls automatically save through the existing admin-guarded reorder action, now extended to testimonials with duplicate-ID validation. The admin page reads sort_order so its layout matches both public presentations.\nWhy: The user wants to reorder testimonials themselves rather than request manual database changes.\nGoal: Provide a clear self-service testimonial ordering control that persists the order used by the 2D portfolio and 3D café.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-31T09:48:27.065Z",
+      "before": "export async function reorderRows(section: string, ids: string[]): Promise<ActionResult> {\n  await requireAdmin();\n  const def = LIST_SECTIONS[section];\n  if (!def) return { ok: false, error: \"Unknown section\" };\n  const supabase = await createClient();\n  const results = await Promise.all(\n    ids.map((id, i) => supabase.from(def.table as ListTable).update({ sort_order: i } as never).eq(\"id\", id)),\n  );\n  revalidatePath(`/${section}`);\n  return fail(results.find((r) => r.error)?.error ?? null);\n}",
+      "after": "export async function reorderRows(section: string, ids: string[]): Promise<ActionResult> {\n  await requireAdmin();\n  const table = section === \"testimonials\" ? \"testimonials\" : LIST_SECTIONS[section]?.table;\n  if (!table) return { ok: false, error: \"Unknown section\" };\n  if (new Set(ids).size !== ids.length) return { ok: false, error: \"Each item must appear only once.\" };\n  const supabase = await createClient();\n  const results = await Promise.all(\n    ids.map((id, i) => supabase.from(table as ListTable | \"testimonials\").update({ sort_order: i } as never).eq(\"id\", id)),\n  );\n  revalidatePath(`/${section}`);\n  return fail(results.find((r) => r.error)?.error ?? null);\n}",
+      "reasoning": "What changed: Added position labels and accessible Move up/Move down buttons to approved testimonial cards in the admin. The controls automatically save through the existing admin-guarded reorder action, now extended to testimonials with duplicate-ID validation. The admin page reads sort_order so its layout matches both public presentations.\nWhy: The user wants to reorder testimonials themselves rather than request manual database changes.\nGoal: Provide a clear self-service testimonial ordering control that persists the order used by the 2D portfolio and 3D café.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "482ecd96-2c50-49e1-a786-2e6710c23f12",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#screenPrompt",
+  "node_metadata": {
+    "name": "screenPrompt",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts",
+    "signature": "function screenPrompt(profile: string, query: string | null, jobs: unknown[]) {"
+  },
+  "session_id": "0a9f292a-b7cc-4f9a-a607-183d493147db",
+  "created_at": "2026-11-03T10:05:49.681Z",
+  "updated_at": "2026-11-03T10:05:49.681Z",
+  "code_snapshot": "function screenPrompt(profile: string, query: string | null, jobs: unknown[]) {\n  return `You are the Search agent of a freelancer's job finder. You just searched Upwork${query ? ` for \"${query}\"` : \"\"}.\nSkim these results like the freelancer would skim a search page and decide, for EVERY job, whether it is worth a closer look.\nfit=true when the work is something this freelancer can clearly do with their skills, stack and past projects (it may ask for\na few things they lack). fit=false when it is a different field or stack, non-development work (data entry, design only,\nmarketing, VA), a role far above or below their level, or too vague to tell what is wanted. This is a high-level check; a\nseparate agent ranks the fits later, so do not judge budget or competition. why = one short sentence. Do not call any tools.\n${UNTRUSTED}\n\n${profile}\n\n## Jobs (JSON)\n${JSON.stringify(jobs)}`;\n}",
+  "reasoning": "What changed: Search agent now screens each round: unseen listings (not in jobs or job_rejects) go through code gates, then a Search-agent screenPrompt (profile vs list data, fit/why, no tools). Only fits are saved as jobs and count toward --listings; rejects go to new table job_rejects (migration 20261103120000, not yet applied) for dedupe and learning. job_searches gets gated_out/screened_out stage counts; loadSearchHistory scores off-target queries down and shows off-target reasons. Post-search gate block removed; RunCounts.screened_out added; clearer per-search and summary logs.\nWhy: Run e63b4f8d saved 100 raw listings, 95 of them rejected later; user wants the Search agent to do a high-level compatibility check so junk never becomes a listing.\nGoal: Only profile-compatible listings reach the job list and Claude; searches learn from off-target results.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-03T10:05:49.681Z",
+      "before": "",
+      "after": "function screenPrompt(profile: string, query: string | null, jobs: unknown[]) {\n  return `You are the Search agent of a freelancer's job finder. You just searched Upwork${query ? ` for \"${query}\"` : \"\"}.\nSkim these results like the freelancer would skim a search page and decide, for EVERY job, whether it is worth a closer look.\nfit=true when the work is something this freelancer can clearly do with their skills, stack and past projects (it may ask for\na few things they lack). fit=false when it is a different field or stack, non-development work (data entry, design only,\nmarketing, VA), a role far above or below their level, or too vague to tell what is wanted. This is a high-level check; a\nseparate agent ranks the fits later, so do not judge budget or competition. why = one short sentence. Do not call any tools.\n${UNTRUSTED}\n\n${profile}\n\n## Jobs (JSON)\n${JSON.stringify(jobs)}`;\n}",
+      "reasoning": "What changed: Search agent now screens each round: unseen listings (not in jobs or job_rejects) go through code gates, then a Search-agent screenPrompt (profile vs list data, fit/why, no tools). Only fits are saved as jobs and count toward --listings; rejects go to new table job_rejects (migration 20261103120000, not yet applied) for dedupe and learning. job_searches gets gated_out/screened_out stage counts; loadSearchHistory scores off-target queries down and shows off-target reasons. Post-search gate block removed; RunCounts.screened_out added; clearer per-search and summary logs.\nWhy: Run e63b4f8d saved 100 raw listings, 95 of them rejected later; user wants the Search agent to do a high-level compatibility check so junk never becomes a listing.\nGoal: Only profile-compatible listings reach the job list and Claude; searches learn from off-target results.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

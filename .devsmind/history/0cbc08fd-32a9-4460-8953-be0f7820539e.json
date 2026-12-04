@@ -1,0 +1,23 @@
+{
+  "id": "0cbc08fd-32a9-4460-8953-be0f7820539e",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.estimated_duration",
+  "node_metadata": {
+    "name": "estimated_duration",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts",
+    "signature": "estimated_duration: str"
+  },
+  "session_id": "2f7f2ac4-9f2c-4d18-b328-90a6f0c25aae",
+  "created_at": "2026-11-05T08:03:52.443Z",
+  "updated_at": "2026-11-05T08:03:52.443Z",
+  "code_snapshot": "estimated_duration: str",
+  "reasoning": "What changed: Invitation drafts now carry job_type, estimated_duration and payment_mode. draftInvitation asks the agent for them on fixed-price jobs; inviteCall sends estimated_duration and payment_mode in accept_invitation; admin card has a Project length select saved by saveInvitationDraft; shared INVITE_DURATIONS / isInviteDuration.\nWhy: Upwork refused to build a preview for a fixed-price invitation without estimated_duration and payment_mode (VJ create rules).\nGoal: Preview on Upwork works for fixed-price invitations, both for new drafts and for existing drafts the freelancer fixes by hand.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-05T08:03:52.443Z",
+      "before": "",
+      "after": "estimated_duration: str",
+      "reasoning": "What changed: Invitation drafts now carry job_type, estimated_duration and payment_mode. draftInvitation asks the agent for them on fixed-price jobs; inviteCall sends estimated_duration and payment_mode in accept_invitation; admin card has a Project length select saved by saveInvitationDraft; shared INVITE_DURATIONS / isInviteDuration.\nWhy: Upwork refused to build a preview for a fixed-price invitation without estimated_duration and payment_mode (VJ create rules).\nGoal: Preview on Upwork works for fixed-price invitations, both for new drafts and for existing drafts the freelancer fixes by hand.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

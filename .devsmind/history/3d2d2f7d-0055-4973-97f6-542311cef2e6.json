@@ -1,0 +1,29 @@
+{
+  "id": "3d2d2f7d-0055-4973-97f6-542311cef2e6",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findJobsArg",
+  "node_metadata": {
+    "name": "findJobsArg",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts",
+    "signature": "findJobsArg = process.argv.slice(2).map((a) => a.replace(/\\\\(.)/g, \"$1\"))"
+  },
+  "session_id": "0a9f292a-b7cc-4f9a-a607-183d493147db",
+  "created_at": "2026-11-03T06:11:43.254Z",
+  "updated_at": "2026-11-03T06:11:43.335Z",
+  "code_snapshot": "findJobsArg = process.argv.slice(2).map((a) => a.replace(/\\\\(.)/g, \"$1\"))\n  .find((a) => a === \"--find-jobs\" || a.startsWith(\"--find-jobs=\"))",
+  "reasoning": "What changed: Worker accepts --find-jobs[=focus]: after sign-in it runs runFindJobs once (heartbeat kept alive) with an onLog callback printing each run-log line to the terminal, then continues the command loop. runFindJobs gained an optional onLog in its options. Root dev script passes args to the worker via concurrently -P {@}; new dev:jobs script runs only the worker with --find-jobs.\nWhy: User wants to kick off Find jobs straight from npm run dev and watch progress in the terminal without opening the admin.\nGoal: One-command Find jobs runs with terminal logging during development.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: \n\n── Update @ 2026-11-03T06:11:43.335Z ──\nWhat changed: Worker accepts --find-jobs[=focus]: after sign-in it runs runFindJobs once (heartbeat kept alive) with an onLog callback printing each run-log line to the terminal, then continues the command loop. runFindJobs gained an optional onLog in its options. Root dev script passes args to the worker via concurrently -P {@}; new dev:jobs script runs only the worker with --find-jobs.\nWhy: User wants to kick off Find jobs straight from npm run dev and watch progress in the terminal without opening the admin.\nGoal: One-command Find jobs runs with terminal logging during development.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-03T06:11:43.254Z",
+      "before": "",
+      "after": "findJobsArg = process.argv.slice(2).find((a) => a === \"--find-jobs\" || a.startsWith(\"--find-jobs=\"))",
+      "reasoning": "What changed: Worker accepts --find-jobs[=focus]: after sign-in it runs runFindJobs once (heartbeat kept alive) with an onLog callback printing each run-log line to the terminal, then continues the command loop. runFindJobs gained an optional onLog in its options. Root dev script passes args to the worker via concurrently -P {@}; new dev:jobs script runs only the worker with --find-jobs.\nWhy: User wants to kick off Find jobs straight from npm run dev and watch progress in the terminal without opening the admin.\nGoal: One-command Find jobs runs with terminal logging during development.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    },
+    {
+      "at": "2026-11-03T06:11:43.335Z",
+      "before": "findJobsArg = process.argv.slice(2).find((a) => a === \"--find-jobs\" || a.startsWith(\"--find-jobs=\"))",
+      "after": "findJobsArg = process.argv.slice(2).map((a) => a.replace(/\\\\(.)/g, \"$1\"))\n  .find((a) => a === \"--find-jobs\" || a.startsWith(\"--find-jobs=\"))",
+      "reasoning": "What changed: Worker accepts --find-jobs[=focus]: after sign-in it runs runFindJobs once (heartbeat kept alive) with an onLog callback printing each run-log line to the terminal, then continues the command loop. runFindJobs gained an optional onLog in its options. Root dev script passes args to the worker via concurrently -P {@}; new dev:jobs script runs only the worker with --find-jobs.\nWhy: User wants to kick off Find jobs straight from npm run dev and watch progress in the terminal without opening the admin.\nGoal: One-command Find jobs runs with terminal logging during development.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

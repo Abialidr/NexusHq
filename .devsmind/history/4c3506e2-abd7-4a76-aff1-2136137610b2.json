@@ -1,0 +1,23 @@
+{
+  "id": "4c3506e2-abd7-4a76-aff1-2136137610b2",
+  "node_id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#RootLayout",
+  "node_metadata": {
+    "name": "RootLayout",
+    "type": "function",
+    "file_path": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx",
+    "signature": "export default function RootLayout({ children }: LayoutProps<\"/\">) {"
+  },
+  "session_id": "976abeb7-6ed4-4ad6-86d1-98f16b92275b",
+  "created_at": "2026-10-31T12:01:43.333Z",
+  "updated_at": "2026-10-31T12:01:43.333Z",
+  "code_snapshot": "export default function RootLayout({ children }: LayoutProps<\"/\">) {\n  return (\n    <html lang=\"en\" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>\n      <body>\n        {/* beforeInteractive: Next inlines it into the server HTML, so it still runs before first paint */}\n        <Script id=\"theme\" strategy=\"beforeInteractive\">{themeScript}</Script>\n        {children}\n      </body>\n    </html>\n  );\n}",
+  "reasoning": "What changed: RootLayout renders the pre-paint theme/motion script with next/script <Script id=\"theme\" strategy=\"beforeInteractive\"> at the top of <body> instead of a raw <script dangerouslySetInnerHTML> in <head>; added the next/script import and removed the now-empty <head>.\nWhy: Next.js 16 / React 19 logged 'Encountered a script tag while rendering React component' because a raw <script> inside a component is never executed on client renders. beforeInteractive is Next's supported way to inline a script into the server HTML ahead of hydration.\nGoal: Remove the console error while keeping the no-flash theme and the html.motion class applied before first paint.\nRequirement: \nPrevious state: \nDecision: beforeInteractive rather than afterInteractive: the script must run before paint, otherwise the wrong theme flashes and entrance animations start late.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-31T12:01:43.333Z",
+      "before": "export default function RootLayout({ children }: LayoutProps<\"/\">) {\n  return (\n    <html lang=\"en\" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>\n      <head>\n        <script dangerouslySetInnerHTML={{ __html: themeScript }} />\n      </head>\n      <body>{children}</body>\n    </html>\n  );\n}",
+      "after": "export default function RootLayout({ children }: LayoutProps<\"/\">) {\n  return (\n    <html lang=\"en\" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>\n      <body>\n        {/* beforeInteractive: Next inlines it into the server HTML, so it still runs before first paint */}\n        <Script id=\"theme\" strategy=\"beforeInteractive\">{themeScript}</Script>\n        {children}\n      </body>\n    </html>\n  );\n}",
+      "reasoning": "What changed: RootLayout renders the pre-paint theme/motion script with next/script <Script id=\"theme\" strategy=\"beforeInteractive\"> at the top of <body> instead of a raw <script dangerouslySetInnerHTML> in <head>; added the next/script import and removed the now-empty <head>.\nWhy: Next.js 16 / React 19 logged 'Encountered a script tag while rendering React component' because a raw <script> inside a component is never executed on client renders. beforeInteractive is Next's supported way to inline a script into the server HTML ahead of hydration.\nGoal: Remove the console error while keeping the no-flash theme and the html.motion class applied before first paint.\nRequirement: \nPrevious state: \nDecision: beforeInteractive rather than afterInteractive: the script must run before paint, otherwise the wrong theme flashes and entrance animations start late.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

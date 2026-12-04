@@ -1,0 +1,15 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/api/gmail/connect/route.ts",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/api/gmail/connect/route.ts#gmailRedirectUri": {
+      "h": "51b7a27fbf6db488",
+      "v": "9/0J+QL5//wB//n/Af0BDv8FAv4A+QIE/vQJ+AQBAgP3//n8Cgv1AQT2AfcBDAP//QL/APz/9wP2/gUJA/0A+/j/Av/+9wMB9PcBAP/+/wIBDQYFAwIE+wcM+gHw+wgE8P8DAgcIAPsI//gGEwEE+gn5+AHzBg0KAv749/n3AQAAAwr7/P39+gLz+gcAB/IB/f0CBv0GDPsLAwH/8gQH9/8FAf4A+f0C+/v5AfkFAfgOAAD7+/wA+PX/+AL6CgACBwL0Bf76+wEAA/P3AQoI/gH+BAf6CQD5+wH7/wgMAQD+9AMDBAUQAAcMAA0JAgH4CgH3APwJCPT8AAH4AAIEDfsBAgL+BAXyAQAE+QYQ9QD2/QsJA//8BAH/Bfr38wkHAgkEDwH9/Pz9AAAHBf79BAL4BP0H/fkBEQcCBvb6+AAF/f8FAAX/AAMAAAIA/P4B+/4E+/T+/gL3+gYE9vv+AfX5/Qv89QD2BAMN9fkJAgMGCPwB/AID9fnw/vr/CwoF"
+    },
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/api/gmail/connect/route.ts#GET": {
+      "h": "9c91bafbebc49680",
+      "v": "+gIEAQj7Av75AQAA//kHDAQI/Pn8/gED8/0A9/0AAfn6/f73CwsB+AD78/kGBAX9/AIH/fj+8P779wUH9/n+8/gFBvoA/gUA/PkEAvX9DQAAAggC9gIDCg0N/QT9AAT79gH+BAcJAPkFAgECEAgIAAb7APvzBAwBAf8B/QL2AgADBAj4AQf+/Pz1BAr//wEHBfwJAAAACf8GAAD8+wP99AQEAQD7/QH5+P//BPEFB/0J//j89PQA/Pj++/kFBwAB//X2/QHz+fwJCO32BwwM/gf+Agj5A/4G+AD1+gcM9wD77QEACQcOAAsJAAcMBgD8AQb6APsFDwT/Avb7+gYFBAb/APUFBgL6/wQG9gUN+gHuAgQE/vcA/Qb7BPn+7QcLBwcDDAX+/PsD/ggCA/gB/Qrz/P8D/f79DAT8//3/AQAI/gcEAAL7/QMBA/oA+fQHAf0I+/IC+gD+AgkFAAf98/f7/fsA9v0CBAQL+/wEBv8HDP4AAwQD9QH3/gAHAgUE"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/site/TestimonialCards.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/site/TestimonialCards.tsx#TestimonialCards",
+      "name": "TestimonialCards",
+      "type": "function",
+      "signature": "export default function TestimonialCards({ items, placement, projectSlug, title = \"What people say\" }: {",
+      "description": "Server-rendered approved client review cards with portrait, rating, attributed excerpt, expandable original review, linked project and public source; respects configured page placements.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/TestimonialCards.tsx#TestimonialCards",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioTestimonial"
+    }
+  ]
+}

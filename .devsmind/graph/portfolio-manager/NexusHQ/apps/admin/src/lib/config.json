@@ -1,0 +1,39 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/config.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/config.ts#getConfig",
+      "name": "getConfig",
+      "type": "function",
+      "signature": "export function getConfig(): NexusConfig | null {",
+      "description": "Server-side accessor for the admin's runtime install config (nexushq.config.json or env), also refreshing the public config holder.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/config.ts#requireConfig",
+      "name": "requireConfig",
+      "type": "function",
+      "signature": "export function requireConfig(): NexusConfig {",
+      "description": "Returns the install config or throws telling the user to run /setup; used by the server Supabase client.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/config.ts#toPublic",
+      "name": "toPublic",
+      "type": "function",
+      "signature": "export function toPublic(config: NexusConfig): PublicConfig {",
+      "description": "Strips the install config down to the browser-safe public fields (Supabase URL, publishable key, portfolio URL).",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/config.ts#getConfig",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/config.ts#toPublic"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/config.ts#requireConfig",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/config.ts#getConfig"
+    }
+  ]
+}

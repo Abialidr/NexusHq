@@ -1,0 +1,23 @@
+{
+  "id": "f70de950-307b-481f-b873-5ee0cd461cd9",
+  "node_id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeProp.tsx#WOOD_DARK",
+  "node_metadata": {
+    "name": "WOOD_DARK",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeProp.tsx",
+    "signature": "WOOD_DARK = \"#5b4330\""
+  },
+  "session_id": "b9003972-d3dd-4927-b6d8-8b5af2ed8bd6",
+  "created_at": "2026-10-16T09:09:40.967Z",
+  "updated_at": "2026-10-16T09:09:40.967Z",
+  "code_snapshot": "WOOD_DARK = \"#5b4330\"",
+  "reasoning": "What changed: Added src/components/scene3d/CafeProp.tsx with composed-primitive geometry for each of the 9 zones (barista counter, menu board, newspaper stand, framed photos, record shelf, DJ booth, cookie jar, business card stand, photo wall). Wired ZoneHotspot.tsx to render CafeProp instead of a plain box (kept click/hover handling on a wrapping group). Added back/side wall planes to Scene.tsx so the scene reads as an enclosed cafe room instead of an open floor with floating boxes.\nWhy: User's own original prototype (their prior WebGL2 coffee-shop illustration) describes specific recognizable props per zone - plain colored boxes didn't read as a cafe. Replicating that design's objects (not copying any code, just the shapes/composition of counter/board/shelf/booth/jar/stand/wall) using Three.js primitive geometry gets much closer to the real thing without needing GLB assets yet.\nGoal: Make the 3D scene visually resemble an actual coffee shop - each zone's prop should be recognizable as the object it represents (counter, menu board, newspaper, frames, shelf, DJ booth, jar, card stand, wall) - as a step before swapping in real GLB assets.\nRequirement: \nPrevious state: \nDecision: Kept geometry as composed Three.js primitives (boxGeometry/cylinderGeometry/sphereGeometry/capsuleGeometry) rather than jumping straight to GLB models, since real asset sourcing is a separate later round per the approved plan; this gets the recognizable silhouette and room enclosure now with zero new dependencies.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-16T09:09:40.967Z",
+      "before": "",
+      "after": "WOOD_DARK = \"#5b4330\"",
+      "reasoning": "What changed: Added src/components/scene3d/CafeProp.tsx with composed-primitive geometry for each of the 9 zones (barista counter, menu board, newspaper stand, framed photos, record shelf, DJ booth, cookie jar, business card stand, photo wall). Wired ZoneHotspot.tsx to render CafeProp instead of a plain box (kept click/hover handling on a wrapping group). Added back/side wall planes to Scene.tsx so the scene reads as an enclosed cafe room instead of an open floor with floating boxes.\nWhy: User's own original prototype (their prior WebGL2 coffee-shop illustration) describes specific recognizable props per zone - plain colored boxes didn't read as a cafe. Replicating that design's objects (not copying any code, just the shapes/composition of counter/board/shelf/booth/jar/stand/wall) using Three.js primitive geometry gets much closer to the real thing without needing GLB assets yet.\nGoal: Make the 3D scene visually resemble an actual coffee shop - each zone's prop should be recognizable as the object it represents (counter, menu board, newspaper, frames, shelf, DJ booth, jar, card stand, wall) - as a step before swapping in real GLB assets.\nRequirement: \nPrevious state: \nDecision: Kept geometry as composed Three.js primitives (boxGeometry/cylinderGeometry/sphereGeometry/capsuleGeometry) rather than jumping straight to GLB models, since real asset sourcing is a separate later round per the approved plan; this gets the recognizable silhouette and room enclosure now with zero new dependencies.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

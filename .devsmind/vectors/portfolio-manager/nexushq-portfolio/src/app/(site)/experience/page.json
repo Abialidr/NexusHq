@@ -1,0 +1,15 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/experience/page.tsx",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/nexushq-portfolio/src/app/(site)/experience/page.tsx#metadata.title": {
+      "h": "37556a9f5cdbac26",
+      "v": "9gQBAAD6Cf368vkM/Qb6/AEDDwAEBAT9/Qf9BgDyAQX/+QP+8QYEAv33/AT89gP0AgP++/n6AQT39v8FAQQCCgUD/v30+QD29gED9QL/+v4C/fsIBQwF+gX6+fMABfz//wL+BwL5AQYDBAgOAv39BPT5+v3/BBAKCQT8+vT4AQAIA/wCEQT9Avv/AQb//f4E9wwE9/4JAgT8APcA9gQC+fv1+wn1+QUD+fgB+vkBAfsDDAL3EgP7B/sL/wj2/Pv9+/8IAgP5+QIJ/vv8+AH8AwMEA/oJAgX4/wX+CfwJAwD+8fkE/wUPBv0EBQX6BvgH+Pr4Cf4F9P8SAwsA+/0EAfgDCQX79gYF/wcKAv8MB/j+BAT7/f/++/kG9v4HBAEM+/3/Bvn9/QH1/QH/Evz29/4C/voCBv0M+fcABvQE/QD3BgIBA/wH/wP+BPr9BwcL/Q4B+AYLCvv9B/oCBP8ABfj5Av0H+PoGA/sNAfkO+gQG/QX/Cfr7CQr//v0LCAUH"
+    },
+    "{portfolio-manager}/nexushq-portfolio/src/app/(site)/experience/page.tsx#ExperiencePage": {
+      "h": "513c420a8ce72d31",
+      "v": "9QH8AwUO9/zx9P4I/QHw/fwGC/gEBgj7+AkEAgP9BP8H/wMBAQkA+/z5/Qf/+QDx+woA+Qb0Awn7+/b/+wH3CvgGAAUB7PH99/wJ/AT99/b9/v8GA/wD+QICCfYB+wT+/wML/wD1/woAAP8D/wcBBPL5BP37BQcKBAUA+fH1AgAOBfYFAwb/BAX//xT7BwAF9AcEAP/9/wgGBQUJ///9/v3zCxD/9Aj8+Pn++fz4AvwQDvz3Cfr+Af4P/wcE/QL0+f38/gcB+gEG+/oH+gD4BP78//oUBAj+/wEAAAcIAgAC/P4CCf0ECvwABAP+AfUG9f/6BPz++/4G/Qf9AP0E/QAL+wAC+ggECQT7/vsF///5+wT7AgL3/wX/AvsBCfkEAfkFAusD+Af/+QL+APr59/wC/P4EEf0AAvX3APcC/gD7BgH/BvoEBgIAA/r4+wsKAwoCAAgAAggBB/oMBfwEAAv0BgAD9wAB//0LAwAE8f/9BP76CAT8/gz9BvwKBwAF"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "file_path": "{portfolio-manager}/NexusHqPortfolio/src/components/site/ThemeToggle.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHqPortfolio/src/components/site/ThemeToggle.tsx#ThemeToggle",
+      "name": "ThemeToggle",
+      "type": "function",
+      "signature": "export default function ThemeToggle() {",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

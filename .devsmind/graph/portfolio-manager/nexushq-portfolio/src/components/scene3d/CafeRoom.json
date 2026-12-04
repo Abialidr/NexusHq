@@ -1,0 +1,94 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#PINK",
+      "name": "PINK",
+      "type": "variable",
+      "signature": "PINK = \"#e8a39b\"",
+      "description": "Pink plywood tone for the café back wall, matching the original first-person café illustration's palette.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#LILAC",
+      "name": "LILAC",
+      "type": "variable",
+      "signature": "LILAC = \"#bba3d8\"",
+      "description": "Lilac plywood tone for the café side walls and stool seats, matching the original café illustration's palette.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#PLY_DARK",
+      "name": "PLY_DARK",
+      "type": "variable",
+      "signature": "PLY_DARK = \"#d98f87\"",
+      "description": "Darker plywood tone used for the front service counter, back bar and menu board surfaces in CafeRoom.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#CORK",
+      "name": "CORK",
+      "type": "variable",
+      "signature": "CORK = \"#a87c52\"",
+      "description": "Cork tone used for the café floor and stool seat tops in CafeRoom.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#STEEL",
+      "name": "STEEL",
+      "type": "variable",
+      "signature": "STEEL = \"#d2d4d5\"",
+      "description": "Brushed-steel accent tone used for counter edges and the espresso machine body in CafeRoom.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#CERAMIC",
+      "name": "CERAMIC",
+      "type": "variable",
+      "signature": "CERAMIC = \"#f6f4ef\"",
+      "description": "Ceramic cup color used for the back bar's open shelving cups in CafeRoom.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#TERRACOTTA",
+      "name": "TERRACOTTA",
+      "type": "variable",
+      "signature": "TERRACOTTA = \"#c06a48\"",
+      "description": "Terracotta cup color alternated with ceramic on the back bar's open shelving in CafeRoom.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#BLACK",
+      "name": "BLACK",
+      "type": "variable",
+      "signature": "BLACK = \"#1f1f1f\"",
+      "description": "Black accent tone used for the espresso machine's drip tray and pendant light fixtures in CafeRoom.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#Stool",
+      "name": "Stool",
+      "type": "function",
+      "signature": "function Stool({ position }: { position: [number, number, number] }) {",
+      "description": "A single lilac plywood bar stool with a cork seat, placed along the front service counter in CafeRoom.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#Cup",
+      "name": "Cup",
+      "type": "function",
+      "signature": "function Cup({ position, terracotta }: { position: [number, number, number]; terracotta?: boolean }) {",
+      "description": "A small ceramic or terracotta cup prop placed on the back bar's open shelving in CafeRoom.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CafeRoom.tsx#CafeRoom",
+      "name": "CafeRoom",
+      "type": "function",
+      "signature": "export default function CafeRoom() {",
+      "description": "Fixed room shell and furniture for the 3D café scene: floor, back/side walls, ceiling, a front service counter with stools, and a back bar with an espresso machine, open shelving of cups, a menu board, a neon-style sign plaque, and pendant lighting. Palette and layout follow the user's original first-person café illustration.",
+      "deprecated": 1
+    }
+  ],
+  "connections": []
+}

@@ -1,0 +1,22 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Scene3DRoot.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Scene3DRoot.tsx#Scene3DRootProps",
+      "name": "Scene3DRootProps",
+      "type": "interface",
+      "signature": "interface Scene3DRootProps {",
+      "description": "Props for Scene3DRoot: the dummy 3D scene content fetched server-side and passed into the client component tree.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Scene3DRoot.tsx#Scene3DRoot",
+      "name": "Scene3DRoot",
+      "type": "function",
+      "signature": "export default function Scene3DRoot({ content }: Scene3DRootProps) {",
+      "description": "Top-level client component for the /3d route: mounts the R3F Canvas (Scene) and the Scene3DHud overlay, holding the lifted activeZoneId selection state shared between the 3D scene and the HUD.",
+      "deprecated": 1
+    }
+  ],
+  "connections": []
+}

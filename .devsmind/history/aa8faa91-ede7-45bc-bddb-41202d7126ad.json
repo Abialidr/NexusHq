@@ -1,0 +1,23 @@
+{
+  "id": "aa8faa91-ede7-45bc-bddb-41202d7126ad",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.invitation_draft",
+  "node_metadata": {
+    "name": "invitation_draft",
+    "type": "method",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts",
+    "signature": "async invitation_draft(p, { supabase }) {"
+  },
+  "session_id": "2f7f2ac4-9f2c-4d18-b328-90a6f0c25aae",
+  "created_at": "2026-11-05T06:28:49.832Z",
+  "updated_at": "2026-11-05T06:28:49.832Z",
+  "code_snapshot": "async invitation_draft(p, { supabase }) {\n    if (typeof p.invitation_id !== \"string\" || !p.invitation_id) throw new Error(\"Missing invitation_id\");\n    return draftInvitation(supabase, p.invitation_id);\n  }",
+  "reasoning": "What changed: Invitation reply feature: worker draftInvitation (AI writes cover letter, bid, screening answers from the profile), previewInvitation / confirmInvitation via manage_proposals accept_invitation / decline_invitation + confirm_preview; new command invitation_draft; shared types and tool lists (find_jobs read tool, manage_proposals confirmed write tool); admin saveInvitationDraft, startDeclineInvitation, preview/confirm actions accept invitation rows; Upwork inbox Invitations list now has Draft reply, Decline, editor, Preview on Upwork and Confirm. Migration 20261105130000_invitation_actions.sql adds the new kinds.\nWhy: Invitations were read-only; user wanted to draft a reply and accept or decline from the admin.\nGoal: Reply to Upwork invitations from the admin with the same preview-then-Confirm safety as profile updates.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-05T06:28:49.832Z",
+      "before": "",
+      "after": "async invitation_draft(p, { supabase }) {\n    if (typeof p.invitation_id !== \"string\" || !p.invitation_id) throw new Error(\"Missing invitation_id\");\n    return draftInvitation(supabase, p.invitation_id);\n  }",
+      "reasoning": "What changed: Invitation reply feature: worker draftInvitation (AI writes cover letter, bid, screening answers from the profile), previewInvitation / confirmInvitation via manage_proposals accept_invitation / decline_invitation + confirm_preview; new command invitation_draft; shared types and tool lists (find_jobs read tool, manage_proposals confirmed write tool); admin saveInvitationDraft, startDeclineInvitation, preview/confirm actions accept invitation rows; Upwork inbox Invitations list now has Draft reply, Decline, editor, Preview on Upwork and Confirm. Migration 20261105130000_invitation_actions.sql adds the new kinds.\nWhy: Invitations were read-only; user wanted to draft a reply and accept or decline from the admin.\nGoal: Reply to Upwork invitations from the admin with the same preview-then-Confirm safety as profile updates.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "file_path": "{portfolio-manager}/NexusHqPortfolio/src/components/site/SiteHeader.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHqPortfolio/src/components/site/SiteHeader.tsx#SiteHeader",
+      "name": "SiteHeader",
+      "type": "function",
+      "signature": "export default function SiteHeader({ name, role }: { name: string; role: string }) {",
+      "description": "Renders portfolio navigation, theme switching, mobile drawer and the 3D cafe entry on every device.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHqPortfolio/src/components/site/SiteHeader.tsx#SiteHeader",
+      "target_node_id": "{portfolio-manager}/NexusHqPortfolio/src/components/site/ThemeToggle.tsx#ThemeToggle"
+    }
+  ]
+}

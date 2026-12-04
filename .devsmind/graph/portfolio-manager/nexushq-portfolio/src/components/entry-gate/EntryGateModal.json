@@ -1,0 +1,87 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#MODE_CHOSEN_KEY",
+      "name": "MODE_CHOSEN_KEY",
+      "type": "variable",
+      "signature": "MODE_CHOSEN_KEY = \"nexushq_mode_chosen\"",
+      "description": "sessionStorage key marking that the visitor already picked 3D or 2D mode this browser session, used by EntryGateModal to decide whether to re-show the mode picker.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#VISITOR_KEY",
+      "name": "VISITOR_KEY",
+      "type": "variable",
+      "signature": "VISITOR_KEY = \"nexushq_visitor\"",
+      "description": "localStorage key under which EntryGateModal stores the visitor's captured name and email, so they are only asked for once per browser/device.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#Mode",
+      "name": "Mode",
+      "type": "type_alias",
+      "signature": "type Mode = \"3D\" | \"2D\";",
+      "description": "Union type of the two portfolio entry modes a visitor can choose in EntryGateModal: '3D' (coffee-shop scene) or '2D' (conventional portfolio pages).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#StoredVisitor",
+      "name": "StoredVisitor",
+      "type": "type_alias",
+      "signature": "type StoredVisitor = { name: string; email: string };",
+      "description": "Shape of the visitor identity (name, email) persisted in localStorage by EntryGateModal and read back to pre-fill the form for a returning visitor.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#Errors",
+      "name": "Errors",
+      "type": "type_alias",
+      "signature": "type Errors = { name?: string; email?: string; mode?: string };",
+      "description": "Per-field validation error messages (name, email, mode) shown inline on the EntryGateModal form.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#EMAIL_PATTERN",
+      "name": "EMAIL_PATTERN",
+      "type": "variable",
+      "signature": "EMAIL_PATTERN = /^\\S+@\\S+\\.\\S+$/",
+      "description": "Regular expression used by EntryGateModal to validate the visitor's email address on submit, since native HTML5 email validation UI is bypassed in favor of custom inline error messages.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#EntryGateModal",
+      "name": "EntryGateModal",
+      "type": "function",
+      "signature": "export default function EntryGateModal() {",
+      "description": "Non-dismissable entry gate modal shown on the portfolio home page. Collects visitor name and email (persisted once per browser in localStorage so returning visitors skip re-entering them) and a mandatory choice between the 3D coffee-shop experience and the 2D portfolio (persisted only in sessionStorage so it is re-asked every new browser session), then routes to /3d or /2d.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#EntryGateModal",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#EMAIL_PATTERN"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#EntryGateModal",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#Errors"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#EntryGateModal",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#MODE_CHOSEN_KEY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#EntryGateModal",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#Mode"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#EntryGateModal",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#StoredVisitor"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#EntryGateModal",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#VISITOR_KEY"
+    }
+  ]
+}

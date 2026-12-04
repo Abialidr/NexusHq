@@ -1,0 +1,23 @@
+{
+  "id": "c804df2c-1ed4-4432-ab98-9f68bcdf67fa",
+  "node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#COMING_LATER",
+  "node_metadata": {
+    "name": "COMING_LATER",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts",
+    "signature": "COMING_LATER = \"Not available yet: this version runs on the CLI tools (Claude Code, Codex, Antigravity) only. Coming later.\""
+  },
+  "session_id": "3db124a2-6bd5-4ce1-bd11-4b543ca681e0",
+  "created_at": "2026-10-22T14:43:11.844Z",
+  "updated_at": "2026-10-22T14:43:11.844Z",
+  "code_snapshot": "COMING_LATER = \"Not available yet: this version runs on the CLI tools (Claude Code, Codex, Antigravity) only. Coming later.\"",
+  "reasoning": "What changed: Introduced a CLI-only feature switch (ENABLED_MODES = ['cli'], isModeEnabled, isProviderEnabled, COMING_LATER). Admin: the Local model and Cloud API mode tabs are greyed with a 'later' tag and show a toast when clicked; CLI billing alternatives show 'coming later'; fallback options for disabled providers are disabled; the API keys card is greyed with a notice and its inputs disabled. Server: saveAgentSettings rejects disabled providers and non-login backends; setAgentSecret is rejected while cloud is off. Worker: refreshAll and refresh_models only check enabled providers.\nWhy: The user wants only the subscription CLIs (Claude Code, Codex, Antigravity) usable for now; local models, APIs and credentials should be visibly greyed out as coming later.\nGoal: A focused CLI-only prototype without removing the other code, so the rest can be re-enabled by editing one list.\nRequirement: \nPrevious state: \nDecision: The other providers are kept and disabled via a single shared switch, enforced both in the UI and server-side, rather than deleting the adapters. Verified with typecheck and next build. The existing agent rows were already CLI providers (filter=claude_cli, judge=codex_cli, writer=agy_cli).\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-22T14:43:11.844Z",
+      "before": "",
+      "after": "COMING_LATER = \"Not available yet: this version runs on the CLI tools (Claude Code, Codex, Antigravity) only. Coming later.\"",
+      "reasoning": "What changed: Introduced a CLI-only feature switch (ENABLED_MODES = ['cli'], isModeEnabled, isProviderEnabled, COMING_LATER). Admin: the Local model and Cloud API mode tabs are greyed with a 'later' tag and show a toast when clicked; CLI billing alternatives show 'coming later'; fallback options for disabled providers are disabled; the API keys card is greyed with a notice and its inputs disabled. Server: saveAgentSettings rejects disabled providers and non-login backends; setAgentSecret is rejected while cloud is off. Worker: refreshAll and refresh_models only check enabled providers.\nWhy: The user wants only the subscription CLIs (Claude Code, Codex, Antigravity) usable for now; local models, APIs and credentials should be visibly greyed out as coming later.\nGoal: A focused CLI-only prototype without removing the other code, so the rest can be re-enabled by editing one list.\nRequirement: \nPrevious state: \nDecision: The other providers are kept and disabled via a single shared switch, enforced both in the UI and server-side, rather than deleting the adapters. Verified with typecheck and next build. The existing agent rows were already CLI providers (filter=claude_cli, judge=codex_cli, writer=agy_cli).\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

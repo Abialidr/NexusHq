@@ -1,0 +1,27 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/supabase/proxy.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/supabase/proxy.ts#PUBLIC_PATHS",
+      "name": "PUBLIC_PATHS",
+      "type": "variable",
+      "signature": "PUBLIC_PATHS = [\"/login\", \"/kind-words\"]",
+      "description": "Routes reachable without signing in: the login page and the public testimonial collection pages (/kind-words).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/supabase/proxy.ts#updateSession",
+      "name": "updateSession",
+      "type": "function",
+      "signature": "export async function updateSession(request: NextRequest) {",
+      "description": "Refreshes the Supabase auth session cookie via getClaims on each request and redirects signed-out visitors to /login with a next parameter, except on public paths.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/supabase/proxy.ts#updateSession",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/supabase/proxy.ts#PUBLIC_PATHS"
+    }
+  ]
+}

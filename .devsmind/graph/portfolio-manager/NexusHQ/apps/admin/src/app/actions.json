@@ -1,0 +1,939 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult",
+      "name": "ActionResult",
+      "type": "type_alias",
+      "signature": "export type ActionResult = { ok: true; id?: string } | { ok: false; error: string };",
+      "description": "Result shape returned by admin server actions: ok with optional new row id, or an error message for the UI.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#Values",
+      "name": "Values",
+      "type": "type_alias",
+      "signature": "type Values = Record<string, unknown>;",
+      "description": "Loose form-values object submitted from admin editors to server actions.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#T",
+      "name": "T",
+      "type": "type_alias",
+      "signature": "type T = Database[\"public\"][\"Tables\"];",
+      "description": "Shorthand for the typed Supabase tables map used in server actions.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#STATUSES",
+      "name": "STATUSES",
+      "type": "variable",
+      "signature": "STATUSES = [\"published\", \"draft\", \"hidden\"]",
+      "description": "Allowed publish visibility values accepted when saving content.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#str",
+      "name": "str",
+      "type": "function",
+      "signature": "function str(v: unknown) {",
+      "description": "Normalises an unknown submitted form value to a trimmed string.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#strList",
+      "name": "strList",
+      "type": "function",
+      "signature": "function strList(v: unknown) {",
+      "description": "Normalises a submitted array to a list of non-empty trimmed strings (tags, lines).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#coerce",
+      "name": "coerce",
+      "type": "function",
+      "signature": "function coerce(f: Field, v: unknown): unknown {",
+      "description": "Validates and converts a submitted value to the database column type implied by its field definition (arrays, links jsonb, booleans, nullable uploads, status enum).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail",
+      "name": "fail",
+      "type": "function",
+      "signature": "function fail(error: { message: string; code?: string } | null): ActionResult {",
+      "description": "Maps a Supabase/Postgres error to an action result, translating unique-slug violations into a friendly message.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveRow",
+      "name": "saveRow",
+      "type": "function",
+      "signature": "export async function saveRow(section: string, id: string | null, values: Values): Promise<ActionResult> {",
+      "description": "Admin server action to create or update a portfolio content row (project, experience, article…) using only whitelisted fields, auto slug, reading time and append-to-end ordering.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#deleteRow",
+      "name": "deleteRow",
+      "type": "function",
+      "signature": "export async function deleteRow(section: string, id: string): Promise<ActionResult> {",
+      "description": "Admin server action deleting a portfolio content row from its section table.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#reorderRows",
+      "name": "reorderRows",
+      "type": "function",
+      "signature": "export async function reorderRows(section: string, ids: string[]): Promise<ActionResult> {",
+      "description": "Admin server action saving drag-and-drop order (sort_order) for a content section.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#PROFILE_TEXT",
+      "name": "PROFILE_TEXT",
+      "type": "variable",
+      "signature": "PROFILE_TEXT = [\"name\", \"role\", \"headline\", \"intro\", \"location\", \"work_mode\", \"availability\", \"currently\", \"email\",",
+      "description": "Plain-text profile columns the admin profile editor may update.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveProfile",
+      "name": "saveProfile",
+      "type": "function",
+      "signature": "export async function saveProfile(values: Values): Promise<ActionResult> {",
+      "description": "Admin server action updating the singleton portfolio profile: hero, about story, principles, stats, tech strip, contact copy and social links.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveSettings",
+      "name": "saveSettings",
+      "type": "function",
+      "signature": "export async function saveSettings(values: Values): Promise<ActionResult> {",
+      "description": "Admin server action updating site settings: 3D café neon sign texts and whether the open testimonial collection link accepts submissions.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveCafePanel",
+      "name": "saveCafePanel",
+      "type": "function",
+      "signature": "export async function saveCafePanel(zone: string, values: Values): Promise<ActionResult> {",
+      "description": "Admin server action saving the kicker, title, intro and menu label of a 3D café object panel.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveCredit",
+      "name": "saveCredit",
+      "type": "function",
+      "signature": "export async function saveCredit(id: string | null, values: Values): Promise<ActionResult> {",
+      "description": "Admin server action creating or updating a 3D model attribution credit (model, artist, licence, source URL).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#deleteCredit",
+      "name": "deleteCredit",
+      "type": "function",
+      "signature": "export async function deleteCredit(id: string): Promise<ActionResult> {",
+      "description": "Admin server action removing a 3D model credit.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveTestimonial",
+      "name": "saveTestimonial",
+      "type": "function",
+      "signature": "export async function saveTestimonial(id: string | null, values: Values): Promise<ActionResult> {",
+      "description": "Admin server action editing a testimonial (transcript, pull quote, person, rating, consent, placements, trim) or adding one manually as approved.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setTestimonialState",
+      "name": "setTestimonialState",
+      "type": "function",
+      "signature": "export async function setTestimonialState(id: string, state: \"approved\" | \"rejected\" | \"archived\" | \"pending\"): Promise<ActionResult> {",
+      "description": "Admin server action to approve, reject, archive or reset a testimonial; approving copies video/audio/avatar from the private uploads bucket into the public portfolio bucket.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#deleteTestimonial",
+      "name": "deleteTestimonial",
+      "type": "function",
+      "signature": "export async function deleteTestimonial(id: string): Promise<ActionResult> {",
+      "description": "Admin server action deleting a testimonial and its stored media files in both buckets.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#createRequest",
+      "name": "createRequest",
+      "type": "function",
+      "signature": "export async function createRequest(values: Values): Promise<ActionResult> {",
+      "description": "Admin server action creating a personal testimonial request link for a client (name, email, project, allowed formats, note); the row id is the link token.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#deleteRequest",
+      "name": "deleteRequest",
+      "type": "function",
+      "signature": "export async function deleteRequest(id: string): Promise<ActionResult> {",
+      "description": "Admin server action deleting a testimonial request, which deactivates its link.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setMessageRead",
+      "name": "setMessageRead",
+      "type": "function",
+      "signature": "export async function setMessageRead(id: string, read: boolean): Promise<ActionResult> {",
+      "description": "Admin server action marking a contact-form message read or unread.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#deleteMessage",
+      "name": "deleteMessage",
+      "type": "function",
+      "signature": "export async function deleteMessage(id: string): Promise<ActionResult> {",
+      "description": "Admin server action deleting a contact-form message from the inbox.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#signIn",
+      "name": "signIn",
+      "type": "function",
+      "signature": "export async function signIn(_: { error?: string } | undefined, form: FormData): Promise<{ error?: string }> {",
+      "description": "Login server action: email/password sign-in via Supabase Auth, then a safe same-origin redirect to the requested page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#signOut",
+      "name": "signOut",
+      "type": "function",
+      "signature": "export async function signOut() {",
+      "description": "Logout server action ending the Supabase session and returning to the login page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#AGENT_IDS",
+      "name": "AGENT_IDS",
+      "type": "variable",
+      "signature": "AGENT_IDS: AgentId[] = AGENTS.map((a) => a.id)",
+      "description": "Allowed pipeline agent ids (filter, judge, writer) for validating admin agent-settings writes.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#MODEL_RE",
+      "name": "MODEL_RE",
+      "type": "variable",
+      "signature": "MODEL_RE = /^[\\w.:/@+-]{0,200}$/",
+      "description": "Allowed characters for model ids saved from the admin, preventing injection into CLI args.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#numOpt",
+      "name": "numOpt",
+      "type": "function",
+      "signature": "function numOpt(v: unknown, min: number, max: number): number | undefined {",
+      "description": "Parses and clamps an optional numeric agent option (temperature, tokens, timeout, cap) from form input.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#providerChoice",
+      "name": "providerChoice",
+      "type": "function",
+      "signature": "function providerChoice(v: Values): ProviderChoice | string {",
+      "description": "Server-side validation of a provider/model/backend/base URL choice against the shared catalog; local providers only accept http(s) URLs.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveAgentSettings",
+      "name": "saveAgentSettings",
+      "type": "function",
+      "signature": "export async function saveAgentSettings(agent: string, values: Values): Promise<ActionResult> {",
+      "description": "Admin server action saving one agent's provider, model, backend, options and fallback to agent_settings after validation.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#queueCommand",
+      "name": "queueCommand",
+      "type": "function",
+      "signature": "export async function queueCommand(kind: string, payload: Values = {}): Promise<ActionResult> {",
+      "description": "Admin server action inserting a validated worker command (test connection, refresh models, pull Ollama model) into the commands queue.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setAgentSecret",
+      "name": "setAgentSecret",
+      "type": "function",
+      "signature": "export async function setAgentSecret(name: string, value: string): Promise<ActionResult> {",
+      "description": "Admin server action that sets, replaces or clears one provider API key/credential in Supabase Vault via set_agent_secret(); write-only, never reads values back.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#UUID_RE",
+      "name": "UUID_RE",
+      "type": "variable",
+      "signature": "UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i",
+      "description": "UUID format check for job ids from the admin.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setJobStage",
+      "name": "setJobStage",
+      "type": "function",
+      "signature": "export async function setJobStage(id: string, stage: \"bid\" | \"skipped\" | \"shortlisted\"): Promise<ActionResult> {",
+      "description": "Admin server action recording what the user did with a job in the Job radar: bid, skipped, or back to shortlist.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#stopRun",
+      "name": "stopRun",
+      "type": "function",
+      "signature": "export async function stopRun(id: string): Promise<ActionResult> {",
+      "description": "Server action behind the Job radar Stop button: marks a running Find jobs run as stopping so the worker kills the current agent and ends the run.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveDraft",
+      "name": "saveDraft",
+      "type": "function",
+      "signature": "export async function saveDraft(id: string, values: Values): Promise<ActionResult> {",
+      "description": "Server action that saves the user's edits to a job's proposal draft: cover letter, resume highlights and questions, validated and length-limited.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#queueUpwork",
+      "name": "queueUpwork",
+      "type": "function",
+      "signature": "async function queueUpwork(kind: \"upwork_preview\" | \"upwork_confirm\", actionId: string) {",
+      "description": "Queues an Upwork preview or confirm worker command for an action after the server action's status checks.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveReplyDraft",
+      "name": "saveReplyDraft",
+      "type": "function",
+      "signature": "export async function saveReplyDraft(roomId: string, text: string): Promise<ActionResult> {",
+      "description": "Server action saving the user's edited Upwork reply draft in the room; nothing is sent.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#sendReply",
+      "name": "sendReply",
+      "type": "function",
+      "signature": "export async function sendReply(roomId: string, text: string): Promise<ActionResult> {",
+      "description": "Server action for Send on Upwork: stores the exact reply as a confirming message action and queues the worker send.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveProfileAction",
+      "name": "saveProfileAction",
+      "type": "function",
+      "signature": "export async function saveProfileAction(id: string, values: Values): Promise<ActionResult> {",
+      "description": "Server action saving the user's edits to a proposed Upwork profile update; clears any old preview.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#previewProfileAction",
+      "name": "previewProfileAction",
+      "type": "function",
+      "signature": "export async function previewProfileAction(id: string): Promise<ActionResult> {",
+      "description": "Server action for Preview on Upwork: queues an update_profile preview for a draft profile update.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#confirmProfileAction",
+      "name": "confirmProfileAction",
+      "type": "function",
+      "signature": "export async function confirmProfileAction(id: string): Promise<ActionResult> {",
+      "description": "Server action for Confirm: moves a previewed profile update to confirming and queues confirm_preview on Upwork.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#cancelUpworkAction",
+      "name": "cancelUpworkAction",
+      "type": "function",
+      "signature": "export async function cancelUpworkAction(id: string): Promise<ActionResult> {",
+      "description": "Server action dismissing a proposed Upwork profile update or failed action that hasn't been applied.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#addSkillToGroup",
+      "name": "addSkillToGroup",
+      "type": "function",
+      "signature": "export async function addSkillToGroup(groupId: string, skill: string): Promise<ActionResult> {",
+      "description": "Server action for the Upwork inbox Skills tab: appends a suggested skill (from Upwork profile or scraped jobs) to a chosen admin skill group, skipping duplicates.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveInvitationDraft",
+      "name": "saveInvitationDraft",
+      "type": "function",
+      "signature": "export async function saveInvitationDraft(id: string, values: { cover_letter: string; bid: string; estimated_duration?: string; answers: { question: string; answer: string }[] }): Promise<ActionResult",
+      "description": "Server action saving the freelancer's edits to an invitation reply (cover letter, bid, screening answers) with Upwork limits checked, resetting any preview.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#startDeclineInvitation",
+      "name": "startDeclineInvitation",
+      "type": "function",
+      "signature": "export async function startDeclineInvitation(invitationId: string, jobTitle: string, client: string): Promise<ActionResult> {",
+      "description": "Server action that prepares a decline for an Upwork invitation as a draft row that still needs preview and Confirm.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#LOCAL_ONLY_COMMANDS",
+      "name": "LOCAL_ONLY_COMMANDS",
+      "type": "variable",
+      "signature": "LOCAL_ONLY_COMMANDS: CommandKind[] = [\"test_agent\", \"refresh_models\", \"pull_model\", \"mcp_check\", \"mcp_add\", \"mcp_login\", \"mcp_remove\"]",
+      "description": "List of worker command kinds (agent tests, model refresh/pull, MCP check/add/login/remove) that stay blocked on the hosted admin because they change the home PC's own setup; all other commands can be queued from the hosted phone site.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#strList",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#str"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#coerce",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#STATUSES"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#coerce",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#Values"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#coerce",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#str"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#coerce",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#strList"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveRow",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveRow",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#Values"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveRow",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#coerce"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveRow",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveRow",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#str"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#deleteRow",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#deleteRow",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#reorderRows",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#reorderRows",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveProfile",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveProfile",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#PROFILE_TEXT"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveProfile",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#T"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveProfile",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#Values"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveProfile",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#coerce"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveProfile",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveProfile",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#str"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveProfile",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#strList"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#T"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#Values"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#str"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveCafePanel",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveCafePanel",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#Values"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveCafePanel",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveCafePanel",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#str"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveCredit",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveCredit",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#Values"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveCredit",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveCredit",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#str"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#deleteCredit",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#deleteCredit",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveTestimonial",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveTestimonial",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#T"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveTestimonial",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#Values"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveTestimonial",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveTestimonial",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#str"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveTestimonial",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#strList"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setTestimonialState",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setTestimonialState",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#T"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setTestimonialState",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#deleteTestimonial",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#deleteTestimonial",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#createRequest",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#createRequest",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#Values"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#createRequest",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#createRequest",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#str"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#createRequest",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#strList"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#deleteRequest",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#deleteRequest",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setMessageRead",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setMessageRead",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#deleteMessage",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#deleteMessage",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#signIn",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#str"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#providerChoice",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#MODEL_RE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#providerChoice",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#Values"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#providerChoice",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#str"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#providerChoice",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#isProviderEnabled"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveAgentSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#AGENT_IDS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveAgentSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveAgentSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#Values"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveAgentSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveAgentSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#numOpt"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveAgentSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#providerChoice"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveAgentSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#str"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveAgentSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/hosted.ts#HOSTED_ONLY_LOCAL"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveAgentSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#INSTRUCTIONS_MAX"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#queueCommand",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#AGENT_IDS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#queueCommand",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#queueCommand",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#LOCAL_ONLY_COMMANDS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#queueCommand",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#MODEL_RE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#queueCommand",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#UUID_RE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#queueCommand",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#Values"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#queueCommand",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#queueCommand",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#str"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#queueCommand",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/hosted.ts#HOSTED_ONLY_LOCAL"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#queueCommand",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#parseUpworkJobLink"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setAgentSecret",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setAgentSecret",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setAgentSecret",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#str"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setAgentSecret",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/hosted.ts#HOSTED_ONLY_LOCAL"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setAgentSecret",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/secrets.ts#INTEGRATION_GROUPS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setJobStage",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setJobStage",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#UUID_RE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setJobStage",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#stopRun",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#stopRun",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#UUID_RE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#stopRun",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveDraft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveDraft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#UUID_RE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveDraft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#Values"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveDraft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveDraft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#str"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveDraft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#strList"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#queueUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#queueUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveReplyDraft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveReplyDraft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#sendReply",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#sendReply",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#sendReply",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#queueUpwork"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveProfileAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveProfileAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#UUID_RE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveProfileAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#Values"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveProfileAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveProfileAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#str"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveProfileAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#strList"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveProfileAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#checkProfileParams"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#previewProfileAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#previewProfileAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#UUID_RE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#previewProfileAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#queueUpwork"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#confirmProfileAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#confirmProfileAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#UUID_RE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#confirmProfileAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#confirmProfileAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#queueUpwork"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#cancelUpworkAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#cancelUpworkAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#UUID_RE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#cancelUpworkAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#addSkillToGroup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#addSkillToGroup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#UUID_RE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#addSkillToGroup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#addSkillToGroup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#str"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveInvitationDraft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveInvitationDraft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#UUID_RE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveInvitationDraft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveInvitationDraft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#str"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveInvitationDraft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#isInviteDuration"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#startDeclineInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#startDeclineInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#startDeclineInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#str"
+    }
+  ]
+}

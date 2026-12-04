@@ -1,0 +1,11 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/site/SiteFooter.tsx",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/nexushq-portfolio/src/components/site/SiteFooter.tsx#SiteFooter": {
+      "h": "24d053a12f57e028",
+      "v": "7Qb7+AcB+wQEAv0R/f7z//4QCAL6AAoEAfwACgT7BAUJAgkC/QgAAwH1+wQDAAQFBQv++PvvAfwD+/4BBAD/CQUE+hD3/QP2/QAA9f39+Pj8+wgC+QAJAgsF9QQS/O0C//f+Bfv5BgELBggFAgUDCO//AfH2ARn6AQQA9PX6/gAEDwQFBAH/AvEEBP4CDPn9+wIG+AD+AgQF9vj5/gMGAAH6Bf3/+QYE9fUD/PUEAAAFBP///AgA8vT/A/7/BwH6/AAC+gP7APwN/Pn+9gb7CPf9/wEA/Qvy/QL7/PcF/AAA+gcEAPv8AQIG/gf+APr+//z2+gf1/AQG/gn/+goCAPf6/wD3CQIBAQAHA/75/vwEAgECBv38APsJ/wMLAvYQAPn6CPUGAgP8+/0GEgQFAwIEAgMIA/v//vcEBvoL+wD4BQf//QgI/wAEAPr6BgIE/wMA+v0DCPP2Df/1/AYECAT6DAD6/vwA+QAGAwoJCgT8+AP1Bf8A/wELBfwG//sC"
+    }
+  }
+}

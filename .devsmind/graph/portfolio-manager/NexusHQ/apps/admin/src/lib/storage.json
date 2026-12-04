@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/storage.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/storage.ts#publicUrl",
+      "name": "publicUrl",
+      "type": "function",
+      "signature": "export function publicUrl(path: string | null | undefined) {",
+      "description": "Builds the public Supabase Storage URL for an image or media path in the public portfolio bucket (covers, gallery photos, avatars, approved testimonial media).",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

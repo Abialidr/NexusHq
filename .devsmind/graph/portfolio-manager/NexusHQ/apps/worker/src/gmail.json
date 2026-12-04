@@ -1,0 +1,155 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#GMAIL_POLL_MS",
+      "name": "GMAIL_POLL_MS",
+      "type": "variable",
+      "signature": "GMAIL_POLL_MS = 90_000",
+      "description": "Interval in milliseconds between Gmail inbox polls for Upwork emails.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#QUERY",
+      "name": "QUERY",
+      "type": "variable",
+      "signature": "QUERY = \"from:upwork.com newer_than:1d\"",
+      "description": "Gmail search query used to find recent Upwork notification emails.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#MAX_PER_POLL",
+      "name": "MAX_PER_POLL",
+      "type": "variable",
+      "signature": "MAX_PER_POLL = 20",
+      "description": "Maximum number of Gmail messages examined in one poll of the Upwork email watcher.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#access",
+      "name": "access",
+      "type": "variable",
+      "signature": "access: { token: string; expires: number } | null = null",
+      "description": "In-memory cache of the current Gmail OAuth access token and its expiry time.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#accessToken",
+      "name": "accessToken",
+      "type": "function",
+      "signature": "async function accessToken(): Promise<string | null> {",
+      "description": "Exchanges the stored Gmail OAuth refresh token for a short-lived access token (Google token refresh); returns null when Gmail is not connected in the admin.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#gmail",
+      "name": "gmail",
+      "type": "function",
+      "signature": "async function gmail<T>(token: string, path: string): Promise<T> {",
+      "description": "Authenticated GET helper for the Gmail REST API (list and read email messages) with timeout and error reporting.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#Part",
+      "name": "Part",
+      "type": "interface",
+      "signature": "interface Part { mimeType?: string; body?: { data?: string }; parts?: Part[] }",
+      "description": "Shape of a Gmail message payload part (mime type, base64 body, nested parts) used to read email bodies.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#Message",
+      "name": "Message",
+      "type": "interface",
+      "signature": "interface Message { id: string; snippet?: string; payload?: Part & { headers?: { name: string; value: string }[] } }",
+      "description": "Shape of a Gmail message resource: id, snippet, headers such as Subject and payload.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#bodyText",
+      "name": "bodyText",
+      "type": "function",
+      "signature": "function bodyText(p: Part | undefined): string {",
+      "description": "Recursively decodes the base64url text of all parts of a Gmail email into one string for link extraction.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#findJobLink",
+      "name": "findJobLink",
+      "type": "function",
+      "signature": "export function findJobLink(text: string): { id: string; url: string } | null {",
+      "description": "Finds the Upwork job link or ~ciphertext job id inside an email body, including links wrapped in tracking redirects, and normalizes it to a canonical job URL.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#classify",
+      "name": "classify",
+      "type": "function",
+      "signature": "export function classify(subject: string): \"invitation\" | \"job_alert\" | \"other\" {",
+      "description": "Classifies an Upwork email by subject as an invitation to interview, a job alert or match notification, or other.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#pollGmail",
+      "name": "pollGmail",
+      "type": "function",
+      "signature": "export async function pollGmail(supabase: SupabaseClient): Promise<number> {",
+      "description": "One poll of the Gmail Upwork email watcher: reads new Upwork invitation and job-alert emails, extracts the job link and queues a priority draft_job command via enqueue_email_job, deduplicating by message id.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#accessToken",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#access"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#accessToken",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#getSecret"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#Message",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#Part"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#bodyText",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#Part"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#findJobLink",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#parseUpworkJobLink"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#pollGmail",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#MAX_PER_POLL"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#pollGmail",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#Message"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#pollGmail",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#QUERY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#pollGmail",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#accessToken"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#pollGmail",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#bodyText"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#pollGmail",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#classify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#pollGmail",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#findJobLink"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#pollGmail",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#gmail"
+    }
+  ]
+}

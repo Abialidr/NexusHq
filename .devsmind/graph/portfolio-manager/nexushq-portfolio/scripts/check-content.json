@@ -1,0 +1,131 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/scripts/check-content.mjs",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-content.mjs#content",
+      "name": "content",
+      "type": "variable",
+      "signature": "content = await readPortfolioContent()",
+      "description": "Checks the live public content adapter against configured Supabase data, validating the real profile, media URLs and absence of demo placeholders without accessing draft rows.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-content.mjs#project",
+      "name": "project",
+      "type": "variable",
+      "signature": "project",
+      "description": "Checks the live public content adapter against configured Supabase data, validating the real profile, media URLs and absence of demo placeholders without accessing draft rows.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-content.mjs#item",
+      "name": "item",
+      "type": "variable",
+      "signature": "item",
+      "description": "Checks the live public content adapter against configured Supabase data, validating the real profile, media URLs and absence of demo placeholders without accessing draft rows.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-content.mjs#profile",
+      "name": "profile",
+      "type": "variable",
+      "signature": "profile:content.profile.name",
+      "description": "Checks the live public content adapter against configured Supabase data, validating the real profile, media URLs and absence of demo placeholders without accessing draft rows.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-content.mjs#projects",
+      "name": "projects",
+      "type": "variable",
+      "signature": "projects:content.projects.length",
+      "description": "Checks the live public content adapter against configured Supabase data, validating the real profile, media URLs and absence of demo placeholders without accessing draft rows.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-content.mjs#experience",
+      "name": "experience",
+      "type": "variable",
+      "signature": "experience:content.experience.length",
+      "description": "Checks the live public content adapter against configured Supabase data, validating the real profile, media URLs and absence of demo placeholders without accessing draft rows.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-content.mjs#education",
+      "name": "education",
+      "type": "variable",
+      "signature": "education:content.education.length",
+      "description": "Checks the live public content adapter against configured Supabase data, validating the real profile, media URLs and absence of demo placeholders without accessing draft rows.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-content.mjs#skills",
+      "name": "skills",
+      "type": "variable",
+      "signature": "skills:content.skills.length",
+      "description": "Checks the live public content adapter against configured Supabase data, validating the real profile, media URLs and absence of demo placeholders without accessing draft rows.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-content.mjs#articles",
+      "name": "articles",
+      "type": "variable",
+      "signature": "articles:content.articles.length",
+      "description": "Checks the live public content adapter against configured Supabase data, validating the real profile, media URLs and absence of demo placeholders without accessing draft rows.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-content.mjs#portrait",
+      "name": "portrait",
+      "type": "variable",
+      "signature": "portrait:true",
+      "description": "Checks the live public content adapter against configured Supabase data, validating the real profile, media URLs and absence of demo placeholders without accessing draft rows.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-content.mjs#resume",
+      "name": "resume",
+      "type": "variable",
+      "signature": "resume:true",
+      "description": "Checks the live public content adapter against configured Supabase data, validating the real profile, media URLs and absence of demo placeholders without accessing draft rows.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/scripts/check-content.mjs#content",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#readPortfolioContent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/scripts/check-content.mjs#profile",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#readPortfolioContent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/scripts/check-content.mjs#projects",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#readPortfolioContent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/scripts/check-content.mjs#experience",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#readPortfolioContent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/scripts/check-content.mjs#education",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#readPortfolioContent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/scripts/check-content.mjs#skills",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#readPortfolioContent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/scripts/check-content.mjs#articles",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#readPortfolioContent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/scripts/check-content.mjs#portrait",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#readPortfolioContent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/scripts/check-content.mjs#resume",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#readPortfolioContent"
+    }
+  ]
+}

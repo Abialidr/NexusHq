@@ -1,0 +1,23 @@
+{
+  "id": "dc7799ed-09e7-4750-b3d7-b9a4ed80ef0f",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/hosted.ts#HOSTED_ONLY_LOCAL",
+  "node_metadata": {
+    "name": "HOSTED_ONLY_LOCAL",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/hosted.ts",
+    "signature": "HOSTED_ONLY_LOCAL = \"Not available on the hosted admin. Use the admin on the PC that runs the worker.\""
+  },
+  "session_id": "0a9f292a-b7cc-4f9a-a607-183d493147db",
+  "created_at": "2026-11-03T12:28:16.384Z",
+  "updated_at": "2026-11-03T12:28:16.384Z",
+  "code_snapshot": "HOSTED_ONLY_LOCAL = \"Not available on the hosted admin. Use the admin on the PC that runs the worker.\"",
+  "reasoning": "What changed: Admin hosted mode via NEXT_PUBLIC_NEXUSHQ_HOSTED=1 (lib/hosted.ts): /setup and /agents return 404, AI agents nav item hidden, Job radar hides Find jobs/focus, Stop and Draft buttons and shows a hosted offline notice; server actions queueCommand, stopRun, queueUpwork, sendReply, previewProfileAction, confirmProfileAction, saveAgentSettings, setAgentSecret refuse in hosted mode. Bid/Skip marking and all data/log views stay. .env.example documents the flag.\nWhy: User wants to deploy the admin (Vercel) to watch runs and results from their phone while the worker runs on the home PC, with no setup or worker controls on the hosted copy.\nGoal: A safe view-only hosted admin reading the same Supabase data the home worker writes.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-03T12:28:16.384Z",
+      "before": "",
+      "after": "HOSTED_ONLY_LOCAL = \"Not available on the hosted admin. Use the admin on the PC that runs the worker.\"",
+      "reasoning": "What changed: Admin hosted mode via NEXT_PUBLIC_NEXUSHQ_HOSTED=1 (lib/hosted.ts): /setup and /agents return 404, AI agents nav item hidden, Job radar hides Find jobs/focus, Stop and Draft buttons and shows a hosted offline notice; server actions queueCommand, stopRun, queueUpwork, sendReply, previewProfileAction, confirmProfileAction, saveAgentSettings, setAgentSecret refuse in hosted mode. Bid/Skip marking and all data/log views stay. .env.example documents the flag.\nWhy: User wants to deploy the admin (Vercel) to watch runs and results from their phone while the worker runs on the home PC, with no setup or worker controls on the hosted copy.\nGoal: A safe view-only hosted admin reading the same Supabase data the home worker writes.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

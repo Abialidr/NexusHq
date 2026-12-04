@@ -1,0 +1,31 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/[section]/page.tsx",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/[section]/page.tsx#LATER.jobs": {
+      "h": "7413645608ad59dc",
+      "v": "8gH6AQP/Bfbz+vwO/v77/gT4B/wDAAD/+wn7//8F/QX9+gcEBQ0K///++//5+f/0AQAF+AcC/Ab+9vsK//sCBAoA+gX7//8AAP0K/AP/BPIG/foHAPn2BxP//vj6/vcD/Qr9/v70DQcC/AEBAwMCBPz6+gP2Af3+AQbu+f/7+AANBP0HDf/5BgYIBAL7CPX9/Q0FAf767QAMDwEA/QUEBQH9AAXx/wH/BwP1+gH6BQQSCvz7/QL6AAQHCgH99/wC/AD8+wT9/wUFD/gE/Qb4BP/+/P8W+AoA+gACAQkF9wD/+fwABAsSCQYG/QP9/fcG+Av0/vz6AAYBAQb+/f/u+vgHCfv3/gUICAT+C/T+Av38///0/wQBBwIB+wMBBgAE/f7//vgHAfz9//8ADPf5A/v+9QH+C/4H9fr4BP4IAgD9BAPyB/gM/wMACfQC/wj//QT09QUJAwABCvoP/wf/BP33Bf8C+f0BAv39/wYE+gP29v79CwL8CAP1AwMFBfwK"
+    },
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/[section]/page.tsx#LATER.proposals": {
+      "h": "db10bd41141a0eb7",
+      "v": "8AT4/gQDBPr7AvUKAAL9BQT6BgADBgX++wD9/AYC/QwC+woJ/QgH+/f6AfsF/Pr2AwP+8gkA+AEE9v0CCf0EAQ0E+QH6/PkIA/8OAf/7EPb/Bv4J+PkCBw8AAvcA/QUD+gH3Af3+Dvz6AAL7BAH+//4C/QAIAgUB/QP1/P/6+QAIBfwMC/n8Cvv8BP4CDfr3AQ/9AgX2+voGCv3+/AD4A/wA+Qf6+gH9Aw/8AAX/A/0PBff+/wIB+v0DCf0DAfYJ9gL8AhD4+Qb7CPb7+/n4//7/+v8M8AQC+Pr9AwIHAgD69fgGCgUE+hIB8vr+/Pv88AT+AwgDAwAFBAT7+gL3+PoPB/z3+gQMEgL7Cfb/AAEA+/r59/z5Bwb//gj7CAID//oEA/0H+P8ABwcADPoC/PcE9woGCP8E9f78AwIE9AADBwIBAPwA/QP/BPYF/Qj8AQjv+AgCAAABBPsL+AMGCf39BQIC/gED//3+9gIE+fr1+PoBDAwMCgT4BAkLB/sH"
+    },
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/[section]/page.tsx#LATER.users": {
+      "h": "2ea584d1f2a63e62",
+      "v": "/gX+/AL6CwH8AAX/Bf8AAQAB/f4CAQcB+gPw/wb/CAME+wEIB/wC+wEEAQb6+Qn5AgMJ+v8E+QYC7/kE/AD9B/z++Pj/9QH/CPT//PsF/fIQDAUO9PgFAAYOCAAM+fQC/wL6BgL2BfwFAf/9/QT/APf8AAP8+wT+/AAA+wUC8gACDP8HCgH8/gP7CAH8/fgC9wkMAAoE+gIMBfUAAwIAAgL5//wA/AP+Avf8APn0+QcKD/f7BQD99/8B+v0I/fgA9PoE9gr+7wUFB/P8+/z6Bvr4/Qf8+QX8/fv5+QMH8wAF8Ab/CQD/CwYF9Qv/CfwF8wEE//UJDAb8/Qj7/wb7/vj8+P/4//4MCgUFBPMCAPoE+wL0BwUACggEBQIEAvcE+AD9A/IKBPT4/gULBfv3+AAFAP75//7/+/z+CPoH+gAABwT8A/sJ/w4BAPj1+AUK+Az6/vUABfkGBfkJ+woJAQP7Cwb69f78//sE/f4MBAkL//wA///8Bv4DCfwKDAQA"
+    },
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/[section]/page.tsx#LATER.site": {
+      "h": "087fd8ea867c551f",
+      "v": "+QH/AQEAAAL69wYOBf0C/gIBAQAN/Qf9+wT6Agf2Agv/9/8E/AIIAPz6/gb7/gn1AwP/+wD6/Pz/+QL7Bvz/CggCAf/7AP8B/vv/Afv99QIKAAT7//kBAQUF/fMB/fcI+PwIAAD/AQwJAgMKAQb/AgX++v4IAxD68gb7+AEB7gALBPUA/P/6Avf9CfT+B/cD/AYK9AgGAvkKCfwA7v/+AAL/BQf5AAX+BP7xAP7+/gUKA/H8/gj+/fX3BQIC+fv6AP/9AQP6+///CvH8/Pz/BAMG/wML7w33+/sC/P8B+gAI8v4R/QgMAQsC9g4MA+8F/f76/gH++wUC/v3+7v39BwP9BQP2AQQTBA3/BP0E//MLAf33Af0EB/wI/wYCA/oA+v4BCPn9/PwD/f7/EgcG/QAI9vgACPoG/PbzBf8J+QD9BwsH/voP/gH+BQT89wMI+gH69wH+Cf4IBP3/+gj+BP/x/AT/+/z/A/UB+foOCgn8+fwEBgcKBQIHCAICCgL6"
+    },
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/[section]/page.tsx#generateMetadata": {
+      "h": "7daf964cb9cfaabe",
+      "v": "APwAA/r6CAD8+vcF/QcB/wD+CQX//Ab9+AT3AgP7BvoC9wD67wUCBAD5Af35+gf9AwH//vf/+gn8+AAN9v8HBAAI///2AAwBAwf/+PgL9wMJAAAHAgoD+gEA/u8HBPT9BQT9AQL9BgwHBAoJAvgFBvz88/3/Agz+BwD3/AAD/AD//vYGEQD9APr7CPv///kB+QcH+/8KAgAFA/YI9gUE+Pn1/QH0AQAAAvX8/fn/BQkDAv75CAP1A/sA+QT7+fUF9v8OAQb3+v4EA/vz+gQBAgL+BgIE/QwAAfwGAv0K/QAA8PYF+AsNBgT7/w/5BPkJ8Pz/+/z9/v0J/gkABAAB//T/BwL7+AMK/gUIAgALBv4ACv3xAAD/AP8N+fsE+QMM9wf/BQD//vn7+AMFC/7y+P8D+/T5BgEK+wELB/8C+wD2CP4GB/wH/QH9AQIB+AIG9A4A/QEBCwL9AfP/+wwC//X6AwD/8wECB/YE//kS/g0P/AsCC/n8Bwj+BPn/DAsD"
+    },
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/[section]/page.tsx#SectionPage": {
+      "h": "87c2f02db069746c",
+      "v": "9P35BAAH9v4FAwAR/v32AggADAIC//n+CAL3AwQA/v4AAgYC+PkDAAf9/Qj/9fz8AgD49gP77wT99f4LAvv/AAoF/wf/BAf9//79///2Afn+/QQEAvsHAf8FAvkD/vYGAwX8APoBAQH9+QX9+QP1DPX48P7++/n9/Qv9AfwD+QAG+QgA/gH9B/AFD/4IAvn2+gsL8Pf6/P0EA/cF9QYB/fn9+wP58gUJAwUB/vMF/wUP//b/+gcE9QADBwED9/f8AQny/woBAwIP//oH8gD4Bgfx+gsGAwT6//YB/wT/BAAC/QUEDgD//wAM/AIB/P0G9/P++QMJCQIG+goAAQQAA/YI/gf/B/8OAAD8BAH6/QUH/PcA/AH9Av8EB/sJB/v4//n9Aff98fYF/wICCAEEAPwCBP8OA/sC/gH3/QQNAgD6ABAFBPoGCQUPA//8/AYCBv76/PYAC/78AgAIAQIDCAr5CQr5/QAH+fYDCAIP+QME+gHtBQQHCQP8CwQQ/wH9"
+    }
+  }
+}

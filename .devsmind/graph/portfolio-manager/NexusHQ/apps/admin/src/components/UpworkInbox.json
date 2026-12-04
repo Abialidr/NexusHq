@@ -1,0 +1,611 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Snapshot",
+      "name": "Snapshot",
+      "type": "interface",
+      "signature": "export interface Snapshot { kind: string; data: Record<string, unknown> & unknown[]; brief: string; fetched_at: string }",
+      "description": "Shape of an Upwork activity snapshot row (dashboard, profile, proposals, invitations, offers, contracts) passed to the inbox UI.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Pending",
+      "name": "Pending",
+      "type": "type_alias",
+      "signature": "type Pending = { kind: string; payload: Record<string, unknown> };",
+      "description": "A queued or running Upwork worker command, used to show busy states in the inbox.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Tab",
+      "name": "Tab",
+      "type": "type_alias",
+      "signature": "type Tab = \"messages\" | \"proposals\" | \"deals\" | \"profile\" | \"skills\" | \"history\";",
+      "description": "Upwork inbox tabs: messages, proposals and invites, offers and contracts, profile sync, history.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_LABEL.draft",
+      "name": "draft",
+      "type": "variable",
+      "signature": "draft: \"Not sent\"",
+      "description": "Inbox label for an Upwork write that has not been sent or previewed yet.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_LABEL.previewing",
+      "name": "previewing",
+      "type": "variable",
+      "signature": "previewing: \"Asking Upwork for a preview…\"",
+      "description": "Inbox label while the worker asks Upwork for a profile update preview.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_LABEL.preview_ready",
+      "name": "preview_ready",
+      "type": "variable",
+      "signature": "preview_ready: \"Preview ready: check and confirm\"",
+      "description": "Inbox label when Upwork's preview is ready and waiting for the user's Confirm.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_LABEL.confirming",
+      "name": "confirming",
+      "type": "variable",
+      "signature": "confirming: \"Sending to Upwork…\"",
+      "description": "Inbox label while a confirmed profile update or reply is being sent to Upwork.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_LABEL.done",
+      "name": "done",
+      "type": "variable",
+      "signature": "done: \"Done on Upwork\"",
+      "description": "Inbox label for an Upwork write that Upwork applied or delivered.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_LABEL.error",
+      "name": "error",
+      "type": "variable",
+      "signature": "error: \"Failed\"",
+      "description": "Inbox label for an Upwork preview, update or send that failed.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_LABEL.cancelled",
+      "name": "cancelled",
+      "type": "variable",
+      "signature": "cancelled: \"Cancelled\"",
+      "description": "Inbox label for a proposed Upwork update the user dismissed.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_CHIP.draft",
+      "name": "draft",
+      "type": "variable",
+      "signature": "draft: \"plain\"",
+      "description": "Chip colour for an unsent Upwork write in the inbox.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_CHIP.previewing",
+      "name": "previewing",
+      "type": "variable",
+      "signature": "previewing: \"pending\"",
+      "description": "Chip colour while an Upwork preview is being prepared.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_CHIP.preview_ready",
+      "name": "preview_ready",
+      "type": "variable",
+      "signature": "preview_ready: \"label\"",
+      "description": "Chip colour when an Upwork preview awaits confirmation.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_CHIP.confirming",
+      "name": "confirming",
+      "type": "variable",
+      "signature": "confirming: \"pending\"",
+      "description": "Chip colour while a confirmed Upwork write is running.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_CHIP.done",
+      "name": "done",
+      "type": "variable",
+      "signature": "done: \"pub\"",
+      "description": "Chip colour for an Upwork write that completed successfully.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_CHIP.error",
+      "name": "error",
+      "type": "variable",
+      "signature": "error: \"draft\"",
+      "description": "Chip colour for an Upwork write that failed with an error.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_CHIP.cancelled",
+      "name": "cancelled",
+      "type": "variable",
+      "signature": "cancelled: \"hidden\"",
+      "description": "Chip colour for a dismissed Upwork profile update proposal.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#ago",
+      "name": "ago",
+      "type": "function",
+      "signature": "function ago(iso: string | null | undefined) {",
+      "description": "Formats a timestamp as relative time (minutes/hours ago) in the Upwork inbox.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#list",
+      "name": "list",
+      "type": "function",
+      "signature": "list = (s: Snapshot | undefined) => (Array.isArray(s?.data) ? (s!.data as Record<string, unknown>[]) : [])",
+      "description": "Returns the rows of an Upwork snapshot whose data is a list (proposals, invitations, offers, contracts).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#txt",
+      "name": "txt",
+      "type": "function",
+      "signature": "txt = (v: unknown) => (v == null ? \"\" : String(v))",
+      "description": "Safely turns an unknown Upwork snapshot value into display text.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#UpworkInbox",
+      "name": "UpworkInbox",
+      "type": "function",
+      "signature": "export default function UpworkInbox({ snapshots, rooms, actions, pending, online, needsMigration, skills }: {",
+      "description": "Upwork inbox page UI: Check Upwork and Check my profile buttons, brief, and tabs for messages, proposals, deals, profile sync and history.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Messages",
+      "name": "Messages",
+      "type": "function",
+      "signature": "function Messages({ rooms, actions, online }: { rooms: UpworkRoom[]; actions: UpworkAction[]; online: boolean }) {",
+      "description": "List of Upwork conversations with summaries, waiting-on-you first, expandable into the thread and reply editor.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Room",
+      "name": "Room",
+      "type": "function",
+      "signature": "function Room({ room, last, online }: { room: UpworkRoom; last?: UpworkAction; online: boolean }) {",
+      "description": "One Upwork conversation: message thread, editable agent reply draft, Save draft and two-click Send on Upwork.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Rows",
+      "name": "Rows",
+      "type": "function",
+      "signature": "function Rows({ title, rows, cols, empty }: { title: string; rows: Record<string, unknown>[]; cols: [string, string][]; empty: string }) {",
+      "description": "Simple table card used for proposals, invitations, offers and contracts in the Upwork inbox.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Proposals",
+      "name": "Proposals",
+      "type": "function",
+      "signature": "function Proposals({ snapshots, actions, pending, online }: { snapshots: Record<string, Snapshot>; actions: UpworkAction[]; pending: Pending[]; online: boolean }) {",
+      "description": "Read-only view of pending Upwork invitations and recent submitted proposals.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Deals",
+      "name": "Deals",
+      "type": "function",
+      "signature": "function Deals({ snapshots }: { snapshots: Record<string, Snapshot> }) {",
+      "description": "Read-only view of Upwork offers and active contracts; accepting offers stays on upwork.com.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#ProfileSync",
+      "name": "ProfileSync",
+      "type": "function",
+      "signature": "function ProfileSync({ snapshot, actions, pending, online }: { snapshot?: Snapshot; actions: UpworkAction[]; pending: Pending[]; online: boolean }) {",
+      "description": "Profile sync tab: current Upwork profile, manual-fix notes and the list of proposed profile updates.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#ProfileUpdate",
+      "name": "ProfileUpdate",
+      "type": "function",
+      "signature": "function ProfileUpdate({ act, online, queued }: { act: UpworkAction; online: boolean; queued: boolean }) {",
+      "description": "One proposed Upwork profile update: edit value, Preview on Upwork, review Upwork's preview, Confirm or Dismiss.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#History",
+      "name": "History",
+      "type": "function",
+      "signature": "function History({ actions }: { actions: UpworkAction[] }) {",
+      "description": "List of replies sent and profile updates applied on Upwork, with any errors.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#SkillSuggestions",
+      "name": "SkillSuggestions",
+      "type": "interface",
+      "signature": "export interface SkillSuggestions {",
+      "description": "Admin skill groups plus suggested skills (with Upwork/job/missing counts) passed to the Skills to add tab.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#SkillsToAdd",
+      "name": "SkillsToAdd",
+      "type": "function",
+      "signature": "function SkillsToAdd({ skills }: { skills: SkillSuggestions }) {",
+      "description": "Skills to add tab: clickable chips of scraped/Upwork skills you don't list yet; one click adds the skill to the chosen admin skill group.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Run",
+      "name": "Run",
+      "type": "type_alias",
+      "signature": "type Run = (fn: () => Promise<{ ok: boolean; error?: string }>, done: string) => void;",
+      "description": "Type of the helper that runs an admin server action, toasts the result and refreshes the page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#useRun",
+      "name": "useRun",
+      "type": "function",
+      "signature": "function useRun(): { busy: boolean; go: Run } {",
+      "description": "React hook returning a busy flag and a go function that runs a server action with a toast and page refresh.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Invitation",
+      "name": "Invitation",
+      "type": "function",
+      "signature": "function Invitation({ inv, acts, pending, online }: { inv: Record<string, unknown>; acts: UpworkAction[]; pending: Pending[]; online: boolean }) {",
+      "description": "Card for one Upwork invitation in the admin with Draft reply and Decline buttons and the reply or decline editor.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#InviteSteps",
+      "name": "InviteSteps",
+      "type": "function",
+      "signature": "function InviteSteps({ act, online, queued, dirty, onSave }: { act: UpworkAction; online: boolean; queued: boolean; dirty?: boolean; onSave?: () => void }) {",
+      "description": "Preview on Upwork, Confirm and Dismiss buttons with status and preview text for an invitation accept or decline.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#InviteReply",
+      "name": "InviteReply",
+      "type": "function",
+      "signature": "function InviteReply({ act, online, queued }: { act: UpworkAction; online: boolean; queued: boolean }) {",
+      "description": "Editor for a drafted invitation reply: cover letter, bid and screening answers, with save and the preview and confirm steps.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#InviteDecline",
+      "name": "InviteDecline",
+      "type": "function",
+      "signature": "function InviteDecline({ act, online, queued }: { act: UpworkAction; online: boolean; queued: boolean }) {",
+      "description": "Panel for declining an Upwork invitation with preview and confirm steps.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#JobProposals",
+      "name": "JobProposals",
+      "type": "function",
+      "signature": "function JobProposals({ actions, pending, online }: { actions: UpworkAction[]; pending: Pending[]; online: boolean }) {",
+      "description": "Upwork inbox Proposals section listing proposals staged from the Job radar (Apply on Upwork): edit cover letter, bid and answers, Preview on Upwork, then Confirm to submit.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#list",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Snapshot"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#UpworkInbox",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Deals"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#UpworkInbox",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#History"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#UpworkInbox",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Messages"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#UpworkInbox",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Pending"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#UpworkInbox",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#ProfileSync"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#UpworkInbox",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Proposals"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#UpworkInbox",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_CHIP.error"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#UpworkInbox",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_LABEL.error"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#UpworkInbox",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#SkillSuggestions"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#UpworkInbox",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#SkillsToAdd"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#UpworkInbox",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Snapshot"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#UpworkInbox",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Tab"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#UpworkInbox",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#ago"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#UpworkInbox",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#list"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#UpworkInbox",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#txt"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Messages",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Room"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Messages",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#ago"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Room",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_CHIP.error"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Room",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_LABEL.error"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Room",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#ago"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Rows",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#txt"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Proposals",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Invitation"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Proposals",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#JobProposals"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Proposals",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Pending"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Proposals",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Rows"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Proposals",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Snapshot"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Proposals",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#list"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Proposals",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#txt"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Deals",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Rows"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Deals",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Snapshot"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Deals",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#list"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#ProfileSync",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Pending"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#ProfileSync",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#ProfileUpdate"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#ProfileSync",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Snapshot"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#ProfileSync",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#ago"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#ProfileSync",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#txt"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#ProfileUpdate",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#cancelUpworkAction"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#ProfileUpdate",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#confirmProfileAction"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#ProfileUpdate",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#previewProfileAction"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#ProfileUpdate",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveProfileAction"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#ProfileUpdate",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_CHIP.error"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#ProfileUpdate",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_LABEL.error"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#ProfileUpdate",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#txt"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#History",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_CHIP.error"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#History",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_LABEL.error"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#History",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#ago"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#History",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#txt"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#SkillsToAdd",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_CHIP.error"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#SkillsToAdd",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_LABEL.error"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#SkillsToAdd",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#SkillSuggestions"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#SkillsToAdd",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#list"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#useRun",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Run"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#useRun",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_CHIP.error"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#useRun",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_LABEL.error"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Invitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#startDeclineInvitation"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Invitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#InviteDecline"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Invitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#InviteReply"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Invitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Pending"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Invitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#txt"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Invitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#useRun"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#InviteSteps",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#cancelUpworkAction"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#InviteSteps",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#confirmProfileAction"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#InviteSteps",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#previewProfileAction"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#InviteSteps",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_CHIP.error"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#InviteSteps",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#STATUS_LABEL.error"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#InviteSteps",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#useRun"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#InviteReply",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveInvitationDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#InviteReply",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#InviteSteps"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#InviteReply",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#txt"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#InviteReply",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#useRun"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#InviteReply",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#INVITE_DURATIONS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#InviteDecline",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#InviteSteps"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#JobProposals",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#InviteReply"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#JobProposals",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#Pending"
+    }
+  ]
+}

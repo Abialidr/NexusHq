@@ -1,0 +1,23 @@
+{
+  "id": "e575778f-1686-4bb3-9752-75ba84b7c5e7",
+  "node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JobDetail",
+  "node_metadata": {
+    "name": "JobDetail",
+    "type": "interface",
+    "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts",
+    "signature": "export interface JobDetail {"
+  },
+  "session_id": "a094c7e3-4ea4-46c9-8930-a2ead9f91cd7",
+  "created_at": "2026-11-10T10:05:01.526Z",
+  "updated_at": "2026-11-10T10:05:01.526Z",
+  "code_snapshot": "export interface JobDetail {\n  description?: string;\n  client_spend_total?: number | null;\n  client_hire_rate_percent?: number | null;\n  client_feedback_score?: number | null;\n  client_jobs_posted?: number | null;\n  hourly_min?: number | null;\n  hourly_max?: number | null;\n  connects_cost?: number | null;\n  applied?: boolean;\n  can_apply?: boolean;\n  bid_stats?: string | null; // only on Freelancer Plus\n  screening_questions?: string[]; // the client's questions the proposal must answer\n}",
+  "reasoning": "What changed: Job detail fetch now captures the client's screening_questions; Writer schema/prompt now also return answers (one per screening question) and a final bid (amount, hour/fixed, reason), stored in jobs.draft; prepareProposal reuses those saved answers and bid when staging the Upwork proposal; Job radar draft view shows the bid and answers.\nWhy: Writer only produced a cover letter, so client questions and the bid were left for the user. Upwork's manage_proposals has no save-draft action (create only previews), so the real fix is to make the draft complete.\nGoal: Every drafted job carries cover letter, all screening answers and a bid so the user only presses Apply on Upwork, then Preview and Confirm.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-10T10:05:01.526Z",
+      "before": "export interface JobDetail {\n  description?: string;\n  client_spend_total?: number | null;\n  client_hire_rate_percent?: number | null;\n  client_feedback_score?: number | null;\n  client_jobs_posted?: number | null;\n  hourly_min?: number | null;\n  hourly_max?: number | null;\n  connects_cost?: number | null;\n  applied?: boolean;\n  can_apply?: boolean;\n  bid_stats?: string | null; // only on Freelancer Plus\n}",
+      "after": "export interface JobDetail {\n  description?: string;\n  client_spend_total?: number | null;\n  client_hire_rate_percent?: number | null;\n  client_feedback_score?: number | null;\n  client_jobs_posted?: number | null;\n  hourly_min?: number | null;\n  hourly_max?: number | null;\n  connects_cost?: number | null;\n  applied?: boolean;\n  can_apply?: boolean;\n  bid_stats?: string | null; // only on Freelancer Plus\n  screening_questions?: string[]; // the client's questions the proposal must answer\n}",
+      "reasoning": "What changed: Job detail fetch now captures the client's screening_questions; Writer schema/prompt now also return answers (one per screening question) and a final bid (amount, hour/fixed, reason), stored in jobs.draft; prepareProposal reuses those saved answers and bid when staging the Upwork proposal; Job radar draft view shows the bid and answers.\nWhy: Writer only produced a cover letter, so client questions and the bid were left for the user. Upwork's manage_proposals has no save-draft action (create only previews), so the real fix is to make the draft complete.\nGoal: Every drafted job carries cover letter, all screening answers and a bid so the user only presses Apply on Upwork, then Preview and Confirm.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

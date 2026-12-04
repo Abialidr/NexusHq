@@ -1,0 +1,29 @@
+{
+  "id": "f437ecb2-5f65-435f-9413-cd73ce6820d5",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#FLOW_CHUNK",
+  "node_metadata": {
+    "name": "FLOW_CHUNK",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts",
+    "signature": "FLOW_CHUNK = 1"
+  },
+  "session_id": "6bdb1f73-b634-4c64-b3b5-01706eeae2a2",
+  "created_at": "2026-11-10T07:25:48.904Z",
+  "updated_at": "2026-11-10T07:42:54.304Z",
+  "code_snapshot": "FLOW_CHUNK = 1",
+  "reasoning": "What changed: runFindJobs: steps 3-7 (details, gates, rank, draft) moved into processJobs(); in scout mode a 30s ticker drains saved 'found' jobs in chunks of FLOW_CHUNK=5 while the scout keeps searching, with a final drain after it ends and a recovery drain at run start for leftover found jobs. Pre-rank skipped for small chunks. resetOrphanedRuns no longer marks orphaned runs' found jobs filtered_out.\nWhy: Previously nothing was filtered or drafted until the whole scout finished, so a worker stopping mid-run left every job stuck/lost in Found.\nGoal: Incremental, crash-resilient pipeline: each batch of scouted jobs is filtered and shortlisted jobs get cover letters immediately.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: \n\n── Update @ 2026-11-10T07:42:54.304Z ──\nWhat changed: FLOW_CHUNK 5 -> 1 and background check interval 30s -> 10s in runFindJobs.\nWhy: User wants every single listing filtered and given a full cover letter right after the scout saves it, not in batches.\nGoal: Per-listing filter + cover letter pipeline.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-10T07:25:48.904Z",
+      "before": "",
+      "after": "FLOW_CHUNK = 5",
+      "reasoning": "What changed: runFindJobs: steps 3-7 (details, gates, rank, draft) moved into processJobs(); in scout mode a 30s ticker drains saved 'found' jobs in chunks of FLOW_CHUNK=5 while the scout keeps searching, with a final drain after it ends and a recovery drain at run start for leftover found jobs. Pre-rank skipped for small chunks. resetOrphanedRuns no longer marks orphaned runs' found jobs filtered_out.\nWhy: Previously nothing was filtered or drafted until the whole scout finished, so a worker stopping mid-run left every job stuck/lost in Found.\nGoal: Incremental, crash-resilient pipeline: each batch of scouted jobs is filtered and shortlisted jobs get cover letters immediately.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    },
+    {
+      "at": "2026-11-10T07:42:54.304Z",
+      "before": "FLOW_CHUNK = 5",
+      "after": "FLOW_CHUNK = 1",
+      "reasoning": "What changed: FLOW_CHUNK 5 -> 1 and background check interval 30s -> 10s in runFindJobs.\nWhy: User wants every single listing filtered and given a full cover letter right after the scout saves it, not in batches.\nGoal: Per-listing filter + cover letter pipeline.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

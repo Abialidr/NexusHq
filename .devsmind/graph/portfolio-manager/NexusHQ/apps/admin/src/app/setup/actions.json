@@ -1,0 +1,39 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/setup/actions.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/setup/actions.ts#guard",
+      "name": "guard",
+      "type": "function",
+      "signature": "async function guard() {",
+      "description": "Access rule for setup server actions: open before the first install, admin-only once a config exists.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/setup/actions.ts#checkSetupAction",
+      "name": "checkSetupAction",
+      "type": "function",
+      "signature": "export async function checkSetupAction(c: Connection): Promise<{ ok: true; check: SetupCheck } | { ok: false; error: string }> {",
+      "description": "Server action behind the wizard's Check connection button; returns the setup check or an error message.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/setup/actions.ts#runSetupAction",
+      "name": "runSetupAction",
+      "type": "function",
+      "signature": "export async function runSetupAction(input: SetupInput): Promise<{ ok: boolean; steps: SetupStep[] }> {",
+      "description": "Server action behind the wizard's Finish setup button; runs the full installation and returns step results.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/setup/actions.ts#checkSetupAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/setup/actions.ts#guard"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/setup/actions.ts#runSetupAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/setup/actions.ts#guard"
+    }
+  ]
+}

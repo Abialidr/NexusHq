@@ -1,0 +1,23 @@
+{
+  "id": "671fc038-8f7d-4874-acca-4d468daec4e0",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx#SkillSuggestions",
+  "node_metadata": {
+    "name": "SkillSuggestions",
+    "type": "interface",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/UpworkInbox.tsx",
+    "signature": "export interface SkillSuggestions {"
+  },
+  "session_id": "5d355d77-0969-4baa-8838-c61cb64f27f5",
+  "created_at": "2026-10-26T14:58:13.897Z",
+  "updated_at": "2026-10-26T14:58:13.897Z",
+  "code_snapshot": "export interface SkillSuggestions {\n  groups: { id: string; title: string }[];\n  list: { name: string; jobs: number; missing: number; upwork: boolean }[];\n}",
+  "reasoning": "What changed: Upwork inbox gets a 'Skills to add' tab: skillSuggestions (page.tsx) gathers skills from the Upwork profile snapshot, job listings' skills and assessments' missing_skills, excluding ones already in skill_groups (case-insensitive), sorted Upwork-first then by frequency (max 120). SkillsToAdd renders clickable chips with a group picker and filter; addSkillToGroup server action appends to the chosen skill group, skipping duplicates.\nWhy: User sees many skills they have on Upwork/in jobs that aren't in the admin profile, which makes fit scores and profile sync wrong.\nGoal: One-click way to grow the admin skill list from what Upwork and the job scrape show.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-26T14:58:13.897Z",
+      "before": "",
+      "after": "export interface SkillSuggestions {\n  groups: { id: string; title: string }[];\n  list: { name: string; jobs: number; missing: number; upwork: boolean }[];\n}",
+      "reasoning": "What changed: Upwork inbox gets a 'Skills to add' tab: skillSuggestions (page.tsx) gathers skills from the Upwork profile snapshot, job listings' skills and assessments' missing_skills, excluding ones already in skill_groups (case-insensitive), sorted Upwork-first then by frequency (max 120). SkillsToAdd renders clickable chips with a group picker and filter; addSkillToGroup server action appends to the chosen skill group, skipping duplicates.\nWhy: User sees many skills they have on Upwork/in jobs that aren't in the admin profile, which makes fit scores and profile sync wrong.\nGoal: One-click way to grow the admin skill list from what Upwork and the job scrape show.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

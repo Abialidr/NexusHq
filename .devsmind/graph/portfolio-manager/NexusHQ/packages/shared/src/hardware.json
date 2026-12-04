@@ -1,0 +1,123 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#Gpu",
+      "name": "Gpu",
+      "type": "interface",
+      "signature": "export interface Gpu {",
+      "description": "Detected graphics adapter: vendor, model and VRAM in GB.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#Hardware",
+      "name": "Hardware",
+      "type": "interface",
+      "signature": "export interface Hardware {",
+      "description": "Worker machine hardware report (RAM, free RAM, CPU, cores, GPUs, OS) sent in worker_status for local model recommendations.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#LocalModel",
+      "name": "LocalModel",
+      "type": "interface",
+      "signature": "export interface LocalModel {",
+      "description": "A candidate Ollama model with parameter count and approximate memory size, used for PC-fit ranking.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#LOCAL_MODELS",
+      "name": "LOCAL_MODELS",
+      "type": "variable",
+      "signature": "LOCAL_MODELS: LocalModel[] = [",
+      "description": "Editable list of Qwen3 Ollama models (1.7B to 30B) considered for the local filter agent recommendation.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#Fit",
+      "name": "Fit",
+      "type": "type_alias",
+      "signature": "export type Fit = \"recommended\" | \"ok\" | \"slow\" | \"too_big\";",
+      "description": "How well a local model fits the machine: recommended, ok, slow or too_big.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#RankedModel",
+      "name": "RankedModel",
+      "type": "interface",
+      "signature": "export interface RankedModel extends LocalModel {",
+      "description": "A local model annotated with its fit for this PC and a human reason, shown in the 'Recommended for this PC' list.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#dedicatedVramGb",
+      "name": "dedicatedVramGb",
+      "type": "function",
+      "signature": "export function dedicatedVramGb(hw: Hardware): number {",
+      "description": "Largest dedicated GPU VRAM, ignoring integrated Intel/AMD graphics that share system RAM, to decide GPU vs CPU inference.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#recommendLocalModels",
+      "name": "recommendLocalModels",
+      "type": "function",
+      "signature": "export function recommendLocalModels(hw: Hardware | null | undefined): RankedModel[] {",
+      "description": "Ranks local Ollama models against the worker's RAM/VRAM using size rules of thumb and picks the recommended one (e.g. qwen3:4b on a CPU-only 24 GB laptop).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#describeHardware",
+      "name": "describeHardware",
+      "type": "function",
+      "signature": "export function describeHardware(hw: Hardware | null | undefined): string {",
+      "description": "One-line human summary of the worker PC (CPU, cores, RAM, GPU/VRAM) for the admin worker card.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#Hardware",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#Gpu"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#LOCAL_MODELS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#LocalModel"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#RankedModel",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#Fit"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#RankedModel",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#LocalModel"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#dedicatedVramGb",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#Hardware"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#recommendLocalModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#Hardware"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#recommendLocalModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#LOCAL_MODELS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#recommendLocalModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#RankedModel"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#recommendLocalModels",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#dedicatedVramGb"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#describeHardware",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#Hardware"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#describeHardware",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/hardware.ts#dedicatedVramGb"
+    }
+  ]
+}

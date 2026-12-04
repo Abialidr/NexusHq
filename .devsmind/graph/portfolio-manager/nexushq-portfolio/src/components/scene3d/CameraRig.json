@@ -1,0 +1,38 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CameraRig.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CameraRig.tsx#CameraRigProps",
+      "name": "CameraRigProps",
+      "type": "interface",
+      "signature": "interface CameraRigProps {",
+      "description": "Props for CameraRig: the full hotspot list (to resolve a zone id to a world position) and the currently active zone id to fly the camera toward.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CameraRig.tsx#OVERVIEW_POSITION",
+      "name": "OVERVIEW_POSITION",
+      "type": "variable",
+      "signature": "OVERVIEW_POSITION: [number, number, number] = [0, 1.6, 5.4]",
+      "description": "Default camera position for the 3D café scene's overview shot, used by CameraRig when no zone is selected.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CameraRig.tsx#OVERVIEW_TARGET",
+      "name": "OVERVIEW_TARGET",
+      "type": "variable",
+      "signature": "OVERVIEW_TARGET: [number, number, number] = [0, 1.3, -6.5]",
+      "description": "Default camera look-at target for the 3D café scene's overview shot, used by CameraRig when no zone is selected.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CameraRig.tsx#CameraRig",
+      "name": "CameraRig",
+      "type": "function",
+      "signature": "export default function CameraRig({ hotspots, activeZoneId }: CameraRigProps) {",
+      "description": "Drag-to-look / scroll-to-zoom camera controller for the 3D café scene (drei CameraControls); tweens the camera toward the selected zone's hotspot via setLookAt when activeZoneId changes, and returns to the overview shot when it clears.",
+      "deprecated": 1
+    }
+  ],
+  "connections": []
+}

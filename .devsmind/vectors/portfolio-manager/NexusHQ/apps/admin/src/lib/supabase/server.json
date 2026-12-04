@@ -1,0 +1,11 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/supabase/server.ts",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/NexusHQ/apps/admin/src/lib/supabase/server.ts#createClient": {
+      "h": "fbf53cc4ceff7507",
+      "v": "/fj0BP0CAwMA/v4IC//+BAT8///98/YD/gEA/QULAfQABfQEA/z/+QP69A36+Pn9+/sG+P8N+Q71AQIB//79/wP9//sM/QT+/gL8/AAFBf8GCQAB/QIH/wIICPz68fb+/AkD/Pz8BQL9/vv8+wX9AfoA/Af6+fT9/wkFBQcC8wADAP8DAwr9B/kICQkH9wkD+PoJBPoDAA38/vz/BwEF+v0EAQMA+wL+AwH8/PgC/wwPBPb6AgkFBAME/wb6+f4C/QP6/QoA+QMABvQD+QgCCPX8+g4AAfj5/foAAg4G+gAA8PsB/Qv3/fkFCQgBB/74APQB/fsPCwn+/gABAQQB/wH88fv9B/wCAAD5AvkB+gX0+P/1Bv72A/j9GAAQ//UG7gEECPj9/fUABAT8+fT+9/j9+f8G+vn9Av/zA/QLCgABCQQECvoDAwMQ/f/6/AUHAQn9APn5AQD/AAYJ9gQFBREIAg39AAQC9AIJAvQEAgkMAAT4/gcHAv7+CAEDAQL7"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "2affc558-1d8c-4d58-a4bb-29d7a1c24c53",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#previewProfileAction",
+  "node_metadata": {
+    "name": "previewProfileAction",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts",
+    "signature": "export async function previewProfileAction(id: string): Promise<ActionResult> {"
+  },
+  "session_id": "d38d65e9-70c3-43d3-88c6-a0f084512886",
+  "created_at": "2026-11-19T05:44:01.149Z",
+  "updated_at": "2026-11-19T05:44:01.149Z",
+  "code_snapshot": "export async function previewProfileAction(id: string): Promise<ActionResult> {\n  await requireAdmin();\n  if (!UUID_RE.test(id)) return { ok: false, error: \"Unknown update.\" };\n  const supabase = await createClient();\n  const { data: act } = await supabase.from(\"upwork_actions\").select(\"status, kind\").eq(\"id\", id).maybeSingle();\n  if (!act || ![\"profile_update\", \"invitation\", \"proposal\"].includes(act.kind)) return { ok: false, error: \"Unknown update.\" };\n  if (![\"draft\", \"preview_ready\", \"error\"].includes(act.status)) return { ok: false, error: `This update is ${act.status}.` };\n  return queueUpwork(\"upwork_preview\", id);\n}",
+  "reasoning": "What changed: Hosted admin now allows everything that only queues work for the worker: queueCommand blocks only LOCAL_ONLY_COMMANDS (agent tests, model refresh/pull, MCP check/add/login/remove); stopRun, Upwork preview/confirm, sendReply, profile actions, decline invitation and sendJobChat no longer refuse in hosted mode; JobRadar (Find jobs, Add job by link, Compare competition, Apply, Draft/Rewrite, Stop) and JobChat controls are shown on hosted; offline notice reworded; hosted.ts comment updated. Setup wizard, AI agents page, saveAgentSettings and setAgentSecret stay hidden.\nWhy: The worker is reached through the Supabase commands queue, so the hosted phone site can drive it without a tunnel; the user wants to paste links and run jobs from their phone.\nGoal: Full job workflow from the hosted admin on mobile while keeping PC-setup and API-key controls local.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-19T05:44:01.149Z",
+      "before": "export async function previewProfileAction(id: string): Promise<ActionResult> {\n  await requireAdmin();\n  if (HOSTED) return { ok: false, error: HOSTED_ONLY_LOCAL };\n  if (!UUID_RE.test(id)) return { ok: false, error: \"Unknown update.\" };\n  const supabase = await createClient();\n  const { data: act } = await supabase.from(\"upwork_actions\").select(\"status, kind\").eq(\"id\", id).maybeSingle();\n  if (!act || ![\"profile_update\", \"invitation\", \"proposal\"].includes(act.kind)) return { ok: false, error: \"Unknown update.\" };\n  if (![\"draft\", \"preview_ready\", \"error\"].includes(act.status)) return { ok: false, error: `This update is ${act.status}.` };\n  return queueUpwork(\"upwork_preview\", id);\n}",
+      "after": "export async function previewProfileAction(id: string): Promise<ActionResult> {\n  await requireAdmin();\n  if (!UUID_RE.test(id)) return { ok: false, error: \"Unknown update.\" };\n  const supabase = await createClient();\n  const { data: act } = await supabase.from(\"upwork_actions\").select(\"status, kind\").eq(\"id\", id).maybeSingle();\n  if (!act || ![\"profile_update\", \"invitation\", \"proposal\"].includes(act.kind)) return { ok: false, error: \"Unknown update.\" };\n  if (![\"draft\", \"preview_ready\", \"error\"].includes(act.status)) return { ok: false, error: `This update is ${act.status}.` };\n  return queueUpwork(\"upwork_preview\", id);\n}",
+      "reasoning": "What changed: Hosted admin now allows everything that only queues work for the worker: queueCommand blocks only LOCAL_ONLY_COMMANDS (agent tests, model refresh/pull, MCP check/add/login/remove); stopRun, Upwork preview/confirm, sendReply, profile actions, decline invitation and sendJobChat no longer refuse in hosted mode; JobRadar (Find jobs, Add job by link, Compare competition, Apply, Draft/Rewrite, Stop) and JobChat controls are shown on hosted; offline notice reworded; hosted.ts comment updated. Setup wizard, AI agents page, saveAgentSettings and setAgentSecret stay hidden.\nWhy: The worker is reached through the Supabase commands queue, so the hosted phone site can drive it without a tunnel; the user wants to paste links and run jobs from their phone.\nGoal: Full job workflow from the hosted admin on mobile while keeping PC-setup and API-key controls local.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

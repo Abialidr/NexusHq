@@ -1,0 +1,67 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts#CommandKind",
+      "name": "CommandKind",
+      "type": "type_alias",
+      "signature": "export type CommandKind =",
+      "description": "Kinds of admin-to-worker commands in the commands queue: test_agent, refresh_models, pull_model plus pipeline commands (run_now, pause, resume, drafts).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts#CommandPayloads",
+      "name": "CommandPayloads",
+      "type": "interface",
+      "signature": "export interface CommandPayloads {",
+      "description": "Payload shape for each command kind sent from the admin to the worker.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts#V1_COMMANDS",
+      "name": "V1_COMMANDS",
+      "type": "variable",
+      "signature": "V1_COMMANDS: CommandKind[] = [",
+      "description": "Worker command kinds handled today, including MCP actions and run_now (Find jobs) / draft_job.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts#WORKER_ONLINE_MS",
+      "name": "WORKER_ONLINE_MS",
+      "type": "variable",
+      "signature": "WORKER_ONLINE_MS = 90_000",
+      "description": "Heartbeat freshness threshold (90 s) under which the admin shows the local worker as online.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts#MCP_LOGIN_TIMEOUT_MS",
+      "name": "MCP_LOGIN_TIMEOUT_MS",
+      "type": "variable",
+      "signature": "MCP_LOGIN_TIMEOUT_MS = 5 * 60_000",
+      "description": "How long the worker waits for the user to finish an MCP OAuth sign-in in the browser.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts#CommandPayloads",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#AgentId"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts#CommandPayloads",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ProviderId"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts#CommandPayloads",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#McpCli"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts#CommandPayloads",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#McpServerId"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts#V1_COMMANDS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts#CommandKind"
+    }
+  ]
+}

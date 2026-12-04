@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/site/SiteFooter.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/site/SiteFooter.tsx#SiteFooter",
+      "name": "SiteFooter",
+      "type": "function",
+      "signature": "export default async function SiteFooter({ name, socials }: { name: string; socials: SocialLink[] }) {",
+      "description": "Footer for every 2D portfolio page: copyright line with the owner's name and links to their social profiles and the contact page.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

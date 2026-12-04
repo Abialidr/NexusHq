@@ -1,0 +1,23 @@
+{
+  "id": "c226b6dc-2323-4d12-91a2-f12ea938306b",
+  "node_id": "{portfolio-manager}/nexushq-portfolio/src/components/cafe/Cafe3D.tsx#KEY",
+  "node_metadata": {
+    "name": "KEY",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/cafe/Cafe3D.tsx",
+    "signature": "KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY"
+  },
+  "session_id": "6a3bcf23-a62a-4af6-a688-3c3f5e62163c",
+  "created_at": "2026-10-20T12:45:55.098Z",
+  "updated_at": "2026-10-20T12:45:55.098Z",
+  "code_snapshot": "KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY",
+  "reasoning": "What changed: public/cafe/index.html: kind-words board moved from z=3.0 to z=3.55 (camera view too) so it sits clear of the photo wall. Board notes are now 5 repaintable slots (setNotes, exposed on the engine) fed by the newest testimonials. Component fetches approved testimonials from Supabase REST (anon, RLS returns approved+consented only), merges the visitor's own submissions kept in localStorage (shown as 'awaiting approval'), and pushes them to the board and panel. Testimonials panel lists them with Watch video / Listen buttons; a 'Leave a note on the board' form (name, role, quote, consent) POSTs a pending open-source row. A full-screen lightbox (image / video / audio, Esc or backdrop to close) opens from gallery photos and testimonial media. Panel gets touch-action pan-y so it scrolls on phones. Cafe3D.tsx passes NEXT_PUBLIC_SUPABASE_URL/ANON_KEY to the iframe as ?sb=&k=.\nWhy: User wanted more space between the testimonial board and the gallery, full-screen viewing of gallery photos and testimonial video/audio, and a form to add written testimonials that appear on the board as the most recent ones.\nGoal: A live testimonial board in the 3D café backed by the existing Supabase testimonials table, plus a lightbox for media.\nRequirement: \nPrevious state: \nDecision: New submissions go in as pending (the existing RLS only allows that) so the admin approval queue still guards against spam; the submitter sees their note pinned immediately via localStorage, everyone else after approval.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-20T12:45:55.098Z",
+      "before": "",
+      "after": "KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY",
+      "reasoning": "What changed: public/cafe/index.html: kind-words board moved from z=3.0 to z=3.55 (camera view too) so it sits clear of the photo wall. Board notes are now 5 repaintable slots (setNotes, exposed on the engine) fed by the newest testimonials. Component fetches approved testimonials from Supabase REST (anon, RLS returns approved+consented only), merges the visitor's own submissions kept in localStorage (shown as 'awaiting approval'), and pushes them to the board and panel. Testimonials panel lists them with Watch video / Listen buttons; a 'Leave a note on the board' form (name, role, quote, consent) POSTs a pending open-source row. A full-screen lightbox (image / video / audio, Esc or backdrop to close) opens from gallery photos and testimonial media. Panel gets touch-action pan-y so it scrolls on phones. Cafe3D.tsx passes NEXT_PUBLIC_SUPABASE_URL/ANON_KEY to the iframe as ?sb=&k=.\nWhy: User wanted more space between the testimonial board and the gallery, full-screen viewing of gallery photos and testimonial video/audio, and a form to add written testimonials that appear on the board as the most recent ones.\nGoal: A live testimonial board in the 3D café backed by the existing Supabase testimonials table, plus a lightbox for media.\nRequirement: \nPrevious state: \nDecision: New submissions go in as pending (the existing RLS only allows that) so the admin approval queue still guards against spam; the submitter sees their note pinned immediately via localStorage, everyone else after approval.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

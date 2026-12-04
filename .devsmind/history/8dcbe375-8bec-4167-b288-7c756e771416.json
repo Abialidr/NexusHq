@@ -1,0 +1,23 @@
+{
+  "id": "8dcbe375-8bec-4167-b288-7c756e771416",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#cliName",
+  "node_metadata": {
+    "name": "cliName",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts",
+    "signature": "cliName = (cli: McpCli) => (cli === \"claude_cli\" ? \"claude\" : cli === \"codex_cli\" ? \"codex\" : \"agy\")"
+  },
+  "session_id": "6b8d97a3-e517-476b-b5e3-3a7f05ba9a68",
+  "created_at": "2026-10-23T15:11:06.487Z",
+  "updated_at": "2026-10-23T15:11:06.487Z",
+  "code_snapshot": "cliName = (cli: McpCli) => (cli === \"claude_cli\" ? \"claude\" : cli === \"codex_cli\" ? \"codex\" : \"agy\")",
+  "reasoning": "What changed: Worker mcpLogin now runs `<cli> mcp login <server>` in a visible console window (inTerminalWindow via PowerShell Start-Process, waits up to 5 min) and then re-checks status, failing with a clear message if not connected. Admin hint updated: a terminal window opens and launches the browser.\nWhy: Clicking Sign in to Upwork did nothing: `claude mcp login upwork` exits immediately with 'stdin isn't a terminal, so authentication can't be completed here' when spawned hidden by the worker (verified). Upwork MCP was added correctly (status Needs authentication).\nGoal: Upwork OAuth from the admin actually opens the browser on the worker PC and completes.\nRequirement: \nPrevious state: \nDecision: Give the CLI a real console window instead of implementing our own OAuth client; Windows-only for now, other OS gets a run-this-in-a-terminal message. Verified mechanics with a harmless node script (window shown, exit code passed back); worker typecheck passes. Not run against Upwork itself (would open the user's browser).\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-23T15:11:06.487Z",
+      "before": "",
+      "after": "cliName = (cli: McpCli) => (cli === \"claude_cli\" ? \"claude\" : cli === \"codex_cli\" ? \"codex\" : \"agy\")",
+      "reasoning": "What changed: Worker mcpLogin now runs `<cli> mcp login <server>` in a visible console window (inTerminalWindow via PowerShell Start-Process, waits up to 5 min) and then re-checks status, failing with a clear message if not connected. Admin hint updated: a terminal window opens and launches the browser.\nWhy: Clicking Sign in to Upwork did nothing: `claude mcp login upwork` exits immediately with 'stdin isn't a terminal, so authentication can't be completed here' when spawned hidden by the worker (verified). Upwork MCP was added correctly (status Needs authentication).\nGoal: Upwork OAuth from the admin actually opens the browser on the worker PC and completes.\nRequirement: \nPrevious state: \nDecision: Give the CLI a real console window instead of implementing our own OAuth client; Windows-only for now, other OS gets a run-this-in-a-terminal message. Verified mechanics with a harmless node script (window shown, exit code passed back); worker typecheck passes. Not run against Upwork itself (would open the user's browser).\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

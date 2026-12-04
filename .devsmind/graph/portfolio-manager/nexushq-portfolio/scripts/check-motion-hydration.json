@@ -1,0 +1,159 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#fetch.method",
+      "name": "method",
+      "type": "variable",
+      "signature": "method: \"PUT\"",
+      "description": "Supports a real Chrome DevTools regression check for scroll animation hydration: captures React console errors, exercises hard loads and client navigation, checks reveal attributes remain untouched, and verifies reduced-motion behavior.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#socket",
+      "name": "socket",
+      "type": "variable",
+      "signature": "socket = new WebSocket(target.webSocketDebuggerUrl)",
+      "description": "Supports a real Chrome DevTools regression check for scroll animation hydration: captures React console errors, exercises hard loads and client navigation, checks reveal attributes remain untouched, and verifies reduced-motion behavior.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#nextId",
+      "name": "nextId",
+      "type": "variable",
+      "signature": "nextId = 0",
+      "description": "Supports a real Chrome DevTools regression check for scroll animation hydration: captures React console errors, exercises hard loads and client navigation, checks reveal attributes remain untouched, and verifies reduced-motion behavior.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#pending",
+      "name": "pending",
+      "type": "variable",
+      "signature": "pending = new Map()",
+      "description": "Supports a real Chrome DevTools regression check for scroll animation hydration: captures React console errors, exercises hard loads and client navigation, checks reveal attributes remain untouched, and verifies reduced-motion behavior.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#errors",
+      "name": "errors",
+      "type": "variable",
+      "signature": "errors = []",
+      "description": "Supports a real Chrome DevTools regression check for scroll animation hydration: captures React console errors, exercises hard loads and client navigation, checks reveal attributes remain untouched, and verifies reduced-motion behavior.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#send",
+      "name": "send",
+      "type": "function",
+      "signature": "function send(method, params = {}) {",
+      "description": "Supports a real Chrome DevTools regression check for scroll animation hydration: captures React console errors, exercises hard loads and client navigation, checks reveal attributes remain untouched, and verifies reduced-motion behavior.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#evaluate",
+      "name": "evaluate",
+      "type": "function",
+      "signature": "async function evaluate(expression) {",
+      "description": "Supports a real Chrome DevTools regression check for scroll animation hydration: captures React console errors, exercises hard loads and client navigation, checks reveal attributes remain untouched, and verifies reduced-motion behavior.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#waitFor",
+      "name": "waitFor",
+      "type": "function",
+      "signature": "async function waitFor(expression) {",
+      "description": "Supports a real Chrome DevTools regression check for scroll animation hydration: captures React console errors, exercises hard loads and client navigation, checks reveal attributes remain untouched, and verifies reduced-motion behavior.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#send.source",
+      "name": "source",
+      "type": "variable",
+      "signature": "source: \"window.__revealCalls=0;const originalAnimate=Element.prototype.animate;Element.prototype.animate=function(...args){window.__revealCalls++;return originalAnimate.apply(this,args)};\"",
+      "description": "Supports a real Chrome DevTools regression check for scroll animation hydration: captures React console errors, exercises hard loads and client navigation, checks reveal attributes remain untouched, and verifies reduced-motion behavior.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#send.url",
+      "name": "url",
+      "type": "variable",
+      "signature": "url: \"http://localhost:3000/about\"",
+      "description": "Supports a real Chrome DevTools regression check for scroll animation hydration: captures React console errors, exercises hard loads and client navigation, checks reveal attributes remain untouched, and verifies reduced-motion behavior.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#revealCalls",
+      "name": "revealCalls",
+      "type": "variable",
+      "signature": "revealCalls = await evaluate(\"window.__revealCalls\")",
+      "description": "Supports a real Chrome DevTools regression check for scroll animation hydration: captures React console errors, exercises hard loads and client navigation, checks reveal attributes remain untouched, and verifies reduced-motion behavior.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#send.features",
+      "name": "features",
+      "type": "variable",
+      "signature": "features: [{ name: \"prefers-reduced-motion\", value: \"reduce\" }]",
+      "description": "Supports a real Chrome DevTools regression check for scroll animation hydration: captures React console errors, exercises hard loads and client navigation, checks reveal attributes remain untouched, and verifies reduced-motion behavior.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#hydrationErrors",
+      "name": "hydrationErrors",
+      "type": "variable",
+      "signature": "hydrationErrors: errors.length",
+      "description": "Supports a real Chrome DevTools regression check for scroll animation hydration: captures React console errors, exercises hard loads and client navigation, checks reveal attributes remain untouched, and verifies reduced-motion behavior.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#clientNavigation",
+      "name": "clientNavigation",
+      "type": "variable",
+      "signature": "clientNavigation: true",
+      "description": "Supports a real Chrome DevTools regression check for scroll animation hydration: captures React console errors, exercises hard loads and client navigation, checks reveal attributes remain untouched, and verifies reduced-motion behavior.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#reducedMotion",
+      "name": "reducedMotion",
+      "type": "variable",
+      "signature": "reducedMotion: true",
+      "description": "Supports a real Chrome DevTools regression check for scroll animation hydration: captures React console errors, exercises hard loads and client navigation, checks reveal attributes remain untouched, and verifies reduced-motion behavior.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#reactOwnedAttributesUnchanged",
+      "name": "reactOwnedAttributesUnchanged",
+      "type": "variable",
+      "signature": "reactOwnedAttributesUnchanged: true",
+      "description": "Supports a real Chrome DevTools regression check for scroll animation hydration: captures React console errors, exercises hard loads and client navigation, checks reveal attributes remain untouched, and verifies reduced-motion behavior.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#send",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#nextId"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#send",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#pending"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#send",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#socket"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#evaluate",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#send"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#waitFor",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#evaluate"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#revealCalls",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/scripts/check-motion-hydration.mjs#evaluate"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Scene.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Scene.tsx#SceneProps",
+      "name": "SceneProps",
+      "type": "interface",
+      "signature": "interface SceneProps {",
+      "description": "Props for Scene: the dummy 3D content payload, the currently active zone id, and the zone-select callback passed down to each hotspot.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Scene.tsx#Scene",
+      "name": "Scene",
+      "type": "function",
+      "signature": "export default function Scene({ content, activeZoneId, onSelectZone }: SceneProps) {",
+      "description": "Scene graph rendered inside the R3F Canvas for the 3D café: ambient/directional lighting, ground plane, the 9 zone hotspots, and the camera rig.",
+      "deprecated": 1
+    }
+  ],
+  "connections": []
+}

@@ -1,0 +1,19 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/layout.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/layout.tsx#SiteLayout",
+      "name": "SiteLayout",
+      "type": "function",
+      "signature": "export default async function SiteLayout({ children }: LayoutProps<\"/\">) {",
+      "description": "Layout for the 2D portfolio route group: wraps every page except /3d with the skip link, site header, main landmark, footer and the scroll-reveal motion layer, reading the owner's name and socials from the portfolio content.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/layout.tsx#SiteLayout",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-portfolio-content.ts#getPortfolioContent"
+    }
+  ]
+}

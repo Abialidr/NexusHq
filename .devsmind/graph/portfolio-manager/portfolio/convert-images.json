@@ -1,0 +1,39 @@
+{
+  "file_path": "{portfolio-manager}/portfolio/convert-images.mjs",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/portfolio/convert-images.mjs#root",
+      "name": "root",
+      "type": "variable",
+      "signature": "root = path.dirname(fileURLToPath(import.meta.url))",
+      "description": "Resolves the portfolio upload directory relative to this conversion script so it works from any working directory.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/portfolio/convert-images.mjs#sharp",
+      "name": "sharp",
+      "type": "variable",
+      "signature": "sharp = createRequire(new URL(\"../NexusHQ/package.json\", import.meta.url))(\"sharp\")",
+      "description": "Loads the existing workspace image codec dependency for deterministic WebP and JPEG to PNG conversion.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/portfolio/convert-images.mjs#convertPortfolioImages",
+      "name": "convertPortfolioImages",
+      "type": "function",
+      "signature": "async function convertPortfolioImages() {",
+      "description": "Creates PNG upload copies in each portfolio project folder while preserving source images. Compares decoded pixel buffers and dimensions to verify lossless conversion.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/portfolio/convert-images.mjs#convertPortfolioImages",
+      "target_node_id": "{portfolio-manager}/portfolio/convert-images.mjs#root"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/portfolio/convert-images.mjs#convertPortfolioImages",
+      "target_node_id": "{portfolio-manager}/portfolio/convert-images.mjs#sharp"
+    }
+  ]
+}

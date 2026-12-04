@@ -1,0 +1,119 @@
+{
+  "file_path": "{portfolio-manager}/nexushq/apps/admin/src/lib/database.types.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#Json",
+      "name": "Json",
+      "type": "type_alias",
+      "signature": "export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];",
+      "description": "JSON value type used for Supabase jsonb columns such as profile stats, principles, socials and project links.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#Status",
+      "name": "Status",
+      "type": "type_alias",
+      "signature": "type Status = Database[\"public\"][\"Enums\"][\"publish_status\"];",
+      "description": "Internal alias for the publish_status enum (published, draft, hidden) used by portfolio content tables.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#Kind",
+      "name": "Kind",
+      "type": "type_alias",
+      "signature": "type Kind = Database[\"public\"][\"Enums\"][\"testimonial_kind\"];",
+      "description": "Internal alias for the testimonial_kind enum: text, video or audio testimonial format.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#Table",
+      "name": "Table",
+      "type": "type_alias",
+      "signature": "type Table<Row, Required extends keyof Row> = {",
+      "description": "Generic helper building Row/Insert/Update typings for a Supabase table from its row shape and required insert columns.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#TableName",
+      "name": "TableName",
+      "type": "type_alias",
+      "signature": "export type TableName = keyof Database[\"public\"][\"Tables\"];",
+      "description": "Union of all public Supabase table names in the portfolio schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#Row",
+      "name": "Row",
+      "type": "type_alias",
+      "signature": "export type Row<T extends TableName> = Database[\"public\"][\"Tables\"][T][\"Row\"];",
+      "description": "Row type lookup for a Supabase table name, used by admin components for typed records.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#PublishStatus",
+      "name": "PublishStatus",
+      "type": "type_alias",
+      "signature": "export type PublishStatus = Status;",
+      "description": "Exported publish visibility status type: published, draft or hidden content.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#TestimonialKind",
+      "name": "TestimonialKind",
+      "type": "type_alias",
+      "signature": "export type TestimonialKind = Kind;",
+      "description": "Exported testimonial format type (text, video, audio) used by the public collection form.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq/apps/admin/src/lib/database.types.ts#Database",
+      "name": "Database",
+      "type": "type_alias",
+      "signature": "export type Database = {",
+      "description": "Hand-written Supabase schema typings for the admin app: row/insert shapes of every portfolio table (profile, experiences with company logo, hobbies with long details, projects, articles, gallery, testimonials, café panels, agent settings, worker commands). Used by the typed Supabase client and Row<> helpers.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#Database",
+      "name": "Database",
+      "type": "type_alias",
+      "signature": "export type Database = {",
+      "description": "Hand-maintained Supabase DB types for the admin: tables (portfolio, agents, worker, commands, jobs, job_runs), enums and functions.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#Status",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#Database"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#Kind",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#Database"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#Table",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#Row"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#TableName",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#Database"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#Row",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#Database"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#Row",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#TableName"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#PublishStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#Status"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#TestimonialKind",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#Kind"
+    }
+  ]
+}

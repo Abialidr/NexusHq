@@ -1,0 +1,23 @@
+{
+  "id": "580fd9f8-d1aa-4282-a3a9-435069c58878",
+  "node_id": "{portfolio-manager}/nexushq-portfolio/src/app/3d/page.tsx#Portfolio3DPage",
+  "node_metadata": {
+    "name": "Portfolio3DPage",
+    "type": "function",
+    "file_path": "{portfolio-manager}/nexushq-portfolio/src/app/3d/page.tsx",
+    "signature": "export default function Portfolio3DPage() {"
+  },
+  "session_id": "d34eb2b4-3b43-4f28-9c51-5bcd3aaa2bd4",
+  "created_at": "2026-10-16T11:04:12.316Z",
+  "updated_at": "2026-10-16T11:04:12.316Z",
+  "code_snapshot": "export default function Portfolio3DPage() {\n  return (\n    <iframe\n      src=\"/cafe/index.html\"\n      title=\"Coffee & Code — first-person café\"\n      style={{ position: \"fixed\", inset: 0, width: \"100%\", height: \"100%\", border: 0, display: \"block\" }}\n      allow=\"fullscreen\"\n    />\n  );\n}",
+  "reasoning": "What changed: Copied the user's original café mockup (Main.dc.html as index.html, support.js, vendor/react*.js) unchanged into nexushq-portfolio/public/cafe/, and changed the /3d page to render it full-screen in an iframe instead of the R3F Scene3DRoot. The R3F components under src/components/scene3d are left in place but are no longer rendered.\nWhy: The user wants the exact mechanics and look of their own mockup. The mockup is a hand-written WebGL2 engine, not R3F, so an R3F port could never be an exact copy; running the original file unchanged is the only way to get it exactly.\nGoal: Show the user's own first-person café mockup, exactly as built, at /3d.\nRequirement: \nPrevious state: \nDecision: Used an iframe to the static copy rather than inlining the engine into a React component: the mockup relies on its own design-tool runtime (support.js + x-dc template bindings), and isolating it in an iframe avoids clashes with the app's React/Next versions.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-16T11:04:12.316Z",
+      "before": "export default async function Portfolio3DPage() {\n  const content = await getScene3DContent();\n  return <Scene3DRoot content={content} />;\n}",
+      "after": "export default function Portfolio3DPage() {\n  return (\n    <iframe\n      src=\"/cafe/index.html\"\n      title=\"Coffee & Code — first-person café\"\n      style={{ position: \"fixed\", inset: 0, width: \"100%\", height: \"100%\", border: 0, display: \"block\" }}\n      allow=\"fullscreen\"\n    />\n  );\n}",
+      "reasoning": "What changed: Copied the user's original café mockup (Main.dc.html as index.html, support.js, vendor/react*.js) unchanged into nexushq-portfolio/public/cafe/, and changed the /3d page to render it full-screen in an iframe instead of the R3F Scene3DRoot. The R3F components under src/components/scene3d are left in place but are no longer rendered.\nWhy: The user wants the exact mechanics and look of their own mockup. The mockup is a hand-written WebGL2 engine, not R3F, so an R3F port could never be an exact copy; running the original file unchanged is the only way to get it exactly.\nGoal: Show the user's own first-person café mockup, exactly as built, at /3d.\nRequirement: \nPrevious state: \nDecision: Used an iframe to the static copy rather than inlining the engine into a React component: the mockup relies on its own design-tool runtime (support.js + x-dc template bindings), and isolating it in an iframe avoids clashes with the app's React/Next versions.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

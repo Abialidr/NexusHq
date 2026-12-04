@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/NexusHqPortfolio/src/components/entry-gate/EntryGateModal.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHqPortfolio/src/components/entry-gate/EntryGateModal.tsx#EntryGateModal",
+      "name": "EntryGateModal",
+      "type": "function",
+      "signature": "export default function EntryGateModal() {",
+      "description": "Collects visitor details and offers both 3D cafe and 2D portfolio experiences on phones and desktops, remembering the choice for the browser session.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

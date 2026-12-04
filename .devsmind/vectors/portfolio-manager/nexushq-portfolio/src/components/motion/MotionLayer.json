@@ -1,0 +1,15 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/motion/MotionLayer.tsx",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/nexushq-portfolio/src/components/motion/MotionLayer.tsx#REVEAL": {
+      "h": "529ba1f83ed8889d",
+      "v": "+AcCBw0AC/oDAv4IAf/5/QEMAPv9+wED8g//+fz2+f8GBfT4BQICBwIC/wYC//v8/AYE/gkA/AYF/gMJAgIDAgACBQP7A/r6AgUD/f/2+/v++/4C/QL+Afb7/gQDAPoPB/gHAfn4Bwr2+v39AAL7/vH6/f3/AAUCDQn9+/8CAAAH9Pj7B/8F9fn/CwL8Awj4BP4F/PAEBfkACfj+/QIDCvn5AQb4+gv79v37APX9AwIFDAH9++7/+wIJBgkF/fv3AgT+C/n5B/oQBvsJ/f39/Pr7+ff+/wQD+/33CQwA9wAGCPgFAQb+BgT5Cwf6+vQMAAMA/gX5+vgD+QcAA/sA/v4A//0C+/v6AgEN/f4G+AoIBQL+Af4BA/4PBAADD/z9AgH68/YBBPz79/v8BAf//QkE//UBBvAAC/768wAD/QD7+wHtAwUKBQH1EQELBAUE/QMFAfj+AgL4CPX9Bf0G/wzxDf/4+PkI+PIBCAP//P31/Qjz/gIF+wEN/P4DBQoN"
+    },
+    "{portfolio-manager}/nexushq-portfolio/src/components/motion/MotionLayer.tsx#MotionLayer": {
+      "h": "3c84d11392fb6eb5",
+      "v": "9f8FBAkFBvsAAfoE+QP5/AcG/PwE8AgD/Ar++Aj2BgUD/vD+/f3+/AUJAwUE/Qj99QH8+gwE/gMF+v4BAv0FBQEGBAQE+vwADf8D9AL2/gH67f0E/wL/+/UH/PgH/fYF+gIEAAIEBQr5/QED/A4BAfwCAP8E/gv/DQMB/gYC9gAE/vr+BQT/8v0CAQ0HBwT1/AUE+/sA+P0EBPEE+P8CCvoCA/339AH8+Pj0+Pb5AAgHCwMCBfUHAQYADQj8/v7y/AsIB/7//gQHBv0C9AEGAQb3BAT/9vr7+AUE/wn/9QD4/PUD9wL/CAL3Awb5Av0HCvcE9wf8+PkHAgkG/vsD/P74AAP8/gD+AgMJDPoB7goD/vwBBfP9BQD/APsMAPUJ/wL1+v0IC/0A+Ab+CAQB//8IBfUDB+oCBAH4AvMHAgD4+QX1BQwKAfb8DQIACA4DAP/3//wA+wYBCP8EAAD9AgD2BwYB9PwK/AIFCwUG9/oB/QT19QkBAAUFBAkI/QQF"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/LoginForm.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/LoginForm.tsx#LoginForm",
+      "name": "LoginForm",
+      "type": "function",
+      "signature": "export default function LoginForm({ next }: { next: string }) {",
+      "description": "Client email/password sign-in form for the admin console, submitting to the signIn server action with pending and error states.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

@@ -1,0 +1,22 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/agents/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/agents/page.tsx#metadata.title",
+      "name": "title",
+      "type": "variable",
+      "signature": "title: \"AI agents\"",
+      "description": "Browser tab title 'AI agents' for the admin agent settings page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/agents/page.tsx#AgentsPage",
+      "name": "AgentsPage",
+      "type": "function",
+      "signature": "export default async function AgentsPage() {",
+      "description": "Admin page (Upwork cockpit → AI agents) loading agent_settings, worker_status and recent commands for the settings UI.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

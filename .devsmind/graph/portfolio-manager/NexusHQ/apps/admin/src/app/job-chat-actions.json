@@ -1,0 +1,51 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/job-chat-actions.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/job-chat-actions.ts#UUID",
+      "name": "UUID",
+      "type": "variable",
+      "signature": "UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i",
+      "description": "Regex validating a job id UUID before job chat database queries.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/job-chat-actions.ts#loadJobChat",
+      "name": "loadJobChat",
+      "type": "function",
+      "signature": "export async function loadJobChat(jobId: string): Promise<{ ok: true; turns: JobChatTurn[] } | { ok: false; error: string }> {",
+      "description": "Loads the saved chat conversation (questions, AI answers, status) for one job listing for the signed-in admin, newest 100 turns, so the discussion window can reopen history.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/job-chat-actions.ts#sendJobChat",
+      "name": "sendJobChat",
+      "type": "function",
+      "signature": "export async function sendJobChat(jobId: string, message: string) {",
+      "description": "Saves a new chat message about a job as a queued draft_job command (mode chat) for the worker to answer; rejects empty, oversized or concurrent messages.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/job-chat-actions.ts#deleteJobChat",
+      "name": "deleteJobChat",
+      "type": "function",
+      "signature": "export async function deleteJobChat(jobId: string) {",
+      "description": "Deletes the admin's saved chat history for one job listing (delete conversation).",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/job-chat-actions.ts#loadJobChat",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/job-chat-actions.ts#UUID"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/job-chat-actions.ts#sendJobChat",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/job-chat-actions.ts#UUID"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/job-chat-actions.ts#deleteJobChat",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/job-chat-actions.ts#UUID"
+    }
+  ]
+}

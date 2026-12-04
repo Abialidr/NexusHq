@@ -1,0 +1,23 @@
+{
+  "id": "b84c9425-7b92-40f9-bbff-508b1a09d00e",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#newestSchemaInstalled",
+  "node_metadata": {
+    "name": "newestSchemaInstalled",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts",
+    "signature": "async function newestSchemaInstalled(c: Connection): Promise<boolean> {"
+  },
+  "session_id": "0a9f292a-b7cc-4f9a-a607-183d493147db",
+  "created_at": "2026-11-03T08:03:20.633Z",
+  "updated_at": "2026-11-03T08:03:20.633Z",
+  "code_snapshot": "async function newestSchemaInstalled(c: Connection): Promise<boolean> {\n  const db = adminClient(c);\n  // A normal GET, not head: a HEAD error response has no body, so the error code and message would be empty.\n  const { error } = await db.from(\"job_searches\").select(\"id\").limit(1);\n  if (error) {\n    if (error.code === \"PGRST205\" || error.code === \"42P01\" || error.code === \"42703\") return false;\n    throw new Error(`Checking the database failed: ${error.message}`);\n  }\n  const { data: judge } = await db.from(\"agent_settings\").select(\"agent\").eq(\"agent\", \"judge\").maybeSingle();\n  return !judge;\n}",
+  "reasoning": "What changed: Applied migration job_searches to the live Supabase DB (verified trigger counts with a rolled-back test). Setup probe newestSchemaInstalled now checks job_searches instead of upwork_actions.\nWhy: User asked to apply the search-learning migration; the setup probe must detect it as the newest schema on other installs.\nGoal: Search learning works on the live database and setup stays accurate.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-03T08:03:20.633Z",
+      "before": "async function newestSchemaInstalled(c: Connection): Promise<boolean> {\n  const db = adminClient(c);\n  // A normal GET, not head: a HEAD error response has no body, so the error code and message would be empty.\n  const { error } = await db.from(\"upwork_actions\").select(\"id\").limit(1);\n  if (error) {\n    if (error.code === \"PGRST205\" || error.code === \"42P01\" || error.code === \"42703\") return false;\n    throw new Error(`Checking the database failed: ${error.message}`);\n  }\n  const { data: judge } = await db.from(\"agent_settings\").select(\"agent\").eq(\"agent\", \"judge\").maybeSingle();\n  return !judge;\n}",
+      "after": "async function newestSchemaInstalled(c: Connection): Promise<boolean> {\n  const db = adminClient(c);\n  // A normal GET, not head: a HEAD error response has no body, so the error code and message would be empty.\n  const { error } = await db.from(\"job_searches\").select(\"id\").limit(1);\n  if (error) {\n    if (error.code === \"PGRST205\" || error.code === \"42P01\" || error.code === \"42703\") return false;\n    throw new Error(`Checking the database failed: ${error.message}`);\n  }\n  const { data: judge } = await db.from(\"agent_settings\").select(\"agent\").eq(\"agent\", \"judge\").maybeSingle();\n  return !judge;\n}",
+      "reasoning": "What changed: Applied migration job_searches to the live Supabase DB (verified trigger counts with a rolled-back test). Setup probe newestSchemaInstalled now checks job_searches instead of upwork_actions.\nWhy: User asked to apply the search-learning migration; the setup probe must detect it as the newest schema on other installs.\nGoal: Search learning works on the live database and setup stays accurate.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#Usage",
+      "name": "Usage",
+      "type": "interface",
+      "signature": "export interface Usage {",
+      "description": "Token usage, cost estimate and latency of one LLM call, for the runs log.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#CallResult",
+      "name": "CallResult",
+      "type": "interface",
+      "signature": "export interface CallResult<T> {",
+      "description": "Validated structured data plus usage returned by an adapter's complete().",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#Adapter",
+      "name": "Adapter",
+      "type": "interface",
+      "signature": "export interface Adapter {",
+      "description": "Common interface every LLM provider adapter implements: check reachability, list models, run one schema-validated completion, report key status.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#DEFAULT_TIMEOUT_MS",
+      "name": "DEFAULT_TIMEOUT_MS",
+      "type": "variable",
+      "signature": "DEFAULT_TIMEOUT_MS = 120_000",
+      "description": "Default per-call timeout (120 s) when an agent has none configured.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#timeoutOf",
+      "name": "timeoutOf",
+      "type": "function",
+      "signature": "export function timeoutOf(cfg: AgentConfig) {",
+      "description": "Effective timeout for an agent call from its options.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#schemaHint",
+      "name": "schemaHint",
+      "type": "function",
+      "signature": "export function schemaHint(schema: Schema) {",
+      "description": "Prompt suffix telling providers without schema enforcement (Gemini CLI) to return only JSON matching the schema.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#fetchJson",
+      "name": "fetchJson",
+      "type": "function",
+      "signature": "export async function fetchJson<T>(url: string, init: RequestInit & { timeoutMs?: number } = {}): Promise<T> {",
+      "description": "fetch wrapper with timeout that throws on non-2xx and parses JSON; used by HTTP adapters.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#CallResult",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#Usage"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#Adapter",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#CallResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#Adapter",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#timeoutOf",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#DEFAULT_TIMEOUT_MS"
+    }
+  ]
+}

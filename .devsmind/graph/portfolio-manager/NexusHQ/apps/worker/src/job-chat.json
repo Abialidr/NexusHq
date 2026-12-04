@@ -1,0 +1,43 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/job-chat.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-chat.ts#discussJob",
+      "name": "discussJob",
+      "type": "function",
+      "signature": "export async function discussJob(supabase: SupabaseClient, commandId: string) {",
+      "description": "Answers a freelancer's chat question about one saved Upwork job listing, using profile, stored assessment/draft and the last 30 exchanges, to help decide whether to bid. Tool-less adviser run on the Filter & rank agent.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-chat.ts#discussJob",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-chat.ts#discussJob",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-chat.ts#discussJob",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-chat.ts#discussJob",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-chat.ts#discussJob",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-chat.ts#discussJob",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.answer"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-chat.ts#discussJob",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    }
+  ]
+}

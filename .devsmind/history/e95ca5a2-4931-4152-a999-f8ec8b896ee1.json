@@ -1,0 +1,23 @@
+{
+  "id": "e95ca5a2-4931-4152-a999-f8ec8b896ee1",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.job_hired",
+  "node_metadata": {
+    "name": "job_hired",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts",
+    "signature": "job_hired: num"
+  },
+  "session_id": "7bf07c19-b6e8-4117-a4f0-b96cb8789729",
+  "created_at": "2026-11-27T06:39:25.550Z",
+  "updated_at": "2026-11-27T06:39:25.550Z",
+  "code_snapshot": "job_hired: num",
+  "reasoning": "What changed: Job details now capture client_hires, job_interviewing and job_hired (JobDetail, DETAIL_SCHEMA, detailPrompt, which also keeps the how-to-apply instructions). gateDetail drops clients who never hired, clients hiring on under 40% of 3+ posts, and postings already hired. Default gates: minHourlyMax 10, minFixed 30, new requireHiredBefore. Latest and keyword searches add verified_payment_only and client_hires_min=1; keyword searches target intermediate/entry level. rankPrompt has a starter strategy (small scoped tasks, active interviews, hiring clients) and competitive $15-30/hr bids. PROPOSAL_VOICE makes the Writer obey application instructions such as a required first word or required items. The scout prompt mirrors the client rules.\nWhy: The review of the last 7 bids showed: 2 strong clients asked for a code word (LIGHTIE, showroom) that the proposals missed; one boosted bid went to a client with 0 hires and $0 spent; senior wish-list roles had 200+ bids. The user wants small, cheaper jobs from clients who actually hire.\nGoal: Spend Connects only on fresh, small jobs from clients who hire, follow application instructions exactly, and win first reviews.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-27T06:39:25.550Z",
+      "before": "",
+      "after": "job_hired: num",
+      "reasoning": "What changed: Job details now capture client_hires, job_interviewing and job_hired (JobDetail, DETAIL_SCHEMA, detailPrompt, which also keeps the how-to-apply instructions). gateDetail drops clients who never hired, clients hiring on under 40% of 3+ posts, and postings already hired. Default gates: minHourlyMax 10, minFixed 30, new requireHiredBefore. Latest and keyword searches add verified_payment_only and client_hires_min=1; keyword searches target intermediate/entry level. rankPrompt has a starter strategy (small scoped tasks, active interviews, hiring clients) and competitive $15-30/hr bids. PROPOSAL_VOICE makes the Writer obey application instructions such as a required first word or required items. The scout prompt mirrors the client rules.\nWhy: The review of the last 7 bids showed: 2 strong clients asked for a code word (LIGHTIE, showroom) that the proposals missed; one boosted bid went to a client with 0 hires and $0 spent; senior wish-list roles had 200+ bids. The user wants small, cheaper jobs from clients who actually hire.\nGoal: Spend Connects only on fresh, small jobs from clients who hire, follow application instructions exactly, and win first reviews.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

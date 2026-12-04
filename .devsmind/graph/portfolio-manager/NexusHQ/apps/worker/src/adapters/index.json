@@ -1,0 +1,35 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/index.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/index.ts#ADAPTERS",
+      "name": "ADAPTERS",
+      "type": "variable",
+      "signature": "ADAPTERS = {",
+      "description": "Registry mapping every provider id to its adapter; satisfies Record<ProviderId, Adapter> so a new catalog provider without an adapter is a type error.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/index.ts#adapterFor",
+      "name": "adapterFor",
+      "type": "function",
+      "signature": "export function adapterFor(id: ProviderId): Adapter {",
+      "description": "Looks up the LLM adapter for a provider id; the only place the worker dispatches by provider.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/index.ts#ADAPTERS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#Adapter"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/index.ts#adapterFor",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/index.ts#ADAPTERS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/index.ts#adapterFor",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/types.ts#Adapter"
+    }
+  ]
+}

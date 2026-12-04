@@ -1,0 +1,27 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/open-source/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/open-source/page.tsx#metadata.title",
+      "name": "title",
+      "type": "constant",
+      "signature": "title: \"Open source\"",
+      "description": "Browser tab / SEO title for the open-source contributions page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/open-source/page.tsx#OpenSourcePage",
+      "name": "OpenSourcePage",
+      "type": "function",
+      "signature": "export default async function OpenSourcePage() {",
+      "description": "The /open-source page: list of repositories the owner maintains, contributes to or authored, with summaries and star/PR badges.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/open-source/page.tsx#OpenSourcePage",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-portfolio-content.ts#getPortfolioContent"
+    }
+  ]
+}

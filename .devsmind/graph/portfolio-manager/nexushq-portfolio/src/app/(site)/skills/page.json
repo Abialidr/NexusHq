@@ -1,0 +1,31 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/skills/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/skills/page.tsx#metadata.title",
+      "name": "title",
+      "type": "constant",
+      "signature": "title: \"Skills\"",
+      "description": "Browser tab / SEO title for the skills page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/skills/page.tsx#SkillsPage",
+      "name": "SkillsPage",
+      "type": "function",
+      "signature": "export default async function SkillsPage() {",
+      "description": "The /skills page: grouped technology skills as cards of skill pills and numbered 'how I work' principles.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/skills/page.tsx#SkillsPage",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/skills/page.tsx#metadata.title"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/skills/page.tsx#SkillsPage",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-portfolio-content.ts#getPortfolioContent"
+    }
+  ]
+}

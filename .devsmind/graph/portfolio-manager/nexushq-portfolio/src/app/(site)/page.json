@@ -1,0 +1,31 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/page.tsx#STACK",
+      "name": "STACK",
+      "type": "constant",
+      "signature": "STACK = [\"Node.js\", \"NestJS\", \"Next.js\", \"React\", \"TypeScript\", \"PostgreSQL\", \"MongoDB\", \"Python\", \"LangGraph\", \"LangChain\", \"AWS\", \"Docker\", \"GraphQL\"]",
+      "description": "Technologies shown in the home page's scrolling tech-stack marquee and the 'what I work with' skill pills.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/page.tsx#HomePage",
+      "name": "HomePage",
+      "type": "function",
+      "signature": "export default async function HomePage() {",
+      "description": "Home page of the 2D portfolio at /: animated hero, count-up stats, tech marquee, selected projects, experience summary, skills, latest article, a 'Step into the café' link to the 3D version and a contact call to action, with the entry modal for first-time visitors.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/page.tsx#HomePage",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/TestimonialCards.tsx#TestimonialCards"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/page.tsx#HomePage",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-portfolio-content.ts#getPortfolioContent"
+    }
+  ]
+}

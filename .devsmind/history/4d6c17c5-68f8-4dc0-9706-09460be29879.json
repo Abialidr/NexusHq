@@ -1,0 +1,23 @@
+{
+  "id": "4d6c17c5-68f8-4dc0-9706-09460be29879",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.bid_reason",
+  "node_metadata": {
+    "name": "bid_reason",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts",
+    "signature": "bid_reason: str"
+  },
+  "session_id": "6b8d97a3-e517-476b-b5e3-3a7f05ba9a68",
+  "created_at": "2026-10-26T04:49:46.361Z",
+  "updated_at": "2026-10-26T04:49:46.361Z",
+  "code_snapshot": "bid_reason: str",
+  "reasoning": "What changed: Configurable run sizes + explanations. Shared: AgentOptions.maxListings (Search, 10-300, default 40) and shortlistPercent (Filter & rank, 1-25%, default 10); JobSummary.found_by; JobAssessment; shortlistSize(found, percent). Worker pipeline: query planning with reasons, recommended + per-query search rounds with paging up to maxListings, gates, Claude first pass on list data when more than 2x shortlist, details only for the best, final Claude rank with fit/competition/win chance/why/skills/bid, drafts; runFindJobs limits. Migrations: job_assessment (applied); job_pipeline applied without the judge-row delete (refused by permissions), file updated; agent_search renamed 20261023155900 to fix a version collision with another session's 20261023160000_hobby_details. Admin: Max listings / Shortlist % fields, Job radar assessment view, setup probe on jobs.assessment.\nWhy: User wants to choose listing count (up to 300) and shortlist %, and explanations with skills-based confidence, applicants and win chance for every keep/drop.\nGoal: Large explained runs that stay fast by fetching details only for top candidates.\nRequirement: \nPrevious state: \nDecision: Claude first pass on list data selects ~2x shortlist for agy details (agy ~2 min/job). Assessment as one jsonb column. Admin and worker typecheck pass.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-26T04:49:46.361Z",
+      "before": "",
+      "after": "bid_reason: str",
+      "reasoning": "What changed: Configurable run sizes + explanations. Shared: AgentOptions.maxListings (Search, 10-300, default 40) and shortlistPercent (Filter & rank, 1-25%, default 10); JobSummary.found_by; JobAssessment; shortlistSize(found, percent). Worker pipeline: query planning with reasons, recommended + per-query search rounds with paging up to maxListings, gates, Claude first pass on list data when more than 2x shortlist, details only for the best, final Claude rank with fit/competition/win chance/why/skills/bid, drafts; runFindJobs limits. Migrations: job_assessment (applied); job_pipeline applied without the judge-row delete (refused by permissions), file updated; agent_search renamed 20261023155900 to fix a version collision with another session's 20261023160000_hobby_details. Admin: Max listings / Shortlist % fields, Job radar assessment view, setup probe on jobs.assessment.\nWhy: User wants to choose listing count (up to 300) and shortlist %, and explanations with skills-based confidence, applicants and win chance for every keep/drop.\nGoal: Large explained runs that stay fast by fetching details only for top candidates.\nRequirement: \nPrevious state: \nDecision: Claude first pass on list data selects ~2x shortlist for agy details (agy ~2 min/job). Assessment as one jsonb column. Admin and worker typecheck pass.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

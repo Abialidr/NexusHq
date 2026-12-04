@@ -1,0 +1,383 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#DEFAULT_WORKER_EMAIL",
+      "name": "DEFAULT_WORKER_EMAIL",
+      "type": "variable",
+      "signature": "DEFAULT_WORKER_EMAIL = \"worker@nexushq.local\"",
+      "description": "Default email of the Supabase worker account created by the setup wizard.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#Connection",
+      "name": "Connection",
+      "type": "interface",
+      "signature": "export interface Connection {",
+      "description": "Setup wizard credentials: Supabase URL, publishable key, secret key and optional personal access token for migrations; secrets never stored.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#Migration",
+      "name": "Migration",
+      "type": "interface",
+      "signature": "export interface Migration {",
+      "description": "A database migration file identified by version and name from supabase/migrations.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#DbState",
+      "name": "DbState",
+      "type": "interface",
+      "signature": "export interface DbState {",
+      "description": "Database install status shown by the setup wizard: ready, pending migrations, needs access token, or manual.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#SetupCheck",
+      "name": "SetupCheck",
+      "type": "interface",
+      "signature": "export interface SetupCheck {",
+      "description": "Result of the setup wizard connection check: project ref, database migration state, existing admin users and whether the worker user exists.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#SetupInput",
+      "name": "SetupInput",
+      "type": "interface",
+      "signature": "export interface SetupInput extends Connection {",
+      "description": "Full setup wizard input: connection credentials plus admin email/password and worker account email.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#SetupStep",
+      "name": "SetupStep",
+      "type": "interface",
+      "signature": "export interface SetupStep {",
+      "description": "One reported step of a setup run (migrations, admin user, worker user, config file) with done/skipped/error status.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#projectRef",
+      "name": "projectRef",
+      "type": "function",
+      "signature": "export function projectRef(url: string): string | null {",
+      "description": "Extracts the Supabase project ref from a *.supabase.co URL, needed for Management API migration calls.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#normalizeUrl",
+      "name": "normalizeUrl",
+      "type": "function",
+      "signature": "export function normalizeUrl(url: string) {",
+      "description": "Trims whitespace and trailing slashes from a Supabase project URL.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#adminClient",
+      "name": "adminClient",
+      "type": "function",
+      "signature": "function adminClient(c: Connection): SupabaseClient {",
+      "description": "Creates a privileged Supabase client from the secret key for setup-only user administration.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#checkKeys",
+      "name": "checkKeys",
+      "type": "function",
+      "signature": "async function checkKeys(c: Connection) {",
+      "description": "Validates the Supabase project URL, publishable key (auth settings endpoint) and secret key (auth admin list users) during setup.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#migrationFiles",
+      "name": "migrationFiles",
+      "type": "function",
+      "signature": "export function migrationFiles(): (Migration & { file: string })[] {",
+      "description": "Lists supabase/migrations SQL files in version order for the setup wizard to install.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#managementQuery",
+      "name": "managementQuery",
+      "type": "function",
+      "signature": "async function managementQuery(ref: string, token: string, query: string): Promise<Record<string, unknown>[]> {",
+      "description": "Runs SQL against a Supabase project through the Management API database/query endpoint with a personal access token; used to apply migrations.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#schemaLooksInstalled",
+      "name": "schemaLooksInstalled",
+      "type": "function",
+      "signature": "async function schemaLooksInstalled(c: Connection): Promise<boolean> {",
+      "description": "Token-free probe whether the NexusHQ schema is installed by querying the agent_settings table with the secret key.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#dbState",
+      "name": "dbState",
+      "type": "function",
+      "signature": "async function dbState(c: Connection, ref: string | null): Promise<DbState> {",
+      "description": "Decides whether the database is ready, has pending migrations, needs an access token, or must be migrated manually.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#applyMigrations",
+      "name": "applyMigrations",
+      "type": "function",
+      "signature": "async function applyMigrations(c: Connection, ref: string, pending: Migration[]): Promise<string> {",
+      "description": "Installs pending SQL migrations one transaction per file via the Management API and records them in supabase_migrations.schema_migrations like the Supabase CLI.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#allUsers",
+      "name": "allUsers",
+      "type": "function",
+      "signature": "async function allUsers(client: SupabaseClient): Promise<User[]> {",
+      "description": "Pages through every Supabase auth user with the admin API.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#roleOf",
+      "name": "roleOf",
+      "type": "function",
+      "signature": "roleOf = (u: User) => (u.app_metadata as { role?: string } | undefined)?.role",
+      "description": "Reads the app_metadata role (admin/worker) of an auth user.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#upsertUser",
+      "name": "upsertUser",
+      "type": "function",
+      "signature": "async function upsertUser(client: SupabaseClient, users: User[], email: string, password: string, role: \"admin\" | \"worker\") {",
+      "description": "Creates or updates a confirmed Supabase auth user with a password and app_metadata role (admin or worker) during setup.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#checkSetup",
+      "name": "checkSetup",
+      "type": "function",
+      "signature": "export async function checkSetup(c: Connection): Promise<SetupCheck> {",
+      "description": "Setup wizard check: validates keys, inspects database migration state, lists admin users and detects the worker account.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#runSetup",
+      "name": "runSetup",
+      "type": "function",
+      "signature": "export async function runSetup(input: SetupInput): Promise<{ ok: boolean; steps: SetupStep[] }> {",
+      "description": "Runs first-run installation: apply migrations, create admin user if none, create/reset worker user with random password stored DPAPI-encrypted locally, then write nexushq.config.json last so failures are re-runnable.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#appliedMigrations_renamed",
+      "name": "appliedMigrations",
+      "type": "function",
+      "signature": "async function appliedVersions(ref: string, token: string): Promise<Set<string> | null> {",
+      "description": "Reads applied migration versions from supabase_migrations.schema_migrations, or null when no history table exists.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#appliedMigrations",
+      "name": "appliedMigrations",
+      "type": "function",
+      "signature": "async function appliedMigrations(ref: string, token: string): Promise<{ versions: Set<string>; names: Set<string> } | null> {",
+      "description": "Reads applied migration versions and names from supabase_migrations.schema_migrations so the setup wizard skips files already applied, including ones applied via the Supabase MCP or dashboard under a different timestamp version.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#newestSchemaInstalled",
+      "name": "newestSchemaInstalled",
+      "type": "function",
+      "signature": "async function newestSchemaInstalled(c: Connection): Promise<boolean> {",
+      "description": "Token-free check in the setup wizard whether the newest migration (worker_status.mcp column for MCP connections) is installed, so a re-run without a Supabase access token still asks for one when a newer migration is missing.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#DbState",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#Migration"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#SetupCheck",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#DbState"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#SetupInput",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#Connection"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#adminClient",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#Connection"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#adminClient",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#normalizeUrl"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#checkKeys",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#Connection"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#checkKeys",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#adminClient"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#checkKeys",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#normalizeUrl"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#migrationFiles",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#Migration"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#schemaLooksInstalled",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#Connection"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#schemaLooksInstalled",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#adminClient"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#dbState",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#Connection"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#dbState",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#DbState"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#dbState",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#appliedMigrations"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#dbState",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#migrationFiles"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#dbState",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#newestSchemaInstalled"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#dbState",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#schemaLooksInstalled"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#applyMigrations",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#Connection"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#applyMigrations",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#Migration"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#applyMigrations",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#managementQuery"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#applyMigrations",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#migrationFiles"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#checkSetup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#Connection"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#checkSetup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#DEFAULT_WORKER_EMAIL"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#checkSetup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#SetupCheck"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#checkSetup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#adminClient"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#checkSetup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#allUsers"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#checkSetup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#checkKeys"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#checkSetup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#dbState"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#checkSetup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#projectRef"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#checkSetup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#roleOf"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#runSetup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#DEFAULT_WORKER_EMAIL"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#runSetup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#SetupCheck"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#runSetup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#SetupInput"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#runSetup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#SetupStep"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#runSetup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#adminClient"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#runSetup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#allUsers"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#runSetup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#applyMigrations"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#runSetup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#checkSetup"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#runSetup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#normalizeUrl"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#runSetup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#projectRef"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#runSetup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#roleOf"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#runSetup",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#upsertUser"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#appliedMigrations_renamed",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#managementQuery"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#appliedMigrations",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#managementQuery"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#newestSchemaInstalled",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#Connection"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#newestSchemaInstalled",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#adminClient"
+    }
+  ]
+}

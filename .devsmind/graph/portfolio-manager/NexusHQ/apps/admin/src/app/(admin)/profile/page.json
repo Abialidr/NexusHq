@@ -1,0 +1,22 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/profile/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/profile/page.tsx#metadata.title",
+      "name": "title",
+      "type": "variable",
+      "signature": "title: \"Profile & About\"",
+      "description": "Browser tab title for the Profile & About admin page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/profile/page.tsx#ProfilePage",
+      "name": "ProfilePage",
+      "type": "function",
+      "signature": "export default async function ProfilePage() {",
+      "description": "Server page loading the singleton profile row from Supabase for the profile editor.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

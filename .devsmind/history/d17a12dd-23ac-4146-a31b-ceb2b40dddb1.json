@@ -1,0 +1,23 @@
+{
+  "id": "d17a12dd-23ac-4146-a31b-ceb2b40dddb1",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PORTFOLIO_URL",
+  "node_metadata": {
+    "name": "PORTFOLIO_URL",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts",
+    "signature": "PORTFOLIO_URL = process.env.PORTFOLIO_URL || \"https://abiali-brews-code.vercel.app\""
+  },
+  "session_id": "0a9f292a-b7cc-4f9a-a607-183d493147db",
+  "created_at": "2026-11-03T07:36:55.095Z",
+  "updated_at": "2026-11-03T07:36:55.095Z",
+  "code_snapshot": "PORTFOLIO_URL = process.env.PORTFOLIO_URL || \"https://abiali-brews-code.vercel.app\"",
+  "reasoning": "What changed: Added PORTFOLIO_URL (default https://abiali-brews-code.vercel.app, env override) as a 'Portfolio:' line in the profile brief, and the Writer prompt now must include that link exactly once in every cover letter.\nWhy: User wants their live portfolio linked in every proposal; the profile table has no site URL field.\nGoal: Every drafted cover letter points clients to the portfolio site.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-03T07:36:55.095Z",
+      "before": "",
+      "after": "PORTFOLIO_URL = process.env.PORTFOLIO_URL || \"https://abiali-brews-code.vercel.app\"",
+      "reasoning": "What changed: Added PORTFOLIO_URL (default https://abiali-brews-code.vercel.app, env override) as a 'Portfolio:' line in the profile brief, and the Writer prompt now must include that link exactly once in every cover letter.\nWhy: User wants their live portfolio linked in every proposal; the profile table has no site URL field.\nGoal: Every drafted cover letter points clients to the portfolio site.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

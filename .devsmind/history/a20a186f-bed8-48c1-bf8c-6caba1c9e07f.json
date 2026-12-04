@@ -1,0 +1,23 @@
+{
+  "id": "a20a186f-bed8-48c1-bf8c-6caba1c9e07f",
+  "node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JobStats",
+  "node_metadata": {
+    "name": "JobStats",
+    "type": "interface",
+    "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts",
+    "signature": "export interface JobStats {"
+  },
+  "session_id": "d1c464b9-c9df-4aa9-8177-2ed08ce5b625",
+  "created_at": "2026-11-18T07:46:25.851Z",
+  "updated_at": "2026-11-18T07:46:25.851Z",
+  "code_snapshot": "export interface JobStats {\n  proposals: number | null;        // exact count (Freelancer Plus); null when Upwork only gave a tier\n  proposals_tier: string | null;   // e.g. \"20 to 50\"\n  invites_sent: number | null;\n  interviewing: number | null;\n  offered: number | null;\n  hired: number | null;\n  bid_avg: number | null;          // what other applicants bid (unit not specified by Upwork)\n  bid_min: number | null;\n  bid_max: number | null;\n  client_hire_rate: number | null; // %\n  client_feedback: number | null;  // 0-5\n  client_spend: number | null;     // USD\n  closed: boolean;                 // the job is no longer open to proposals\n  checked_at: string;\n  competition_score?: number;      // 0-100, higher = easier to stand out, relative to the compared batch\n  competition_rank?: number;       // 1 = least competition in the batch\n  compared_with?: number;          // batch size\n  competition_why?: string;\n}",
+  "reasoning": "What changed: Added a Compare competition button to Job radar. It queues a new refresh_job_stats command with the ids of the jobs currently on screen (current tab + date range). Worker job-stats.ts reads live Upwork stats per job (hiring activity, bids, client record, exact proposal count), saves them to new jobs.stats / stats_at columns, then ranks the batch with shared rankByCompetition. Admin adds a Sort by Least competition option, rank chip per job and a last-read note. Migration 20261118120000_job_stats applied.\nWhy: Competition stats change within hours; the user wanted one click to refresh stats for all filtered jobs and see which shine best relative to each other, not a threshold filter.\nGoal: Re-sort filtered Job radar jobs best to worst by comparative competition from fresh Upwork stats, hiding nothing.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-18T07:46:25.851Z",
+      "before": "",
+      "after": "export interface JobStats {\n  proposals: number | null;        // exact count (Freelancer Plus); null when Upwork only gave a tier\n  proposals_tier: string | null;   // e.g. \"20 to 50\"\n  invites_sent: number | null;\n  interviewing: number | null;\n  offered: number | null;\n  hired: number | null;\n  bid_avg: number | null;          // what other applicants bid (unit not specified by Upwork)\n  bid_min: number | null;\n  bid_max: number | null;\n  client_hire_rate: number | null; // %\n  client_feedback: number | null;  // 0-5\n  client_spend: number | null;     // USD\n  closed: boolean;                 // the job is no longer open to proposals\n  checked_at: string;\n  competition_score?: number;      // 0-100, higher = easier to stand out, relative to the compared batch\n  competition_rank?: number;       // 1 = least competition in the batch\n  compared_with?: number;          // batch size\n  competition_why?: string;\n}",
+      "reasoning": "What changed: Added a Compare competition button to Job radar. It queues a new refresh_job_stats command with the ids of the jobs currently on screen (current tab + date range). Worker job-stats.ts reads live Upwork stats per job (hiring activity, bids, client record, exact proposal count), saves them to new jobs.stats / stats_at columns, then ranks the batch with shared rankByCompetition. Admin adds a Sort by Least competition option, rank chip per job and a last-read note. Migration 20261118120000_job_stats applied.\nWhy: Competition stats change within hours; the user wanted one click to refresh stats for all filtered jobs and see which shine best relative to each other, not a threshold filter.\nGoal: Re-sort filtered Job radar jobs best to worst by comparative competition from fresh Upwork stats, hiding nothing.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

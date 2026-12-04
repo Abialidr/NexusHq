@@ -1,0 +1,23 @@
+{
+  "id": "6fd687b1-8cc9-4eb3-aae7-0647b76573e2",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ResumeSheet.tsx#ResumeData",
+  "node_metadata": {
+    "name": "ResumeData",
+    "type": "interface",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ResumeSheet.tsx",
+    "signature": "export interface ResumeData {"
+  },
+  "session_id": "5d355d77-0969-4baa-8838-c61cb64f27f5",
+  "created_at": "2026-10-26T14:49:26.910Z",
+  "updated_at": "2026-10-26T14:49:26.910Z",
+  "code_snapshot": "export interface ResumeData {\n  name: string; role: string; contact: string[]; headline: string; summary: string; skills: string[];\n  experience: { role: string; company: string; period: string; bullets: string[] }[];\n  projects: { name: string; line: string }[];\n  education: { title: string; org: string; when: string }[];\n}",
+  "reasoning": "What changed: Roadmap H/I/J. H: Writer DRAFT_SCHEMA + prompt produce a job-tailored resume (jobs.draft.resume); admin /resume page (base resume from published data, ?job=<id> tailored) with print/PDF styles; Job radar 'Tailored resume' button. I+J: migrations 20261026150000_upwork_inbox (agent_id inbox/profile; upwork_snapshots, upwork_rooms, upwork_actions with RLS) and 20261026150100_inbox_agents (Claude Code Sonnet rows), both applied. Shared: AgentId inbox/profile + AGENTS cards, UPWORK_ACTIVITY_TOOLS / UPWORK_CONFIRMED_TOOLS, upwork.ts types and limits, four new commands. Worker upwork.ts: syncUpwork, profileSync, previewAction, confirmAction. Admin: Upwork inbox page, server actions with status checks, nav, DB types, labels, hints.\nWhy: User asked to build roadmap stages H, I and J so the whole Upwork assistant is complete.\nGoal: Resume builder, read-only Upwork activity with briefs and reply drafts, and Upwork profile/message writes that only happen after the user's explicit click.\nRequirement: \nPrevious state: \nDecision: Messages have no Upwork preview (send_message executes immediately), so Send is a two-click button and the worker verifies the sent text by reading it back. Profile updates use Upwork's preview/confirm, so confirm runs exactly the stored preview. Writes are restricted to Claude Code because agy permissions persist in its settings file.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-26T14:49:26.910Z",
+      "before": "",
+      "after": "export interface ResumeData {\n  name: string; role: string; contact: string[]; headline: string; summary: string; skills: string[];\n  experience: { role: string; company: string; period: string; bullets: string[] }[];\n  projects: { name: string; line: string }[];\n  education: { title: string; org: string; when: string }[];\n}",
+      "reasoning": "What changed: Roadmap H/I/J. H: Writer DRAFT_SCHEMA + prompt produce a job-tailored resume (jobs.draft.resume); admin /resume page (base resume from published data, ?job=<id> tailored) with print/PDF styles; Job radar 'Tailored resume' button. I+J: migrations 20261026150000_upwork_inbox (agent_id inbox/profile; upwork_snapshots, upwork_rooms, upwork_actions with RLS) and 20261026150100_inbox_agents (Claude Code Sonnet rows), both applied. Shared: AgentId inbox/profile + AGENTS cards, UPWORK_ACTIVITY_TOOLS / UPWORK_CONFIRMED_TOOLS, upwork.ts types and limits, four new commands. Worker upwork.ts: syncUpwork, profileSync, previewAction, confirmAction. Admin: Upwork inbox page, server actions with status checks, nav, DB types, labels, hints.\nWhy: User asked to build roadmap stages H, I and J so the whole Upwork assistant is complete.\nGoal: Resume builder, read-only Upwork activity with briefs and reply drafts, and Upwork profile/message writes that only happen after the user's explicit click.\nRequirement: \nPrevious state: \nDecision: Messages have no Upwork preview (send_message executes immediately), so Send is a two-click button and the worker verifies the sent text by reading it back. Profile updates use Upwork's preview/confirm, so confirm runs exactly the stored preview. Writes are restricted to Claude Code because agy permissions persist in its settings file.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/site/SiteHeader.tsx",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/nexushq-portfolio/src/components/site/SiteHeader.tsx#NAV": {
+      "h": "3429f6a3531d511b",
+      "v": "Avj3/QH++Aj4BfsN+f/6BwMGDAEC+wgA/wIDAgH8AQsA//8E/wL7Af8CAQAI+f7/CgT19Pf0/Ab4//7/CwD9Cgj/9wz/+wD4/f0D+AH7APsHBQIGAv4D/Af/Bf0EAvP5AvgEBgD4Bwn5BAoCAQr5CPb4+v71BRAE+gQJ9fL7/gAEDQMK/fz9/vcCBAn9EAfy/gQI9f8BA/8L9/v9+QcEBfP8/Qb09gwE8vwA+vT/CAcLAfv9+AD9/v0ABAIE//76/gr//Q0A9f0RAQL+9f75BvP++woDAQvzAgL1+/cEBQD/+/39APYDBP8J+wQG/wL6+/b5/gr6+fgOAwr6/Ab9+wH/+gb+Av4ABv0KA/0C/hAA+gMQAf4FAv/+BP4HAvUPBfX5//QB+wIC+fsACQQD/wMBBgYJA/n7+v0EA/sF9gD6AgsB/QL9Df0I/wHxAwICBQL6+AUE///7DP/5B/8ABQn6/Av9Bfv6+wIMBAgJ/gMG9+/0AP8BCfz7Af8G/vkG"
+    },
+    "{portfolio-manager}/nexushq-portfolio/src/components/site/SiteHeader.tsx#SiteHeader": {
+      "h": "dfe1630d733654e1",
+      "v": "9P3+/gYHA/76Bf4OAQACAQMJCwUB+QQC+AT/Af33/An9/AD0AAD8/QH7/gAI+gUFBgD+8AHtAgb9/QMFDwH+DA//9gv1BgT1CPsI+v/4+v8C/PoCAfwD/Pz//gEJ/PL4+/79BgADDgoA+QwBAQoAAfj98vkBAhP5AQYB8/gIAAADCPcECf0G+vYPAgj8EAPuAv3/8/4JAPwC//z9/AkABvz78v7x8wz88/v9AfQICgQC/QD7+Pz79/sGBAIB+gTzAQ4JBAb6Av4PAAQA/Pr5AAD2BQYC+wj7+f/xAgkF/wAD/wD+/Pv7/fQBBAQFAv4IAPz3/gv2+wUIAgz/AAUA/gT6BQb7/vYC+/4IBgUE/Qf9/QADBfX7BPwDBPsLAPYJBgMA/vEE/AMB9vUCDQAD9wT/BPwBAvv8/AT/CP0H/AAD/An+/QT9AgUB/QL2BwIHAAj7/f8HCgP4Cv78E/wAAQf5/QX6/fv6APsGBP0BAgr/+/X4Bf4E/gAGAgQL//kI"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "b86ba4ec-f79c-4515-a23d-2011018f5878",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#queriesPrompt",
+  "node_metadata": {
+    "name": "queriesPrompt",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts",
+    "signature": "function queriesPrompt(profile: string, focus: string, n: number) {"
+  },
+  "session_id": "6b8d97a3-e517-476b-b5e3-3a7f05ba9a68",
+  "created_at": "2026-10-26T04:49:46.432Z",
+  "updated_at": "2026-10-26T04:49:46.432Z",
+  "code_snapshot": "function queriesPrompt(profile: string, focus: string, n: number) {\n  return `You are the Search agent of a freelancer's job finder. Plan ${n} different Upwork job search queries (2-5 words each)\nthat would find jobs this freelancer is a strong fit for${focus ? `, focused on: \"${focus}\"` : \"\"}. Cover their main skills and\nproject types without overlapping. For each give a one-sentence \"why\" tied to the profile. Do not call any tools.\n\n${profile}`;\n}",
+  "reasoning": "What changed: Configurable run sizes + explanations. Shared: AgentOptions.maxListings (Search, 10-300, default 40) and shortlistPercent (Filter & rank, 1-25%, default 10); JobSummary.found_by; JobAssessment; shortlistSize(found, percent). Worker pipeline: query planning with reasons, recommended + per-query search rounds with paging up to maxListings, gates, Claude first pass on list data when more than 2x shortlist, details only for the best, final Claude rank with fit/competition/win chance/why/skills/bid, drafts; runFindJobs limits. Migrations: job_assessment (applied); job_pipeline applied without the judge-row delete (refused by permissions), file updated; agent_search renamed 20261023155900 to fix a version collision with another session's 20261023160000_hobby_details. Admin: Max listings / Shortlist % fields, Job radar assessment view, setup probe on jobs.assessment.\nWhy: User wants to choose listing count (up to 300) and shortlist %, and explanations with skills-based confidence, applicants and win chance for every keep/drop.\nGoal: Large explained runs that stay fast by fetching details only for top candidates.\nRequirement: \nPrevious state: \nDecision: Claude first pass on list data selects ~2x shortlist for agy details (agy ~2 min/job). Assessment as one jsonb column. Admin and worker typecheck pass.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-26T04:49:46.432Z",
+      "before": "",
+      "after": "function queriesPrompt(profile: string, focus: string, n: number) {\n  return `You are the Search agent of a freelancer's job finder. Plan ${n} different Upwork job search queries (2-5 words each)\nthat would find jobs this freelancer is a strong fit for${focus ? `, focused on: \"${focus}\"` : \"\"}. Cover their main skills and\nproject types without overlapping. For each give a one-sentence \"why\" tied to the profile. Do not call any tools.\n\n${profile}`;\n}",
+      "reasoning": "What changed: Configurable run sizes + explanations. Shared: AgentOptions.maxListings (Search, 10-300, default 40) and shortlistPercent (Filter & rank, 1-25%, default 10); JobSummary.found_by; JobAssessment; shortlistSize(found, percent). Worker pipeline: query planning with reasons, recommended + per-query search rounds with paging up to maxListings, gates, Claude first pass on list data when more than 2x shortlist, details only for the best, final Claude rank with fit/competition/win chance/why/skills/bid, drafts; runFindJobs limits. Migrations: job_assessment (applied); job_pipeline applied without the judge-row delete (refused by permissions), file updated; agent_search renamed 20261023155900 to fix a version collision with another session's 20261023160000_hobby_details. Admin: Max listings / Shortlist % fields, Job radar assessment view, setup probe on jobs.assessment.\nWhy: User wants to choose listing count (up to 300) and shortlist %, and explanations with skills-based confidence, applicants and win chance for every keep/drop.\nGoal: Large explained runs that stay fast by fetching details only for top candidates.\nRequirement: \nPrevious state: \nDecision: Claude first pass on list data selects ~2x shortlist for agy details (agy ~2 min/job). Assessment as one jsonb column. Admin and worker typecheck pass.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

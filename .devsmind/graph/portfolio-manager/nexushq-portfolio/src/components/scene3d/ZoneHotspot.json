@@ -1,0 +1,22 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/ZoneHotspot.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/ZoneHotspot.tsx#ZoneHotspotProps",
+      "name": "ZoneHotspotProps",
+      "type": "interface",
+      "signature": "interface ZoneHotspotProps {",
+      "description": "Props for ZoneHotspot: the hotspot data to render, whether it is the currently active/selected zone, and the select callback fired on click.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/ZoneHotspot.tsx#ZoneHotspot",
+      "name": "ZoneHotspot",
+      "type": "function",
+      "signature": "export default function ZoneHotspot({ hotspot, isActive, onSelect }: ZoneHotspotProps) {",
+      "description": "Clickable placeholder café prop (box geometry + floating label) in the 3D scene; hover/click selects its ZoneId, standing in for a future GLB model of that prop (barista counter, menu board, etc.).",
+      "deprecated": 1
+    }
+  ],
+  "connections": []
+}

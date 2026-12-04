@@ -1,0 +1,127 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#Values",
+      "name": "Values",
+      "type": "type_alias",
+      "signature": "export type Values = Record<string, unknown>;",
+      "description": "Form values object shared by admin editor components.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#SelectOptions",
+      "name": "SelectOptions",
+      "type": "type_alias",
+      "signature": "export type SelectOptions = Record<string, { value: string; label: string }[]>;",
+      "description": "Runtime select options per field key, e.g. approved testimonials offered as a project's client quote.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#FieldGroups",
+      "name": "FieldGroups",
+      "type": "function",
+      "signature": "export function FieldGroups({ groups, values, set, options, folder }: {",
+      "description": "Renders section editor field groups as fieldsets of form controls bound to one values object.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#FieldControl",
+      "name": "FieldControl",
+      "type": "function",
+      "signature": "export function FieldControl({ f, value, set, options, folder }: {",
+      "description": "Renders the right admin form input for a field type: text, textarea, markdown, select, tags, lines, links, toggle, image upload, date, number or publish status.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#Tags",
+      "name": "Tags",
+      "type": "function",
+      "signature": "export function Tags({ id, value, set }: { id?: string; value: string[]; set: (v: string[]) => void }) {",
+      "description": "Chip/tag input for string arrays such as skills and stack; Enter or comma adds, backspace removes.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#Lines",
+      "name": "Lines",
+      "type": "function",
+      "signature": "export function Lines({ value, set, placeholder }: { value: string[]; set: (v: string[]) => void; placeholder?: string }) {",
+      "description": "Repeatable single-line inputs for text arrays like highlights, decisions and story paragraphs.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#Links",
+      "name": "Links",
+      "type": "function",
+      "signature": "export function Links({ value, set }: { value: { label: string; url: string }[]; set: (v: { label: string; url: string }[]) => void }) {",
+      "description": "Repeatable label + URL rows for project links and social profiles.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#Markdown",
+      "name": "Markdown",
+      "type": "function",
+      "signature": "function Markdown({ id, value, set }: { id: string; value: string; set: (v: string) => void }) {",
+      "description": "Markdown textarea with a small formatting toolbar (heading, bold, italic, quote, code, link) for article bodies.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#Upload",
+      "name": "Upload",
+      "type": "function",
+      "signature": "export function Upload({ value, set, folder, accept = \"image/*\" }: { value: string; set: (v: string | null) => void; folder: string; accept?: string }) {",
+      "description": "Drag-and-drop file uploader that sends images/PDF/media directly to the public Supabase Storage portfolio bucket with the admin session and stores the object path.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#ProjectMedia",
+      "name": "ProjectMedia",
+      "type": "function",
+      "signature": "export function ProjectMedia({ value, set, folder }: {",
+      "description": "Edits a project's ordered screenshots and video gallery with native previews, descriptions, authenticated file uploads, removal and reordering.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#FieldGroups",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#FieldControl"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#FieldGroups",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#SelectOptions"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#FieldGroups",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#Values"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#FieldControl",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#Lines"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#FieldControl",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#Links"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#FieldControl",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#Markdown"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#FieldControl",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#ProjectMedia"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#FieldControl",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#Tags"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#FieldControl",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#Upload"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#ProjectMedia",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/Fields.tsx#Upload"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ResumeSheet.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ResumeSheet.tsx#ResumeData",
+      "name": "ResumeData",
+      "type": "interface",
+      "signature": "export interface ResumeData {",
+      "description": "Data shape rendered on the printable resume sheet (contact, summary, skills, experience, projects, education).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ResumeSheet.tsx#PrintButton",
+      "name": "PrintButton",
+      "type": "function",
+      "signature": "export function PrintButton() {",
+      "description": "Button that opens the browser print dialog so the resume can be saved as a PDF.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ResumeSheet.tsx#ResumeSheet",
+      "name": "ResumeSheet",
+      "type": "function",
+      "signature": "export default function ResumeSheet({ data }: { data: ResumeData }) {",
+      "description": "Printable one-page resume layout used for both the base resume and job-tailored resumes.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ResumeSheet.tsx#ResumeSheet",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ResumeSheet.tsx#ResumeData"
+    }
+  ]
+}

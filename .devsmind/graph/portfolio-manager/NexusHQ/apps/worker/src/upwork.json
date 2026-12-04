@@ -1,0 +1,2671 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#upworkCfg",
+      "name": "upworkCfg",
+      "type": "function",
+      "signature": "async function upworkCfg(supabase: SupabaseClient, agent: AgentId, write?: (typeof UPWORK_WRITE_TOOLS)[number]): Promise<AgentConfig> {",
+      "description": "Builds an agent config with Upwork MCP tools: read-only activity tools, or exactly one confirmed write tool via Claude Code only (agy allow rules are permanent).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#arr",
+      "name": "arr",
+      "type": "function",
+      "signature": "arr = (items: Schema): Schema => ({ type: \"array\", items })",
+      "description": "JSON schema helper for an array of items in Upwork inbox structured outputs.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.org_uid",
+      "name": "org_uid",
+      "type": "variable",
+      "signature": "org_uid: str",
+      "description": "Upwork freelancer org_uid returned by the activity sync.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.brief",
+      "name": "brief",
+      "type": "variable",
+      "signature": "brief: str",
+      "description": "Agent-written brief of what needs the freelancer's attention on Upwork.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.dashboard",
+      "name": "dashboard",
+      "type": "variable",
+      "signature": "dashboard: str",
+      "description": "Short summary of the Upwork freelancer dashboard in the activity schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.connects_balance",
+      "name": "connects_balance",
+      "type": "variable",
+      "signature": "connects_balance: { type: \"number\" }",
+      "description": "Upwork Connects balance in the activity schema (-1 when unknown).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.id",
+      "name": "id",
+      "type": "variable",
+      "signature": "id: str",
+      "description": "Upwork record id of a proposal, invitation, offer or contract in the activity schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_title",
+      "name": "job_title",
+      "type": "variable",
+      "signature": "job_title: str",
+      "description": "Job title of a proposal or invitation in the activity schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.status_label",
+      "name": "status_label",
+      "type": "variable",
+      "signature": "status_label: str",
+      "description": "Plain-English Upwork proposal status in the activity schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.created",
+      "name": "created",
+      "type": "variable",
+      "signature": "created: str",
+      "description": "Creation date of a proposal or invitation in the activity schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.viewed_by_client",
+      "name": "viewed_by_client",
+      "type": "variable",
+      "signature": "viewed_by_client: bool",
+      "description": "Whether the client opened the proposal, in the activity schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.bid",
+      "name": "bid",
+      "type": "variable",
+      "signature": "bid: str",
+      "description": "Bid terms of a submitted proposal in the activity schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_id",
+      "name": "job_id",
+      "type": "variable",
+      "signature": "job_id: str",
+      "description": "Upwork job posting id of an invitation in the activity schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.client",
+      "name": "client",
+      "type": "variable",
+      "signature": "client: str",
+      "description": "Client name of an invitation, offer or contract in the activity schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.note",
+      "name": "note",
+      "type": "variable",
+      "signature": "note: str",
+      "description": "Client's invitation note in the activity schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.title",
+      "name": "title",
+      "type": "variable",
+      "signature": "title: str",
+      "description": "Title of an offer or contract (or Upwork profile title) in the inbox schemas.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.status",
+      "name": "status",
+      "type": "variable",
+      "signature": "status: str",
+      "description": "Status of an Upwork offer or contract in the activity schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.terms",
+      "name": "terms",
+      "type": "variable",
+      "signature": "terms: str",
+      "description": "Terms of an Upwork offer in the activity schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.started",
+      "name": "started",
+      "type": "variable",
+      "signature": "started: str",
+      "description": "Start date of an Upwork contract in the activity schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#Activity",
+      "name": "Activity",
+      "type": "type_alias",
+      "signature": "type Activity = {",
+      "description": "Typed result of the Upwork activity read: org, brief, dashboard, Connects, proposals, invitations, offers, contracts.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#activityPrompt",
+      "name": "activityPrompt",
+      "type": "function",
+      "signature": "function activityPrompt() {",
+      "description": "Prompt for the Upwork inbox agent to read dashboard, proposals, invitations, offers and contracts with read-only tools and write a brief.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.room_id",
+      "name": "room_id",
+      "type": "variable",
+      "signature": "room_id: str",
+      "description": "Upwork message room id in the rooms schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.other_party",
+      "name": "other_party",
+      "type": "variable",
+      "signature": "other_party: str",
+      "description": "Name of the client on the other side of an Upwork message room.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.context",
+      "name": "context",
+      "type": "variable",
+      "signature": "context: str",
+      "description": "What an Upwork room is about (proposal or contract) in the rooms schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.last_message_at",
+      "name": "last_message_at",
+      "type": "variable",
+      "signature": "last_message_at: str",
+      "description": "Time of the last message in an Upwork room.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.awaiting_reply_from",
+      "name": "awaiting_reply_from",
+      "type": "variable",
+      "signature": "awaiting_reply_from: str",
+      "description": "Who should reply next in an Upwork room: you, them or unknown.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.unread",
+      "name": "unread",
+      "type": "variable",
+      "signature": "unread: bool",
+      "description": "Whether an Upwork room has unread messages.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from",
+      "name": "from",
+      "type": "variable",
+      "signature": "from: str",
+      "description": "Display name of whoever wrote an Upwork chat message.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from_self",
+      "name": "from_self",
+      "type": "variable",
+      "signature": "from_self: bool",
+      "description": "Whether the freelancer wrote the Upwork message.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.at",
+      "name": "at",
+      "type": "variable",
+      "signature": "at: str",
+      "description": "ISO timestamp of when an Upwork chat message was sent.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.text",
+      "name": "text",
+      "type": "variable",
+      "signature": "text: str",
+      "description": "Text of an Upwork message (untrusted client content).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.summary",
+      "name": "summary",
+      "type": "variable",
+      "signature": "summary: str",
+      "description": "Agent summary of an Upwork conversation and what the client wants now.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reply_draft",
+      "name": "reply_draft",
+      "type": "variable",
+      "signature": "reply_draft: str",
+      "description": "Agent-drafted reply for a conversation waiting on the freelancer; editable and only sent after the user's click.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#RoomOut",
+      "name": "RoomOut",
+      "type": "type_alias",
+      "signature": "type RoomOut = {",
+      "description": "Typed Upwork room returned by the inbox agent with messages, summary and reply draft.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#roomsPrompt",
+      "name": "roomsPrompt",
+      "type": "function",
+      "signature": "function roomsPrompt(profile: string, orgUid: string) {",
+      "description": "Prompt for the Upwork inbox agent to read message rooms read-only, summarise each and draft replies from profile facts only.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "name": "syncUpwork",
+      "type": "function",
+      "signature": "export async function syncUpwork(supabase: SupabaseClient) {",
+      "description": "Check Upwork command: reads activity and message rooms via the Upwork inbox agent, stores snapshots and rooms, keeps edited reply drafts and deletes stale rooms.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.overview",
+      "name": "overview",
+      "type": "variable",
+      "signature": "overview: str",
+      "description": "Current Upwork profile overview text read by the Profile sync agent.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.skills",
+      "name": "skills",
+      "type": "variable",
+      "signature": "skills: strs",
+      "description": "Skill list on the Upwork profile, or the complete proposed skill set for a set_skills update.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.availability",
+      "name": "availability",
+      "type": "variable",
+      "signature": "availability: str",
+      "description": "Current availability shown on the freelancer's Upwork profile.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.hourly_rate",
+      "name": "hourly_rate",
+      "type": "variable",
+      "signature": "hourly_rate: str",
+      "description": "Hourly rate shown on the freelancer's Upwork profile (manual change only).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.company",
+      "name": "company",
+      "type": "variable",
+      "signature": "company: str",
+      "description": "Employer name of an employment entry on the Upwork profile.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.period",
+      "name": "period",
+      "type": "variable",
+      "signature": "period: str",
+      "description": "Date range of an employment or education entry on the Upwork profile.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.institution",
+      "name": "institution",
+      "type": "variable",
+      "signature": "institution: str",
+      "description": "School or university of an education entry on the Upwork profile.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.degree",
+      "name": "degree",
+      "type": "variable",
+      "signature": "degree: str",
+      "description": "Degree of an education entry on the freelancer's Upwork profile.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.action",
+      "name": "action",
+      "type": "variable",
+      "signature": "action: { type: \"string\", enum: Object.keys(PROFILE_ACTIONS) }",
+      "description": "Which Upwork profile update the Profile sync agent proposes (title, overview, skills, availability).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.capacity",
+      "name": "capacity",
+      "type": "variable",
+      "signature": "capacity: str",
+      "description": "Proposed Upwork availability capacity value for an update_availability proposal.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.current",
+      "name": "current",
+      "type": "variable",
+      "signature": "current: str",
+      "description": "What Upwork shows now for the field a profile update would change, for side-by-side review.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reason",
+      "name": "reason",
+      "type": "variable",
+      "signature": "reason: str",
+      "description": "One-sentence reason the Profile sync agent gives for proposing an Upwork profile update.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.manual",
+      "name": "manual",
+      "type": "variable",
+      "signature": "manual: strs",
+      "description": "Profile differences only fixable by hand on upwork.com (employment, education, portfolio, rate).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#ProfileOut",
+      "name": "ProfileOut",
+      "type": "type_alias",
+      "signature": "type ProfileOut = {",
+      "description": "Typed Profile sync result: current Upwork profile, proposed updates and manual notes.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#profilePrompt",
+      "name": "profilePrompt",
+      "type": "function",
+      "signature": "function profilePrompt(profile: string) {",
+      "description": "Prompt for the Profile sync agent to read the Upwork profile read-only and propose title/overview/skills/availability updates from admin profile facts.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#profileSync",
+      "name": "profileSync",
+      "type": "function",
+      "signature": "export async function profileSync(supabase: SupabaseClient) {",
+      "description": "Check my profile command: stores the Upwork profile snapshot and replaces unacted proposals with new validated draft profile updates; nothing is sent.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#CONFIRM_TYPE.update_title",
+      "name": "update_title",
+      "type": "variable",
+      "signature": "update_title: \"profile_update_title\"",
+      "description": "confirm_preview type for an Upwork profile title update preview.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#CONFIRM_TYPE.update_overview",
+      "name": "update_overview",
+      "type": "variable",
+      "signature": "update_overview: \"profile_update_overview\"",
+      "description": "confirm_preview type for an Upwork profile overview update preview.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#CONFIRM_TYPE.update_availability",
+      "name": "update_availability",
+      "type": "variable",
+      "signature": "update_availability: \"profile_update_availability\"",
+      "description": "confirm_preview type for an Upwork profile availability update preview.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#CONFIRM_TYPE.set_skills",
+      "name": "set_skills",
+      "type": "variable",
+      "signature": "set_skills: \"profile_set_skills\"",
+      "description": "confirm_preview type for an Upwork profile skill set replacement preview.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#loadAction",
+      "name": "loadAction",
+      "type": "function",
+      "signature": "async function loadAction(supabase: SupabaseClient, id: string): Promise<UpworkAction> {",
+      "description": "Loads one upwork_actions row (a pending Upwork write) by id for preview or confirm.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#setAction",
+      "name": "setAction",
+      "type": "function",
+      "signature": "setAction = (supabase: SupabaseClient, id: string, patch: Record<string, unknown>) => supabase.from(\"upwork_actions\").update(patch).eq(\"id\", id)",
+      "description": "Updates the status, preview or result of an upwork_actions row from the worker.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#sameJson",
+      "name": "sameJson",
+      "type": "function",
+      "signature": "sameJson = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)",
+      "description": "Compares params the agent reports it sent to Upwork with the user's exact params before keeping a preview.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#norm",
+      "name": "norm",
+      "type": "function",
+      "signature": "norm = (s: string) => s.replace(/\\s+/g, \" \").trim()",
+      "description": "Whitespace-normalises text to check that the message sent on Upwork matches the user's reply exactly.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_id",
+      "name": "preview_id",
+      "type": "variable",
+      "signature": "preview_id: str",
+      "description": "Server-side Upwork preview id returned by update_profile, later used by confirm_preview.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.params_sent",
+      "name": "params_sent",
+      "type": "variable",
+      "signature": "params_sent: str",
+      "description": "Params the agent says it passed to update_profile, echoed back to verify they match the user's.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_text",
+      "name": "preview_text",
+      "type": "variable",
+      "signature": "preview_text: str",
+      "description": "What Upwork's preview says the profile update will change, shown before the user confirms.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.warnings",
+      "name": "warnings",
+      "type": "variable",
+      "signature": "warnings: strs",
+      "description": "Rejected values or notes Upwork returned with a profile update preview.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewAction",
+      "name": "previewAction",
+      "type": "function",
+      "signature": "export async function previewAction(supabase: SupabaseClient, id: string) {",
+      "description": "Preview on Upwork command: calls update_profile (preview only) with the user's exact params via Claude Code and stores the preview id and text.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.ok",
+      "name": "ok",
+      "type": "variable",
+      "signature": "ok: bool",
+      "description": "Schema field: whether Upwork reported the confirmed action succeeded.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.detail",
+      "name": "detail",
+      "type": "variable",
+      "signature": "detail: str",
+      "description": "Schema field: Upwork's response text in one or two sentences for a confirmed action.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.newest_own_message",
+      "name": "newest_own_message",
+      "type": "variable",
+      "signature": "newest_own_message: str",
+      "description": "Newest message the freelancer sent, read back after sending to verify the exact text.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmAction",
+      "name": "confirmAction",
+      "type": "function",
+      "signature": "export async function confirmAction(supabase: SupabaseClient, id: string) {",
+      "description": "User-confirmed Upwork write: runs confirm_preview for a previewed profile update, or send_message for a reply with read-back text verification.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#Invitation",
+      "name": "Invitation",
+      "type": "type_alias",
+      "signature": "type Invitation = { id?: string; job_id?: string; job_title?: string; client?: string; note?: string };",
+      "description": "Shape of one saved Upwork client invitation (id, job id, job title, client, invitation note) as stored in the invitations snapshot.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.cover_letter",
+      "name": "cover_letter",
+      "type": "variable",
+      "signature": "cover_letter: str",
+      "description": "Schema field for the AI-written proposal cover letter when replying to an Upwork invitation.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.notes",
+      "name": "notes",
+      "type": "variable",
+      "signature": "notes: str",
+      "description": "One-sentence note to the freelancer about what to double-check before sending a staged proposal.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.question",
+      "name": "question",
+      "type": "variable",
+      "signature": "question: str",
+      "description": "Screening question text of a job, copied exactly so Upwork matches the answer to it.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.answer",
+      "name": "answer",
+      "type": "variable",
+      "signature": "answer: str",
+      "description": "The freelancer's answer to one screening question of a job proposal or invitation reply.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#INVITE_CONFIRM_TYPE.accept",
+      "name": "accept",
+      "type": "variable",
+      "signature": "accept: \"proposal_accept_invitation\"",
+      "description": "Upwork confirm_preview type used to confirm accepting a client invitation and submitting the proposal.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#INVITE_CONFIRM_TYPE.decline",
+      "name": "decline",
+      "type": "variable",
+      "signature": "decline: \"proposal_decline_invitation\"",
+      "description": "Upwork confirm_preview type used to confirm declining a client invitation.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#draftInvitation",
+      "name": "draftInvitation",
+      "type": "function",
+      "signature": "export async function draftInvitation(supabase: SupabaseClient, invitationId: string) {",
+      "description": "Reads an invited Upwork job and writes a cover letter, bid and screening answers from the freelancer profile, saving it as a draft invitation reply; read-only, sends nothing.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#inviteCall",
+      "name": "inviteCall",
+      "type": "function",
+      "signature": "function inviteCall(act: UpworkAction) {",
+      "description": "Builds the manage_proposals action and params (accept_invitation with cover letter, bid, answers, or decline_invitation) for one stored invitation action.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewInvitation",
+      "name": "previewInvitation",
+      "type": "function",
+      "signature": "async function previewInvitation(supabase: SupabaseClient, act: UpworkAction) {",
+      "description": "Asks Upwork for a preview of accepting or declining an invitation, checks the preview used the freelancer's exact text, and stores it; submits nothing.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmInvitation",
+      "name": "confirmInvitation",
+      "type": "function",
+      "signature": "async function confirmInvitation(supabase: SupabaseClient, act: UpworkAction) {",
+      "description": "After the freelancer presses Confirm, runs the stored Upwork preview to accept (send proposal) or decline the invitation, then removes it from the saved invitations.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_type",
+      "name": "job_type",
+      "type": "variable",
+      "signature": "job_type: str",
+      "description": "Whether the job is fixed price or hourly, decides if project length and payment mode are needed for the proposal.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.estimated_duration",
+      "name": "estimated_duration",
+      "type": "variable",
+      "signature": "estimated_duration: str",
+      "description": "Fixed-price project length option Upwork requires before it builds a proposal preview.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.payment_mode",
+      "name": "payment_mode",
+      "type": "variable",
+      "signature": "payment_mode: str",
+      "description": "Fixed-price payment mode (by project) required with the project length for a proposal preview.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_reference",
+      "name": "job_reference",
+      "type": "variable",
+      "signature": "job_reference: str",
+      "description": "Numeric Upwork job id used as job_reference when creating a proposal for a job from the Job radar.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.already_applied",
+      "name": "already_applied",
+      "type": "variable",
+      "signature": "already_applied: bool",
+      "description": "True when the freelancer already has a proposal on the job, so Apply on Upwork is refused.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.has_invitation",
+      "name": "has_invitation",
+      "type": "variable",
+      "signature": "has_invitation: bool",
+      "description": "True when the client already invited the freelancer to the job, so the invitation reply flow must be used instead of a new proposal.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#prepareProposal",
+      "name": "prepareProposal",
+      "type": "function",
+      "signature": "export async function prepareProposal(supabase: SupabaseClient, jobRowId: string) {",
+      "description": "Job radar Apply on Upwork: takes a shortlisted job's saved cover letter, checks for an existing proposal or invitation, reads the job's screening questions and fixed-price terms, and stages a proposal action (create) to preview and confirm. Upwork has no saved drafts; nothing is submitted here.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#INVITE_CONFIRM_TYPE.create",
+      "name": "create",
+      "type": "variable",
+      "signature": "create: \"proposal\"",
+      "description": "confirm_preview type used to submit a new job proposal (as opposed to accepting or declining an invitation).",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#upworkCfg",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#upworkCfg",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#UPWORK_ACTIVITY_TOOLS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#upworkCfg",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#UPWORK_WRITE_TOOLS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#arr",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#activityPrompt",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#activityPrompt",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.room_id",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.room_id",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.room_id",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.room_id",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.room_id",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.room_id",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.room_id",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.room_id",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.other_party",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.other_party",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.other_party",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.other_party",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.other_party",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.other_party",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.other_party",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.other_party",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.context",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.context",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.context",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.context",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.context",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.context",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.context",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.context",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.last_message_at",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.last_message_at",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.last_message_at",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.last_message_at",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.last_message_at",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.last_message_at",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.last_message_at",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.last_message_at",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.awaiting_reply_from",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.awaiting_reply_from",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.awaiting_reply_from",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.awaiting_reply_from",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.awaiting_reply_from",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.awaiting_reply_from",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.awaiting_reply_from",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.awaiting_reply_from",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.unread",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.unread",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.unread",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.unread",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.unread",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.unread",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.unread",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.unread",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from_self",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from_self",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from_self",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from_self",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from_self",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from_self",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from_self",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from_self",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.at",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.at",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.at",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.at",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.at",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.at",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.at",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.at",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.text",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.text",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.text",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.text",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.text",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.text",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.text",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.text",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.summary",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.summary",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.summary",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.summary",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.summary",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.summary",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.summary",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.summary",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reply_draft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reply_draft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reply_draft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reply_draft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reply_draft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reply_draft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reply_draft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reply_draft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#roomsPrompt",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#roomsPrompt",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#Activity"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#RoomOut"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#activityPrompt"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.awaiting_reply_from"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.brief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.connects_balance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.context"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.dashboard"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.last_message_at"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.org_uid"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.other_party"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reply_draft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.room_id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.summary"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.title"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.unread"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#roomsPrompt"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#upworkCfg"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#ROOM_RETENTION_DAYS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.overview",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.overview",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.overview",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.overview",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.overview",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.overview",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.overview",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.overview",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.skills",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.skills",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.skills",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.skills",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.skills",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.skills",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.skills",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.skills",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.availability",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.availability",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.availability",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.availability",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.availability",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.availability",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.availability",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.availability",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.hourly_rate",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.hourly_rate",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.hourly_rate",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.hourly_rate",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.hourly_rate",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.hourly_rate",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.hourly_rate",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.hourly_rate",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.company",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.company",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.company",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.company",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.company",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.company",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.company",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.company",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.period",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.period",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.period",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.period",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.period",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.period",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.period",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.period",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.institution",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.institution",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.institution",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.institution",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.institution",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.institution",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.institution",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.institution",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.degree",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.degree",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.degree",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.degree",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.degree",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.degree",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.degree",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.degree",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.action",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.action",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.action",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.action",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.action",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.action",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.action",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.action",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.capacity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.capacity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.capacity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.capacity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.capacity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.capacity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.capacity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.capacity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.current",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.current",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.current",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.current",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.current",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.current",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.current",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.current",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reason",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reason",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reason",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reason",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reason",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reason",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reason",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reason",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.manual",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.manual",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.manual",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.manual",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.manual",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.manual",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.manual",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.manual",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#profilePrompt",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#profilePrompt",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#profileSync",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#profileSync",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#profileSync",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#profileSync",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#ProfileOut"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#profileSync",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.action"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#profileSync",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.capacity"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#profileSync",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.current"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#profileSync",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#profileSync",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.manual"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#profileSync",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reason"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#profileSync",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.skills"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#profileSync",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.text"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#profileSync",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#profilePrompt"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#profileSync",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#upworkCfg"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#profileSync",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#checkProfileParams"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#loadAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#setAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_id",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_id",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_id",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_id",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_id",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_id",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_id",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_id",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.params_sent",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.params_sent",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.params_sent",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.params_sent",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.params_sent",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.params_sent",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.params_sent",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.params_sent",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_text",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_text",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_text",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_text",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_text",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_text",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_text",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_text",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.warnings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.warnings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.warnings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.warnings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.warnings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.warnings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.warnings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.warnings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#loadAction"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.action"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.params_sent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_text"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.status"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.warnings"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewInvitation"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#sameJson"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#setAction"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#upworkCfg"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#checkProfileParams"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.ok",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.ok",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.ok",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.ok",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.ok",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.ok",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.ok",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.ok",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.detail",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.detail",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.detail",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.detail",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.detail",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.detail",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.detail",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.detail",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.newest_own_message",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.newest_own_message",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.newest_own_message",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.newest_own_message",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.newest_own_message",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.newest_own_message",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.newest_own_message",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.newest_own_message",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmInvitation"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#loadAction"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#norm"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.action"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.detail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.newest_own_message"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.ok"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.room_id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.status"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#setAction"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#upworkCfg"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.cover_letter",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.cover_letter",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.cover_letter",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.cover_letter",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.cover_letter",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.cover_letter",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.cover_letter",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.cover_letter",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.notes",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.notes",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.notes",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.notes",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.notes",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.notes",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.notes",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.notes",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.question",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.question",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.question",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.question",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.question",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.question",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.question",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.question",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.answer",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.answer",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.answer",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.answer",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.answer",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.answer",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.answer",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.answer",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#draftInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#draftInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#draftInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#draftInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#draftInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#draftInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#draftInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#draftInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#Invitation"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#draftInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.bid"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#draftInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.client"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#draftInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.cover_letter"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#draftInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.estimated_duration"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#draftInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#draftInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#draftInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#draftInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_title"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#draftInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_type"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#draftInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.note"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#draftInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.notes"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#draftInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#upworkCfg"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#draftInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#isInviteDuration"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#inviteCall",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.action"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#inviteCall",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.answer"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#inviteCall",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.bid"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#inviteCall",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.cover_letter"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#inviteCall",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.estimated_duration"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#inviteCall",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_reference"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#inviteCall",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.payment_mode"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#inviteCall",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.question"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#inviteCall",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#isInviteDuration"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#inviteCall"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#norm"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.action"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.cover_letter"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.params_sent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_text"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.status"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.warnings"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#setAction"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#upworkCfg"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#Invitation"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.action"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.detail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.ok"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#setAction"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmInvitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#upworkCfg"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_type",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_type",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_type",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_type",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_type",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_type",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_type",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_type",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.estimated_duration",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.estimated_duration",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.estimated_duration",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.estimated_duration",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.estimated_duration",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.estimated_duration",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.estimated_duration",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.estimated_duration",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.payment_mode",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.payment_mode",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.payment_mode",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.payment_mode",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.payment_mode",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.payment_mode",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.payment_mode",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.payment_mode",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_reference",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_reference",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_reference",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_reference",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_reference",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_reference",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_reference",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_reference",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.already_applied",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.already_applied",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.already_applied",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.already_applied",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.already_applied",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.already_applied",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.already_applied",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.already_applied",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.has_invitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.has_invitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.has_invitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.has_invitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.has_invitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.has_invitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.has_invitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.has_invitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#prepareProposal",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#prepareProposal",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#prepareProposal",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#prepareProposal",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#prepareProposal",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#prepareProposal",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.already_applied"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#prepareProposal",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.answer"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#prepareProposal",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.bid"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#prepareProposal",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.cover_letter"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#prepareProposal",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.estimated_duration"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#prepareProposal",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#prepareProposal",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.has_invitation"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#prepareProposal",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_reference"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#prepareProposal",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_type"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#prepareProposal",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.notes"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#prepareProposal",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.question"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#prepareProposal",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.title"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#prepareProposal",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#upworkCfg"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#prepareProposal",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#isInviteDuration"
+    }
+  ]
+}

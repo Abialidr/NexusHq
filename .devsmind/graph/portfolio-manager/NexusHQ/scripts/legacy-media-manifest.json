@@ -1,0 +1,415 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#root",
+      "name": "root",
+      "type": "variable",
+      "signature": "root = path.resolve(\"..\", \"personalproject-Abiali-Portfolio\", \"static\")",
+      "description": "Participates in building the legacy portfolio asset manifest: associates original files with project galleries and profile assets, recording deterministic Storage paths, sizes and SHA-256 checksums.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#groups.wedfield",
+      "name": "wedfield",
+      "type": "variable",
+      "signature": "wedfield: [\"wedcell\", \"wedcelladmin\", \"wedcellVendors\", \"wback\"]",
+      "description": "Maps this portfolio case study to its original asset directories so consolidated projects retain screenshots and video demonstrations.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#groups.zanadu-health",
+      "name": "zanadu-health",
+      "type": "variable",
+      "signature": "\"zanadu-health\": [\"zanadu\", \"zbackend\"]",
+      "description": "Maps this portfolio case study to its original asset directories so consolidated projects retain screenshots and video demonstrations.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#groups.spotsaver",
+      "name": "spotsaver",
+      "type": "variable",
+      "signature": "spotsaver: [\"spotsaver\"]",
+      "description": "Maps this portfolio case study to its original asset directories so consolidated projects retain screenshots and video demonstrations.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#groups.niusafe",
+      "name": "niusafe",
+      "type": "variable",
+      "signature": "niusafe: [\"Niu\"]",
+      "description": "Maps this portfolio case study to its original asset directories so consolidated projects retain screenshots and video demonstrations.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#groups.neforia",
+      "name": "neforia",
+      "type": "variable",
+      "signature": "neforia: [\"Neforia\"]",
+      "description": "Maps this portfolio case study to its original asset directories so consolidated projects retain screenshots and video demonstrations.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#groups.wedcell-institute",
+      "name": "wedcell-institute",
+      "type": "variable",
+      "signature": "\"wedcell-institute\": [\"institute\"]",
+      "description": "Maps this portfolio case study to its original asset directories so consolidated projects retain screenshots and video demonstrations.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#groups.dharamveer-foundation",
+      "name": "dharamveer-foundation",
+      "type": "variable",
+      "signature": "\"dharamveer-foundation\": [\"dharamveer\"]",
+      "description": "Maps this portfolio case study to its original asset directories so consolidated projects retain screenshots and video demonstrations.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#groups.audio-player",
+      "name": "audio-player",
+      "type": "variable",
+      "signature": "\"audio-player\": [\"audio\"]",
+      "description": "Maps this portfolio case study to its original asset directories so consolidated projects retain screenshots and video demonstrations.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#groups.avantica-design-exercise",
+      "name": "avantica-design-exercise",
+      "type": "variable",
+      "signature": "\"avantica-design-exercise\": [\"avantika\"]",
+      "description": "Maps this portfolio case study to its original asset directories so consolidated projects retain screenshots and video demonstrations.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#groups.d3-bubble-chart",
+      "name": "d3-bubble-chart",
+      "type": "variable",
+      "signature": "\"d3-bubble-chart\": [\"bubble\"]",
+      "description": "Maps this portfolio case study to its original asset directories so consolidated projects retain screenshots and video demonstrations.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#groups.family-tree",
+      "name": "family-tree",
+      "type": "variable",
+      "signature": "\"family-tree\": [\"familyTree\"]",
+      "description": "Maps this portfolio case study to its original asset directories so consolidated projects retain screenshots and video demonstrations.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#groups.jethitech-design-exercise",
+      "name": "jethitech-design-exercise",
+      "type": "variable",
+      "signature": "\"jethitech-design-exercise\": [\"jethi\"]",
+      "description": "Maps this portfolio case study to its original asset directories so consolidated projects retain screenshots and video demonstrations.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#groups.panchatattva-design-exercise",
+      "name": "panchatattva-design-exercise",
+      "type": "variable",
+      "signature": "\"panchatattva-design-exercise\": [\"panch\"]",
+      "description": "Maps this portfolio case study to its original asset directories so consolidated projects retain screenshots and video demonstrations.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#groups.water-tank",
+      "name": "water-tank",
+      "type": "variable",
+      "signature": "\"water-tank\": [\"water\"]",
+      "description": "Maps this portfolio case study to its original asset directories so consolidated projects retain screenshots and video demonstrations.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#groups.art-memory-game",
+      "name": "art-memory-game",
+      "type": "variable",
+      "signature": "\"art-memory-game\": [\"memory\"]",
+      "description": "Maps this portfolio case study to its original asset directories so consolidated projects retain screenshots and video demonstrations.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#groups.calculator",
+      "name": "calculator",
+      "type": "variable",
+      "signature": "calculator: [\"calc\"]",
+      "description": "Maps this portfolio case study to its original asset directories so consolidated projects retain screenshots and video demonstrations.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#mime..png",
+      "name": ".png",
+      "type": "variable",
+      "signature": "\".png\":\"image/png\"",
+      "description": "Maps a legacy file extension to its upload Content-Type for Supabase Storage.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#mime..jpg",
+      "name": ".jpg",
+      "type": "variable",
+      "signature": "\".jpg\":\"image/jpeg\"",
+      "description": "Maps a legacy file extension to its upload Content-Type for Supabase Storage.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#mime..jpeg",
+      "name": ".jpeg",
+      "type": "variable",
+      "signature": "\".jpeg\":\"image/jpeg\"",
+      "description": "Maps a legacy file extension to its upload Content-Type for Supabase Storage.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#mime..webp",
+      "name": ".webp",
+      "type": "variable",
+      "signature": "\".webp\":\"image/webp\"",
+      "description": "Maps a legacy file extension to its upload Content-Type for Supabase Storage.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#mime..webm",
+      "name": ".webm",
+      "type": "variable",
+      "signature": "\".webm\":\"video/webm\"",
+      "description": "Maps a legacy file extension to its upload Content-Type for Supabase Storage.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#mime..mp4",
+      "name": ".mp4",
+      "type": "variable",
+      "signature": "\".mp4\":\"video/mp4\"",
+      "description": "Maps a legacy file extension to its upload Content-Type for Supabase Storage.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#mime..pdf",
+      "name": ".pdf",
+      "type": "variable",
+      "signature": "\".pdf\":\"application/pdf\"",
+      "description": "Maps a legacy file extension to its upload Content-Type for Supabase Storage.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#files",
+      "name": "files",
+      "type": "variable",
+      "signature": "files = []",
+      "description": "Participates in building the legacy portfolio asset manifest: associates original files with project galleries and profile assets, recording deterministic Storage paths, sizes and SHA-256 checksums.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#projects",
+      "name": "projects",
+      "type": "variable",
+      "signature": "projects = []",
+      "description": "Participates in building the legacy portfolio asset manifest: associates original files with project galleries and profile assets, recording deterministic Storage paths, sizes and SHA-256 checksums.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#media",
+      "name": "media",
+      "type": "variable",
+      "signature": "media = []",
+      "description": "Participates in building the legacy portfolio asset manifest: associates original files with project galleries and profile assets, recording deterministic Storage paths, sizes and SHA-256 checksums.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#folder",
+      "name": "folder",
+      "type": "variable",
+      "signature": "folder",
+      "description": "Participates in building the legacy portfolio asset manifest: associates original files with project galleries and profile assets, recording deterministic Storage paths, sizes and SHA-256 checksums.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#dir",
+      "name": "dir",
+      "type": "variable",
+      "signature": "dir = path.join(root, \"Project\", folder)",
+      "description": "Participates in building the legacy portfolio asset manifest: associates original files with project galleries and profile assets, recording deterministic Storage paths, sizes and SHA-256 checksums.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#names",
+      "name": "names",
+      "type": "variable",
+      "signature": "names = fs.readdirSync(dir).sort((a,b) => a.localeCompare(b, undefined, {numeric:true}))",
+      "description": "Participates in building the legacy portfolio asset manifest: associates original files with project galleries and profile assets, recording deterministic Storage paths, sizes and SHA-256 checksums.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#name",
+      "name": "name",
+      "type": "variable",
+      "signature": "name",
+      "description": "Participates in building the legacy portfolio asset manifest: associates original files with project galleries and profile assets, recording deterministic Storage paths, sizes and SHA-256 checksums.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#ext",
+      "name": "ext",
+      "type": "variable",
+      "signature": "ext = path.extname(name).toLowerCase()",
+      "description": "Participates in building the legacy portfolio asset manifest: associates original files with project galleries and profile assets, recording deterministic Storage paths, sizes and SHA-256 checksums.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#source",
+      "name": "source",
+      "type": "variable",
+      "signature": "source = \"Project/\" + folder + \"/\" + name",
+      "description": "Participates in building the legacy portfolio asset manifest: associates original files with project galleries and profile assets, recording deterministic Storage paths, sizes and SHA-256 checksums.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#target",
+      "name": "target",
+      "type": "variable",
+      "signature": "target = \"legacy-20261020/\" + source",
+      "description": "Participates in building the legacy portfolio asset manifest: associates original files with project galleries and profile assets, recording deterministic Storage paths, sizes and SHA-256 checksums.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#bytes",
+      "name": "bytes",
+      "type": "variable",
+      "signature": "bytes = fs.readFileSync(path.join(root, source))",
+      "description": "Participates in building the legacy portfolio asset manifest: associates original files with project galleries and profile assets, recording deterministic Storage paths, sizes and SHA-256 checksums.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#path",
+      "name": "path",
+      "type": "variable",
+      "signature": "path:target",
+      "description": "Participates in building the legacy portfolio asset manifest: associates original files with project galleries and profile assets, recording deterministic Storage paths, sizes and SHA-256 checksums.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#sha256",
+      "name": "sha256",
+      "type": "variable",
+      "signature": "sha256:crypto.createHash(\"sha256\").update(bytes).digest(\"hex\")",
+      "description": "Participates in building the legacy portfolio asset manifest: associates original files with project galleries and profile assets, recording deterministic Storage paths, sizes and SHA-256 checksums.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#contentType",
+      "name": "contentType",
+      "type": "variable",
+      "signature": "contentType:mime[ext]",
+      "description": "Participates in building the legacy portfolio asset manifest: associates original files with project galleries and profile assets, recording deterministic Storage paths, sizes and SHA-256 checksums.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#kind",
+      "name": "kind",
+      "type": "variable",
+      "signature": "kind = mime[ext].startsWith(\"video\") ? \"video\" : \"image\"",
+      "description": "Participates in building the legacy portfolio asset manifest: associates original files with project galleries and profile assets, recording deterministic Storage paths, sizes and SHA-256 checksums.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#label",
+      "name": "label",
+      "type": "variable",
+      "signature": "label:folder + \" — \" + (kind === \"video\" ? \"Demo \" : \"Screenshot \") + path.basename(name,ext)",
+      "description": "Participates in building the legacy portfolio asset manifest: associates original files with project galleries and profile assets, recording deterministic Storage paths, sizes and SHA-256 checksums.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#slug",
+      "name": "slug",
+      "type": "variable",
+      "signature": "slug",
+      "description": "Participates in building the legacy portfolio asset manifest: associates original files with project galleries and profile assets, recording deterministic Storage paths, sizes and SHA-256 checksums.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#cover_path",
+      "name": "cover_path",
+      "type": "variable",
+      "signature": "cover_path:media.find(m => m.kind === \"image\")?.path ?? null",
+      "description": "Participates in building the legacy portfolio asset manifest: associates original files with project galleries and profile assets, recording deterministic Storage paths, sizes and SHA-256 checksums.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#bucket",
+      "name": "bucket",
+      "type": "variable",
+      "signature": "bucket:\"portfolio\"",
+      "description": "Participates in building the legacy portfolio asset manifest: associates original files with project galleries and profile assets, recording deterministic Storage paths, sizes and SHA-256 checksums.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#profile",
+      "name": "profile",
+      "type": "variable",
+      "signature": "profile:{avatar_path:\"legacy-20261020/profile/portrait.jpg\",resume_path:\"legacy-20261020/profile/resume.pdf\"}",
+      "description": "Participates in building the legacy portfolio asset manifest: associates original files with project galleries and profile assets, recording deterministic Storage paths, sizes and SHA-256 checksums.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#root",
+      "target_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#path"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#dir",
+      "target_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#folder"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#dir",
+      "target_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#path"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#dir",
+      "target_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#root"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#names",
+      "target_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#dir"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#ext",
+      "target_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#name"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#ext",
+      "target_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#path"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#source",
+      "target_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#folder"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#source",
+      "target_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#name"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#target",
+      "target_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#source"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#bytes",
+      "target_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#path"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#bytes",
+      "target_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#root"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#bytes",
+      "target_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#source"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#kind",
+      "target_node_id": "{portfolio-manager}/NexusHQ/scripts/legacy-media-manifest.mjs#ext"
+    }
+  ]
+}

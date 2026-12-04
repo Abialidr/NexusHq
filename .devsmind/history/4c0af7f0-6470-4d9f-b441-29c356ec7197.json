@@ -1,0 +1,29 @@
+{
+  "id": "4c0af7f0-6470-4d9f-b441-29c356ec7197",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/job-chat-actions.ts#deleteJobChat",
+  "node_metadata": {
+    "name": "deleteJobChat",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/job-chat-actions.ts",
+    "signature": "export async function deleteJobChat(jobId: string) {"
+  },
+  "session_id": "643e3e46-3f9a-4b7f-88e8-c9f4f9eefa3f",
+  "created_at": "2026-11-13T10:23:12.043Z",
+  "updated_at": "2026-11-13T10:23:12.087Z",
+  "code_snapshot": "export async function deleteJobChat(jobId: string) {\n  const user = await requireAdmin();\n  if (!UUID.test(jobId)) return { ok: false as const, error: \"Unknown job.\" };\n  const db = await createClient();\n  const { error } = await db.from(\"commands\").delete().eq(\"kind\", \"draft_job\")\n    .eq(\"payload->>mode\", \"chat\").eq(\"payload->>job_id\", jobId).eq(\"created_by\", user.id);\n  return error ? { ok: false as const, error: error.message } : { ok: true as const };\n}",
+  "reasoning": "What changed: Recorded the Job Radar 'Discuss job' chat: JobChat modal, job-chat-actions (load/send/delete), worker discussJob handler, shared JobChat types. Chats persist as draft_job commands with payload.mode=chat.\nWhy: Let the user discuss whether to bid on a listing with an AI adviser, with history saved in the backend and deletable with confirmation.\nGoal: Per-listing saved chat in a modal window. Verified admin and worker typechecks pass and commands RLS allows owner delete.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: \n\n── Update @ 2026-11-13T10:23:12.087Z ──\nWhat changed: Recorded the Job Radar 'Discuss job' chat: JobChat modal, job-chat-actions (load/send/delete), worker discussJob handler, shared JobChat types. Chats persist as draft_job commands with payload.mode=chat.\nWhy: Let the user discuss whether to bid on a listing with an AI adviser, with history saved in the backend and deletable with confirmation.\nGoal: Per-listing saved chat in a modal window. Verified admin and worker typechecks pass and commands RLS allows owner delete.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-13T10:23:12.043Z",
+      "before": "",
+      "after": "export async function deleteJobChat(jobId: string) {\n  const user = await requireAdmin();\n  if (!UUID.test(jobId)) return { ok: false as const, error: \"Unknown job.\" };\n  const db = await createClient();\n  const { error } = await db.from(\"commands\").delete().eq(\"kind\", \"draft_job\")\n    .eq(\"payload->>mode\", \"chat\").eq(\"payload->>job_id\", jobId).eq(\"created_by\", user.id);\n  return error ? { ok: false as const, error: error.message } : { ok: true as const };\n}",
+      "reasoning": "What changed: Recorded the Job Radar 'Discuss job' chat: JobChat modal, job-chat-actions (load/send/delete), worker discussJob handler, shared JobChat types. Chats persist as draft_job commands with payload.mode=chat.\nWhy: Let the user discuss whether to bid on a listing with an AI adviser, with history saved in the backend and deletable with confirmation.\nGoal: Per-listing saved chat in a modal window. Verified admin and worker typechecks pass and commands RLS allows owner delete.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    },
+    {
+      "at": "2026-11-13T10:23:12.087Z",
+      "before": "",
+      "after": "export async function deleteJobChat(jobId: string) {\n  const user = await requireAdmin();\n  if (!UUID.test(jobId)) return { ok: false as const, error: \"Unknown job.\" };\n  const db = await createClient();\n  const { error } = await db.from(\"commands\").delete().eq(\"kind\", \"draft_job\")\n    .eq(\"payload->>mode\", \"chat\").eq(\"payload->>job_id\", jobId).eq(\"created_by\", user.id);\n  return error ? { ok: false as const, error: error.message } : { ok: true as const };\n}",
+      "reasoning": "What changed: Recorded the Job Radar 'Discuss job' chat: JobChat modal, job-chat-actions (load/send/delete), worker discussJob handler, shared JobChat types. Chats persist as draft_job commands with payload.mode=chat.\nWhy: Let the user discuss whether to bid on a listing with an AI adviser, with history saved in the backend and deletable with confirmation.\nGoal: Per-listing saved chat in a modal window. Verified admin and worker typechecks pass and commands RLS allows owner delete.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

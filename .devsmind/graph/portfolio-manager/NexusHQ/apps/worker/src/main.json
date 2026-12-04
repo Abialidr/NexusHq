@@ -1,0 +1,439 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#POLL_MS",
+      "name": "POLL_MS",
+      "type": "variable",
+      "signature": "POLL_MS = 3_000",
+      "description": "Interval (3 s) at which the worker polls the commands queue when idle.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#HEARTBEAT_MS",
+      "name": "HEARTBEAT_MS",
+      "type": "variable",
+      "signature": "HEARTBEAT_MS = 30_000",
+      "description": "Interval (30 s) between worker_status heartbeats when no commands arrive.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#VERSION",
+      "name": "VERSION",
+      "type": "variable",
+      "signature": "VERSION = (JSON.parse(readFileSync(new URL(\"../package.json\", import.meta.url), \"utf8\")) as { version: string }).version",
+      "description": "Worker version read from package.json and reported in worker_status.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#log",
+      "name": "log",
+      "type": "function",
+      "signature": "log = (...a: unknown[]) => console.log(new Date().toISOString().slice(11, 19), ...a)",
+      "description": "Timestamped console logger for worker activity (commands, errors, startup).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#keysCli",
+      "name": "keysCli",
+      "type": "function",
+      "signature": "async function keysCli([action, name]: string[]) {",
+      "description": "The `npm run worker -- keys list|set|unset` CLI for storing API keys and credentials locally with hidden input.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "name": "runWorker",
+      "type": "function",
+      "signature": "async function runWorker() {",
+      "description": "Worker main loop: sign in, report hardware and provider status, then claim commands via claim_next_command, run them, write results and send heartbeats until stopped.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#SETUP_POLL_MS",
+      "name": "SETUP_POLL_MS",
+      "type": "variable",
+      "signature": "SETUP_POLL_MS = 5_000",
+      "description": "How often the worker re-checks for setup config and retries sign-in while waiting.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#waitForLogin",
+      "name": "waitForLogin",
+      "type": "function",
+      "signature": "async function waitForLogin() {",
+      "description": "Worker startup loop that waits until the admin setup wizard has provided config and password, retrying Supabase sign-in every few seconds so the worker comes online without a restart.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findJobsArg",
+      "name": "findJobsArg",
+      "type": "variable",
+      "signature": "findJobsArg = process.argv.slice(2).map((a) => a.replace(/\\\\(.)/g, \"$1\"))",
+      "description": "The raw --find-jobs[=focus] command-line flag passed to the worker (e.g. via npm run dev -- --find-jobs), with concurrently's shell escaping removed.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findJobs",
+      "name": "findJobs",
+      "type": "variable",
+      "signature": "findJobs = flag(\"find-jobs\")?.slice(0, 200) ?? null",
+      "description": "Focus text for the startup Find jobs run from the --find-jobs CLI flag; null when the flag is absent, empty string for no focus.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findJobsNow",
+      "name": "findJobsNow",
+      "type": "function",
+      "signature": "async function findJobsNow(supabase: SupabaseClient, status: Status, focus: string) {",
+      "description": "Runs one Upwork Find jobs pipeline run at worker startup when --find-jobs is passed, printing the run log to the terminal and keeping the heartbeat alive, so no admin click is needed.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#ARGS",
+      "name": "ARGS",
+      "type": "variable",
+      "signature": "ARGS = process.argv.slice(2).map((a) => a.replace(/\\\\(.)/g, \"$1\"))",
+      "description": "Worker command-line arguments with concurrently's shell escaping removed, used to parse CLI flags like --find-jobs, --listings and --shortlist.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#flag",
+      "name": "flag",
+      "type": "function",
+      "signature": "flag = (name: string) => {",
+      "description": "Reads a --name or --name=value command-line flag for the worker; null when absent.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#numFlag",
+      "name": "numFlag",
+      "type": "function",
+      "signature": "numFlag = (name: string) => {",
+      "description": "Parses a positive numeric worker CLI flag (e.g. --listings=20, --shortlist=15), throwing on invalid values.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findLimits.maxJobs",
+      "name": "maxJobs",
+      "type": "variable",
+      "signature": "maxJobs: numFlag(\"listings\")",
+      "description": "Per-run max listings override from the --listings CLI flag, replacing the admin's Max listings per run setting.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findLimits.shortlistPercent",
+      "name": "shortlistPercent",
+      "type": "variable",
+      "signature": "shortlistPercent: numFlag(\"shortlist\")",
+      "description": "Per-run shortlist percentage override from the --shortlist CLI flag, replacing the admin's Filter & rank Shortlist % setting.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#checkConnections",
+      "name": "checkConnections",
+      "type": "function",
+      "signature": "async function checkConnections(supabase: SupabaseClient, status: Status) {",
+      "description": "Health check / preflight: verifies Claude Code, Codex and Antigravity CLIs are installed and signed in and each is connected to the Upwork MCP server, prints the results and saves them to worker_status.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runCheck",
+      "name": "runCheck",
+      "type": "function",
+      "signature": "async function runCheck() {",
+      "description": "The `npm run check` / `worker -- check` command: signs in, runs the CLI + Upwork MCP connection check and exits 0 if all connected, 1 otherwise.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findLimits.hours",
+      "name": "hours",
+      "type": "variable",
+      "signature": "hours: numFlag(\"hours\")",
+      "description": "--hours CLI flag: time cap for the scout search phase of a terminal Find jobs run.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findLimits.progressMin",
+      "name": "progressMin",
+      "type": "variable",
+      "signature": "progressMin: numFlag(\"progress\")",
+      "description": "--progress CLI flag: minutes between scout progress heartbeat reports in the terminal.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findLimits.classicSearch",
+      "name": "classicSearch",
+      "type": "variable",
+      "signature": "classicSearch: flag(\"classic-search\") !== null",
+      "description": "--classic-search CLI flag: use the old one-shot search rounds instead of the autonomous scout.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#resetOrphanedRuns",
+      "name": "resetOrphanedRuns",
+      "type": "function",
+      "signature": "async function resetOrphanedRuns(supabase: SupabaseClient) {",
+      "description": "On worker start, marks runs left running or stopping by a crash or restart as errored; their unfinished jobs stay in Found so the next Find jobs run filters and drafts them.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#FAST_POLL_MS",
+      "name": "FAST_POLL_MS",
+      "type": "variable",
+      "signature": "FAST_POLL_MS = 1_000",
+      "description": "Poll interval in milliseconds for the worker's fast lane that picks up pasted Upwork link checks (add job by link) immediately, faster than the normal command poll.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#keysCli",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#log"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#keysCli",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#LOCAL_SECRET_NAMES"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#keysCli",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#isLocalSecretName"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#keysCli",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#loadLocalSecrets"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#keysCli",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#promptHidden"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#keysCli",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#setLocalSecret"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#CommandRow"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handleCommand"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#GMAIL_POLL_MS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/gmail.ts#pollGmail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/hardware.ts#detectHardware"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#FAST_POLL_MS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#HEARTBEAT_MS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#POLL_MS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#VERSION"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findJobs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findJobsNow"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#log"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#resetOrphanedRuns"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#waitForLogin"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#pollTelegramButtons"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#syncSecrets"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.load"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.mcpReady"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.refreshAll"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.refreshMcp"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.row"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.save"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#waitForLogin",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#SETUP_POLL_MS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#waitForLogin",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#log"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#waitForLogin",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/supabase.ts#connect"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#waitForLogin",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/supabase.ts#workerLogin"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findJobs",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#flag"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findJobsNow",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#HEARTBEAT_MS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findJobsNow",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#checkConnections"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findJobsNow",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findLimits.maxJobs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findJobsNow",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findLimits.shortlistPercent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findJobsNow",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#log"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findJobsNow",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findJobsNow",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#syncSecrets"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findJobsNow",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.save"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#flag",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#ARGS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#numFlag",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#flag"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findLimits.maxJobs",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#numFlag"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findLimits.shortlistPercent",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#numFlag"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#checkConnections",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#checkConnections",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#log"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#checkConnections",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#syncSecrets"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#checkConnections",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.refreshMcp"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#checkConnections",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.refreshProvider"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#checkConnections",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.row"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#checkConnections",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.save"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runCheck",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#VERSION"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runCheck",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#checkConnections"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runCheck",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#log"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runCheck",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#waitForLogin"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runCheck",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.load"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findLimits.hours",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#numFlag"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findLimits.progressMin",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#numFlag"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findLimits.classicSearch",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#flag"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#resetOrphanedRuns",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#log"
+    }
+  ]
+}

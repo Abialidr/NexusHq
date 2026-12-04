@@ -1,0 +1,23 @@
+{
+  "id": "5486f96c-f47d-4771-af5f-7b1df1b0e53a",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#gateSummary",
+  "node_metadata": {
+    "name": "gateSummary",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts",
+    "signature": "export function gateSummary(j: JobSummary, g: Gates = GATES): string | null {"
+  },
+  "session_id": "7bf07c19-b6e8-4117-a4f0-b96cb8789729",
+  "created_at": "2026-11-27T06:03:56.713Z",
+  "updated_at": "2026-11-27T06:03:56.713Z",
+  "code_snapshot": "export function gateSummary(j: JobSummary, g: Gates = GATES): string | null {\n  if (g.requireVerifiedPayment && j.client_verified === false) return \"Client payment not verified\";\n  if (g.skipCrowded && j.proposals_tier && (g.maxProposalsTier.test(j.proposals_tier) || Number(j.proposals_tier.trim()) > MAX_PROPOSALS))\n    return `Too many proposals (${j.proposals_tier})`;\n  const nums = amounts(j.budget);\n  const max = nums.length ? Math.max(...nums) : null;\n  if (max != null && /hour/i.test(`${j.job_type} ${j.budget}`) && max < g.minHourlyMax) return `Hourly rate too low (up to $${max}/hr)`;\n  if (max != null && /fixed/i.test(j.job_type ?? \"\") && max < g.minFixed) return `Budget too low ($${max} fixed)`;\n  return null;\n}",
+  "reasoning": "What changed: Find jobs now runs three kinds of search rounds (SearchFeed). 'latest' uses smart_search most_recent with days_posted=2 and proposals_max=49. 'recommended' uses smart_search best_match with no filters, once per run. 'keyword' uses search with sort=recency and proposals_max=49, keeping only the last 2 days. Order: latest, then recommended, then keywords. The 50+ gate is forced on for every round except recommended, and also parses exact proposal counts (the Freelancer Plus proposal_count). The scout prompt got the same search mix and the same 50+ reject rule.\nWhy: The proposal review showed bids going into jobs with 96-265 proposals, where they went unopened. The user wants fresh jobs under 50 proposals, plus occasional unfiltered recommended searches.\nGoal: Bid early on uncrowded jobs while still seeing Upwork's own recommendations.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-27T06:03:56.713Z",
+      "before": "export function gateSummary(j: JobSummary, g: Gates = GATES): string | null {\n  if (g.requireVerifiedPayment && j.client_verified === false) return \"Client payment not verified\";\n  if (g.skipCrowded && j.proposals_tier && g.maxProposalsTier.test(j.proposals_tier)) return `Too many proposals (${j.proposals_tier})`;\n  const nums = amounts(j.budget);\n  const max = nums.length ? Math.max(...nums) : null;\n  if (max != null && /hour/i.test(`${j.job_type} ${j.budget}`) && max < g.minHourlyMax) return `Hourly rate too low (up to $${max}/hr)`;\n  if (max != null && /fixed/i.test(j.job_type ?? \"\") && max < g.minFixed) return `Budget too low ($${max} fixed)`;\n  return null;\n}",
+      "after": "export function gateSummary(j: JobSummary, g: Gates = GATES): string | null {\n  if (g.requireVerifiedPayment && j.client_verified === false) return \"Client payment not verified\";\n  if (g.skipCrowded && j.proposals_tier && (g.maxProposalsTier.test(j.proposals_tier) || Number(j.proposals_tier.trim()) > MAX_PROPOSALS))\n    return `Too many proposals (${j.proposals_tier})`;\n  const nums = amounts(j.budget);\n  const max = nums.length ? Math.max(...nums) : null;\n  if (max != null && /hour/i.test(`${j.job_type} ${j.budget}`) && max < g.minHourlyMax) return `Hourly rate too low (up to $${max}/hr)`;\n  if (max != null && /fixed/i.test(j.job_type ?? \"\") && max < g.minFixed) return `Budget too low ($${max} fixed)`;\n  return null;\n}",
+      "reasoning": "What changed: Find jobs now runs three kinds of search rounds (SearchFeed). 'latest' uses smart_search most_recent with days_posted=2 and proposals_max=49. 'recommended' uses smart_search best_match with no filters, once per run. 'keyword' uses search with sort=recency and proposals_max=49, keeping only the last 2 days. Order: latest, then recommended, then keywords. The 50+ gate is forced on for every round except recommended, and also parses exact proposal counts (the Freelancer Plus proposal_count). The scout prompt got the same search mix and the same 50+ reject rule.\nWhy: The proposal review showed bids going into jobs with 96-265 proposals, where they went unopened. The user wants fresh jobs under 50 proposals, plus occasional unfiltered recommended searches.\nGoal: Bid early on uncrowded jobs while still seeing Upwork's own recommendations.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

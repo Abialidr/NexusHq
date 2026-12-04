@@ -1,0 +1,155 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#manifest",
+      "name": "manifest",
+      "type": "variable",
+      "signature": "manifest = JSON.parse(await fs.readFile(\"content/legacy-media-manifest.json\",\"utf8\"))",
+      "description": "Supports the terminal migration of existing portfolio media to Supabase Storage using scoped signed upload capabilities. Tracks source integrity, file metadata, upload batches, retries or completion rather than using browser login credentials.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#env",
+      "name": "env",
+      "type": "variable",
+      "signature": "env = Object.fromEntries((await fs.readFile(\"apps/admin/.env.local\",\"utf8\")).split(/\\r?\\n/).filter(l=>/^[A-Z_]+=/.test(l)).map(l=>{ const i=l.indexOf(\"=\"); return [l.slice(0,i),l.slice(i+1).replace(/^",
+      "description": "Supports the terminal migration of existing portfolio media to Supabase Storage using scoped signed upload capabilities. Tracks source integrity, file metadata, upload batches, retries or completion rather than using browser login credentials.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#createClient.auth",
+      "name": "auth",
+      "type": "variable",
+      "signature": "auth:{persistSession:false}",
+      "description": "Supports the terminal migration of existing portfolio media to Supabase Storage using scoped signed upload capabilities. Tracks source integrity, file metadata, upload batches, retries or completion rather than using browser login credentials.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#endpoint",
+      "name": "endpoint",
+      "type": "variable",
+      "signature": "endpoint = env.NEXT_PUBLIC_SUPABASE_URL + \"/functions/v1/legacy-media-import-20261020\"",
+      "description": "Supports the terminal migration of existing portfolio media to Supabase Storage using scoped signed upload capabilities. Tracks source integrity, file metadata, upload batches, retries or completion rather than using browser login credentials.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#root",
+      "name": "root",
+      "type": "variable",
+      "signature": "root = path.resolve(\"..\",\"personalproject-Abiali-Portfolio\",\"static\")",
+      "description": "Supports the terminal migration of existing portfolio media to Supabase Storage using scoped signed upload capabilities. Tracks source integrity, file metadata, upload batches, retries or completion rather than using browser login credentials.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#uploaded",
+      "name": "uploaded",
+      "type": "variable",
+      "signature": "uploaded=0",
+      "description": "Supports the terminal migration of existing portfolio media to Supabase Storage using scoped signed upload capabilities. Tracks source integrity, file metadata, upload batches, retries or completion rather than using browser login credentials.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#skipped",
+      "name": "skipped",
+      "type": "variable",
+      "signature": "skipped=0",
+      "description": "Supports the terminal migration of existing portfolio media to Supabase Storage using scoped signed upload capabilities. Tracks source integrity, file metadata, upload batches, retries or completion rather than using browser login credentials.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#offset",
+      "name": "offset",
+      "type": "variable",
+      "signature": "offset=0",
+      "description": "Supports the terminal migration of existing portfolio media to Supabase Storage using scoped signed upload capabilities. Tracks source integrity, file metadata, upload batches, retries or completion rather than using browser login credentials.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#batch",
+      "name": "batch",
+      "type": "variable",
+      "signature": "batch=manifest.files.slice(offset,offset+10)",
+      "description": "Supports the terminal migration of existing portfolio media to Supabase Storage using scoped signed upload capabilities. Tracks source integrity, file metadata, upload batches, retries or completion rather than using browser login credentials.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#fetch.method",
+      "name": "method",
+      "type": "variable",
+      "signature": "method:\"POST\"",
+      "description": "Supports the terminal migration of existing portfolio media to Supabase Storage using scoped signed upload capabilities. Tracks source integrity, file metadata, upload batches, retries or completion rather than using browser login credentials.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#fetch.headers",
+      "name": "headers",
+      "type": "variable",
+      "signature": "headers:{\"content-type\":\"application/json\",\"x-import-key\":process.env.LEGACY_UPLOAD_KEY}",
+      "description": "Supports the terminal migration of existing portfolio media to Supabase Storage using scoped signed upload capabilities. Tracks source integrity, file metadata, upload batches, retries or completion rather than using browser login credentials.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#fetch.paths",
+      "name": "paths",
+      "type": "variable",
+      "signature": "paths:batch.map(f=>f.path)",
+      "description": "Supports the terminal migration of existing portfolio media to Supabase Storage using scoped signed upload capabilities. Tracks source integrity, file metadata, upload batches, retries or completion rather than using browser login credentials.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#signed",
+      "name": "signed",
+      "type": "variable",
+      "signature": "signed=await response.json()",
+      "description": "Supports the terminal migration of existing portfolio media to Supabase Storage using scoped signed upload capabilities. Tracks source integrity, file metadata, upload batches, retries or completion rather than using browser login credentials.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#i",
+      "name": "i",
+      "type": "variable",
+      "signature": "i=0",
+      "description": "Supports the terminal migration of existing portfolio media to Supabase Storage using scoped signed upload capabilities. Tracks source integrity, file metadata, upload batches, retries or completion rather than using browser login credentials.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#completed",
+      "name": "completed",
+      "type": "variable",
+      "signature": "completed:Math.min(offset+10,manifest.files.length)",
+      "description": "Supports the terminal migration of existing portfolio media to Supabase Storage using scoped signed upload capabilities. Tracks source integrity, file metadata, upload batches, retries or completion rather than using browser login credentials.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#total",
+      "name": "total",
+      "type": "variable",
+      "signature": "total:manifest.files.length",
+      "description": "Supports the terminal migration of existing portfolio media to Supabase Storage using scoped signed upload capabilities. Tracks source integrity, file metadata, upload batches, retries or completion rather than using browser login credentials.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#endpoint",
+      "target_node_id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#env"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#batch",
+      "target_node_id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#manifest"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#batch",
+      "target_node_id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#offset"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#fetch.headers",
+      "target_node_id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#env"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#fetch.paths",
+      "target_node_id": "{portfolio-manager}/NexusHQ/scripts/upload-legacy-media.mjs#batch"
+    }
+  ]
+}

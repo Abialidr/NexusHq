@@ -1,0 +1,22 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/login/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/login/page.tsx#metadata.title",
+      "name": "title",
+      "type": "variable",
+      "signature": "title: \"Sign in\"",
+      "description": "Browser tab title for the admin sign-in / login page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/login/page.tsx#LoginPage",
+      "name": "LoginPage",
+      "type": "function",
+      "signature": "export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {",
+      "description": "Admin sign-in page with a not-admin role notice and the email/password login form.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

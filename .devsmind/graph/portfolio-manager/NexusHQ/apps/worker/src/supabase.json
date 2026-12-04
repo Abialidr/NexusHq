@@ -1,0 +1,51 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/supabase.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/supabase.ts#required",
+      "name": "required",
+      "type": "function",
+      "signature": "function required(name: string) {",
+      "description": "Reads a required worker environment variable (Supabase URL/key, worker email) or throws a setup hint.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/supabase.ts#connect",
+      "name": "connect",
+      "type": "function",
+      "signature": "export async function connect(login: WorkerLogin): Promise<SupabaseClient> {",
+      "description": "Signs the local worker in to Supabase with its own email/password and verifies app_metadata.role is 'worker', so RLS limits it to agent settings, status and commands.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/supabase.ts#WorkerLogin",
+      "name": "WorkerLogin",
+      "type": "interface",
+      "signature": "export interface WorkerLogin {",
+      "description": "Everything the worker needs to sign in to Supabase: URL, publishable key, worker email, password and display name.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/supabase.ts#workerLogin",
+      "name": "workerLogin",
+      "type": "function",
+      "signature": "export function workerLogin(): WorkerLogin | { missing: string } {",
+      "description": "Assembles the worker's Supabase credentials from nexushq.config.json/.env and the local secrets file, or reports what is missing so the worker can wait for setup.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/supabase.ts#connect",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/supabase.ts#WorkerLogin"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/supabase.ts#workerLogin",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#getLocalSecret"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/supabase.ts#workerLogin",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/supabase.ts#WorkerLogin"
+    }
+  ]
+}

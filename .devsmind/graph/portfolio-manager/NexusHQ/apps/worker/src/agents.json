@@ -1,0 +1,71 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#SettingsRow",
+      "name": "SettingsRow",
+      "type": "type_alias",
+      "signature": "type SettingsRow = {",
+      "description": "Raw agent_settings row as read from Supabase before validation into an AgentConfig.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#toConfig",
+      "name": "toConfig",
+      "type": "function",
+      "signature": "function toConfig(r: SettingsRow): AgentConfig {",
+      "description": "Validates an agent_settings row (known provider, allowed backend, fallback) into a typed AgentConfig.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs",
+      "name": "loadAgentConfigs",
+      "type": "function",
+      "signature": "export async function loadAgentConfigs(supabase: SupabaseClient): Promise<AgentConfig[]> {",
+      "description": "Reads all agent_settings rows (filter, judge, writer) from Supabase as validated configs; read each cycle so admin changes apply without restart.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#AgentRun",
+      "name": "AgentRun",
+      "type": "interface",
+      "signature": "export interface AgentRun<T> extends CallResult<T> {",
+      "description": "Result of runAgent: validated data, usage, which provider/model answered and the list of failed attempts.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent",
+      "name": "runAgent",
+      "type": "function",
+      "signature": "export async function runAgent<T>(",
+      "description": "Runs one pipeline agent call: tries the configured provider twice, then the fallback provider twice, returning the first schema-valid result or all errors.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#toConfig",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#SettingsRow"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#SettingsRow"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#toConfig"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/index.ts#adapterFor"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#AgentRun"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    }
+  ]
+}

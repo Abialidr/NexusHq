@@ -1,0 +1,23 @@
+{
+  "id": "f7af6011-c399-46e2-bc21-ab21c0fbd2cd",
+  "node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#UPWORK_ACTIVITY_TOOLS",
+  "node_metadata": {
+    "name": "UPWORK_ACTIVITY_TOOLS",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts",
+    "signature": "UPWORK_ACTIVITY_TOOLS = ["
+  },
+  "session_id": "5d355d77-0969-4baa-8838-c61cb64f27f5",
+  "created_at": "2026-10-26T14:49:24.324Z",
+  "updated_at": "2026-10-26T14:49:24.324Z",
+  "code_snapshot": "UPWORK_ACTIVITY_TOOLS = [\n  \"list_accounts\", \"get_tool_help\", \"get_profile\", \"list_freelancer_proposals\", \"get_messages\", \"get_freelancer_dashboard\",\n  \"list_offers\", \"list_contracts\",\n] as const",
+  "reasoning": "What changed: Roadmap H/I/J. H: Writer DRAFT_SCHEMA + prompt produce a job-tailored resume (jobs.draft.resume); admin /resume page (base resume from published data, ?job=<id> tailored) with print/PDF styles; Job radar 'Tailored resume' button. I+J: migrations 20261026150000_upwork_inbox (agent_id inbox/profile; upwork_snapshots, upwork_rooms, upwork_actions with RLS) and 20261026150100_inbox_agents (Claude Code Sonnet rows), both applied. Shared: AgentId inbox/profile + AGENTS cards, UPWORK_ACTIVITY_TOOLS / UPWORK_CONFIRMED_TOOLS, upwork.ts types and limits, four new commands. Worker upwork.ts: syncUpwork, profileSync, previewAction, confirmAction. Admin: Upwork inbox page, server actions with status checks, nav, DB types, labels, hints.\nWhy: User asked to build roadmap stages H, I and J so the whole Upwork assistant is complete.\nGoal: Resume builder, read-only Upwork activity with briefs and reply drafts, and Upwork profile/message writes that only happen after the user's explicit click.\nRequirement: \nPrevious state: \nDecision: Messages have no Upwork preview (send_message executes immediately), so Send is a two-click button and the worker verifies the sent text by reading it back. Profile updates use Upwork's preview/confirm, so confirm runs exactly the stored preview. Writes are restricted to Claude Code because agy permissions persist in its settings file.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-26T14:49:24.324Z",
+      "before": "",
+      "after": "UPWORK_ACTIVITY_TOOLS = [\n  \"list_accounts\", \"get_tool_help\", \"get_profile\", \"list_freelancer_proposals\", \"get_messages\", \"get_freelancer_dashboard\",\n  \"list_offers\", \"list_contracts\",\n] as const",
+      "reasoning": "What changed: Roadmap H/I/J. H: Writer DRAFT_SCHEMA + prompt produce a job-tailored resume (jobs.draft.resume); admin /resume page (base resume from published data, ?job=<id> tailored) with print/PDF styles; Job radar 'Tailored resume' button. I+J: migrations 20261026150000_upwork_inbox (agent_id inbox/profile; upwork_snapshots, upwork_rooms, upwork_actions with RLS) and 20261026150100_inbox_agents (Claude Code Sonnet rows), both applied. Shared: AgentId inbox/profile + AGENTS cards, UPWORK_ACTIVITY_TOOLS / UPWORK_CONFIRMED_TOOLS, upwork.ts types and limits, four new commands. Worker upwork.ts: syncUpwork, profileSync, previewAction, confirmAction. Admin: Upwork inbox page, server actions with status checks, nav, DB types, labels, hints.\nWhy: User asked to build roadmap stages H, I and J so the whole Upwork assistant is complete.\nGoal: Resume builder, read-only Upwork activity with briefs and reply drafts, and Upwork profile/message writes that only happen after the user's explicit click.\nRequirement: \nPrevious state: \nDecision: Messages have no Upwork preview (send_message executes immediately), so Send is a two-click button and the worker verifies the sent text by reading it back. Profile updates use Upwork's preview/confirm, so confirm runs exactly the stored preview. Writes are restricted to Claude Code because agy permissions persist in its settings file.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

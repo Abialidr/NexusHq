@@ -1,0 +1,23 @@
+{
+  "id": "e3b4f441-8087-4a1b-92da-6c3f702b956b",
+  "node_id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CameraRig.tsx#OVERVIEW_POSITION",
+  "node_metadata": {
+    "name": "OVERVIEW_POSITION",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/CameraRig.tsx",
+    "signature": "OVERVIEW_POSITION: [number, number, number] = [0, 1.6, 5.4]"
+  },
+  "session_id": "d34eb2b4-3b43-4f28-9c51-5bcd3aaa2bd4",
+  "created_at": "2026-10-16T11:01:09.472Z",
+  "updated_at": "2026-10-16T11:01:09.472Z",
+  "code_snapshot": "OVERVIEW_POSITION: [number, number, number] = [0, 1.6, 5.4]",
+  "reasoning": "What changed: Moved the overview camera (CameraRig OVERVIEW_POSITION/TARGET) and the Canvas starting camera from [0,7,13] (outside the room, which spans z -8..8) to [0,1.6,5.4] at eye height near the front counter, looking toward the back bar. Widened FOV to 62. Tightened CameraControls limits in overview mode (maxDistance 12, azimuth ±36°, polar π/3..π/1.9) so dragging/zooming can't pull the camera back out through the walls; hotspot close-ups keep unlimited azimuth since side-wall props need a ~90° approach.\nWhy: User reported the view was outside the room looking in, while the original mockup puts you inside the café in a first-person POV. The old camera sat 5 units beyond the front wall at a 7-unit height — a dollhouse view.\nGoal: Match the reference mockup's first-person, inside-the-café viewpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-16T11:01:09.472Z",
+      "before": "OVERVIEW_POSITION: [number, number, number] = [0, 7, 13]",
+      "after": "OVERVIEW_POSITION: [number, number, number] = [0, 1.6, 5.4]",
+      "reasoning": "What changed: Moved the overview camera (CameraRig OVERVIEW_POSITION/TARGET) and the Canvas starting camera from [0,7,13] (outside the room, which spans z -8..8) to [0,1.6,5.4] at eye height near the front counter, looking toward the back bar. Widened FOV to 62. Tightened CameraControls limits in overview mode (maxDistance 12, azimuth ±36°, polar π/3..π/1.9) so dragging/zooming can't pull the camera back out through the walls; hotspot close-ups keep unlimited azimuth since side-wall props need a ~90° approach.\nWhy: User reported the view was outside the room looking in, while the original mockup puts you inside the café in a first-person POV. The old camera sat 5 units beyond the front wall at a 7-unit height — a dollhouse view.\nGoal: Match the reference mockup's first-person, inside-the-café viewpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

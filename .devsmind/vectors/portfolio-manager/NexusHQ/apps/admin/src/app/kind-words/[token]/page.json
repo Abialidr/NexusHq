@@ -1,0 +1,19 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/kind-words/[token]/page.tsx",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/kind-words/[token]/page.tsx#metadata.title": {
+      "h": "ee61f5e13b2133fe",
+      "v": "9gH+/P37CAH9+v4C/AX8AQECDgcDAgIC/Pr8AP/3CAH++An47wMCBAD1AQX8/gH8AAj5/Pv6AAD79/4MAPv/BgAK/Ab7/f/8BAkA9fr/+//+//8EBxAK/v8C/PsGCPUFA/f6CQkDAQMHBQUHCP39APb49/0AChn9Cf/3+fr+AAAIBvoFDAT7APX0BP7//PYF8goD+/4IAQMCAPsE8wUF/v33BAX7+vcH/vj+A/f5AP4DBv37Avn5AfQF+gL8/QEC9f4E/Abw+/8KAPj59wMAAA79/gECBATv+v0DCfgJAAAD+AEEAgISBwQJAQj+AfgH+Pj2/QEG+vkN/A7/BPgHBfH+CwkF+wACAgQJ/QMOBfcFC//5BAIA+vUI9/sAAP4OAv//AP4DAvr++ggBD/3y+wABA/oE/QQP/wUJA/oCAAD8A/0IAwQF+vsB+gb///0C/AME+v4EC/z2B/oF+QD+A/j3Awb5/gQDA/gKB/wM9gAD+Qr4Bvz5DQoC+v0QEfwD"
+    },
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/kind-words/[token]/page.tsx#UUID": {
+      "h": "5a15dc20c369da45",
+      "v": "+wH3BAL6/fz//gH9+gb+//8EBwcEAAIE/vMFAAT9Df/++AkJAfoH+gj5/xQECf4FAP8FBP7++vz6AQ0BAPcF/vkC/wUO/gUE+wUBEvz8AvkCAAL/Cw4E/vgECwEB//v9A/7/B/3+9w0D/v4CBwH6//kI9Qb+BAL+AP/+9/b4BgD/Bfv//QQF/Pf5B/sH/PIA+gYEAvoABvv///v4BAP+Af8U/wUI9/IB/gD3BPr6//8BB/sICO8D8fYC/vwABwAA+wMC9gT7DQEAAPP+9gUABQcA9wgDAwD3+v0NAwUDAgD/+gUE+vQHBgMKEv33BP0D+wEFAwIK/AMFAQUGCO4JB/b/CQgFDAb8AwTyAwUCBgQFA//9BAX6//8D/PwI/fgKA/cF/wACAv39+wr4+/oH/vn8Bg0K/AYJBAkC+wIKAwAI9wT/BQr49fYC+Pv8+f3z/gf++fABBPj1BhL+9Pf7/f7+8gr7CAT99QEBAv3+9QL+9APx//oFBf8DBAQHBfvy"
+    },
+    "{portfolio-manager}/NexusHQ/apps/admin/src/app/kind-words/[token]/page.tsx#RequestCollectPage": {
+      "h": "33c77c40db638137",
+      "v": "9Qb++/z8/QIE/f76+wAIBwQHCwQHAPwEAvcE/gYACwIH+xME+QD9/wL2AQv/AQYA/AX88/388/P9/f0CAvn8A/kK9wEI9wQEAAH8APz8CPsBBQUAAgwGAwML/wEDA/b8AvgED/0B/QQECgP9Cgn9/v39+Qf2Bgr8Av/98fr5BAABCgMM+AX9/fbvDAIJBvgE9AkKAAP5/Qn/AAEA+wQF/QQBCQwG9P0A/QACDPT5/v0K/vsD9vr/+vwD+/cGAwb+9wP89QnwAQUE+vH+AgkBBAj4+AcDCv/89QABAvoL/QD5+wgBB/kFBf4R/PoCAPP+8wT4/gAM+foO/AD/A/cFBfT6AwAEAgD9BAD5+voEBPYEAvwB/wIE/f4B+/kE/gIODvkDCPsD+f4DBA8CBPwBAfj7CAgL/AgH/Q4CBAX/BAD++wUD/AP98v3/9//9/fb5AQP/+/kCCfj9BgAM9Pn+BgH4+wz6BQAIAP4GBAAI/Pr2+Pv1AAb6CgINAwINB/r7"
+    }
+  }
+}

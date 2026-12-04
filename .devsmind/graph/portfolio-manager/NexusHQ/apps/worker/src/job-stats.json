@@ -1,0 +1,287 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#MAX_JOBS",
+      "name": "MAX_JOBS",
+      "type": "variable",
+      "signature": "MAX_JOBS = 60",
+      "description": "Maximum number of jobs one Compare competition run will read from Upwork.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#BATCH",
+      "name": "BATCH",
+      "type": "variable",
+      "signature": "BATCH = 4",
+      "description": "Number of jobs read per agent call during Compare competition, kept small to avoid Upwork browse throttling.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.id",
+      "name": "id",
+      "type": "variable",
+      "signature": "id: str",
+      "description": "Upwork job id echoed back in the competition stats schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.closed",
+      "name": "closed",
+      "type": "variable",
+      "signature": "closed: bool",
+      "description": "Whether the job is no longer open to proposals, in the competition stats schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.proposals",
+      "name": "proposals",
+      "type": "variable",
+      "signature": "proposals: num",
+      "description": "Exact number of proposals on a job (Freelancer Plus) in the competition stats schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.proposals_tier",
+      "name": "proposals_tier",
+      "type": "variable",
+      "signature": "proposals_tier: str",
+      "description": "Upwork proposal count tier text for a job in the competition stats schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.invites_sent",
+      "name": "invites_sent",
+      "type": "variable",
+      "signature": "invites_sent: num",
+      "description": "Number of invites the client has sent for this job, in the competition stats schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.interviewing",
+      "name": "interviewing",
+      "type": "variable",
+      "signature": "interviewing: num",
+      "description": "Number of freelancers the client invited to interview, in the competition stats schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.offered",
+      "name": "offered",
+      "type": "variable",
+      "signature": "offered: num",
+      "description": "Number of offers the client has made on this job, in the competition stats schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.hired",
+      "name": "hired",
+      "type": "variable",
+      "signature": "hired: num",
+      "description": "Number of freelancers already hired on this job, in the competition stats schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.bid_avg",
+      "name": "bid_avg",
+      "type": "variable",
+      "signature": "bid_avg: num",
+      "description": "Average bid of other applicants on the job, in the competition stats schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.bid_min",
+      "name": "bid_min",
+      "type": "variable",
+      "signature": "bid_min: num",
+      "description": "Lowest bid of other applicants on the job, in the competition stats schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.bid_max",
+      "name": "bid_max",
+      "type": "variable",
+      "signature": "bid_max: num",
+      "description": "Highest bid of other applicants on the job, in the competition stats schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.client_hire_rate",
+      "name": "client_hire_rate",
+      "type": "variable",
+      "signature": "client_hire_rate: num",
+      "description": "Client hire rate percent from the client record, in the competition stats schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.client_feedback",
+      "name": "client_feedback",
+      "type": "variable",
+      "signature": "client_feedback: num",
+      "description": "Client feedback score from freelancers, in the competition stats schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.client_spend",
+      "name": "client_spend",
+      "type": "variable",
+      "signature": "client_spend: num",
+      "description": "Client lifetime spend in dollars, in the competition stats schema.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#Out",
+      "name": "Out",
+      "type": "type_alias",
+      "signature": "type Out = {",
+      "description": "Shape of one job's stats as returned by the agent in Compare competition.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#known",
+      "name": "known",
+      "type": "function",
+      "signature": "known = (n: number | undefined) => (typeof n === \"number\" && Number.isFinite(n) && n >= 0 ? n : null)",
+      "description": "Converts the agent's -1 unknown marker into null for a competition stat number.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#statsPrompt",
+      "name": "statsPrompt",
+      "type": "function",
+      "signature": "function statsPrompt(jobs: { upwork_id: string; title: string }[]) {",
+      "description": "Prompt telling the read-only Upwork agent how to fetch each job's hiring activity, bids, client record and exact proposal count for Compare competition.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#cfgWithUpwork",
+      "name": "cfgWithUpwork",
+      "type": "function",
+      "signature": "function cfgWithUpwork(configs: AgentConfig[]): AgentConfig {",
+      "description": "Builds the Search agent config with read-only Upwork tools for Compare competition, refusing Codex which cannot use MCP.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "name": "refreshJobStats",
+      "type": "function",
+      "signature": "export async function refreshJobStats(supabase: SupabaseClient, jobIds: string[]) {",
+      "description": "Job radar Compare competition worker: reads fresh Upwork stats for the jobs on screen, saves them to jobs.stats in Supabase and ranks the batch from least to most competition. Read-only, nothing is filtered.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#statsPrompt",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#statsPrompt",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#cfgWithUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#UPWORK_READ_TOOLS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#cfgWithUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#UPWORK_WRITE_TOOLS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#BATCH"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#MAX_JOBS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#Out"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#cfgWithUpwork"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#known"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.bid_avg"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.bid_max"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.bid_min"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.client_feedback"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.client_hire_rate"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.client_spend"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.closed"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.hired"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.interviewing"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.invites_sent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.offered"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.proposals"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#obj.proposals_tier"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#statsPrompt"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#rankByCompetition"
+    }
+  ]
+}

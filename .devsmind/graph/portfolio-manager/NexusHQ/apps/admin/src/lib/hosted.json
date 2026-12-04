@@ -1,0 +1,22 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/hosted.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/hosted.ts#HOSTED",
+      "name": "HOSTED",
+      "type": "variable",
+      "signature": "HOSTED = process.env.NEXT_PUBLIC_NEXUSHQ_HOSTED === \"1\"",
+      "description": "Hosted-mode flag (NEXT_PUBLIC_NEXUSHQ_HOSTED=1) for the admin deployed on Vercel as a view-only phone dashboard: hides setup, AI agents and worker command controls.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/hosted.ts#HOSTED_ONLY_LOCAL",
+      "name": "HOSTED_ONLY_LOCAL",
+      "type": "variable",
+      "signature": "HOSTED_ONLY_LOCAL = \"Not available on the hosted admin. Use the admin on the PC that runs the worker.\"",
+      "description": "Error message returned by server actions that send worker commands when the admin runs in hosted (view-only) mode.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

@@ -1,0 +1,19 @@
+{
+  "file_path": "{portfolio-manager}/portfolio/convert-images.mjs",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/portfolio/convert-images.mjs#root": {
+      "h": "12b1b0c433f8e10c",
+      "v": "/fzw9wUA/QEDBwkB/P77BgQABwb9AAv7B/X2/vcGBAH1+RQNA/4ABQwJBP/99AACAwL1A/r69Az9CwEC+f4DAQb////89f/78wUC+wILDfIJ+gH7BwABBAb8/vb/DPn5/A7/APv5A/36AQUI//35B/z//QX2/fMI+wL+BPf5CAD1/A8E/vcDBvoDAv79Cfb6/wcN+AEI9QH3AAADCQT+/f8C+AP6/P4N+wH+BPQEAwIFB/j/BggEBvn+AvAIAvz2AfcC/P4H/gUFAxP59Qv5CPkB/P0GCP/9APsX/fr/BgD+///6/foE/gID/wP4+P34+wEB+gcCBwb7//gGAgIABfAJ/QP5AwIE9/8DBAf+CwAN/AUJBQgIBgr39fwDA/75+wP4CwL//vYM/AD/BQIF//8B/gUC+gDx+f4ECA3//QD5Cv79/gcC+wr+APYGBuz5BhAA+/wBAvr+C/78Avr4BfoB+gcIAfz8/gD+/gQACQ37Af7/+wMI+fz9AQUA/gAE"
+    },
+    "{portfolio-manager}/portfolio/convert-images.mjs#sharp": {
+      "h": "fbebf27047307226",
+      "v": "+P4FAQz5/AD7/QX9/AYHAP0CCQcG6wHtAwgCCgn3BAEB/AoRA/r/AQgJAQH69wT+9Pf/Avr/AvsMAwAB9wT/CAsIBfoE8+v+/gX7+gEIB/YKAQMJEf/7BAL//PX8EwD5/wT+A/j8DgACAgYJBv78Afr3BP/4+P/9/wL8//70/AD89AcCBPkA/f34A/r3DP4A+QYQCv4B+/34B/8KDP8F/P4H/P73/vQDAwMCAgX2+/4DAggBAgb89AL3AgYG//kICwEH+PMB/gEAAwUABQb7CP0BCfX3/wX1+gcQ/P8L/wABB/kD/AIG/P8CCvv5AgH6Bvr6Bg4NBwIBDAYJ/PwAAff3Cfn5BwECB/32Bv8E/vsGBgIF+f8CBfoDAgYB9wD6/AT2BfgJ/AEDAv75DQMF8v4B//wCBPrxB/3/BgUDBwD9BP32//n/9Qj5DAcE/wL+/gH/+Pj2/AP9/wMEBP0ACfj9/gH39v3+AgL//gUAAgL3BwL+9f4F9gsA/w799ggC"
+    },
+    "{portfolio-manager}/portfolio/convert-images.mjs#convertPortfolioImages": {
+      "h": "b333895c998a9e01",
+      "v": "9QL3+gr7/wIHBv0FA//1/wEL/QED6gb8BgMCBAUAAAMD/QQTAAYA9gMF/Pv+/P4B/fn+/Oz7+gIC/PgI/gX7CQwGCAQF8fb99gH8AQIHAPsKAf4DCPsGBQL4+gUCEwL5AwIGAv/5DPv/AgUDBgf7B/f9CQXzAvn++wAD+vf6+gD3AwgD/f8E/P72Bv/7FAL3+A0PAP/+/AED/gQD/f8C/P3+9wj5/gMF9wMD/fn8AwD8Awn3/gf9+gj4BP8MAvcFAAQF+vsD+QMF8gj48RD3C/IE//b2/wf6/P0LAPwCBQAAB/4K/PcB//79+wH19/LyBvr7+AwJCv//BQEACPkE/fr6/P0ABQAG/gYAAAADAgAMAwgM+gIH/v8DAgIC9f0C+gn5CfwNAwEH/wD5BAQF/f36AwgCBPzwAwECAgkABAD8A/8A9/n4ABH6Cfb1BfsACQgA+/wB/P8BBAgCBfoECQP8AQkBAQMF9/cE/AgEBAT1BwIC+/0I/gUBDwcI+QUE"
+    }
+  }
+}

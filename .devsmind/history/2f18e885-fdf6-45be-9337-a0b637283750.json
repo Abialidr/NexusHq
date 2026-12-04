@@ -1,0 +1,23 @@
+{
+  "id": "2f18e885-fdf6-45be-9337-a0b637283750",
+  "node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ProviderId",
+  "node_metadata": {
+    "name": "ProviderId",
+    "type": "type_alias",
+    "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts",
+    "signature": "export type ProviderId ="
+  },
+  "session_id": "3db124a2-6bd5-4ce1-bd11-4b543ca681e0",
+  "created_at": "2026-10-21T14:51:34.476Z",
+  "updated_at": "2026-10-21T14:51:34.476Z",
+  "code_snapshot": "export type ProviderId =\n  | \"ollama\" | \"openai_compat\"\n  | \"claude_cli\" | \"codex_cli\" | \"agy_cli\"\n  | \"anthropic\" | \"bedrock\" | \"vertex\" | \"openai\" | \"gemini\";",
+  "reasoning": "What changed: Replaced the Gemini CLI provider with Google Antigravity CLI (agy_cli). Installed agy 1.4.4 on this PC (already signed in with Google). New adapter: version check; live `agy models` list; headless `agy -p` with --output-format json, --json-schema, --sandbox and --disable-slash-commands in an empty temp dir; validated structured_output; a %LOCALAPPDATA%\\agy\\bin fallback when PATH predates the install. Updated the catalog entry, mode blurb, secrets hint, admin text and README. Removed the now-unused schemaHint.\nWhy: The user wants agy instead of Gemini CLI, so Google models can run on the account login with no API key (Gemini CLI's free login was reportedly withdrawn in 2026).\nGoal: A third no-key subscription CLI alongside Claude Code and Codex.\nRequirement: \nPrevious state: \nDecision: The prompt goes as a -p argument (agy has no plain-text stdin mode) with a 24k-char cap for the Windows command-line limit. Login backend only. Verified piped stdout does not hang on 1.4.4; a real test call returned valid JSON in 64 s.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-21T14:51:34.476Z",
+      "before": "export type ProviderId =\n  | \"ollama\" | \"openai_compat\"\n  | \"claude_cli\" | \"codex_cli\" | \"gemini_cli\"\n  | \"anthropic\" | \"bedrock\" | \"vertex\" | \"openai\" | \"gemini\";",
+      "after": "export type ProviderId =\n  | \"ollama\" | \"openai_compat\"\n  | \"claude_cli\" | \"codex_cli\" | \"agy_cli\"\n  | \"anthropic\" | \"bedrock\" | \"vertex\" | \"openai\" | \"gemini\";",
+      "reasoning": "What changed: Replaced the Gemini CLI provider with Google Antigravity CLI (agy_cli). Installed agy 1.4.4 on this PC (already signed in with Google). New adapter: version check; live `agy models` list; headless `agy -p` with --output-format json, --json-schema, --sandbox and --disable-slash-commands in an empty temp dir; validated structured_output; a %LOCALAPPDATA%\\agy\\bin fallback when PATH predates the install. Updated the catalog entry, mode blurb, secrets hint, admin text and README. Removed the now-unused schemaHint.\nWhy: The user wants agy instead of Gemini CLI, so Google models can run on the account login with no API key (Gemini CLI's free login was reportedly withdrawn in 2026).\nGoal: A third no-key subscription CLI alongside Claude Code and Codex.\nRequirement: \nPrevious state: \nDecision: The prompt goes as a -p argument (agy has no plain-text stdin mode) with a 24k-char cap for the Windows command-line limit. Login backend only. Verified piped stdout does not hang on 1.4.4; a real test call returned valid JSON in 64 s.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "7cee6ebc-6d91-4c60-8f99-bab5385ac0f2",
+  "node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts#CommandKind",
+  "node_metadata": {
+    "name": "CommandKind",
+    "type": "type_alias",
+    "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts",
+    "signature": "export type CommandKind ="
+  },
+  "session_id": "6bdb1f73-b634-4c64-b3b5-01706eeae2a2",
+  "created_at": "2026-11-10T07:49:53.177Z",
+  "updated_at": "2026-11-10T07:49:53.177Z",
+  "code_snapshot": "export type CommandKind =\n  | \"test_agent\" | \"refresh_models\" | \"pull_model\"\n  | \"mcp_check\" | \"mcp_add\" | \"mcp_login\" | \"mcp_remove\"\n  | \"run_now\" | \"pause\" | \"resume\" | \"regenerate_draft\" | \"draft_job\"\n  | \"upwork_sync\" | \"profile_sync\" | \"upwork_preview\" | \"upwork_confirm\" | \"invitation_draft\" | \"proposal_prepare\";",
+  "reasoning": "What changed: Added Apply on Upwork: Job radar button queues proposal_prepare; worker prepareProposal stages an upwork_actions row (kind proposal, action create) with the saved cover letter, bid, screening answers and fixed-price terms after checking for an existing proposal/invitation; existing preview/confirm code now also handles action create (manage_proposals create, confirm type proposal) and marks the job as bid on success. Upwork inbox Proposals tab shows these in an editable card (JobProposals). Migration 20261110120000 adds the kind and command to the check constraints.\nWhy: User wants to avoid copy-pasting the cover letter into Upwork. Upwork's API has no saved drafts, so the closest is staging the proposal and submitting from the admin after a preview and explicit Confirm.\nGoal: Submit a Job radar draft to Upwork from the admin without copying and pasting, still gated by preview + Confirm.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-10T07:49:53.177Z",
+      "before": "export type CommandKind =\n  | \"test_agent\" | \"refresh_models\" | \"pull_model\"\n  | \"mcp_check\" | \"mcp_add\" | \"mcp_login\" | \"mcp_remove\"\n  | \"run_now\" | \"pause\" | \"resume\" | \"regenerate_draft\" | \"draft_job\"\n  | \"upwork_sync\" | \"profile_sync\" | \"upwork_preview\" | \"upwork_confirm\" | \"invitation_draft\";",
+      "after": "export type CommandKind =\n  | \"test_agent\" | \"refresh_models\" | \"pull_model\"\n  | \"mcp_check\" | \"mcp_add\" | \"mcp_login\" | \"mcp_remove\"\n  | \"run_now\" | \"pause\" | \"resume\" | \"regenerate_draft\" | \"draft_job\"\n  | \"upwork_sync\" | \"profile_sync\" | \"upwork_preview\" | \"upwork_confirm\" | \"invitation_draft\" | \"proposal_prepare\";",
+      "reasoning": "What changed: Added Apply on Upwork: Job radar button queues proposal_prepare; worker prepareProposal stages an upwork_actions row (kind proposal, action create) with the saved cover letter, bid, screening answers and fixed-price terms after checking for an existing proposal/invitation; existing preview/confirm code now also handles action create (manage_proposals create, confirm type proposal) and marks the job as bid on success. Upwork inbox Proposals tab shows these in an editable card (JobProposals). Migration 20261110120000 adds the kind and command to the check constraints.\nWhy: User wants to avoid copy-pasting the cover letter into Upwork. Upwork's API has no saved drafts, so the closest is staging the proposal and submitting from the admin after a preview and explicit Confirm.\nGoal: Submit a Job radar draft to Upwork from the admin without copying and pasting, still gated by preview + Confirm.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

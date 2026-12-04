@@ -1,0 +1,23 @@
+{
+  "id": "e78037ca-c051-4166-a8f8-f1123b1f9043",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#withRules",
+  "node_metadata": {
+    "name": "withRules",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts",
+    "signature": "withRules = (prompt: string, cfg: AgentConfig) =>"
+  },
+  "session_id": "5d355d77-0969-4baa-8838-c61cb64f27f5",
+  "created_at": "2026-10-26T06:10:35.741Z",
+  "updated_at": "2026-10-26T06:10:35.741Z",
+  "code_snapshot": "withRules = (prompt: string, cfg: AgentConfig) =>\n  cfg.options.instructions?.trim() ? `${prompt}\\n\\n## Extra rules from the freelancer (follow them)\\n${cfg.options.instructions.trim()}` : prompt",
+  "reasoning": "What changed: Stop button: run() takes an AbortSignal and kills the process tree (StoppedError); adapters and runAgent pass it; pipeline polls job_runs.status='stopping' every 5 s, marks unchecked jobs and ends with status 'stopped'; admin stopRun action + Stop button + new status labels. Stuck agent: timeouts reported as 'got stuck ... killed', retried once with a run-log line (onRetry), Stop never retried. Cost limit: Filter & rank maxCostUsd; run sums reported costUsd, BudgetError skips remaining AI steps, keeps partial ranking. 50+ rule: GATES.skipCrowded default off, rank prompt lowers win chance instead. Editable scoring: gateMinHourly/gateMinFixed/gateSkipCrowded/gateRequireVerified via gatesFrom; per-agent 'Extra instructions' appended to prompts (withRules). Draft editing: saveDraft action + editable DraftView. Migration 20261026130000 (applied): job_runs status adds stopping/stopped; Claude CLI rows on default model set to sonnet (G3).\nWhy: User asked to finish the remaining D/E/F items and Stage G.\nGoal: Controllable, cost-bounded Find jobs runs with user-tunable checks and prompts, and editable drafts.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-26T06:10:35.741Z",
+      "before": "",
+      "after": "withRules = (prompt: string, cfg: AgentConfig) =>\n  cfg.options.instructions?.trim() ? `${prompt}\\n\\n## Extra rules from the freelancer (follow them)\\n${cfg.options.instructions.trim()}` : prompt",
+      "reasoning": "What changed: Stop button: run() takes an AbortSignal and kills the process tree (StoppedError); adapters and runAgent pass it; pipeline polls job_runs.status='stopping' every 5 s, marks unchecked jobs and ends with status 'stopped'; admin stopRun action + Stop button + new status labels. Stuck agent: timeouts reported as 'got stuck ... killed', retried once with a run-log line (onRetry), Stop never retried. Cost limit: Filter & rank maxCostUsd; run sums reported costUsd, BudgetError skips remaining AI steps, keeps partial ranking. 50+ rule: GATES.skipCrowded default off, rank prompt lowers win chance instead. Editable scoring: gateMinHourly/gateMinFixed/gateSkipCrowded/gateRequireVerified via gatesFrom; per-agent 'Extra instructions' appended to prompts (withRules). Draft editing: saveDraft action + editable DraftView. Migration 20261026130000 (applied): job_runs status adds stopping/stopped; Claude CLI rows on default model set to sonnet (G3).\nWhy: User asked to finish the remaining D/E/F items and Stage G.\nGoal: Controllable, cost-bounded Find jobs runs with user-tunable checks and prompts, and editable drafts.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

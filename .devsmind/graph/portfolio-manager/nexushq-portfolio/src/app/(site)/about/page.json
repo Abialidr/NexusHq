@@ -1,0 +1,39 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/about/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/about/page.tsx#metadata.title",
+      "name": "title",
+      "type": "constant",
+      "signature": "title: \"About\"",
+      "description": "Browser tab / SEO title for the about-me page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/about/page.tsx#AboutPage",
+      "name": "AboutPage",
+      "type": "function",
+      "signature": "export default async function AboutPage() {",
+      "description": "The /about page: intro with location, work mode and current project, a tilting portrait card, the owner's story, hobbies and a six-photo gallery.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/about/page.tsx#AboutPage",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/about/page.tsx#metadata.title"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/about/page.tsx#AboutPage",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/AvailabilityTable.tsx#AvailabilityTable"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/about/page.tsx#AboutPage",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/TestimonialCards.tsx#TestimonialCards"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/about/page.tsx#AboutPage",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-portfolio-content.ts#getPortfolioContent"
+    }
+  ]
+}

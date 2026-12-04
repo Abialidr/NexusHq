@@ -1,0 +1,23 @@
+{
+  "id": "c3990962-8611-4481-b159-a9f4a3a97995",
+  "node_id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Scene3DRoot.tsx#Scene3DRootProps",
+  "node_metadata": {
+    "name": "Scene3DRootProps",
+    "type": "interface",
+    "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Scene3DRoot.tsx",
+    "signature": "interface Scene3DRootProps {"
+  },
+  "session_id": "78872608-c064-4a1b-b9f3-13cb2fb449f3",
+  "created_at": "2026-10-16T08:37:22.667Z",
+  "updated_at": "2026-10-16T08:37:22.667Z",
+  "code_snapshot": "interface Scene3DRootProps {\n  content: Scene3DContent;\n}",
+  "reasoning": "What changed: Added React Three Fiber + drei + postprocessing + three dependencies; added src/types/scene3d.ts (ZoneId, hotspot/detail/article types); added src/lib/content/get-scene3d-content.ts with dummy data for all 9 zones and 3 dummy articles; added the scene component tree under src/components/scene3d/ (Scene3DRoot, Scene, ZoneHotspot, CameraRig, Scene3DHud + its CSS module); replaced the /3d page stub to fetch dummy content and render the new client tree.\nWhy: Approved plan Part B: scaffold the first-person 3D coffee-shop portfolio scene in React Three Fiber (replacing the old hand-rolled WebGL2 prototype kept only as a content/zone reference) using free/open-source assets later - for this round, placeholder box geometry proves out the camera rig, click-to-zone interaction, and HUD/panel content flow, including the articles zone's list-to-detail pattern the user specifically asked for.\nGoal: A working, clickable 3D zone layout at /3d: 9 hotspots mapped to portfolio sections, drag-to-look/scroll-to-zoom/click-to-focus camera tweening via drei CameraControls.setLookAt, and a HUD panel showing dummy zone content, with articles supporting list -> detail -> back navigation.\nRequirement: \nPrevious state: \nDecision: Used drei CameraControls (not plain OrbitControls) specifically for its built-in setLookAt tweening, avoiding hand-rolled per-frame lerping for the click-to-focus requirement. Lifted activeZoneId state in Scene3DRoot so both in-scene hotspot clicks and HUD nav clicks drive the same selection. Confirmed @react-three/fiber (react/react-dom >=19 <19.4) and @react-three/drei (react ^19) support the project's installed React 19.3.0 before installing. Real GLB asset sourcing/swap-in and Supabase wiring remain explicitly out of scope for this round.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-16T08:37:22.667Z",
+      "before": "",
+      "after": "interface Scene3DRootProps {\n  content: Scene3DContent;\n}",
+      "reasoning": "What changed: Added React Three Fiber + drei + postprocessing + three dependencies; added src/types/scene3d.ts (ZoneId, hotspot/detail/article types); added src/lib/content/get-scene3d-content.ts with dummy data for all 9 zones and 3 dummy articles; added the scene component tree under src/components/scene3d/ (Scene3DRoot, Scene, ZoneHotspot, CameraRig, Scene3DHud + its CSS module); replaced the /3d page stub to fetch dummy content and render the new client tree.\nWhy: Approved plan Part B: scaffold the first-person 3D coffee-shop portfolio scene in React Three Fiber (replacing the old hand-rolled WebGL2 prototype kept only as a content/zone reference) using free/open-source assets later - for this round, placeholder box geometry proves out the camera rig, click-to-zone interaction, and HUD/panel content flow, including the articles zone's list-to-detail pattern the user specifically asked for.\nGoal: A working, clickable 3D zone layout at /3d: 9 hotspots mapped to portfolio sections, drag-to-look/scroll-to-zoom/click-to-focus camera tweening via drei CameraControls.setLookAt, and a HUD panel showing dummy zone content, with articles supporting list -> detail -> back navigation.\nRequirement: \nPrevious state: \nDecision: Used drei CameraControls (not plain OrbitControls) specifically for its built-in setLookAt tweening, avoiding hand-rolled per-frame lerping for the click-to-focus requirement. Lifted activeZoneId state in Scene3DRoot so both in-scene hotspot clicks and HUD nav clicks drive the same selection. Confirmed @react-three/fiber (react/react-dom >=19 <19.4) and @react-three/drei (react ^19) support the project's installed React 19.3.0 before installing. Real GLB asset sourcing/swap-in and Supabase wiring remain explicitly out of scope for this round.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

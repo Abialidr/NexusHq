@@ -1,0 +1,27 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/lib/device.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/lib/device.ts#MOBILE_QUERY",
+      "name": "MOBILE_QUERY",
+      "type": "constant",
+      "signature": "MOBILE_QUERY = \"(max-width: 900px), (hover: none) and (pointer: coarse)\"",
+      "description": "Media query that defines a phone or tablet for the portfolio: screen width up to 900px, or a touch-only device with no hover. Matches the .desktop-only CSS rule that hides 3D café entry points.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/lib/device.ts#useIsMobile",
+      "name": "useIsMobile",
+      "type": "react_hook",
+      "signature": "export function useIsMobile() {",
+      "description": "React hook that reports whether the visitor is on a phone or tablet (null before mount, then true/false, updating on resize or orientation change). Used to block the heavy 3D café and skip the 3D/2D choice in the entry modal on mobile.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/device.ts#useIsMobile",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/device.ts#MOBILE_QUERY"
+    }
+  ]
+}

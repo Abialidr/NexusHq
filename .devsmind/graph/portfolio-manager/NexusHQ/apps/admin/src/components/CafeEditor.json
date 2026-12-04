@@ -1,0 +1,94 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CafeEditor.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CafeEditor.tsx#SOURCE.about",
+      "name": "about",
+      "type": "variable",
+      "signature": "about: \"Profile & About\"",
+      "description": "Café barista panel list comes from the Profile & About record.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CafeEditor.tsx#SOURCE.skills",
+      "name": "skills",
+      "type": "variable",
+      "signature": "skills: \"Skills\"",
+      "description": "Café menu board panel list comes from the Skills section.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CafeEditor.tsx#SOURCE.projects",
+      "name": "projects",
+      "type": "variable",
+      "signature": "projects: \"Projects\"",
+      "description": "Café bookshelf panel list comes from the Projects section.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CafeEditor.tsx#SOURCE.experience",
+      "name": "experience",
+      "type": "variable",
+      "signature": "experience: \"Experience\"",
+      "description": "Café framed photos panel list comes from the Experience section.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CafeEditor.tsx#SOURCE.articles",
+      "name": "articles",
+      "type": "variable",
+      "signature": "articles: \"Articles\"",
+      "description": "Café newspaper panel list comes from the Articles section.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CafeEditor.tsx#SOURCE.hobbies",
+      "name": "hobbies",
+      "type": "variable",
+      "signature": "hobbies: \"Hobbies\"",
+      "description": "Café DJ booth panel list comes from the Hobbies section.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CafeEditor.tsx#SOURCE.opensource",
+      "name": "opensource",
+      "type": "variable",
+      "signature": "opensource: \"Open source\"",
+      "description": "Café cookie jar panel list comes from the Open source section.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CafeEditor.tsx#SOURCE.gallery",
+      "name": "gallery",
+      "type": "variable",
+      "signature": "gallery: \"Gallery (first 6)\"",
+      "description": "Café photo wall panel uses the first six Gallery photos.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CafeEditor.tsx#SOURCE.contact",
+      "name": "contact",
+      "type": "variable",
+      "signature": "contact: \"Profile · socials\"",
+      "description": "Café business cards panel uses the profile email and social links.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CafeEditor.tsx#SOURCE.credits",
+      "name": "credits",
+      "type": "variable",
+      "signature": "credits: \"Model credits below\"",
+      "description": "Café notice board panel lists the 3D model credits edited on this page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CafeEditor.tsx#CafeEditor",
+      "name": "CafeEditor",
+      "type": "function",
+      "signature": "export default function CafeEditor({ settings, panels, credits }: {",
+      "description": "Client editor for 3D café-only content: neon sign texts, object panel kicker/title/intro copy and CC BY 3D model attribution credits.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

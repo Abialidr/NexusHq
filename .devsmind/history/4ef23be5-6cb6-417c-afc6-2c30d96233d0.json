@@ -1,0 +1,23 @@
+{
+  "id": "4ef23be5-6cb6-417c-afc6-2c30d96233d0",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#JobRow",
+  "node_metadata": {
+    "name": "JobRow",
+    "type": "interface",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx",
+    "signature": "export interface JobRow {"
+  },
+  "session_id": "d1c464b9-c9df-4aa9-8177-2ed08ce5b625",
+  "created_at": "2026-11-18T07:46:26.883Z",
+  "updated_at": "2026-11-18T07:46:26.883Z",
+  "code_snapshot": "export interface JobRow {\n  id: string; upwork_id: string; title: string; url: string; summary: JobSummary; detail: JobDetail | null; stage: JobStage;\n  reason: string; score: number | null; rank: number | null; suggested_bid: SuggestedBid | null; draft: JobDraft | null; found_at: string;\n  assessment: JobAssessment | null; stats?: JobStats | null; stats_at?: string | null;\n}",
+  "reasoning": "What changed: Added a Compare competition button to Job radar. It queues a new refresh_job_stats command with the ids of the jobs currently on screen (current tab + date range). Worker job-stats.ts reads live Upwork stats per job (hiring activity, bids, client record, exact proposal count), saves them to new jobs.stats / stats_at columns, then ranks the batch with shared rankByCompetition. Admin adds a Sort by Least competition option, rank chip per job and a last-read note. Migration 20261118120000_job_stats applied.\nWhy: Competition stats change within hours; the user wanted one click to refresh stats for all filtered jobs and see which shine best relative to each other, not a threshold filter.\nGoal: Re-sort filtered Job radar jobs best to worst by comparative competition from fresh Upwork stats, hiding nothing.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-18T07:46:26.883Z",
+      "before": "export interface JobRow {\n  id: string; upwork_id: string; title: string; url: string; summary: JobSummary; detail: JobDetail | null; stage: JobStage;\n  reason: string; score: number | null; rank: number | null; suggested_bid: SuggestedBid | null; draft: JobDraft | null; found_at: string;\n  assessment: JobAssessment | null;\n}",
+      "after": "export interface JobRow {\n  id: string; upwork_id: string; title: string; url: string; summary: JobSummary; detail: JobDetail | null; stage: JobStage;\n  reason: string; score: number | null; rank: number | null; suggested_bid: SuggestedBid | null; draft: JobDraft | null; found_at: string;\n  assessment: JobAssessment | null; stats?: JobStats | null; stats_at?: string | null;\n}",
+      "reasoning": "What changed: Added a Compare competition button to Job radar. It queues a new refresh_job_stats command with the ids of the jobs currently on screen (current tab + date range). Worker job-stats.ts reads live Upwork stats per job (hiring activity, bids, client record, exact proposal count), saves them to new jobs.stats / stats_at columns, then ranks the batch with shared rankByCompetition. Admin adds a Sort by Least competition option, rank chip per job and a last-read note. Migration 20261118120000_job_stats applied.\nWhy: Competition stats change within hours; the user wanted one click to refresh stats for all filtered jobs and see which shine best relative to each other, not a threshold filter.\nGoal: Re-sort filtered Job radar jobs best to worst by comparative competition from fresh Upwork stats, hiding nothing.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "b45299da-5a01-477e-b08b-2472f69b87ad",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#agyStatus",
+  "node_metadata": {
+    "name": "agyStatus",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts",
+    "signature": "async function agyStatus(cmd: Resolved, server: McpServerId): Promise<McpEntryStatus> {"
+  },
+  "session_id": "6b8d97a3-e517-476b-b5e3-3a7f05ba9a68",
+  "created_at": "2026-10-23T15:45:01.277Z",
+  "updated_at": "2026-10-23T15:45:01.277Z",
+  "code_snapshot": "async function agyStatus(cmd: Resolved, server: McpServerId): Promise<McpEntryStatus> {\n  const r = await exec(cmd, [\"mcp\", \"list\"], CHECK_TIMEOUT_MS);\n  ensureOk(\"agy mcp list\", r);\n  const row = r.stdout.split(/\\r?\\n/).map((l) => l.trim().split(/\\s+/)).find((cols) => cols[0] === server);\n  if (!row) return entry(false, \"not_added\", \"Not added to Antigravity yet.\");\n  if (row[2] === \"disabled\") return entry(true, \"failed\", \"Added but disabled in agy.\");\n  return agySignedIn(MCP_SERVERS[server].url)\n    ? entry(true, \"connected\", \"Signed in (OAuth) inside agy.\")\n    : entry(true, \"needs_auth\", MCP_CLI_CAPS.agy_cli.loginHint);\n}",
+  "reasoning": "What changed: agyStatus now reports connected/needs_auth by checking for a token entry for the server URL in ~/.gemini/antigravity-cli/mcp_oauth_tokens.json (agySignedIn); agy caps reportsAuth true with a clearer /mcp hint; removed the duplicate hint line under the agy row. Also added Upwork to agy (`agy mcp add upwork https://mcp.upwork.com/mcp`) at the user's request.\nWhy: User signed in to Upwork inside agy ([Authed] in agy's /mcp) but the admin could only say 'Added' and repeated the login hint twice; the earlier plugin entry named upwork_upwork wasn't detected.\nGoal: Admin shows the true Upwork sign-in state for all three CLIs.\nRequirement: \nPrevious state: \nDecision: Presence check only, token values never read out. Verified live: claude_cli, codex_cli and agy_cli all report connected for upwork; worker and admin typecheck pass.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-23T15:45:01.277Z",
+      "before": "async function agyStatus(cmd: Resolved, server: McpServerId): Promise<McpEntryStatus> {\n  const r = await exec(cmd, [\"mcp\", \"list\"], CHECK_TIMEOUT_MS);\n  ensureOk(\"agy mcp list\", r);\n  const row = r.stdout.split(/\\r?\\n/).map((l) => l.trim().split(/\\s+/)).find((cols) => cols[0] === server);\n  if (!row) return entry(false, \"not_added\", \"Not added to Antigravity yet.\");\n  if (row[2] === \"disabled\") return entry(true, \"failed\", \"Added but disabled in agy.\");\n  return entry(true, \"unknown\", `Added. ${MCP_CLI_CAPS.agy_cli.loginHint}`);\n}",
+      "after": "async function agyStatus(cmd: Resolved, server: McpServerId): Promise<McpEntryStatus> {\n  const r = await exec(cmd, [\"mcp\", \"list\"], CHECK_TIMEOUT_MS);\n  ensureOk(\"agy mcp list\", r);\n  const row = r.stdout.split(/\\r?\\n/).map((l) => l.trim().split(/\\s+/)).find((cols) => cols[0] === server);\n  if (!row) return entry(false, \"not_added\", \"Not added to Antigravity yet.\");\n  if (row[2] === \"disabled\") return entry(true, \"failed\", \"Added but disabled in agy.\");\n  return agySignedIn(MCP_SERVERS[server].url)\n    ? entry(true, \"connected\", \"Signed in (OAuth) inside agy.\")\n    : entry(true, \"needs_auth\", MCP_CLI_CAPS.agy_cli.loginHint);\n}",
+      "reasoning": "What changed: agyStatus now reports connected/needs_auth by checking for a token entry for the server URL in ~/.gemini/antigravity-cli/mcp_oauth_tokens.json (agySignedIn); agy caps reportsAuth true with a clearer /mcp hint; removed the duplicate hint line under the agy row. Also added Upwork to agy (`agy mcp add upwork https://mcp.upwork.com/mcp`) at the user's request.\nWhy: User signed in to Upwork inside agy ([Authed] in agy's /mcp) but the admin could only say 'Added' and repeated the login hint twice; the earlier plugin entry named upwork_upwork wasn't detected.\nGoal: Admin shows the true Upwork sign-in state for all three CLIs.\nRequirement: \nPrevious state: \nDecision: Presence check only, token values never read out. Verified live: claude_cli, codex_cli and agy_cli all report connected for upwork; worker and admin typecheck pass.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

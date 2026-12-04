@@ -1,0 +1,63 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-portfolio-content.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-portfolio-content.ts#project",
+      "name": "project",
+      "type": "helper",
+      "signature": "project = (slug: string, name: string, kind: string, category: PortfolioProject[\"category\"], skills: string[], featured = false): PortfolioProject => ({",
+      "description": "Helper that builds a placeholder PortfolioProject with standard case-study placeholder text, used to seed the local content until Supabase data exists.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-portfolio-content.ts#article",
+      "name": "article",
+      "type": "helper",
+      "signature": "article = (slug: string, title: string, date: string, readMinutes: number): PortfolioArticle => ({",
+      "description": "Helper that builds a placeholder PortfolioArticle with a sample body (paragraphs, heading, code and quote blocks) for the local seed content.",
+      "deprecated": 1
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-portfolio-content.ts#getPortfolioContent",
+      "name": "getPortfolioContent",
+      "type": "function",
+      "signature": "export async function getPortfolioContent(): Promise<PortfolioContent> {",
+      "description": "Caches published Supabase portfolio content for 30 seconds across 2D pages, replacing local demo content while keeping admin drafts private.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-portfolio-content.ts#getProject",
+      "name": "getProject",
+      "type": "function",
+      "signature": "export async function getProject(slug: string) {",
+      "description": "Looks up one portfolio project by its URL slug for the project case-study page and its metadata.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-portfolio-content.ts#getArticle",
+      "name": "getArticle",
+      "type": "function",
+      "signature": "export async function getArticle(slug: string) {",
+      "description": "Looks up one article by its URL slug for the article page and its metadata.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-portfolio-content.ts#getPortfolioContent",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/read-supabase-content.ts#readPortfolioContent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-portfolio-content.ts#getPortfolioContent",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioContent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-portfolio-content.ts#getProject",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-portfolio-content.ts#getPortfolioContent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-portfolio-content.ts#getArticle",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-portfolio-content.ts#getPortfolioContent"
+    }
+  ]
+}

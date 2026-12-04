@@ -1,0 +1,23 @@
+{
+  "id": "cf8574d6-9bf5-4e0c-bdf1-5c969a984913",
+  "node_id": "{portfolio-manager}/nexushq-portfolio/next.config.ts#nextConfig.rewrites",
+  "node_metadata": {
+    "name": "rewrites",
+    "type": "config_loader",
+    "file_path": "{portfolio-manager}/nexushq-portfolio/next.config.ts",
+    "signature": "async rewrites() {"
+  },
+  "session_id": "a9dcd4fe-9570-4717-bd18-7e6599e4fda8",
+  "created_at": "2026-10-18T07:15:20.699Z",
+  "updated_at": "2026-10-18T07:15:20.699Z",
+  "code_snapshot": "async rewrites() {\n    return [{ source: \"/design\", destination: \"/design/index.html\" }];\n  }",
+  "reasoning": "What changed: Added static HTML design mockups for the 2D portfolio under nexushq-portfolio/public/design. design.css holds tokens and components, with light and dark themes following the system setting plus a manual data-theme override. design.js injects the shared header (nav, 3D café link, theme toggle, mobile menu), footer and a design-review bar. There are 10 pages: home, about (with hobbies and photo gallery), experience (timeline and education), projects (filters, featured case), project detail, skills, open source, articles, article detail and contact. index.html is a Figma-like board with scaled live iframe previews of every page plus colour swatches and type/component samples. next.config.ts gains a rewrite so /design serves the board.\nWhy: The user wants to review the 2D site visually, like Figma, before any Next.js build. The site is multi-page because one page can't hold all the data, and it needs dark mode. It must share the 3D café's calm palette (cream, oak, walnut, sage, terracotta; Bricolage Grotesque and Instrument Sans) without café objects.\nGoal: An agreed visual design for every 2D page in light and dark mode, to build from next and later wire to Supabase.\nRequirement: \nPrevious state: \nDecision: Plain static HTML plus one shared CSS and JS file instead of React components, so design iterations are cheap and nothing leaks into the app. Content mirrors the café's panel placeholders so both versions present the same data. Credits are dropped from 2D since they credit 3D model artists. The dark-mode sage band got its own darker --band token after screenshots showed low contrast.\nDeveloper: AbialiDr\nModel: claude-opus-5-5",
+  "edits": [
+    {
+      "at": "2026-10-18T07:15:20.699Z",
+      "before": "",
+      "after": "async rewrites() {\n    return [{ source: \"/design\", destination: \"/design/index.html\" }];\n  }",
+      "reasoning": "What changed: Added static HTML design mockups for the 2D portfolio under nexushq-portfolio/public/design. design.css holds tokens and components, with light and dark themes following the system setting plus a manual data-theme override. design.js injects the shared header (nav, 3D café link, theme toggle, mobile menu), footer and a design-review bar. There are 10 pages: home, about (with hobbies and photo gallery), experience (timeline and education), projects (filters, featured case), project detail, skills, open source, articles, article detail and contact. index.html is a Figma-like board with scaled live iframe previews of every page plus colour swatches and type/component samples. next.config.ts gains a rewrite so /design serves the board.\nWhy: The user wants to review the 2D site visually, like Figma, before any Next.js build. The site is multi-page because one page can't hold all the data, and it needs dark mode. It must share the 3D café's calm palette (cream, oak, walnut, sage, terracotta; Bricolage Grotesque and Instrument Sans) without café objects.\nGoal: An agreed visual design for every 2D page in light and dark mode, to build from next and later wire to Supabase.\nRequirement: \nPrevious state: \nDecision: Plain static HTML plus one shared CSS and JS file instead of React components, so design iterations are cheap and nothing leaks into the app. Content mirrors the café's panel placeholders so both versions present the same data. Credits are dropped from 2D since they credit 3D model artists. The dark-mode sage band got its own darker --band token after screenshots showed low contrast.\nDeveloper: AbialiDr\nModel: claude-opus-5-5"
+    }
+  ]
+}

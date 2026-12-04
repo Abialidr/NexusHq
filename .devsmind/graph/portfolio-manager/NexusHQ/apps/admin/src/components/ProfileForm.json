@@ -1,0 +1,51 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ProfileForm.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ProfileForm.tsx#GROUPS",
+      "name": "GROUPS",
+      "type": "variable",
+      "signature": "GROUPS: FieldGroup[] = [",
+      "description": "Field groups for the profile editor: identity, about story, availability, home tech strip, contact page copy and social links.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ProfileForm.tsx#Principle",
+      "name": "Principle",
+      "type": "type_alias",
+      "signature": "type Principle = { title: string; body: string };",
+      "description": "Working principle entry (title and body) shown on the About page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ProfileForm.tsx#Stat",
+      "name": "Stat",
+      "type": "type_alias",
+      "signature": "type Stat = { value: number | string; prefix: string; suffix: string; label: string };",
+      "description": "Home page count-up statistic: prefix, numeric value, suffix and label.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ProfileForm.tsx#ProfileForm",
+      "name": "ProfileForm",
+      "type": "function",
+      "signature": "export default function ProfileForm({ initial }: { initial: Values }) {",
+      "description": "Client editor for the single portfolio profile record including principles and home stats rows, publishing via the saveProfile action.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ProfileForm.tsx#ProfileForm",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ProfileForm.tsx#GROUPS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ProfileForm.tsx#ProfileForm",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ProfileForm.tsx#Principle"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ProfileForm.tsx#ProfileForm",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ProfileForm.tsx#Stat"
+    }
+  ]
+}

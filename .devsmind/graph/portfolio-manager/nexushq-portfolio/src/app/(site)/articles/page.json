@@ -1,0 +1,31 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/articles/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/articles/page.tsx#metadata.title",
+      "name": "title",
+      "type": "constant",
+      "signature": "title: \"Articles\"",
+      "description": "Browser tab / SEO title for the articles (blog) listing page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/articles/page.tsx#ArticlesPage",
+      "name": "ArticlesPage",
+      "type": "function",
+      "signature": "export default async function ArticlesPage() {",
+      "description": "The /articles blog listing: latest article as a large cover card, then a dated list of older posts with summaries and reading times.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/articles/page.tsx#ArticlesPage",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/articles/page.tsx#metadata.title"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/articles/page.tsx#ArticlesPage",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-portfolio-content.ts#getPortfolioContent"
+    }
+  ]
+}

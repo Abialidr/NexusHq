@@ -1,0 +1,11 @@
+{
+  "file_path": "{portfolio-manager}/NexusHqPortfolio/src/components/entry-gate/EntryGateModal.tsx",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/NexusHqPortfolio/src/components/entry-gate/EntryGateModal.tsx#EntryGateModal": {
+      "h": "332ceecfc082f725",
+      "v": "9/4B/P8GBwL//v0D/AIH+wgEDwr98v//BwMB/wP7/goB/vn5AP72BPIA/wUL+/v9CAT++fj49QcABQcFB/cCDQQA9AEA9fUCAfT/+wH6+gUAA/4IA/n//vn8/wP7AvX8BP8BDAUCCwf//wH/Cwn+APX9AAH9BRoGAggE8fz9CQACBfsKCv///vr/CQoCEQD99QgJ+gH3AwcG/vwH/gQF+ff5/AT79AkF6/v+/PL+BQD7Avn59Qf7+PwGBf8MCf309wELBgUD+v4R+AD99QP7Bv/6BQT2/w3q+gX0AAIDAAD9+v/5/PoE/fn8/QoDBv8I+vP1/Qb5+AIHBAL0/gH8+/wCBwf9Bv4FBPwECAME+gwH/wYJ//v9+v/4BvwC+PgKBAL/APwF//8D+PsACwQA/wQICgIH/AEC9vj/CvoDAwD5/ggC+/z/BwMDAPj7Cw8JCQb/AgICBv8CBgABBQH8BAD6A//29wH89/oDAQIBBP8DAPT1DAQECAMABwYDBff/"
+    }
+  }
+}

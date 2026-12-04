@@ -1,0 +1,23 @@
+{
+  "id": "b22b29b5-3d76-4148-a5bd-f2c41a1de11f",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#CARD_BLURB.cloud",
+  "node_metadata": {
+    "name": "cloud",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx",
+    "signature": "cloud: \"Stored encrypted in Supabase Vault. Only the worker can read them back; this page only shows whether each is set.\""
+  },
+  "session_id": "fc0e6826-18f4-4dcc-8ad0-df5ac428a1e6",
+  "created_at": "2026-11-23T05:45:22.566Z",
+  "updated_at": "2026-11-23T05:45:22.566Z",
+  "code_snapshot": "cloud: \"Stored encrypted in Supabase Vault. Only the worker can read them back; this page only shows whether each is set.\"",
+  "reasoning": "What changed: Split the Gmail and Telegram settings into two separate admin cards (SecretsCard kind email / notify / cloud). Google OAuth client id and secret are now entered in the Email card and kept in Supabase Vault only; the connect/callback routes read them through a new admin-only RPC get_gmail_oauth_client (added to the unapplied migration and to database.types.ts) and derive the redirect URI from the request origin. Removed the GOOGLE_OAUTH_* env vars and docs.\nWhy: User wants email and notification settings separate and no env-file configuration on the admin; everything in Supabase.\nGoal: Configure Gmail OAuth client and Telegram bot entirely from the admin UI, stored in Vault.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-23T05:45:22.566Z",
+      "before": "",
+      "after": "cloud: \"Stored encrypted in Supabase Vault. Only the worker can read them back; this page only shows whether each is set.\"",
+      "reasoning": "What changed: Split the Gmail and Telegram settings into two separate admin cards (SecretsCard kind email / notify / cloud). Google OAuth client id and secret are now entered in the Email card and kept in Supabase Vault only; the connect/callback routes read them through a new admin-only RPC get_gmail_oauth_client (added to the unapplied migration and to database.types.ts) and derive the redirect URI from the request origin. Removed the GOOGLE_OAUTH_* env vars and docs.\nWhy: User wants email and notification settings separate and no env-file configuration on the admin; everything in Supabase.\nGoal: Configure Gmail OAuth client and Telegram bot entirely from the admin UI, stored in Vault.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

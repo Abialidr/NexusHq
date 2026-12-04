@@ -1,0 +1,263 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#CommandRow",
+      "name": "CommandRow",
+      "type": "interface",
+      "signature": "export interface CommandRow {",
+      "description": "A claimed admin-to-worker command row: id, kind and payload.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#Ctx",
+      "name": "Ctx",
+      "type": "type_alias",
+      "signature": "type Ctx = { supabase: SupabaseClient; status: Status };",
+      "description": "Context passed to command handlers: the worker Supabase client and status tracker.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.test_agent",
+      "name": "test_agent",
+      "type": "method",
+      "signature": "async test_agent(p, { supabase, status }) {",
+      "description": "Test connection handler: checks the agent's configured provider and makes one tiny schema-validated model call, recording pass/fail and latency.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.refresh_models",
+      "name": "refresh_models",
+      "type": "method",
+      "signature": "async refresh_models(p, { supabase, status }) {",
+      "description": "Refresh models handler: re-checks one or all providers and updates their model lists for the admin dropdowns.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.pull_model",
+      "name": "pull_model",
+      "type": "method",
+      "signature": "async pull_model(p, { supabase, status }) {",
+      "description": "Pull model handler: downloads a validated Ollama model name on the worker, then refreshes the installed list.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handleCommand",
+      "name": "handleCommand",
+      "type": "function",
+      "signature": "export async function handleCommand(cmd: CommandRow, ctx: Ctx): Promise<unknown> {",
+      "description": "Dispatches a claimed command to its handler, rejecting kinds the v1 worker doesn't support yet (run_now, pause, drafts).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.mcp_check",
+      "name": "mcp_check",
+      "type": "method",
+      "signature": "async mcp_check(p, { status }) {",
+      "description": "Worker command: re-check MCP connection status for all or one CLI/server.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.mcp_add",
+      "name": "mcp_add",
+      "type": "method",
+      "signature": "async mcp_add(p, { status }) {",
+      "description": "Worker command: add an MCP server such as Upwork to a CLI, then report its status.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.mcp_login",
+      "name": "mcp_login",
+      "type": "method",
+      "signature": "async mcp_login(p, { status }) {",
+      "description": "Worker command: run the OAuth sign-in for an MCP server in a CLI (browser opens on the worker PC), then re-check status.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.mcp_remove",
+      "name": "mcp_remove",
+      "type": "method",
+      "signature": "async mcp_remove(p, { status }) {",
+      "description": "Worker command: remove an MCP server from a CLI, then report its status.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#mcpTarget",
+      "name": "mcpTarget",
+      "type": "function",
+      "signature": "function mcpTarget(p: Record<string, unknown>): { cli: McpCli; server: McpServerId } {",
+      "description": "Validates the cli and server fields of an MCP command payload.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.run_now",
+      "name": "run_now",
+      "type": "method",
+      "signature": "async run_now(p, { supabase }) {\r",
+      "description": "Worker command for the admin Find jobs button: runs the full Upwork job pipeline.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.draft_job",
+      "name": "draft_job",
+      "type": "method",
+      "signature": "async draft_job(p, { supabase }) {\r",
+      "description": "Worker command: write or rewrite the cover letter draft for one stored job (Draft this anyway).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.upwork_sync",
+      "name": "upwork_sync",
+      "type": "method",
+      "signature": "async upwork_sync(_p, { supabase }) {",
+      "description": "Worker command handler for Check Upwork: syncs activity, messages, briefs and reply drafts.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.profile_sync",
+      "name": "profile_sync",
+      "type": "method",
+      "signature": "async profile_sync(_p, { supabase }) {",
+      "description": "Worker command handler for Check my profile: compares admin and Upwork profiles and proposes updates.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.upwork_preview",
+      "name": "upwork_preview",
+      "type": "method",
+      "signature": "async upwork_preview(p, { supabase }) {",
+      "description": "Worker command handler that asks Upwork for a preview of one proposed profile update.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.upwork_confirm",
+      "name": "upwork_confirm",
+      "type": "method",
+      "signature": "async upwork_confirm(p, { supabase }) {",
+      "description": "Worker command handler that carries out a user-confirmed Upwork write (profile confirm or message send).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.invitation_draft",
+      "name": "invitation_draft",
+      "type": "method",
+      "signature": "async invitation_draft(p, { supabase }) {",
+      "description": "Worker command handler for the admin's Draft reply button on an Upwork invitation; runs draftInvitation.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.proposal_prepare",
+      "name": "proposal_prepare",
+      "type": "method",
+      "signature": "async proposal_prepare(p, { supabase }) {",
+      "description": "Worker command behind the Job radar Apply on Upwork button: stages a proposal action for one stored job.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.refresh_job_stats",
+      "name": "refresh_job_stats",
+      "type": "method",
+      "signature": "async refresh_job_stats(p, { supabase }) {",
+      "description": "Worker command behind the Job radar Compare competition button: validates job ids and runs refreshJobStats.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.test_agent",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/index.ts#adapterFor"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.test_agent",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.refresh_models",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.refresh_models",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#isProviderEnabled"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.pull_model",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/local.ts#ollamaPull"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.pull_model",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handleCommand",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#CommandRow"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handleCommand",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#Ctx"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.mcp_add",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#mcpTarget"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.mcp_add",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpAdd"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.mcp_login",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#mcpTarget"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.mcp_login",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpLogin"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.mcp_remove",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#mcpTarget"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.mcp_remove",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpRemove"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.run_now",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.draft_job",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#draftOne"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.draft_job",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#importManualJob"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.upwork_sync",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.profile_sync",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#profileSync"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.upwork_preview",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#previewAction"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.upwork_confirm",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#confirmAction"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.invitation_draft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#draftInvitation"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.proposal_prepare",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#prepareProposal"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.refresh_job_stats",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats"
+    }
+  ]
+}

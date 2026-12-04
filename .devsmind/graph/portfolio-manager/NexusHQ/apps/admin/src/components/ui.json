@@ -1,0 +1,127 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ui.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ui.tsx#ToastCtx",
+      "name": "ToastCtx",
+      "type": "variable",
+      "signature": "ToastCtx = createContext<(msg: string) => void>(() => {})",
+      "description": "React context carrying the toast notification function for admin confirmations.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ui.tsx#useToast",
+      "name": "useToast",
+      "type": "function",
+      "signature": "useToast = () => useContext(ToastCtx)",
+      "description": "Hook returning the function that shows a short toast message (saved, published, copied).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ui.tsx#ToastProvider",
+      "name": "ToastProvider",
+      "type": "function",
+      "signature": "export function ToastProvider({ children }: { children: ReactNode }) {",
+      "description": "Provides the toast notification context and renders the auto-hiding status toast.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ui.tsx#useEscape",
+      "name": "useEscape",
+      "type": "function",
+      "signature": "function useEscape(open: boolean, onClose: () => void) {",
+      "description": "Closes a drawer or modal on Escape and restores focus to the previously focused element.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ui.tsx#Drawer",
+      "name": "Drawer",
+      "type": "function",
+      "signature": "export function Drawer({ open, onClose, kicker, title, children, footer }: {",
+      "description": "Slide-in side panel (dialog) with header, scrollable body and action footer used for all admin editors.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ui.tsx#Modal",
+      "name": "Modal",
+      "type": "function",
+      "signature": "export function Modal({ open, onClose, kicker, title, children, footer }: {",
+      "description": "Centered modal dialog with header, body and footer, used for the testimonial request form.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ui.tsx#STATUS_CLASS.published",
+      "name": "published",
+      "type": "variable",
+      "signature": "published: \"pub\"",
+      "description": "Status chip colour mapping: published content shows as green (pub).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ui.tsx#STATUS_CLASS.approved",
+      "name": "approved",
+      "type": "variable",
+      "signature": "approved: \"pub\"",
+      "description": "Status chip colour mapping: approved testimonials show as green and read Published.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ui.tsx#STATUS_CLASS.submitted",
+      "name": "submitted",
+      "type": "variable",
+      "signature": "submitted: \"pub\"",
+      "description": "Status chip colour mapping: submitted testimonial requests show as green.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ui.tsx#STATUS_CLASS.draft",
+      "name": "draft",
+      "type": "variable",
+      "signature": "draft: \"draft\"",
+      "description": "Status chip colour mapping: drafts show as amber.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ui.tsx#STATUS_CLASS.opened",
+      "name": "opened",
+      "type": "variable",
+      "signature": "opened: \"draft\"",
+      "description": "Status chip colour mapping: opened but unanswered requests show as amber.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ui.tsx#STATUS_CLASS.pending",
+      "name": "pending",
+      "type": "variable",
+      "signature": "pending: \"pending\"",
+      "description": "Status chip colour mapping: pending testimonials awaiting review show in terracotta.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ui.tsx#Status",
+      "name": "Status",
+      "type": "function",
+      "signature": "export function Status({ value }: { value: string }) {",
+      "description": "Coloured status chip for content visibility, testimonial review state and request status.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ui.tsx#useToast",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ui.tsx#ToastCtx"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ui.tsx#ToastProvider",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ui.tsx#ToastCtx"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ui.tsx#Drawer",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ui.tsx#useEscape"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ui.tsx#Modal",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/ui.tsx#useEscape"
+    }
+  ]
+}

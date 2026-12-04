@@ -1,0 +1,203 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#TailoredResume",
+      "name": "TailoredResume",
+      "type": "interface",
+      "signature": "export interface TailoredResume {",
+      "description": "Job-tailored resume the Writer agent produces (headline, summary, ordered skills, experience bullets, projects), stored in jobs.draft.resume and printed from the admin.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#UpworkMessage",
+      "name": "UpworkMessage",
+      "type": "interface",
+      "signature": "export interface UpworkMessage { from: string; from_self: boolean; at: string; text: string }",
+      "description": "One Upwork chat message kept in an inbox room: author, whether the freelancer sent it, time and text.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#UpworkRoom",
+      "name": "UpworkRoom",
+      "type": "interface",
+      "signature": "export interface UpworkRoom {",
+      "description": "An Upwork message conversation as stored in upwork_rooms: client, context, waiting-on status, recent messages, agent summary and editable reply draft.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#SNAPSHOT_KINDS",
+      "name": "SNAPSHOT_KINDS",
+      "type": "variable",
+      "signature": "SNAPSHOT_KINDS = [\"dashboard\", \"profile\", \"proposals\", \"invitations\", \"offers\", \"contracts\"] as const",
+      "description": "Kinds of Upwork activity snapshots kept (latest copy only): dashboard brief, profile, proposals, invitations, offers, contracts.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#SnapshotKind",
+      "name": "SnapshotKind",
+      "type": "type_alias",
+      "signature": "export type SnapshotKind = (typeof SNAPSHOT_KINDS)[number];",
+      "description": "Type of one Upwork activity snapshot kind (dashboard, profile, proposals, invitations, offers, contracts).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#ACTION_STATUSES",
+      "name": "ACTION_STATUSES",
+      "type": "variable",
+      "signature": "ACTION_STATUSES = [\"draft\", \"previewing\", \"preview_ready\", \"confirming\", \"done\", \"error\", \"cancelled\"] as const",
+      "description": "Lifecycle of an Upwork write (upwork_actions): draft, previewing, preview_ready, confirming, done, error, cancelled.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#ActionStatus",
+      "name": "ActionStatus",
+      "type": "type_alias",
+      "signature": "export type ActionStatus = (typeof ACTION_STATUSES)[number];",
+      "description": "Status type of an Upwork write action moving from draft through preview to user-confirmed done.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#UpworkAction",
+      "name": "UpworkAction",
+      "type": "interface",
+      "signature": "export interface UpworkAction {",
+      "description": "One Upwork write (profile update or message reply) with exact params, Upwork preview, status and result; nothing runs until the user confirms in the admin.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#PROFILE_ACTIONS",
+      "name": "PROFILE_ACTIONS",
+      "type": "variable",
+      "signature": "PROFILE_ACTIONS = {",
+      "description": "Upwork profile updates the admin can prepare (title, overview, skills, availability) with labels, param names and Upwork's length limits.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#ProfileAction",
+      "name": "ProfileAction",
+      "type": "type_alias",
+      "signature": "export type ProfileAction = keyof typeof PROFILE_ACTIONS;",
+      "description": "Name of a supported Upwork profile update action (update_title, update_overview, set_skills, update_availability).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#AVAILABILITY",
+      "name": "AVAILABILITY",
+      "type": "variable",
+      "signature": "AVAILABILITY = [\"fullTime\", \"partTime\", \"lessThen\", \"notSure\", \"none\"] as const",
+      "description": "Allowed Upwork availability capacity values for the profile availability update.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#MESSAGE_MAX",
+      "name": "MESSAGE_MAX",
+      "type": "variable",
+      "signature": "MESSAGE_MAX = 10_240",
+      "description": "Upwork send_message character limit for a reply written in the admin.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#isProfileAction",
+      "name": "isProfileAction",
+      "type": "function",
+      "signature": "isProfileAction = (v: unknown): v is ProfileAction => typeof v === \"string\" && v in PROFILE_ACTIONS",
+      "description": "Type guard for supported Upwork profile update action names.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#checkProfileParams",
+      "name": "checkProfileParams",
+      "type": "function",
+      "signature": "export function checkProfileParams(action: ProfileAction, params: Record<string, unknown>): string | null {",
+      "description": "Validates a proposed Upwork profile update (title/overview length, skill count, availability value) before preview; returns an error message or null.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#ROOM_RETENTION_DAYS",
+      "name": "ROOM_RETENTION_DAYS",
+      "type": "variable",
+      "signature": "ROOM_RETENTION_DAYS = 30",
+      "description": "Days an Upwork message room is kept after it was last seen in a sync; older private messages are deleted.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#INVITE_DURATIONS",
+      "name": "INVITE_DURATIONS",
+      "type": "variable",
+      "signature": "INVITE_DURATIONS = { less_than_1_month: \"Less than 1 month\", \"1_to_3_months\": \"1 to 3 months\", \"3_to_6_months\": \"3 to 6 months\", more_than_6_months: \"More than 6 months\" } as const",
+      "description": "The four project-length values Upwork requires (with labels) before it will build a proposal preview for a fixed-price invitation.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#InviteDuration",
+      "name": "InviteDuration",
+      "type": "type_alias",
+      "signature": "export type InviteDuration = keyof typeof INVITE_DURATIONS;",
+      "description": "Type of a valid Upwork fixed-price project length value.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#isInviteDuration",
+      "name": "isInviteDuration",
+      "type": "function",
+      "signature": "isInviteDuration = (v: unknown): v is InviteDuration => typeof v === \"string\" && v in INVITE_DURATIONS",
+      "description": "Checks whether a value is one of Upwork's accepted fixed-price project lengths.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#UpworkRoom",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#UpworkMessage"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#SnapshotKind",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#SNAPSHOT_KINDS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#ActionStatus",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#ACTION_STATUSES"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#UpworkAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#ActionStatus"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#ProfileAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#PROFILE_ACTIONS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#isProfileAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#PROFILE_ACTIONS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#isProfileAction",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#ProfileAction"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#checkProfileParams",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#AVAILABILITY"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#checkProfileParams",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#PROFILE_ACTIONS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#checkProfileParams",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#ProfileAction"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#InviteDuration",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#INVITE_DURATIONS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#isInviteDuration",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#INVITE_DURATIONS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#isInviteDuration",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#InviteDuration"
+    }
+  ]
+}

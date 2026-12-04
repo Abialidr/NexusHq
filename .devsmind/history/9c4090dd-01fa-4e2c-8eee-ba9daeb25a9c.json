@@ -1,0 +1,23 @@
+{
+  "id": "9c4090dd-01fa-4e2c-8eee-ba9daeb25a9c",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify",
+  "node_metadata": {
+    "name": "notify",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts",
+    "signature": "export async function notify(text: string): Promise<void> {"
+  },
+  "session_id": "fc0e6826-18f4-4dcc-8ad0-df5ac428a1e6",
+  "created_at": "2026-11-23T05:31:09.731Z",
+  "updated_at": "2026-11-23T05:31:09.731Z",
+  "code_snapshot": "export async function notify(text: string): Promise<void> {\n  for (const c of CHANNELS) {\n    try { await c.send(text); } catch (e) { console.log(`notify(${c.name}) failed: ${(e as Error).message}`); }\n  }\n}",
+  "reasoning": "What changed: Added Gmail OAuth watcher (worker gmail.ts poll loop in main.ts, admin /api/gmail/connect + callback routes, Integrations card in AgentSettings) that queues priority draft_job link checks from Upwork invitation/job-alert emails via new enqueue_email_job RPC and email_events dedupe table; added Telegram notify.ts and hooked draftOne, importManualJob and draftInvitation to alert on every new draft. New migration 20261123120000_gmail_telegram adds vault secret names, email_events and the RPC; shared secrets catalog extended.\nWhy: User wants emails about Upwork listings checked automatically and drafted first, and a push notification whenever a draft is made. Reuses the existing link fast lane for priority and the Supabase Vault for credentials.\nGoal: Gmail (Google Cloud OAuth, read-only) -> priority draft -> Telegram alert, free at about 20 alerts/day.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-23T05:31:09.731Z",
+      "before": "",
+      "after": "export async function notify(text: string): Promise<void> {\n  for (const c of CHANNELS) {\n    try { await c.send(text); } catch (e) { console.log(`notify(${c.name}) failed: ${(e as Error).message}`); }\n  }\n}",
+      "reasoning": "What changed: Added Gmail OAuth watcher (worker gmail.ts poll loop in main.ts, admin /api/gmail/connect + callback routes, Integrations card in AgentSettings) that queues priority draft_job link checks from Upwork invitation/job-alert emails via new enqueue_email_job RPC and email_events dedupe table; added Telegram notify.ts and hooked draftOne, importManualJob and draftInvitation to alert on every new draft. New migration 20261123120000_gmail_telegram adds vault secret names, email_events and the RPC; shared secrets catalog extended.\nWhy: User wants emails about Upwork listings checked automatically and drafted first, and a push notification whenever a draft is made. Reuses the existing link fast lane for priority and the Supabase Vault for credentials.\nGoal: Gmail (Google Cloud OAuth, read-only) -> priority draft -> Telegram alert, free at about 20 alerts/day.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "47ffd02f-e433-4df2-af8e-c41660b51de1",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#STAGE_FOR.skip",
+  "node_metadata": {
+    "name": "skip",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts",
+    "signature": "skip: { stage: \"skipped\", done: \"⏭ Skipped\" }"
+  },
+  "session_id": "fc0e6826-18f4-4dcc-8ad0-df5ac428a1e6",
+  "created_at": "2026-11-23T11:12:22.818Z",
+  "updated_at": "2026-11-23T11:12:22.818Z",
+  "code_snapshot": "skip: { stage: \"skipped\", done: \"⏭ Skipped\" }",
+  "reasoning": "What changed: notify.ts: Telegram channel/notify accept inline-keyboard buttons; notifyDraft puts I will bid / Skip on the last message when given a jobId; new pollTelegramButtons long-polls getUpdates for callback_query, accepts only the configured chat, sets jobs.stage to bid/skipped/shortlisted (Undo), answers the tap and swaps the buttons. main.ts runs it as a background loop (idle until the bot is configured, backoff on errors). pipeline.ts importManualJob and draftOne pass jobId.\nWhy: User wants to mark a job as bid or skip directly from the Telegram alert instead of going back to the admin. Chosen behavior: just mark the stage (no Upwork submission).\nGoal: One tap in Telegram records the bid or skip decision exactly like the admin's I bid on this / Skip buttons.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-23T11:12:22.818Z",
+      "before": "",
+      "after": "skip: { stage: \"skipped\", done: \"⏭ Skipped\" }",
+      "reasoning": "What changed: notify.ts: Telegram channel/notify accept inline-keyboard buttons; notifyDraft puts I will bid / Skip on the last message when given a jobId; new pollTelegramButtons long-polls getUpdates for callback_query, accepts only the configured chat, sets jobs.stage to bid/skipped/shortlisted (Undo), answers the tap and swaps the buttons. main.ts runs it as a background loop (idle until the bot is configured, backoff on errors). pipeline.ts importManualJob and draftOne pass jobId.\nWhy: User wants to mark a job as bid or skip directly from the Telegram alert instead of going back to the admin. Chosen behavior: just mark the stage (no Upwork submission).\nGoal: One tap in Telegram records the bid or skip decision exactly like the admin's I bid on this / Skip buttons.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

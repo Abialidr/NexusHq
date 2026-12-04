@@ -1,0 +1,22 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/kind-words/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/kind-words/page.tsx#metadata.title",
+      "name": "title",
+      "type": "variable",
+      "signature": "title: \"Kind words\"",
+      "description": "Browser tab title for the public open testimonial collection page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/kind-words/page.tsx#OpenCollectPage",
+      "name": "OpenCollectPage",
+      "type": "function",
+      "signature": "export default async function OpenCollectPage() {",
+      "description": "Public open testimonial link page showing the form while open collection is enabled, otherwise a paused notice.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

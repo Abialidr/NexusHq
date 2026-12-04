@@ -1,0 +1,11 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobChat.tsx",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobChat.tsx#JobChat": {
+      "h": "668cf37ad329b300",
+      "v": "8vj+BQn+DAAA+PkE+AcABv/3+fUMBQT+A/8A/wYBBgEGAv0A/gEM/vT++fr/AP77Awvz/gYIAgv/AQAEAPf8Av8M9gIA8v37+gL+/QL4/f7//gYAAfwB/QQD/P0CCAYI///7CwUC9//8BAAD/Qb0BAYFC/kHEQMDDfr8AgkD/QAQA/0MCAT7BQEB/QT8/wD6+w0B9wAC+wwPCA35AgTyBPT7Agn3+P0C+/n++v71+wAE/vcD+/r+8v0BBwED/fgE/v/4BAX8/gsJCfUE9v8B/wj7/fsN9gn+AQX3Cf8I+AAD/PACBgIGBgH7/wMNAAUHA/T0/woA9P8A+PkHAwEB//8ABwUK8/wGCvj6+v79+f7+AAT8A/n7+AEFBAP7/g7+AfgGBgX7DvsEBAn+BPX3AAH+CwIBCwAOAvj99gQCBAD4/QoCBPwDBAH0APr5/wj9/wAH/BH8Agr9/PcG+Qr6BAT4+wIC+AH8Cfv9/gcG/u/99f8BDA0H/QP/BAAKDPX+"
+    }
+  }
+}

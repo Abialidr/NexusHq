@@ -1,0 +1,39 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/hardware.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/hardware.ts#GB",
+      "name": "GB",
+      "type": "variable",
+      "signature": "GB = 1024 ** 3",
+      "description": "Bytes per gigabyte constant for hardware reporting.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/hardware.ts#round",
+      "name": "round",
+      "type": "function",
+      "signature": "round = (n: number) => Math.round(n * 10) / 10",
+      "description": "Rounds a number to one decimal place for RAM/VRAM figures.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/hardware.ts#detectHardware",
+      "name": "detectHardware",
+      "type": "function",
+      "signature": "export async function detectHardware(): Promise<Hardware> {",
+      "description": "Detects the worker PC's RAM, free memory, CPU, cores and GPUs/VRAM via systeminformation for the admin's recommended local model list.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/hardware.ts#detectHardware",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/hardware.ts#GB"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/hardware.ts#detectHardware",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/hardware.ts#round"
+    }
+  ]
+}

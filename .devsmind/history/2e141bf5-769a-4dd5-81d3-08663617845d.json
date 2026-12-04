@@ -1,0 +1,23 @@
+{
+  "id": "2e141bf5-769a-4dd5-81d3-08663617845d",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCli.check",
+  "node_metadata": {
+    "name": "check",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts",
+    "signature": "check: () => versionCheck(\"agy\", \"Antigravity CLI\", agyCommand())"
+  },
+  "session_id": "3db124a2-6bd5-4ce1-bd11-4b543ca681e0",
+  "created_at": "2026-10-21T14:51:34.891Z",
+  "updated_at": "2026-10-21T14:51:34.891Z",
+  "code_snapshot": "check: () => versionCheck(\"agy\", \"Antigravity CLI\", agyCommand())",
+  "reasoning": "What changed: Replaced the Gemini CLI provider with Google Antigravity CLI (agy_cli). Installed agy 1.4.4 on this PC (already signed in with Google). New adapter: version check; live `agy models` list; headless `agy -p` with --output-format json, --json-schema, --sandbox and --disable-slash-commands in an empty temp dir; validated structured_output; a %LOCALAPPDATA%\\agy\\bin fallback when PATH predates the install. Updated the catalog entry, mode blurb, secrets hint, admin text and README. Removed the now-unused schemaHint.\nWhy: The user wants agy instead of Gemini CLI, so Google models can run on the account login with no API key (Gemini CLI's free login was reportedly withdrawn in 2026).\nGoal: A third no-key subscription CLI alongside Claude Code and Codex.\nRequirement: \nPrevious state: \nDecision: The prompt goes as a -p argument (agy has no plain-text stdin mode) with a 24k-char cap for the Windows command-line limit. Login backend only. Verified piped stdout does not hang on 1.4.4; a real test call returned valid JSON in 64 s.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-21T14:51:34.891Z",
+      "before": "",
+      "after": "check: () => versionCheck(\"agy\", \"Antigravity CLI\", agyCommand())",
+      "reasoning": "What changed: Replaced the Gemini CLI provider with Google Antigravity CLI (agy_cli). Installed agy 1.4.4 on this PC (already signed in with Google). New adapter: version check; live `agy models` list; headless `agy -p` with --output-format json, --json-schema, --sandbox and --disable-slash-commands in an empty temp dir; validated structured_output; a %LOCALAPPDATA%\\agy\\bin fallback when PATH predates the install. Updated the catalog entry, mode blurb, secrets hint, admin text and README. Removed the now-unused schemaHint.\nWhy: The user wants agy instead of Gemini CLI, so Google models can run on the account login with no API key (Gemini CLI's free login was reportedly withdrawn in 2026).\nGoal: A third no-key subscription CLI alongside Claude Code and Codex.\nRequirement: \nPrevious state: \nDecision: The prompt goes as a -p argument (agy has no plain-text stdin mode) with a 24k-char cap for the Windows command-line limit. Login backend only. Verified piped stdout does not hang on 1.4.4; a real test call returned valid JSON in 64 s.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

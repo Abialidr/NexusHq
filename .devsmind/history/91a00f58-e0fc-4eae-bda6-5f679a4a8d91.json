@@ -1,0 +1,23 @@
+{
+  "id": "91a00f58-e0fc-4eae-bda6-5f679a4a8d91",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#FRESH_DAYS",
+  "node_metadata": {
+    "name": "FRESH_DAYS",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts",
+    "signature": "FRESH_DAYS = 2"
+  },
+  "session_id": "7bf07c19-b6e8-4117-a4f0-b96cb8789729",
+  "created_at": "2026-11-27T06:03:56.638Z",
+  "updated_at": "2026-11-27T06:03:56.638Z",
+  "code_snapshot": "FRESH_DAYS = 2",
+  "reasoning": "What changed: Find jobs now runs three kinds of search rounds (SearchFeed). 'latest' uses smart_search most_recent with days_posted=2 and proposals_max=49. 'recommended' uses smart_search best_match with no filters, once per run. 'keyword' uses search with sort=recency and proposals_max=49, keeping only the last 2 days. Order: latest, then recommended, then keywords. The 50+ gate is forced on for every round except recommended, and also parses exact proposal counts (the Freelancer Plus proposal_count). The scout prompt got the same search mix and the same 50+ reject rule.\nWhy: The proposal review showed bids going into jobs with 96-265 proposals, where they went unopened. The user wants fresh jobs under 50 proposals, plus occasional unfiltered recommended searches.\nGoal: Bid early on uncrowded jobs while still seeing Upwork's own recommendations.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-27T06:03:56.638Z",
+      "before": "",
+      "after": "FRESH_DAYS = 2",
+      "reasoning": "What changed: Find jobs now runs three kinds of search rounds (SearchFeed). 'latest' uses smart_search most_recent with days_posted=2 and proposals_max=49. 'recommended' uses smart_search best_match with no filters, once per run. 'keyword' uses search with sort=recency and proposals_max=49, keeping only the last 2 days. Order: latest, then recommended, then keywords. The 50+ gate is forced on for every round except recommended, and also parses exact proposal counts (the Freelancer Plus proposal_count). The scout prompt got the same search mix and the same 50+ reject rule.\nWhy: The proposal review showed bids going into jobs with 96-265 proposals, where they went unopened. The user wants fresh jobs under 50 proposals, plus occasional unfiltered recommended searches.\nGoal: Bid early on uncrowded jobs while still seeing Upwork's own recommendations.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

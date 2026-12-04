@@ -1,0 +1,23 @@
+{
+  "id": "9461b233-7baf-44b6-a53e-cf5965e93bc1",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.why",
+  "node_metadata": {
+    "name": "why",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts",
+    "signature": "why: str"
+  },
+  "session_id": "0a9f292a-b7cc-4f9a-a607-183d493147db",
+  "created_at": "2026-11-03T10:05:49.655Z",
+  "updated_at": "2026-11-03T10:05:49.655Z",
+  "code_snapshot": "why: str",
+  "reasoning": "What changed: Search agent now screens each round: unseen listings (not in jobs or job_rejects) go through code gates, then a Search-agent screenPrompt (profile vs list data, fit/why, no tools). Only fits are saved as jobs and count toward --listings; rejects go to new table job_rejects (migration 20261103120000, not yet applied) for dedupe and learning. job_searches gets gated_out/screened_out stage counts; loadSearchHistory scores off-target queries down and shows off-target reasons. Post-search gate block removed; RunCounts.screened_out added; clearer per-search and summary logs.\nWhy: Run e63b4f8d saved 100 raw listings, 95 of them rejected later; user wants the Search agent to do a high-level compatibility check so junk never becomes a listing.\nGoal: Only profile-compatible listings reach the job list and Claude; searches learn from off-target results.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-03T10:05:49.655Z",
+      "before": "",
+      "after": "why: str",
+      "reasoning": "What changed: Search agent now screens each round: unseen listings (not in jobs or job_rejects) go through code gates, then a Search-agent screenPrompt (profile vs list data, fit/why, no tools). Only fits are saved as jobs and count toward --listings; rejects go to new table job_rejects (migration 20261103120000, not yet applied) for dedupe and learning. job_searches gets gated_out/screened_out stage counts; loadSearchHistory scores off-target queries down and shows off-target reasons. Post-search gate block removed; RunCounts.screened_out added; clearer per-search and summary logs.\nWhy: Run e63b4f8d saved 100 raw listings, 95 of them rejected later; user wants the Search agent to do a high-level compatibility check so junk never becomes a listing.\nGoal: Only profile-compatible listings reach the job list and Claude; searches learn from off-target results.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

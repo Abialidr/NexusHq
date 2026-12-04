@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/motion/CountUp.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/motion/CountUp.tsx#CountUp",
+      "name": "CountUp",
+      "type": "function",
+      "signature": "export default function CountUp({ value, prefix = \"\", suffix = \"\" }: { value: number; prefix?: string; suffix?: string }) {",
+      "description": "Animated statistic number for the 2D portfolio home page: counts up from zero with an ease-out curve when scrolled into view, keeping the final value in the server HTML, the aria-label and for reduced-motion visitors.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

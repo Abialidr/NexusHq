@@ -1,0 +1,54 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/[section]/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/[section]/page.tsx#LATER.jobs",
+      "name": "jobs",
+      "type": "variable",
+      "signature": "jobs: { label: \"Job radar\", icon: \"bolt\", group: \"Upwork cockpit\", note: \"The local agent’s job radar. Designed and built in its own workflow later.\" }",
+      "description": "Placeholder page config for the future Upwork job radar in the admin sidebar.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/[section]/page.tsx#LATER.proposals",
+      "name": "proposals",
+      "type": "variable",
+      "signature": "proposals: { label: \"Proposals\", icon: \"pen\", group: \"Upwork cockpit\", note: \"AI-drafted proposals for review. Designed and built later.\" }",
+      "description": "Placeholder page config for future AI-drafted Upwork proposals review.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/[section]/page.tsx#LATER.users",
+      "name": "users",
+      "type": "variable",
+      "signature": "users: { label: \"Users & roles\", icon: \"shield\", group: \"Settings\", note: \"Only the Admin role exists today. It is granted in Supabase by setting app_metadata.role = 'admin' on a user (see apps/admin/",
+      "description": "Placeholder page for users and roles explaining how the admin role is granted via app_metadata.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/[section]/page.tsx#LATER.site",
+      "name": "site",
+      "type": "variable",
+      "signature": "site: { label: \"Site settings\", icon: \"gear\", group: \"Settings\", note: \"SEO defaults and the entry modal. The 3D café texts already live under Portfolio → 3D café.\" }",
+      "description": "Placeholder page config for future site settings such as SEO defaults and the entry modal.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/[section]/page.tsx#generateMetadata",
+      "name": "generateMetadata",
+      "type": "function",
+      "signature": "export async function generateMetadata({ params }: { params: Promise<{ section: string }> }): Promise<Metadata> {",
+      "description": "Sets the browser tab title for a dynamic admin section or placeholder page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/[section]/page.tsx#SectionPage",
+      "name": "SectionPage",
+      "type": "function",
+      "signature": "export default async function SectionPage({ params }: { params: Promise<{ section: string }> }) {",
+      "description": "Server page for any portfolio list section: loads ordered rows from Supabase (plus approved testimonials as project quote options) or renders a coming-later placeholder.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

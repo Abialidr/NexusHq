@@ -1,0 +1,23 @@
+{
+  "id": "354868be-458e-475a-a0b4-104de2ffcc62",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#INSTRUCTION_HINT.search",
+  "node_metadata": {
+    "name": "search",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx",
+    "signature": "search: \"e.g. Also search for Supabase and Stripe jobs. Skip WordPress.\""
+  },
+  "session_id": "5d355d77-0969-4baa-8838-c61cb64f27f5",
+  "created_at": "2026-10-26T06:10:36.257Z",
+  "updated_at": "2026-10-26T06:10:36.257Z",
+  "code_snapshot": "search: \"e.g. Also search for Supabase and Stripe jobs. Skip WordPress.\"",
+  "reasoning": "What changed: Stop button: run() takes an AbortSignal and kills the process tree (StoppedError); adapters and runAgent pass it; pipeline polls job_runs.status='stopping' every 5 s, marks unchecked jobs and ends with status 'stopped'; admin stopRun action + Stop button + new status labels. Stuck agent: timeouts reported as 'got stuck ... killed', retried once with a run-log line (onRetry), Stop never retried. Cost limit: Filter & rank maxCostUsd; run sums reported costUsd, BudgetError skips remaining AI steps, keeps partial ranking. 50+ rule: GATES.skipCrowded default off, rank prompt lowers win chance instead. Editable scoring: gateMinHourly/gateMinFixed/gateSkipCrowded/gateRequireVerified via gatesFrom; per-agent 'Extra instructions' appended to prompts (withRules). Draft editing: saveDraft action + editable DraftView. Migration 20261026130000 (applied): job_runs status adds stopping/stopped; Claude CLI rows on default model set to sonnet (G3).\nWhy: User asked to finish the remaining D/E/F items and Stage G.\nGoal: Controllable, cost-bounded Find jobs runs with user-tunable checks and prompts, and editable drafts.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-26T06:10:36.257Z",
+      "before": "",
+      "after": "search: \"e.g. Also search for Supabase and Stripe jobs. Skip WordPress.\"",
+      "reasoning": "What changed: Stop button: run() takes an AbortSignal and kills the process tree (StoppedError); adapters and runAgent pass it; pipeline polls job_runs.status='stopping' every 5 s, marks unchecked jobs and ends with status 'stopped'; admin stopRun action + Stop button + new status labels. Stuck agent: timeouts reported as 'got stuck ... killed', retried once with a run-log line (onRetry), Stop never retried. Cost limit: Filter & rank maxCostUsd; run sums reported costUsd, BudgetError skips remaining AI steps, keeps partial ranking. 50+ rule: GATES.skipCrowded default off, rank prompt lowers win chance instead. Editable scoring: gateMinHourly/gateMinFixed/gateSkipCrowded/gateRequireVerified via gatesFrom; per-agent 'Extra instructions' appended to prompts (withRules). Draft editing: saveDraft action + editable DraftView. Migration 20261026130000 (applied): job_runs status adds stopping/stopped; Claude CLI rows on default model set to sonnet (G3).\nWhy: User asked to finish the remaining D/E/F items and Stage G.\nGoal: Controllable, cost-bounded Find jobs runs with user-tunable checks and prompts, and editable drafts.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

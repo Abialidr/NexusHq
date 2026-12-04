@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "id": "wf_6a5e83d0-bbef-4d23-832e-e1cc67bbac9e",
+  "name": "Project Startup / Onboarding",
+  "description": "Onboarding reference thread: what the portfolio-manager project is, its architecture, and background info a new session or teammate needs to get oriented.",
+  "archived": 0,
+  "created_at": "2026-10-16T07:44:06.270Z",
+  "updated_at": "2026-10-16T07:44:11.201Z",
+  "steps": [
+    {
+      "id": "ca4c96dd-da2f-4e82-97c9-c6a8b3bb34ce",
+      "step_index": 1,
+      "summary": "Project architecture reference for onboarding",
+      "reasoning": "Baseline doc for anyone (or any new session) getting oriented on portfolio-manager — captures the system architecture up front before any feature work.",
+      "node_ids": null,
+      "doc_paths": "[\"{portfolio-manager}/NexusHQ/docs/ARCHITECTURE.md\"]",
+      "session_id": "9624cdb2-a374-436f-a936-cce353f1427e",
+      "created_at": "2026-10-16T07:44:11.201Z"
+    }
+  ],
+  "artifact_index": []
+}

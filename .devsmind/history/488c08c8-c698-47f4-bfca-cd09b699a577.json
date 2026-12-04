@@ -1,0 +1,23 @@
+{
+  "id": "488c08c8-c698-47f4-bfca-cd09b699a577",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#cfgWithUpwork",
+  "node_metadata": {
+    "name": "cfgWithUpwork",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts",
+    "signature": "function cfgWithUpwork(configs: AgentConfig[]): AgentConfig {"
+  },
+  "session_id": "d1c464b9-c9df-4aa9-8177-2ed08ce5b625",
+  "created_at": "2026-11-18T07:46:26.500Z",
+  "updated_at": "2026-11-18T07:46:26.500Z",
+  "code_snapshot": "function cfgWithUpwork(configs: AgentConfig[]): AgentConfig {\n  const cfg = configs.find((c) => c.agent === \"search\");\n  if (!cfg) throw new Error(\"No settings for the Search agent. Pick a provider in AI agents.\");\n  if (cfg.provider === \"codex_cli\") throw new Error(\"Codex can't use Upwork tools. Set the Search agent to Claude Code or Antigravity.\");\n  return { ...cfg, fallback: null, mcp: { server: \"upwork\", allow: UPWORK_READ_TOOLS, deny: UPWORK_WRITE_TOOLS } };\n}",
+  "reasoning": "What changed: Added a Compare competition button to Job radar. It queues a new refresh_job_stats command with the ids of the jobs currently on screen (current tab + date range). Worker job-stats.ts reads live Upwork stats per job (hiring activity, bids, client record, exact proposal count), saves them to new jobs.stats / stats_at columns, then ranks the batch with shared rankByCompetition. Admin adds a Sort by Least competition option, rank chip per job and a last-read note. Migration 20261118120000_job_stats applied.\nWhy: Competition stats change within hours; the user wanted one click to refresh stats for all filtered jobs and see which shine best relative to each other, not a threshold filter.\nGoal: Re-sort filtered Job radar jobs best to worst by comparative competition from fresh Upwork stats, hiding nothing.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-18T07:46:26.500Z",
+      "before": "",
+      "after": "function cfgWithUpwork(configs: AgentConfig[]): AgentConfig {\n  const cfg = configs.find((c) => c.agent === \"search\");\n  if (!cfg) throw new Error(\"No settings for the Search agent. Pick a provider in AI agents.\");\n  if (cfg.provider === \"codex_cli\") throw new Error(\"Codex can't use Upwork tools. Set the Search agent to Claude Code or Antigravity.\");\n  return { ...cfg, fallback: null, mcp: { server: \"upwork\", allow: UPWORK_READ_TOOLS, deny: UPWORK_WRITE_TOOLS } };\n}",
+      "reasoning": "What changed: Added a Compare competition button to Job radar. It queues a new refresh_job_stats command with the ids of the jobs currently on screen (current tab + date range). Worker job-stats.ts reads live Upwork stats per job (hiring activity, bids, client record, exact proposal count), saves them to new jobs.stats / stats_at columns, then ranks the batch with shared rankByCompetition. Admin adds a Sort by Least competition option, rank chip per job and a last-read note. Migration 20261118120000_job_stats applied.\nWhy: Competition stats change within hours; the user wanted one click to refresh stats for all filtered jobs and see which shine best relative to each other, not a threshold filter.\nGoal: Re-sort filtered Job radar jobs best to worst by comparative competition from fresh Upwork stats, hiding nothing.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/page.tsx#ago",
+      "name": "ago",
+      "type": "function",
+      "signature": "function ago(iso: string) {",
+      "description": "Formats a timestamp as relative time (minutes/hours ago) or a short date for the dashboard.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/page.tsx#Dashboard",
+      "name": "Dashboard",
+      "type": "function",
+      "signature": "export default async function Dashboard() {",
+      "description": "Admin home dashboard: published and draft counts, pending testimonials, last edit, per-section progress tiles, recent testimonials and needs-attention items from Supabase.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/page.tsx#Dashboard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/page.tsx#ago"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/layout.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/layout.tsx#Bricolage_Grotesque.variable",
+      "name": "variable",
+      "type": "variable",
+      "signature": "variable: \"--font-display\"",
+      "description": "CSS variable name (--font-display) exposing the Bricolage Grotesque heading font to the admin stylesheet.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/layout.tsx#Bricolage_Grotesque.subsets",
+      "name": "subsets",
+      "type": "variable",
+      "signature": "subsets: [\"latin\"]",
+      "description": "Latin glyph subset loaded for the Bricolage Grotesque display/heading font.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/layout.tsx#Bricolage_Grotesque.weight",
+      "name": "weight",
+      "type": "variable",
+      "signature": "weight: [\"600\", \"700\", \"800\"]",
+      "description": "Heading font weights (600-800) loaded for Bricolage Grotesque titles in the admin.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/layout.tsx#Instrument_Sans.variable",
+      "name": "variable",
+      "type": "variable",
+      "signature": "variable: \"--font-sans\"",
+      "description": "CSS variable name (--font-sans) exposing the Instrument Sans body font to the admin stylesheet.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/layout.tsx#Instrument_Sans.subsets",
+      "name": "subsets",
+      "type": "variable",
+      "signature": "subsets: [\"latin\"]",
+      "description": "Latin glyph subset loaded for the Instrument Sans body text font.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/layout.tsx#Instrument_Sans.weight",
+      "name": "weight",
+      "type": "variable",
+      "signature": "weight: [\"400\", \"500\", \"600\", \"700\"]",
+      "description": "Body font weights (400-700) loaded for Instrument Sans text in the admin.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/layout.tsx#JetBrains_Mono.variable",
+      "name": "variable",
+      "type": "variable",
+      "signature": "variable: \"--font-mono\"",
+      "description": "CSS variable name (--font-mono) exposing the JetBrains Mono code/monospace font.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/layout.tsx#JetBrains_Mono.subsets",
+      "name": "subsets",
+      "type": "variable",
+      "signature": "subsets: [\"latin\"]",
+      "description": "Latin glyph subset loaded for the JetBrains Mono monospace font (links, timers, paths).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/layout.tsx#JetBrains_Mono.weight",
+      "name": "weight",
+      "type": "variable",
+      "signature": "weight: [\"400\", \"600\"]",
+      "description": "Monospace font weights (400, 600) loaded for JetBrains Mono in the admin.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/layout.tsx#metadata.title",
+      "name": "title",
+      "type": "variable",
+      "signature": "title: { default: \"NexusHQ Admin\", template: \"%s · NexusHQ Admin\" }",
+      "description": "Browser tab title template for admin pages: '<page> · NexusHQ Admin'.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/layout.tsx#metadata.robots",
+      "name": "robots",
+      "type": "variable",
+      "signature": "robots: { index: false, follow: false }",
+      "description": "Robots meta telling search engines not to index or follow the private admin console.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/layout.tsx#themeScript",
+      "name": "themeScript",
+      "type": "variable",
+      "signature": "themeScript = `try{var t=localStorage.getItem('nx-admin-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}`",
+      "description": "Inline pre-paint script applying the saved light/dark theme from localStorage to avoid a theme flash.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/layout.tsx#RootLayout",
+      "name": "RootLayout",
+      "type": "function",
+      "signature": "export default async function RootLayout({ children }: { children: React.ReactNode }) {",
+      "description": "Root HTML layout for the admin app: loads fonts, global styles and the theme pre-paint script.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/layout.tsx#FONTS_URL",
+      "name": "FONTS_URL",
+      "type": "variable",
+      "signature": "FONTS_URL = \"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800\" +",
+      "description": "Google Fonts stylesheet URL for the admin's display, sans and mono typefaces, linked in the root layout instead of next/font so the app builds on Vercel.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/layout.tsx#RootLayout",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/layout.tsx#FONTS_URL"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/layout.tsx#RootLayout",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/layout.tsx#themeScript"
+    }
+  ]
+}

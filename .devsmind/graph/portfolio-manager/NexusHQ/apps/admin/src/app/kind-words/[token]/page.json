@@ -1,0 +1,35 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/kind-words/[token]/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/kind-words/[token]/page.tsx#metadata.title",
+      "name": "title",
+      "type": "variable",
+      "signature": "title: \"Kind words\"",
+      "description": "Browser tab title for a personal testimonial request link page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/kind-words/[token]/page.tsx#UUID",
+      "name": "UUID",
+      "type": "variable",
+      "signature": "UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i",
+      "description": "UUID format check for testimonial request link tokens before calling the RPC.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/kind-words/[token]/page.tsx#RequestCollectPage",
+      "name": "RequestCollectPage",
+      "type": "function",
+      "signature": "export default async function RequestCollectPage({ params }: { params: Promise<{ token: string }> }) {",
+      "description": "Public personal testimonial request page validating the token with open_testimonial_request and pre-filling client name, project and allowed formats.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/kind-words/[token]/page.tsx#RequestCollectPage",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/kind-words/[token]/page.tsx#UUID"
+    }
+  ]
+}

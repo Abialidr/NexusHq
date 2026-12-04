@@ -1,0 +1,23 @@
+{
+  "id": "fa45de94-eb98-4f4d-9a97-71879a3a0a86",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts#schemaLooksInstalled",
+  "node_metadata": {
+    "name": "schemaLooksInstalled",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/setup.ts",
+    "signature": "async function schemaLooksInstalled(c: Connection): Promise<boolean> {"
+  },
+  "session_id": "6b8d97a3-e517-476b-b5e3-3a7f05ba9a68",
+  "created_at": "2026-10-23T15:01:07.594Z",
+  "updated_at": "2026-10-23T15:01:07.594Z",
+  "code_snapshot": "async function schemaLooksInstalled(c: Connection): Promise<boolean> {\n  const { error } = await adminClient(c).from(\"agent_settings\").select(\"agent\").limit(1); // GET: errors need a body\n  if (!error) return true;\n  if (error.code === \"PGRST205\" || error.code === \"42P01\") return false;\n  throw new Error(`Checking the database failed: ${error.message}`);\n}",
+  "reasoning": "What changed: Setup schema probes (schemaLooksInstalled, newestSchemaInstalled) use a normal GET instead of head:true; newestSchemaInstalled also accepts PGRST204 and a null message.\nWhy: HEAD error responses have no body, so supabase-js returned {message:\"\"} with no code; the missing worker_status.mcp column surfaced as 'Checking the database failed:' with an empty reason. Verified live: GET returns 42703 'column worker_status.mcp does not exist', HEAD returns empty.\nGoal: Setup correctly detects the missing mcp_connections migration and asks for the access token.\nRequirement: \nPrevious state: \nDecision: GET with limit(1) is cheap enough; typecheck passes.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-23T15:01:07.594Z",
+      "before": "async function schemaLooksInstalled(c: Connection): Promise<boolean> {\n  const { error } = await adminClient(c).from(\"agent_settings\").select(\"*\", { head: true }).limit(1);\n  if (!error) return true;\n  if (error.code === \"PGRST205\" || error.code === \"42P01\") return false;\n  throw new Error(`Checking the database failed: ${error.message}`);\n}",
+      "after": "async function schemaLooksInstalled(c: Connection): Promise<boolean> {\n  const { error } = await adminClient(c).from(\"agent_settings\").select(\"agent\").limit(1); // GET: errors need a body\n  if (!error) return true;\n  if (error.code === \"PGRST205\" || error.code === \"42P01\") return false;\n  throw new Error(`Checking the database failed: ${error.message}`);\n}",
+      "reasoning": "What changed: Setup schema probes (schemaLooksInstalled, newestSchemaInstalled) use a normal GET instead of head:true; newestSchemaInstalled also accepts PGRST204 and a null message.\nWhy: HEAD error responses have no body, so supabase-js returned {message:\"\"} with no code; the missing worker_status.mcp column surfaced as 'Checking the database failed:' with an empty reason. Verified live: GET returns 42703 'column worker_status.mcp does not exist', HEAD returns empty.\nGoal: Setup correctly detects the missing mcp_connections migration and asks for the access token.\nRequirement: \nPrevious state: \nDecision: GET with limit(1) is cheap enough; typecheck passes.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

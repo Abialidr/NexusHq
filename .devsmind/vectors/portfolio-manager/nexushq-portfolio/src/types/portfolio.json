@@ -1,0 +1,47 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#Link": {
+      "h": "bf77296b5317de97",
+      "v": "9ffwAQv/BAQJ+gUF+wD6BQoEAf/+BQMFA/j4CwcCDAn/+fwG+AP9AwX9AQIAAP0B+AT3+vL++P38AQMHBvoHBwYA+gwC9v/29QAC9wT7A/oEBAMCBP0N/QYJAPwO/vr7AfwDBfsBB///BAkTCgT1BPXz/Pf5/wz7/AUI8/P9/QAICQcA/wP+Afj7Bg8AEP799gwK9wAH//oJ/gb++gIKAv/+CgX/9QQEAP//APQAAQABAAH7BQT4APT+APwCAwH8+wn+/Qv8AggH+/f76wn5Dfv8/gf/Cv74AwAD/fQGAQD3+QQDBPcABAUMAP//+P77+PX1/QX4/wYMBAP3Av8D//j7/Av2/gD6/wIABvoD9wAE/AICAv75/vcL+AELAfsH/vj3BfT8DPsB9f/3DAIBBgH/CAQG9vYF+fkE//IP/gD8BQMI/QYAAQAKAPz5Bv7+/AID//z/AfYFAAYB/P0AB/j9/Rb+/P0F/PwMAQMN/gIA+/32BAIFA/4FCAoF/gYE"
+    },
+    "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioProfile": {
+      "h": "924a01c726c7db17",
+      "v": "Bv72AgQEAAHz/AYB/fb2AwELA/7++AX/AQECAvkDAfoIBgEB+/wA/Qf1/gMG+QMDAAP5+/75/gr8+AEA//7+Bwn9/QoIAQz7+wD8+v4FAvgCAgUF//0E+v0HAfwM/PAFAAD+BPb9BQn6BwAF9An9AvH6CQDw/wD7AgwG/PUC+gAHCQkM/wX9CfwGEwj+CfsH/QcB+Pv+9QoG+P39+ggHAfv1BAL28wQL/P/7/O4BCwgNCAH89QcA/v0BAvsF/wD++Aj5/gkB/AQEAfkH9gLxEAH//QH4BQf6AQH/Av8H9gD29QT3BPkA/AMH+gD+/P8C+ff5/v39AAcC/QP/BgUA+/oD9wH4/QIJ+gYGAv8DAPwCAAYE/gb9BAb9C/kICvsP+uz4/e70+uz/AP4IAf///v79AgIKA//5AwH//+/+/gD2BAkIA/0JAgMKAAH0/wf3BQT9//z/AgD5B/38/wQFBAz+Bgz++foL/f0JCv4ICwP+9gDwAf/+BgUHCPkKA/UE"
+    },
+    "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioProject": {
+      "h": "4fc61d11c2cf407c",
+      "v": "/QT3+wL+/wf6AwAC/AH5CAX+BP0A+wT/+gkE+/r7/QsHAQEL/AEAAPb+BvwF8/n9AgXw8vn09f7+/Pn6AAECBwoF9wsC/Qb79P77/wICCvsDAv0I/wIF/wD+BPkQBf3/BPkHCP/6Bv/1BQMBAgL3BPX0APb5BAQFAggG9/v/+QD/Af4OAvoFDvL+DAf+CAX0+wUC8fr8B/4L/v/8+wUKAPj8/gj+9gwL8AH9+f0BAwAG/gP1AwIEAv3/AAQF//35+xAE/w4D/f8H/v4C9f/xDfv9AwH8Awj9+/v3BPgECQD5+wD+D/X4+wQQ+Pr//vgE9u/2AQMC+wEHBfvyCfv+9v0C9gYC+gEDA/4EA/79/QkJ9f8IBQH8AAr9/AQDA/8I/fD2//T2+AD+//wDBAIGBwEABgkGCf75+v79/f4IAgAABAUE/gH4Bv4I+wPqEPv2AQkB/QYF//v9AwD6AgL8DPz3BgYCBP0D/gUHBwMI+gAA/vz3/gMFDQb9//wRAPoK"
+    },
+    "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioExperience": {
+      "h": "33b1c3ea41371a9d",
+      "v": "/AECAv8F/vv38Pv+AgH1BPcDCvMF+gf5/wgBCP35AwAICf8F+AUB/wYCAfn9+Qn8/wsF/wUBCAb7APj4/gL3AgH7/ALy8/rz+P4A/AL99vUB+/sG+v8C+wgGBvUJ+wb+BAwRAAD4BA/7A/YA+gP5Afn/Bf/zCv4IAgcG//H6CgAHAPULBwj5DP8FBwP4AfwLAAMEAPsG9goH9wUE+AAD//P6Bw38+gv99fn+9/3++gALEgP6CAAEBQYDAQMCAwL+AgECAgkH/QQE+P4H/AP1DPj+AgAFBwj8AQb9BP8K/QD8/QH4B/z5+wMG+wIE/vIH/fr0DPn4+goG/gf5/gH4+woD/Pr+8gwCDAICAPv/+fj+//wI/AT/+wz6AvsBDAQN+/QD9O77AgD8A/z9/vf5+fr/AQcCEgADBfX9//j+/QD6AgUAAfgEBQT/Av3z/Q8GAgQA/ggGAv/5AvAHCAIGBwbzAfsJ+wD9/gUEAgME/f38/AEABgUA/wr7BvgFB/8G"
+    },
+    "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioEducation": {
+      "h": "c972a8669fe0b802",
+      "v": "/AX8Cf8D+wD8/f/8BgD2APv5CvgDCQD//QIDBAYABwgGBQUEAwoB/f/xBAEB/f/z+wX9+fz98wX7//YA/gf+Dv39/QMF8AL79wAH8gX/Bv0AB/n7BPwB/QEEBvX+BQgAAAAKAvv7+hH4/P/8A///BPX+/woABRED/wX97/nwAQAECPsDAQEAAP4IBAoCDwsL8woF/wL3AAIEBwUFAv8G//rzDAgD+Ab4/PsAAf4BBv4HDPvxA/n+AgIN+P7+APz5A/v++BT68/4EAP77+foDBvwA/fsNBPsA/vn+A/4PAQAB+/YKDP0IDQT+/wUEBvsB8AL5DP4BAf4G+wcA/v8D+/wG+wAO8P0IAf/2CP4JAv8E+/v9AQH//vsCAP8PBQEIAP3+CewFBgT78vz7Bvj5/fX//QYF//r9Afb+AvAD9gD6/fz9BgD8/AT+Afj6+QwE/Q8BAQv7AwD8AQQJAP3+BRH0BAsE+AL99/8IAgEK9gUCBfv2Avb8/gb4/wAGAggE"
+    },
+    "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioSkillGroup": {
+      "h": "29703a0f14cbe7e2",
+      "v": "9Pv6Av/+DP3+/v8H/v/4/f3+//4ADQQF/Qj+9gT/BBAJCwIMAgUC/wP3/gIEBAD4+AcC8gL+/PsA+/f/AfoCCf4J/QYB8QMAAgkI+gL4C/QBBf4E/v7+Bgj4+/4FAvj/APX3A/wA/f///gEBCvz4BPcA+/n6BAj/BQT/+QT7+QACDgIKBfsG//r99gEAEgv39wUS/fsMAvr+Cf0CDwUCBv32ARD7+QgJ/P8C/gH+Bf8ICvL9De4E/PwO/wMA//IF/P4CBAsAAf8GAff+/f3xA/n79PgFAQv5/gD1//4F+AD7+vQRDvgIBPsHAf/6/fz+7/kGAv3//QYCCf8CAQUI8v0G/AYC9//6+/z5Afz///7/+gP8//b7AQL9/vwF/QIGAvwACvUDBAMB9vv5/P36+wDw+xIBBQMI9AH8Av4M+gD/BAL3B/z/Af0HBPoC/A0G+Qb89BED//kAA/sA/gUD/QoDEwT8+gII+QMFBwD9/QX//gL++wj+AgL3AgIDCQX/"
+    },
+    "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioOpenSource": {
+      "h": "6ddf8a6befa2db85",
+      "v": "9fv7BwX/AgUHBPwFAff5Bv4EBvf7AwcIAwH6BQP/CQEHAfYHAAP3AwD7AQj5Av/7+gb6+P7/BPv6+/r2DQH0Bgj9AQ0C6wQA/gT+9gUGCf4BCv0F/gIMCgcI/v8O9f0CAfQFC/3+/voEBQEHAgkB/v74/gLzBQH3BAMH+/cG/AAJEgIHAQL+AvL7BhL9EQUB9Q0F+gH+AwwM9PwD+v8PAAD2BP33+Ab5BP3+Af36//oPAQX9/P7+Av79AQT9Cf/8/QgCAQkF/QL/+/H+9P8DBvj4/wX8DvoE/gMG//QE/gD28gQFA/7u/gIH9QMB/QP0/fXvAvwFBfgIAQH7A/wG+PD1+wUAA/oCAQYG//sE7wL7+gT9BgABBPkICP4B/fkP9vcAA/T/DP0D9gIF/gT+/wD8DgMF+QH3BQP9BfYGBQD+/wADAgQDAf0GBgD1/v8A/Af++wH/C///+gQF/fsHBwH7CAr5/AEJ/QwEBfcC/vj9+wLyAAT2BQAFCf0E/gQE"
+    },
+    "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioArticle": {
+      "h": "155b2570ef02f957",
+      "v": "+wMABAYC+AT/Cf4JAgQA+/4BBAQBAwMG/wT2/Pz3APoLBP8ACP0C//z4+wcD//v8+wDy9vr6AgH4Af/0BAT7Cwn6+QsC/fYDAAr+//sC+vf+CfoKAPwIBfz6BPoM//sDB/gECwUE/QME/AAI/wMBBez2CfcL9wv9AgD/+vwCCAAHBP8PAgL5+Pn/Avf9Cf/7/AcI/gb9BwIFAgT39AAF+/n5Bv/9+wL97fn3+QQM9fkAAgL+BPr7/wb5AwUKBf73+wX/AgwBAv//AvYC/vf1BwX4//f5+gr9/fsADQD1AQACAfoEAAX1CgoG/AABBf0H/O36DPUD9QQHCQUFAPQC9wP5+P8BBAAABwMM/Pj5+AP9BQT3AvsA+/UFBgP7CvUHAOj/8u/6CgYD/Q0ACAT7AgAFAAYHB/YB/vv3/f8NAgD++fwG/AcK/P8GCgD6CfkC+/z//AX6/vsIBfQA//sEBgX4BAf+Avn+Af0JAf8D+/z6/wP4EAL9BwsECgIKCgEH"
+    },
+    "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioContent": {
+      "h": "ffef69b9c9ba3279",
+      "v": "//7xAf4D+wP+BgALAPn9BgANBgMA/v77/wQC+gL5BQQDCQgD+P/9AAUF+wYK9PoBB/379PsA/wH2+foDAgL8BA0D/wgC/QACAP8F+/7/B/ADAAn/AvkIBgAD/v8KAuwAAf8HBfYBCw78/wT5/Qv3BfD4/vr0+QIA/wwF//f7/gAKAwgJ+QMCDPkKBAr/DgMB/AwO+/7++AAH+fwC+QcKBvr+Av37+QcH/f0I9e77/wYJ//wD8gX+/P4AAQP8+/36+Qv1+wwA+f4B8vYA/gT6Dvv7/wMECQ3z/wT6//j7/wD5/gICBgH5AP8MBfkF+wD/9PD5AfoAAwMK+vf8Agz7+PkB8P78BgIF/AD+///3+QcD/v0M/fn9Avz8Bf0NA/YQBPEA+u/9+/oDAQQEAfoHBAACBAYNAAH3/QL1BPoFAgDyBQkFAPkEBAAHBwP1AQQBB/z5/v4FAvwGAwIFAQECAAr8CgsGA/YGAv8GCQwLBP8D+Pz1AgIABwMCBwAB9/z9"
+    },
+    "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioTestimonial": {
+      "h": "4c9d9361ef4b8ee8",
+      "v": "9gP5BgIG/QEBBQT+//77BAoGBv7/BQsIBPv7BAP0AAUM//4FAQQCA/36AgED+gID/Qv+9QP69/oGAP/+DfzxCwkE/gUC9wQCDAL+AgL5Bvz7Awb7+v8KA/wFAgMD+fn9+fUKCwIA+wIDBQD4Cwn2AQABBQD6AQ/5CAMK9Pr5AAAKAAQP/wT7/vPwCgcFDP8D9QkBAAb3AAT79AH8+AUAAQf4BwcB9gIEAf76BgAD+PwMAgIC+Pr9Af78AvkEEf79+wb68wz5/QH9Avj39QYCAgH19vwGAP/3+voABAUABAD2AgYFAf3wAAsL9vgD/vv5//ru/ggG/QEP/Qn6AfECAvcBAf0F+P8BBQH69vv++fj/APcCAAUF+P8EBv0ACfsJDPMEBPUKAwMABAkFAQL5+/3+CAMM+wn7AQcA+QL6CwAE/P4J/QH/+/X5AAT7/QP1BgcA9/wCCP34CgID9v8FBP34AgUBAwAO/gAIB/4F/Pj48gLyBQD8CwgL/QARCP0B"
+    }
+  }
+}

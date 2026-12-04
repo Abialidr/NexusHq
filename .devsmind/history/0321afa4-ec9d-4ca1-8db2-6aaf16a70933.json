@@ -1,0 +1,23 @@
+{
+  "id": "0321afa4-ec9d-4ca1-8db2-6aaf16a70933",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc",
+  "node_metadata": {
+    "name": "esc",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts",
+    "signature": "esc = (s: string) => s.replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\")"
+  },
+  "session_id": "fc0e6826-18f4-4dcc-8ad0-df5ac428a1e6",
+  "created_at": "2026-11-23T09:20:22.058Z",
+  "updated_at": "2026-11-23T09:20:22.058Z",
+  "code_snapshot": "esc = (s: string) => s.replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\")",
+  "reasoning": "What changed: notify.ts: Telegram messages now send as HTML (with plain-text fallback), and notifyDraft builds a multi-message alert: header (PRIORITY/Draft ready + source, title, verdict, why, bid + reason, notes, Open job / Apply on Upwork / admin links), the cover letter and each screening answer in tap-to-copy <pre> blocks (split under 4096 chars), and resume highlights. Added esc, unesc, chunk helpers. pipeline.ts draftOne/importManualJob and upwork.ts draftInvitation now pass the full draft and a source label (Upwork email, Pasted link, Job radar, Upwork invitation).\nWhy: The first alert was only title/bid/link, so the user had to open the admin to read the draft. They want to bid straight from Telegram.\nGoal: Alerts contain everything needed to bid on Upwork without opening the admin, and say where the job came from.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-23T09:20:22.058Z",
+      "before": "",
+      "after": "esc = (s: string) => s.replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\")",
+      "reasoning": "What changed: notify.ts: Telegram messages now send as HTML (with plain-text fallback), and notifyDraft builds a multi-message alert: header (PRIORITY/Draft ready + source, title, verdict, why, bid + reason, notes, Open job / Apply on Upwork / admin links), the cover letter and each screening answer in tap-to-copy <pre> blocks (split under 4096 chars), and resume highlights. Added esc, unesc, chunk helpers. pipeline.ts draftOne/importManualJob and upwork.ts draftInvitation now pass the full draft and a source label (Upwork email, Pasted link, Job radar, Upwork invitation).\nWhy: The first alert was only title/bid/link, so the user had to open the admin to read the draft. They want to bid straight from Telegram.\nGoal: Alerts contain everything needed to bid on Upwork without opening the admin, and say where the job came from.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

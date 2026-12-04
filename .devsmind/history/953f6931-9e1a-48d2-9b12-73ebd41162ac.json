@@ -1,0 +1,23 @@
+{
+  "id": "953f6931-9e1a-48d2-9b12-73ebd41162ac",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.applied",
+  "node_metadata": {
+    "name": "applied",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts",
+    "signature": "applied: bool"
+  },
+  "session_id": "a094c7e3-4ea4-46c9-8930-a2ead9f91cd7",
+  "created_at": "2026-11-10T10:05:01.578Z",
+  "updated_at": "2026-11-10T10:05:01.578Z",
+  "code_snapshot": "applied: bool",
+  "reasoning": "What changed: Job detail fetch now captures the client's screening_questions; Writer schema/prompt now also return answers (one per screening question) and a final bid (amount, hour/fixed, reason), stored in jobs.draft; prepareProposal reuses those saved answers and bid when staging the Upwork proposal; Job radar draft view shows the bid and answers.\nWhy: Writer only produced a cover letter, so client questions and the bid were left for the user. Upwork's manage_proposals has no save-draft action (create only previews), so the real fix is to make the draft complete.\nGoal: Every drafted job carries cover letter, all screening answers and a bid so the user only presses Apply on Upwork, then Preview and Confirm.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-10T10:05:01.578Z",
+      "before": "",
+      "after": "applied: bool",
+      "reasoning": "What changed: Job detail fetch now captures the client's screening_questions; Writer schema/prompt now also return answers (one per screening question) and a final bid (amount, hour/fixed, reason), stored in jobs.draft; prepareProposal reuses those saved answers and bid when staging the Upwork proposal; Job radar draft view shows the bid and answers.\nWhy: Writer only produced a cover letter, so client questions and the bid were left for the user. Upwork's manage_proposals has no save-draft action (create only previews), so the real fix is to make the draft complete.\nGoal: Every drafted job carries cover letter, all screening answers and a bid so the user only presses Apply on Upwork, then Preview and Confirm.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

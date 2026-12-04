@@ -1,0 +1,23 @@
+{
+  "id": "76bdbe92-250e-4962-9d8f-c932bef0b505",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#checkConnections",
+  "node_metadata": {
+    "name": "checkConnections",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts",
+    "signature": "async function checkConnections(supabase: SupabaseClient, status: Status) {"
+  },
+  "session_id": "0a9f292a-b7cc-4f9a-a607-183d493147db",
+  "created_at": "2026-11-03T06:20:54.839Z",
+  "updated_at": "2026-11-03T06:20:54.839Z",
+  "code_snapshot": "async function checkConnections(supabase: SupabaseClient, status: Status) {\n  await syncSecrets(supabase);\n  const configs = await loadAgentConfigs(supabase);\n  await Promise.all(MCP_CLIS.map((id) => status.refreshProvider(id, configs.find((c) => c.provider === id))));\n  await Promise.all(MCP_CLIS.map((id) => status.refreshMcp(id, \"upwork\")));\n  await status.save();\n  let ok = true;\n  for (const id of MCP_CLIS) {\n    const cli = status.row.providers[id];\n    const mcp = status.row.mcp[id]?.upwork;\n    const mcpOk = mcp?.auth === \"connected\";\n    ok &&= !!cli?.available && mcpOk;\n    console.log(`  ${cli?.available ? \"✓\" : \"✗\"} ${MCP_CLI_CAPS[id].label.padEnd(12)} ${cli?.detail ?? \"not checked\"}`);\n    console.log(`  ${mcpOk ? \"✓\" : \"✗\"} ${\"\".padEnd(12)} Upwork MCP: ${mcp?.auth ?? \"not checked\"}${mcp?.detail ? ` · ${mcp.detail}` : \"\"}`);\n  }\n  return ok;\n}",
+  "reasoning": "What changed: New `check` worker command (root `npm run check`): checkConnections verifies all 3 CLIs (Claude Code, Codex, Antigravity) are available and each has the Upwork MCP connected, prints results, saves worker_status, exits 0/1. --find-jobs now runs that check first and skips the run if anything fails. New --listings=N and --shortlist=P flags override maxJobs/shortlistPercent for that run via runFindJobs limits. Generic flag/numFlag parsing replaces the single find-jobs parser.\nWhy: User wants a one-shot connectivity check from the terminal, an automatic preflight before Find jobs, and per-run size settings without editing them in the admin.\nGoal: Run and tune Find jobs entirely from the terminal.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-03T06:20:54.839Z",
+      "before": "",
+      "after": "async function checkConnections(supabase: SupabaseClient, status: Status) {\n  await syncSecrets(supabase);\n  const configs = await loadAgentConfigs(supabase);\n  await Promise.all(MCP_CLIS.map((id) => status.refreshProvider(id, configs.find((c) => c.provider === id))));\n  await Promise.all(MCP_CLIS.map((id) => status.refreshMcp(id, \"upwork\")));\n  await status.save();\n  let ok = true;\n  for (const id of MCP_CLIS) {\n    const cli = status.row.providers[id];\n    const mcp = status.row.mcp[id]?.upwork;\n    const mcpOk = mcp?.auth === \"connected\";\n    ok &&= !!cli?.available && mcpOk;\n    console.log(`  ${cli?.available ? \"✓\" : \"✗\"} ${MCP_CLI_CAPS[id].label.padEnd(12)} ${cli?.detail ?? \"not checked\"}`);\n    console.log(`  ${mcpOk ? \"✓\" : \"✗\"} ${\"\".padEnd(12)} Upwork MCP: ${mcp?.auth ?? \"not checked\"}${mcp?.detail ? ` · ${mcp.detail}` : \"\"}`);\n  }\n  return ok;\n}",
+      "reasoning": "What changed: New `check` worker command (root `npm run check`): checkConnections verifies all 3 CLIs (Claude Code, Codex, Antigravity) are available and each has the Upwork MCP connected, prints results, saves worker_status, exits 0/1. --find-jobs now runs that check first and skips the run if anything fails. New --listings=N and --shortlist=P flags override maxJobs/shortlistPercent for that run via runFindJobs limits. Generic flag/numFlag parsing replaces the single find-jobs parser.\nWhy: User wants a one-shot connectivity check from the terminal, an automatic preflight before Find jobs, and per-run size settings without editing them in the admin.\nGoal: Run and tune Find jobs entirely from the terminal.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

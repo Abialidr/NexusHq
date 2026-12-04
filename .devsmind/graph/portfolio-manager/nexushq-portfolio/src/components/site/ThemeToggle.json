@@ -1,0 +1,27 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/site/ThemeToggle.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/site/ThemeToggle.tsx#isDarkNow",
+      "name": "isDarkNow",
+      "type": "helper",
+      "signature": "isDarkNow = () => {",
+      "description": "Reports whether the page is currently in dark mode, from an explicit data-theme choice or otherwise the system color-scheme preference.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/site/ThemeToggle.tsx#ThemeToggle",
+      "name": "ThemeToggle",
+      "type": "react_component",
+      "signature": "export default function ThemeToggle() {",
+      "description": "Header button that switches the 2D portfolio between light and dark mode, saving the choice in localStorage ('theme') so the pre-paint script applies it on the next load.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/ThemeToggle.tsx#ThemeToggle",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/ThemeToggle.tsx#isDarkNow"
+    }
+  ]
+}

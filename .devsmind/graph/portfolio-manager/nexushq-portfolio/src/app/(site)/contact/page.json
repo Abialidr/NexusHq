@@ -1,0 +1,27 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/contact/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/contact/page.tsx#metadata.title",
+      "name": "title",
+      "type": "constant",
+      "signature": "title: \"Contact\"",
+      "description": "Browser tab / SEO title for the contact page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/contact/page.tsx#ContactPage",
+      "name": "ContactPage",
+      "type": "function",
+      "signature": "export default async function ContactPage() {",
+      "description": "The /contact page: invitation copy, email and social links, and the contact form for freelance or full-time enquiries.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/contact/page.tsx#ContactPage",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-portfolio-content.ts#getPortfolioContent"
+    }
+  ]
+}

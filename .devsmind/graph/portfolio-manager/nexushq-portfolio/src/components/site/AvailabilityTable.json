@@ -1,0 +1,51 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/site/AvailabilityTable.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/site/AvailabilityTable.tsx#IST",
+      "name": "IST",
+      "type": "constant",
+      "signature": "IST = \"Asia/Kolkata\"",
+      "description": "Canonical IANA timezone for the owner's India-based working hours and date conversions.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/site/AvailabilityTable.tsx#SUGGESTED_ZONES",
+      "name": "SUGGESTED_ZONES",
+      "type": "constant",
+      "signature": "SUGGESTED_ZONES = [",
+      "description": "Common IANA zone suggestions for visitors choosing a different local schedule display.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/site/AvailabilityTable.tsx#SCHEDULES",
+      "name": "SCHEDULES",
+      "type": "constant",
+      "signature": "SCHEDULES = [",
+      "description": "The three weekly freelance capacities and their fixed weekday and Saturday hours in India.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/components/site/AvailabilityTable.tsx#AvailabilityTable",
+      "name": "AvailabilityTable",
+      "type": "function",
+      "signature": "export default function AvailabilityTable() {",
+      "description": "Renders the owner's weekly freelance hours in each visitor's detected or selected IANA timezone, including daylight-saving-aware conversions for the upcoming week.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/AvailabilityTable.tsx#AvailabilityTable",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/AvailabilityTable.tsx#IST"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/AvailabilityTable.tsx#AvailabilityTable",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/AvailabilityTable.tsx#SCHEDULES"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/AvailabilityTable.tsx#AvailabilityTable",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/AvailabilityTable.tsx#SUGGESTED_ZONES"
+    }
+  ]
+}

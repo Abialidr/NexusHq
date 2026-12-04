@@ -1,0 +1,23 @@
+{
+  "id": "b12997a4-93e4-4c48-b569-44177b184631",
+  "node_id": "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx#Errors",
+  "node_metadata": {
+    "name": "Errors",
+    "type": "type_alias",
+    "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/entry-gate/EntryGateModal.tsx",
+    "signature": "type Errors = { name?: string; email?: string; mode?: string };"
+  },
+  "session_id": "78872608-c064-4a1b-b9f3-13cb2fb449f3",
+  "created_at": "2026-10-16T08:29:22.700Z",
+  "updated_at": "2026-10-16T08:29:22.700Z",
+  "code_snapshot": "type Errors = { name?: string; email?: string; mode?: string };",
+  "reasoning": "What changed: Added EntryGateModal (new 'use client' component + colocated CSS module) and wired it into the home page (src/app/page.tsx).\nWhy: Site needs a mandatory entry gate before visitors can browse: capture name+email once per browser (localStorage) and always ask which experience to enter, 3D or 2D (sessionStorage, re-asked every session), then route accordingly. No backend call yet per the approved plan - local storage only.\nGoal: Implement Part A of the approved plan (entry gate modal) as the first milestone before building the 3D scene scaffold.\nRequirement: \nPrevious state: \nDecision: Two separate storage keys (nexushq_mode_chosen in sessionStorage, nexushq_visitor in localStorage) so the mode choice is re-asked every session while name/email are asked only once per device. No new validation dependency added - plain HTML5 + a manual email regex check, since this is the only form in the app.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-16T08:29:22.700Z",
+      "before": "",
+      "after": "type Errors = { name?: string; email?: string; mode?: string };",
+      "reasoning": "What changed: Added EntryGateModal (new 'use client' component + colocated CSS module) and wired it into the home page (src/app/page.tsx).\nWhy: Site needs a mandatory entry gate before visitors can browse: capture name+email once per browser (localStorage) and always ask which experience to enter, 3D or 2D (sessionStorage, re-asked every session), then route accordingly. No backend call yet per the approved plan - local storage only.\nGoal: Implement Part A of the approved plan (entry gate modal) as the first milestone before building the 3D scene scaffold.\nRequirement: \nPrevious state: \nDecision: Two separate storage keys (nexushq_mode_chosen in sessionStorage, nexushq_visitor in localStorage) so the mode choice is re-asked every session while name/email are asked only once per device. No new validation dependency added - plain HTML5 + a manual email regex check, since this is the only form in the app.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

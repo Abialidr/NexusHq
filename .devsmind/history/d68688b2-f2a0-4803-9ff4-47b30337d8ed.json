@@ -1,0 +1,23 @@
+{
+  "id": "d68688b2-f2a0-4803-9ff4-47b30337d8ed",
+  "node_id": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx#localFont.src",
+  "node_metadata": {
+    "name": "src",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/nexushq-portfolio/src/app/layout.tsx",
+    "signature": "src: \"./fonts/BricolageGrotesque-latin.woff2\""
+  },
+  "session_id": "976abeb7-6ed4-4ad6-86d1-98f16b92275b",
+  "created_at": "2026-10-31T12:34:33.990Z",
+  "updated_at": "2026-10-31T12:34:33.990Z",
+  "code_snapshot": "src: \"./fonts/BricolageGrotesque-latin.woff2\"",
+  "reasoning": "What changed: layout.tsx loads Bricolage Grotesque (500-800), Instrument Sans (400-600) and JetBrains Mono (500) with next/font/local from self-hosted Latin woff2 files in src/app/fonts/ (downloaded from Google Fonts, variable weight ranges) instead of next/font/google; same --font-display/--font-sans/--font-mono variables, so globals.css is untouched.\nWhy: Every request to / and /3d failed with a Turbopack build error inside next/font/google ('next/font/google queries have exactly one entry' resolving the Instrument Sans font URL); the font config itself had not changed and the error came back after the user cleared .next and restarted.\nGoal: Get the portfolio building again without depending on next/font/google's build-time download.\nRequirement: \nPrevious state: \nDecision: Self-host rather than chase a Next 16.4.1 Turbopack font-loader bug: identical visuals, no network fetch at build time, and the Latin variable files are only ~93 KB total. Verified: tsc passes, dev server returns 200 for / and /3d and preloads the local woff2 files.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-31T12:34:33.990Z",
+      "before": "",
+      "after": "src: \"./fonts/BricolageGrotesque-latin.woff2\"",
+      "reasoning": "What changed: layout.tsx loads Bricolage Grotesque (500-800), Instrument Sans (400-600) and JetBrains Mono (500) with next/font/local from self-hosted Latin woff2 files in src/app/fonts/ (downloaded from Google Fonts, variable weight ranges) instead of next/font/google; same --font-display/--font-sans/--font-mono variables, so globals.css is untouched.\nWhy: Every request to / and /3d failed with a Turbopack build error inside next/font/google ('next/font/google queries have exactly one entry' resolving the Instrument Sans font URL); the font config itself had not changed and the error came back after the user cleared .next and restarted.\nGoal: Get the portfolio building again without depending on next/font/google's build-time download.\nRequirement: \nPrevious state: \nDecision: Self-host rather than chase a Next 16.4.1 Turbopack font-loader bug: identical visuals, no network fetch at build time, and the Latin variable files are only ~93 KB total. Verified: tsc passes, dev server returns 200 for / and /3d and preloads the local woff2 files.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

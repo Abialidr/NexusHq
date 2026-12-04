@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/projects/[slug]/loading.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/projects/[slug]/loading.tsx#Loading",
+      "name": "Loading",
+      "type": "function",
+      "signature": "export default function Loading() {",
+      "description": "Provides a Suspense loading boundary for database-backed detail pages so newly published slugs can render on demand without requiring content at build time.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

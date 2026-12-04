@@ -1,0 +1,23 @@
+{
+  "id": "489b61a3-bfe8-40bc-bc20-10eda7ffd013",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/layout.tsx#RootLayout",
+  "node_metadata": {
+    "name": "RootLayout",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/layout.tsx",
+    "signature": "export default async function RootLayout({ children }: { children: React.ReactNode }) {"
+  },
+  "session_id": "0a9f292a-b7cc-4f9a-a607-183d493147db",
+  "created_at": "2026-11-03T13:39:38.027Z",
+  "updated_at": "2026-11-03T13:39:38.027Z",
+  "code_snapshot": "export default async function RootLayout({ children }: { children: React.ReactNode }) {\n  await connection();\n  const config = getConfig();\n  return (\n    <html lang=\"en\" suppressHydrationWarning>\n      <head>\n        <script dangerouslySetInnerHTML={{ __html: themeScript }} />\n        <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n        <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossOrigin=\"\" />\n        <link rel=\"stylesheet\" href={FONTS_URL} />\n      </head>\n      <body><ConfigBridge config={config && toPublic(config)}>{children}</ConfigBridge></body>\n    </html>\n  );\n}",
+  "reasoning": "What changed: Admin root layout drops next/font/google and links the same three Google Fonts (Bricolage Grotesque, Instrument Sans, JetBrains Mono) with a stylesheet; globals.css defines --font-display/--font-sans/--font-mono as those family names.\nWhy: Vercel build of the monorepo admin failed in Turbopack resolving next/font's internal Google font loader when building from the repo root.\nGoal: The hosted admin builds on Vercel with the same look.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-03T13:39:38.027Z",
+      "before": "export default async function RootLayout({ children }: { children: React.ReactNode }) {\n  await connection();\n  const config = getConfig();\n  return (\n    <html lang=\"en\" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>\n      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>\n      <body><ConfigBridge config={config && toPublic(config)}>{children}</ConfigBridge></body>\n    </html>\n  );\n}",
+      "after": "export default async function RootLayout({ children }: { children: React.ReactNode }) {\n  await connection();\n  const config = getConfig();\n  return (\n    <html lang=\"en\" suppressHydrationWarning>\n      <head>\n        <script dangerouslySetInnerHTML={{ __html: themeScript }} />\n        <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n        <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossOrigin=\"\" />\n        <link rel=\"stylesheet\" href={FONTS_URL} />\n      </head>\n      <body><ConfigBridge config={config && toPublic(config)}>{children}</ConfigBridge></body>\n    </html>\n  );\n}",
+      "reasoning": "What changed: Admin root layout drops next/font/google and links the same three Google Fonts (Bricolage Grotesque, Instrument Sans, JetBrains Mono) with a stylesheet; globals.css defines --font-display/--font-sans/--font-mono as those family names.\nWhy: Vercel build of the monorepo admin failed in Turbopack resolving next/font's internal Google font loader when building from the repo root.\nGoal: The hosted admin builds on Vercel with the same look.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

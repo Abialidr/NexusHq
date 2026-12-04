@@ -1,0 +1,23 @@
+{
+  "id": "48a0efc0-03d1-4e12-b1e1-41995d1cf7ee",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#previewProfileAction",
+  "node_metadata": {
+    "name": "previewProfileAction",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts",
+    "signature": "export async function previewProfileAction(id: string): Promise<ActionResult> {"
+  },
+  "session_id": "0a9f292a-b7cc-4f9a-a607-183d493147db",
+  "created_at": "2026-11-03T12:28:16.575Z",
+  "updated_at": "2026-11-03T12:28:16.575Z",
+  "code_snapshot": "export async function previewProfileAction(id: string): Promise<ActionResult> {\n  await requireAdmin();\n  if (HOSTED) return { ok: false, error: HOSTED_ONLY_LOCAL };\n  if (!UUID_RE.test(id)) return { ok: false, error: \"Unknown update.\" };\n  const supabase = await createClient();\n  const { data: act } = await supabase.from(\"upwork_actions\").select(\"status, kind\").eq(\"id\", id).maybeSingle();\n  if (!act || act.kind !== \"profile_update\") return { ok: false, error: \"Unknown update.\" };\n  if (![\"draft\", \"preview_ready\", \"error\"].includes(act.status)) return { ok: false, error: `This update is ${act.status}.` };\n  return queueUpwork(\"upwork_preview\", id);\n}",
+  "reasoning": "What changed: Admin hosted mode via NEXT_PUBLIC_NEXUSHQ_HOSTED=1 (lib/hosted.ts): /setup and /agents return 404, AI agents nav item hidden, Job radar hides Find jobs/focus, Stop and Draft buttons and shows a hosted offline notice; server actions queueCommand, stopRun, queueUpwork, sendReply, previewProfileAction, confirmProfileAction, saveAgentSettings, setAgentSecret refuse in hosted mode. Bid/Skip marking and all data/log views stay. .env.example documents the flag.\nWhy: User wants to deploy the admin (Vercel) to watch runs and results from their phone while the worker runs on the home PC, with no setup or worker controls on the hosted copy.\nGoal: A safe view-only hosted admin reading the same Supabase data the home worker writes.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-03T12:28:16.575Z",
+      "before": "export async function previewProfileAction(id: string): Promise<ActionResult> {\n  await requireAdmin();\n  if (!UUID_RE.test(id)) return { ok: false, error: \"Unknown update.\" };\n  const supabase = await createClient();\n  const { data: act } = await supabase.from(\"upwork_actions\").select(\"status, kind\").eq(\"id\", id).maybeSingle();\n  if (!act || act.kind !== \"profile_update\") return { ok: false, error: \"Unknown update.\" };\n  if (![\"draft\", \"preview_ready\", \"error\"].includes(act.status)) return { ok: false, error: `This update is ${act.status}.` };\n  return queueUpwork(\"upwork_preview\", id);\n}",
+      "after": "export async function previewProfileAction(id: string): Promise<ActionResult> {\n  await requireAdmin();\n  if (HOSTED) return { ok: false, error: HOSTED_ONLY_LOCAL };\n  if (!UUID_RE.test(id)) return { ok: false, error: \"Unknown update.\" };\n  const supabase = await createClient();\n  const { data: act } = await supabase.from(\"upwork_actions\").select(\"status, kind\").eq(\"id\", id).maybeSingle();\n  if (!act || act.kind !== \"profile_update\") return { ok: false, error: \"Unknown update.\" };\n  if (![\"draft\", \"preview_ready\", \"error\"].includes(act.status)) return { ok: false, error: `This update is ${act.status}.` };\n  return queueUpwork(\"upwork_preview\", id);\n}",
+      "reasoning": "What changed: Admin hosted mode via NEXT_PUBLIC_NEXUSHQ_HOSTED=1 (lib/hosted.ts): /setup and /agents return 404, AI agents nav item hidden, Job radar hides Find jobs/focus, Stop and Draft buttons and shows a hosted offline notice; server actions queueCommand, stopRun, queueUpwork, sendReply, previewProfileAction, confirmProfileAction, saveAgentSettings, setAgentSecret refuse in hosted mode. Bid/Skip marking and all data/log views stay. .env.example documents the flag.\nWhy: User wants to deploy the admin (Vercel) to watch runs and results from their phone while the worker runs on the home PC, with no setup or worker controls on the hosted copy.\nGoal: A safe view-only hosted admin reading the same Supabase data the home worker writes.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

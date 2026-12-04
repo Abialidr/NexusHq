@@ -1,0 +1,15 @@
+{
+  "file_path": "{portfolio-manager}/nexushq-portfolio/src/app/(site)/skills/page.tsx",
+  "model_id": "minilm-l6-v2-int8-v1",
+  "dim": 384,
+  "vectors": {
+    "{portfolio-manager}/nexushq-portfolio/src/app/(site)/skills/page.tsx#metadata.title": {
+      "h": "9ceeb57b7993f43e",
+      "v": "9wT+//z7Cv/2+f4P/gb4/fsHB/sDBAr9+gb8/wL0/wYA/fv99gwFA/zy/AAA/ADzAwL29/j8/wX7+/8E/QT+DAQF///5/AX6/QMJ9v4C+f0A/P0FBwwFAAb6/vQCB/UCAP/3Bf34/wMDBAYLB/r9BfT+/P79ARAJCQT5+/n59wANC/0CCgEAAvj7/wH7+wAG+AkG+QAMAwICAfoA+wcF+/r1/wb6/AQG+fcAAvv9Bf0FDgD+Df39CvsO+Qf+/fUC+P0EBA31+v4KAfr4/f79AQcD/vgF/Qf0AgX/CPMJ/AD/8fYK/wkWBP0CBwT5//gE9fz8Av0F9AQLAQf++wUH+fcBAgT78wML+wQJ//8JBf0BAwf6/vwA//wF+gEFAv0L//3+Cfv/AgMB8/wBDQXy9wAE/vwCCAMM+fgEB/kE+QD6BfwECQQEAQAFAv/7AQcG/xEC9QsIAQH8BPUD/QX//vn4DP8A8/sHAfwMBP4NAAUB+gf+A/n+CQb+9/sNDAcJ"
+    },
+    "{portfolio-manager}/nexushq-portfolio/src/app/(site)/skills/page.tsx#SkillsPage": {
+      "h": "aaf808509641b7f7",
+      "v": "9wD+APwADQD3/QEO/gX9+PcA/AAHCwoC+gr++QcAARMBBP78BQkD/wHxAQQDAfz6/QX6+f78AwAB//wBBP34CQEH+gj5+/z/AQgL9wT4AfX3AP8CAQH7AQf6/voDAP3+/Pv2AP/7/QL9+gEICQH5BPQC//z9AQUFBAT++Pz4/QAHEAQPAfn/AAQB+wT6DAf/8QEKAAALAvoBCv8DAgIBCPr3AhAF9Q4E9/0BAQgCCf8FDfUDDuwH/PoPAQUG/vf/9wP+BQn8/AADAfoFAgD2BP0A/fkIAA/2BQD/AP0C/wD7+vgODPsJ/gQGBAD0+Pj88AADAf4D+wkCAv76BAQG7QAI/QH98wX8+/34//n6Bvz4/Q35/fP6Bwv3AwABBvwFA/QEDPcA+AUJ9/72BP/19f/4/Ar+Ef8B9fv4AwIK9QABAwf5AAL7//4L/wAHAAwHAAP5+Q8BAf7/BvoJ/QYB+gEEDP4D+wAC9PkECgT/+gj6/QQCAP4CBgf5/vsGCwH/"
+    }
+  }
+}

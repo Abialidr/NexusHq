@@ -1,0 +1,23 @@
+{
+  "id": "cd63dcec-da0d-4c79-abfb-15efbffdbef9",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#flag",
+  "node_metadata": {
+    "name": "flag",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts",
+    "signature": "flag = (name: string) => {"
+  },
+  "session_id": "0a9f292a-b7cc-4f9a-a607-183d493147db",
+  "created_at": "2026-11-03T06:20:54.708Z",
+  "updated_at": "2026-11-03T06:20:54.708Z",
+  "code_snapshot": "flag = (name: string) => {\n  const a = ARGS.find((x) => x === `--${name}` || x.startsWith(`--${name}=`));\n  return a === undefined ? null : a.slice(name.length + 3).trim();\n}",
+  "reasoning": "What changed: New `check` worker command (root `npm run check`): checkConnections verifies all 3 CLIs (Claude Code, Codex, Antigravity) are available and each has the Upwork MCP connected, prints results, saves worker_status, exits 0/1. --find-jobs now runs that check first and skips the run if anything fails. New --listings=N and --shortlist=P flags override maxJobs/shortlistPercent for that run via runFindJobs limits. Generic flag/numFlag parsing replaces the single find-jobs parser.\nWhy: User wants a one-shot connectivity check from the terminal, an automatic preflight before Find jobs, and per-run size settings without editing them in the admin.\nGoal: Run and tune Find jobs entirely from the terminal.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-03T06:20:54.708Z",
+      "before": "",
+      "after": "flag = (name: string) => {\n  const a = ARGS.find((x) => x === `--${name}` || x.startsWith(`--${name}=`));\n  return a === undefined ? null : a.slice(name.length + 3).trim();\n}",
+      "reasoning": "What changed: New `check` worker command (root `npm run check`): checkConnections verifies all 3 CLIs (Claude Code, Codex, Antigravity) are available and each has the Upwork MCP connected, prints results, saves worker_status, exits 0/1. --find-jobs now runs that check first and skips the run if anything fails. New --listings=N and --shortlist=P flags override maxJobs/shortlistPercent for that run via runFindJobs limits. Generic flag/numFlag parsing replaces the single find-jobs parser.\nWhy: User wants a one-shot connectivity check from the terminal, an automatic preflight before Find jobs, and per-run size settings without editing them in the admin.\nGoal: Run and tune Find jobs entirely from the terminal.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

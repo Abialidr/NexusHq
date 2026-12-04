@@ -1,0 +1,22 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/cafe/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/cafe/page.tsx#metadata.title",
+      "name": "title",
+      "type": "variable",
+      "signature": "title: \"3D café\"",
+      "description": "Browser tab title for the 3D café admin page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/cafe/page.tsx#CafePage",
+      "name": "CafePage",
+      "type": "function",
+      "signature": "export default async function CafePage() {",
+      "description": "Server page loading café site settings, object panels and model credits from Supabase.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

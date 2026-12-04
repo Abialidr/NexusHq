@@ -1,0 +1,23 @@
+{
+  "id": "782a040a-22e8-40ad-afff-27d290482d16",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#telegram",
+  "node_metadata": {
+    "name": "telegram",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts",
+    "signature": "telegram: Channel = async (text) => {"
+  },
+  "session_id": "fc0e6826-18f4-4dcc-8ad0-df5ac428a1e6",
+  "created_at": "2026-11-23T09:20:22.046Z",
+  "updated_at": "2026-11-23T09:20:22.046Z",
+  "code_snapshot": "telegram: Channel = async (text) => {\n  const token = getSecret(\"telegram_bot_token\");\n  const chatId = getSecret(\"telegram_chat_id\");\n  if (!token || !chatId) return; // not configured: silently skip\n  const send = (body: string, html: boolean) => fetch(`https://api.telegram.org/bot${token}/sendMessage`, {\n    method: \"POST\",\n    headers: { \"content-type\": \"application/json\" },\n    body: JSON.stringify({ chat_id: chatId, text: body.slice(0, 4096), disable_web_page_preview: true, ...(html ? { parse_mode: \"HTML\" } : {}) }),\n    signal: AbortSignal.timeout(10_000),\n  });\n  let res = await send(text, true);\n  if (res.status === 400) res = await send(unesc(text.replace(/<[^>]+>/g, \"\")), false);\n  if (!res.ok) throw new Error(`Telegram ${res.status}: ${(await res.text()).slice(0, 200)}`);\n}",
+  "reasoning": "What changed: notify.ts: Telegram messages now send as HTML (with plain-text fallback), and notifyDraft builds a multi-message alert: header (PRIORITY/Draft ready + source, title, verdict, why, bid + reason, notes, Open job / Apply on Upwork / admin links), the cover letter and each screening answer in tap-to-copy <pre> blocks (split under 4096 chars), and resume highlights. Added esc, unesc, chunk helpers. pipeline.ts draftOne/importManualJob and upwork.ts draftInvitation now pass the full draft and a source label (Upwork email, Pasted link, Job radar, Upwork invitation).\nWhy: The first alert was only title/bid/link, so the user had to open the admin to read the draft. They want to bid straight from Telegram.\nGoal: Alerts contain everything needed to bid on Upwork without opening the admin, and say where the job came from.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-23T09:20:22.046Z",
+      "before": "telegram: Channel = async (text) => {\n  const token = getSecret(\"telegram_bot_token\");\n  const chatId = getSecret(\"telegram_chat_id\");\n  if (!token || !chatId) return; // not configured: silently skip\n  const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {\n    method: \"POST\",\n    headers: { \"content-type\": \"application/json\" },\n    body: JSON.stringify({ chat_id: chatId, text: text.slice(0, 4000), disable_web_page_preview: true }),\n    signal: AbortSignal.timeout(10_000),\n  });\n  if (!res.ok) throw new Error(`Telegram ${res.status}: ${(await res.text()).slice(0, 200)}`);\n}",
+      "after": "telegram: Channel = async (text) => {\n  const token = getSecret(\"telegram_bot_token\");\n  const chatId = getSecret(\"telegram_chat_id\");\n  if (!token || !chatId) return; // not configured: silently skip\n  const send = (body: string, html: boolean) => fetch(`https://api.telegram.org/bot${token}/sendMessage`, {\n    method: \"POST\",\n    headers: { \"content-type\": \"application/json\" },\n    body: JSON.stringify({ chat_id: chatId, text: body.slice(0, 4096), disable_web_page_preview: true, ...(html ? { parse_mode: \"HTML\" } : {}) }),\n    signal: AbortSignal.timeout(10_000),\n  });\n  let res = await send(text, true);\n  if (res.status === 400) res = await send(unesc(text.replace(/<[^>]+>/g, \"\")), false);\n  if (!res.ok) throw new Error(`Telegram ${res.status}: ${(await res.text()).slice(0, 200)}`);\n}",
+      "reasoning": "What changed: notify.ts: Telegram messages now send as HTML (with plain-text fallback), and notifyDraft builds a multi-message alert: header (PRIORITY/Draft ready + source, title, verdict, why, bid + reason, notes, Open job / Apply on Upwork / admin links), the cover letter and each screening answer in tap-to-copy <pre> blocks (split under 4096 chars), and resume highlights. Added esc, unesc, chunk helpers. pipeline.ts draftOne/importManualJob and upwork.ts draftInvitation now pass the full draft and a source label (Upwork email, Pasted link, Job radar, Upwork invitation).\nWhy: The first alert was only title/bid/link, so the user had to open the admin to read the draft. They want to bid straight from Telegram.\nGoal: Alerts contain everything needed to bid on Upwork without opening the admin, and say where the job came from.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "663b17dc-6ced-4fe9-b110-f6136acb189c",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/job-chat-actions.ts#UUID",
+  "node_metadata": {
+    "name": "UUID",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/job-chat-actions.ts",
+    "signature": "UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i"
+  },
+  "session_id": "643e3e46-3f9a-4b7f-88e8-c9f4f9eefa3f",
+  "created_at": "2026-11-13T10:23:11.979Z",
+  "updated_at": "2026-11-13T10:23:12.066Z",
+  "code_snapshot": "UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i",
+  "reasoning": "What changed: Recorded the Job Radar 'Discuss job' chat: JobChat modal, job-chat-actions (load/send/delete), worker discussJob handler, shared JobChat types. Chats persist as draft_job commands with payload.mode=chat.\nWhy: Let the user discuss whether to bid on a listing with an AI adviser, with history saved in the backend and deletable with confirmation.\nGoal: Per-listing saved chat in a modal window. Verified admin and worker typechecks pass and commands RLS allows owner delete.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: \n\n── Update @ 2026-11-13T10:23:12.066Z ──\nWhat changed: Recorded the Job Radar 'Discuss job' chat: JobChat modal, job-chat-actions (load/send/delete), worker discussJob handler, shared JobChat types. Chats persist as draft_job commands with payload.mode=chat.\nWhy: Let the user discuss whether to bid on a listing with an AI adviser, with history saved in the backend and deletable with confirmation.\nGoal: Per-listing saved chat in a modal window. Verified admin and worker typechecks pass and commands RLS allows owner delete.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-13T10:23:11.979Z",
+      "before": "",
+      "after": "UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i",
+      "reasoning": "What changed: Recorded the Job Radar 'Discuss job' chat: JobChat modal, job-chat-actions (load/send/delete), worker discussJob handler, shared JobChat types. Chats persist as draft_job commands with payload.mode=chat.\nWhy: Let the user discuss whether to bid on a listing with an AI adviser, with history saved in the backend and deletable with confirmation.\nGoal: Per-listing saved chat in a modal window. Verified admin and worker typechecks pass and commands RLS allows owner delete.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    },
+    {
+      "at": "2026-11-13T10:23:12.066Z",
+      "before": "",
+      "after": "UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i",
+      "reasoning": "What changed: Recorded the Job Radar 'Discuss job' chat: JobChat modal, job-chat-actions (load/send/delete), worker discussJob handler, shared JobChat types. Chats persist as draft_job commands with payload.mode=chat.\nWhy: Let the user discuss whether to bid on a listing with an AI adviser, with history saved in the backend and deletable with confirmation.\nGoal: Per-listing saved chat in a modal window. Verified admin and worker typechecks pass and commands RLS allows owner delete.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

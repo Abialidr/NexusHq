@@ -1,0 +1,23 @@
+{
+  "id": "d44779b3-239b-413a-a6e3-b725bc6227bc",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_type",
+  "node_metadata": {
+    "name": "job_type",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts",
+    "signature": "job_type: str"
+  },
+  "session_id": "2f7f2ac4-9f2c-4d18-b328-90a6f0c25aae",
+  "created_at": "2026-11-05T08:03:52.406Z",
+  "updated_at": "2026-11-05T08:03:52.406Z",
+  "code_snapshot": "job_type: str",
+  "reasoning": "What changed: Invitation drafts now carry job_type, estimated_duration and payment_mode. draftInvitation asks the agent for them on fixed-price jobs; inviteCall sends estimated_duration and payment_mode in accept_invitation; admin card has a Project length select saved by saveInvitationDraft; shared INVITE_DURATIONS / isInviteDuration.\nWhy: Upwork refused to build a preview for a fixed-price invitation without estimated_duration and payment_mode (VJ create rules).\nGoal: Preview on Upwork works for fixed-price invitations, both for new drafts and for existing drafts the freelancer fixes by hand.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-05T08:03:52.406Z",
+      "before": "",
+      "after": "job_type: str",
+      "reasoning": "What changed: Invitation drafts now carry job_type, estimated_duration and payment_mode. draftInvitation asks the agent for them on fixed-price jobs; inviteCall sends estimated_duration and payment_mode in accept_invitation; admin card has a Project length select saved by saveInvitationDraft; shared INVITE_DURATIONS / isInviteDuration.\nWhy: Upwork refused to build a preview for a fixed-price invitation without estimated_duration and payment_mode (VJ create rules).\nGoal: Preview on Upwork works for fixed-price invitations, both for new drafts and for existing drafts the freelancer fixes by hand.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

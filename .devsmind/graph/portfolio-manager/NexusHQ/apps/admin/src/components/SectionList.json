@@ -1,0 +1,67 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SectionList.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SectionList.tsx#Row",
+      "name": "Row",
+      "type": "type_alias",
+      "signature": "type Row = Values & { id: string; status: string };",
+      "description": "Loose content row type for generic section lists (id, status plus section columns).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SectionList.tsx#TABS",
+      "name": "TABS",
+      "type": "variable",
+      "signature": "TABS = [\"all\", \"published\", \"draft\", \"hidden\"] as const",
+      "description": "Status filter tabs for section lists: all, published, draft, hidden.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SectionList.tsx#blank",
+      "name": "blank",
+      "type": "function",
+      "signature": "function blank(section: string): Values {",
+      "description": "Builds empty default values for a new content entry from its section field definitions.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SectionList.tsx#Cell",
+      "name": "Cell",
+      "type": "function",
+      "signature": "function Cell({ c, r }: { c: Column; r: Row }) {",
+      "description": "Renders one list table cell from a declarative column spec (title with thumbnail, date range, chip, featured, status).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SectionList.tsx#SectionList",
+      "name": "SectionList",
+      "type": "function",
+      "signature": "export default function SectionList({ section, rows: initial, options }: { section: string; rows: Row[]; options?: SelectOptions }) {",
+      "description": "Generic admin content list page: status tabs, search, drag-to-reorder, table / photo grid / skill cards, and the slide-in editor that saves, publishes or deletes via server actions.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SectionList.tsx#Cell",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SectionList.tsx#Row"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SectionList.tsx#SectionList",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SectionList.tsx#Cell"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SectionList.tsx#SectionList",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SectionList.tsx#Row"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SectionList.tsx#SectionList",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SectionList.tsx#TABS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SectionList.tsx#SectionList",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SectionList.tsx#blank"
+    }
+  ]
+}

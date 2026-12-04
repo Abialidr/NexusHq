@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/supabase/server.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/supabase/server.ts#createClient",
+      "name": "createClient",
+      "type": "function",
+      "signature": "export async function createClient() {",
+      "description": "Creates the server-side Supabase client for Server Components and Server Actions, user-scoped via session cookies so all database access runs under RLS as the signed-in admin.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

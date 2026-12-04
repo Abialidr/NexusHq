@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobChat.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobChat.tsx#JobChat",
+      "name": "JobChat",
+      "type": "function",
+      "signature": "export default function JobChat({ job, online, onClose }: {",
+      "description": "Modal chat window to discuss a job listing with an AI adviser, with saved history, polling for replies and a confirm-before-delete conversation button.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

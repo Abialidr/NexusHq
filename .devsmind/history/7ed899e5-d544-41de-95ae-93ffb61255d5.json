@@ -1,0 +1,23 @@
+{
+  "id": "7ed899e5-d544-41de-95ae-93ffb61255d5",
+  "node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#shortlistSize",
+  "node_metadata": {
+    "name": "shortlistSize",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts",
+    "signature": "export function shortlistSize(found: number) {"
+  },
+  "session_id": "6b8d97a3-e517-476b-b5e3-3a7f05ba9a68",
+  "created_at": "2026-10-23T16:38:59.434Z",
+  "updated_at": "2026-10-23T16:38:59.434Z",
+  "code_snapshot": "export function shortlistSize(found: number) {\n  return Math.min(10, Math.max(1, Math.ceil(found * 0.1)));\n}",
+  "reasoning": "What changed: Stages D+E. D: AgentConfig.mcp agent mode; Claude gets --allowedTools (read-only Upwork) + --disallowedTools (writes) instead of --strict-mcp-config; agy gets mcp(upwork/upwork__<tool>) allow rules in ~/.gemini/antigravity-cli/settings.json (headless agy auto-denies everything else); Codex always runs --ignore-user-config (no MCP) and refuses agent mode. E: migrations 20261023160000_agent_search + 20261023160100_job_pipeline (search=agy, filter=claude, writer=codex, judge row removed; job_stage enum; job_runs + jobs with RLS). Worker pipeline.ts: profile brief from published portfolio data -> Search -> code gates -> details -> gates -> Claude rank (top ~10%, reason, suggested bid) -> Codex draft; run log/counts; 30-day retention; run_now/draft_job commands; heartbeat during long commands; TOOLS_ONLY prompt rule. Admin: Job radar (/jobs) with Find jobs + focus, run log, stage tabs, job cards (bid, client stats, description, draft + Copy, Bid/Skip/Draft anyway); setJobStage; queueCommand validation; Codex blocked for Search; setup probe checks jobs table.\nWhy: User asked to implement roadmap Stages D and E per the agreed base flow (agy search, Claude filter/rank, Codex writer, all stages visible).\nGoal: One button turns the user's profile into a ranked Upwork shortlist with suggested bids and drafts.\nRequirement: \nPrevious state: \nDecision: User-started runs only (terms). Per-CLI write safety. Strict all-required schemas. Live-verified without DB writes: agy search returned 38 real jobs (~6.5 min) after adding TOOLS_ONLY (first attempt failed because agy tried a shell command, auto-denied); gates dropped unverified/50+ jobs; agy details for 4 jobs (~7.5 min); Claude ranked with sensible reasons and bids ($0.36 est.); Codex wrote a specific 1310-char cover letter with real projects. Migrations not yet applied; full run with DB untested.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-23T16:38:59.434Z",
+      "before": "",
+      "after": "export function shortlistSize(found: number) {\n  return Math.min(10, Math.max(1, Math.ceil(found * 0.1)));\n}",
+      "reasoning": "What changed: Stages D+E. D: AgentConfig.mcp agent mode; Claude gets --allowedTools (read-only Upwork) + --disallowedTools (writes) instead of --strict-mcp-config; agy gets mcp(upwork/upwork__<tool>) allow rules in ~/.gemini/antigravity-cli/settings.json (headless agy auto-denies everything else); Codex always runs --ignore-user-config (no MCP) and refuses agent mode. E: migrations 20261023160000_agent_search + 20261023160100_job_pipeline (search=agy, filter=claude, writer=codex, judge row removed; job_stage enum; job_runs + jobs with RLS). Worker pipeline.ts: profile brief from published portfolio data -> Search -> code gates -> details -> gates -> Claude rank (top ~10%, reason, suggested bid) -> Codex draft; run log/counts; 30-day retention; run_now/draft_job commands; heartbeat during long commands; TOOLS_ONLY prompt rule. Admin: Job radar (/jobs) with Find jobs + focus, run log, stage tabs, job cards (bid, client stats, description, draft + Copy, Bid/Skip/Draft anyway); setJobStage; queueCommand validation; Codex blocked for Search; setup probe checks jobs table.\nWhy: User asked to implement roadmap Stages D and E per the agreed base flow (agy search, Claude filter/rank, Codex writer, all stages visible).\nGoal: One button turns the user's profile into a ranked Upwork shortlist with suggested bids and drafts.\nRequirement: \nPrevious state: \nDecision: User-started runs only (terms). Per-CLI write safety. Strict all-required schemas. Live-verified without DB writes: agy search returned 38 real jobs (~6.5 min) after adding TOOLS_ONLY (first attempt failed because agy tried a shell command, auto-denied); gates dropped unverified/50+ jobs; agy details for 4 jobs (~7.5 min); Claude ranked with sensible reasons and bids ($0.36 est.); Codex wrote a specific 1310-char cover letter with real projects. Migrations not yet applied; full run with DB untested.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

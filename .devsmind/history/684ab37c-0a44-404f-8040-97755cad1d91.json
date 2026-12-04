@@ -1,0 +1,23 @@
+{
+  "id": "684ab37c-0a44-404f-8040-97755cad1d91",
+  "node_id": "{portfolio-manager}/nexushq-portfolio/next.config.ts#nextConfig.allowedDevOrigins",
+  "node_metadata": {
+    "name": "allowedDevOrigins",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/nexushq-portfolio/next.config.ts",
+    "signature": "allowedDevOrigins: [\"192.168.*.*\"]"
+  },
+  "session_id": "976abeb7-6ed4-4ad6-86d1-98f16b92275b",
+  "created_at": "2026-10-31T12:45:16.026Z",
+  "updated_at": "2026-10-31T12:45:16.026Z",
+  "code_snapshot": "allowedDevOrigins: [\"192.168.*.*\"]",
+  "reasoning": "What changed: next.config.ts: added allowedDevOrigins: [\"192.168.*.*\"].\nWhy: The mobile drawer code and CSS were fine: headless Chrome at 390x844 opened it on localhost. Loading the dev server via the PC's LAN address (http://192.168.1.5:3000, how a phone reaches it) showed the page never hydrated (no __reactProps on the menu button, tap did nothing) because Next 16 blocks /_next/* dev resources for origins not listed in allowedDevOrigins. After the change the same LAN test hydrates and the drawer opens.\nGoal: Let the owner test the 2D site's mobile menu (and every other client interaction) from a real phone on the home network.\nRequirement: \nPrevious state: \nDecision: Dev-only setting, no effect on production builds. Wildcard covers the 192.168 home range so DHCP address changes don't break it again. Also noted: on / the first-visit entry gate overlay intentionally covers the header until the visitor submits it.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-31T12:45:16.026Z",
+      "before": "",
+      "after": "allowedDevOrigins: [\"192.168.*.*\"]",
+      "reasoning": "What changed: next.config.ts: added allowedDevOrigins: [\"192.168.*.*\"].\nWhy: The mobile drawer code and CSS were fine: headless Chrome at 390x844 opened it on localhost. Loading the dev server via the PC's LAN address (http://192.168.1.5:3000, how a phone reaches it) showed the page never hydrated (no __reactProps on the menu button, tap did nothing) because Next 16 blocks /_next/* dev resources for origins not listed in allowedDevOrigins. After the change the same LAN test hydrates and the drawer opens.\nGoal: Let the owner test the 2D site's mobile menu (and every other client interaction) from a real phone on the home network.\nRequirement: \nPrevious state: \nDecision: Dev-only setting, no effect on production builds. Wildcard covers the 192.168 home range so DHCP address changes don't break it again. Also noted: on / the first-visit entry gate overlay intentionally covers the header until the visitor submits it.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

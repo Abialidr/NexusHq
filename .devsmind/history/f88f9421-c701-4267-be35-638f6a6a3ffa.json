@@ -1,0 +1,23 @@
+{
+  "id": "f88f9421-c701-4267-be35-638f6a6a3ffa",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft",
+  "node_metadata": {
+    "name": "notifyDraft",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts",
+    "signature": "export function notifyDraft(a: DraftAlert): Promise<void> {"
+  },
+  "session_id": "fc0e6826-18f4-4dcc-8ad0-df5ac428a1e6",
+  "created_at": "2026-11-23T05:31:09.776Z",
+  "updated_at": "2026-11-23T05:31:09.776Z",
+  "code_snapshot": "export function notifyDraft(a: DraftAlert): Promise<void> {\n  const admin = process.env.NEXUSHQ_ADMIN_URL?.replace(/\\/$/, \"\");\n  const lines = [\n    `${a.priority ? \"🔥 PRIORITY draft ready\" : \"✍️ Draft ready\"}: ${a.title || \"Untitled job\"}`,\n    a.verdict ? `Verdict: ${a.verdict}` : \"\",\n    a.bid ? `Bid: ${a.bid}` : \"\",\n    a.url ? `Job: ${a.url}` : \"\",\n    admin ? `Review: ${admin}/jobs` : \"\",\n  ].filter(Boolean);\n  return notify(lines.join(\"\\n\"));\n}",
+  "reasoning": "What changed: Added Gmail OAuth watcher (worker gmail.ts poll loop in main.ts, admin /api/gmail/connect + callback routes, Integrations card in AgentSettings) that queues priority draft_job link checks from Upwork invitation/job-alert emails via new enqueue_email_job RPC and email_events dedupe table; added Telegram notify.ts and hooked draftOne, importManualJob and draftInvitation to alert on every new draft. New migration 20261123120000_gmail_telegram adds vault secret names, email_events and the RPC; shared secrets catalog extended.\nWhy: User wants emails about Upwork listings checked automatically and drafted first, and a push notification whenever a draft is made. Reuses the existing link fast lane for priority and the Supabase Vault for credentials.\nGoal: Gmail (Google Cloud OAuth, read-only) -> priority draft -> Telegram alert, free at about 20 alerts/day.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-11-23T05:31:09.776Z",
+      "before": "",
+      "after": "export function notifyDraft(a: DraftAlert): Promise<void> {\n  const admin = process.env.NEXUSHQ_ADMIN_URL?.replace(/\\/$/, \"\");\n  const lines = [\n    `${a.priority ? \"🔥 PRIORITY draft ready\" : \"✍️ Draft ready\"}: ${a.title || \"Untitled job\"}`,\n    a.verdict ? `Verdict: ${a.verdict}` : \"\",\n    a.bid ? `Bid: ${a.bid}` : \"\",\n    a.url ? `Job: ${a.url}` : \"\",\n    admin ? `Review: ${admin}/jobs` : \"\",\n  ].filter(Boolean);\n  return notify(lines.join(\"\\n\"));\n}",
+      "reasoning": "What changed: Added Gmail OAuth watcher (worker gmail.ts poll loop in main.ts, admin /api/gmail/connect + callback routes, Integrations card in AgentSettings) that queues priority draft_job link checks from Upwork invitation/job-alert emails via new enqueue_email_job RPC and email_events dedupe table; added Telegram notify.ts and hooked draftOne, importManualJob and draftInvitation to alert on every new draft. New migration 20261123120000_gmail_telegram adds vault secret names, email_events and the RPC; shared secrets catalog extended.\nWhy: User wants emails about Upwork listings checked automatically and drafted first, and a push notification whenever a draft is made. Reuses the existing link fast lane for priority and the Supabase Vault for credentials.\nGoal: Gmail (Google Cloud OAuth, read-only) -> priority draft -> Telegram alert, free at about 20 alerts/day.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

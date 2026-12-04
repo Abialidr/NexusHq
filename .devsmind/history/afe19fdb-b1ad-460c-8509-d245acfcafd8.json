@@ -1,0 +1,23 @@
+{
+  "id": "afe19fdb-b1ad-460c-8509-d245acfcafd8",
+  "node_id": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts#PortfolioContent",
+  "node_metadata": {
+    "name": "PortfolioContent",
+    "type": "interface",
+    "file_path": "{portfolio-manager}/nexushq-portfolio/src/types/portfolio.ts",
+    "signature": "export interface PortfolioContent {"
+  },
+  "session_id": "6f08b344-9730-4c0a-a19f-86f657b1f46f",
+  "created_at": "2026-10-31T09:16:19.327Z",
+  "updated_at": "2026-10-31T09:16:19.327Z",
+  "code_snapshot": "export interface PortfolioContent {\n  profile: PortfolioProfile;\n  projects: PortfolioProject[];\n  experience: PortfolioExperience[];\n  education: PortfolioEducation[];\n  skills: PortfolioSkillGroup[];\n  openSource: PortfolioOpenSource[];\n  articles: PortfolioArticle[];\n  testimonials: PortfolioTestimonial[];\n}",
+  "reasoning": "What changed: Published owner-supplied five-star Upwork testimonials from Alex for SBBids and Orr for Ibrani.AI, uploaded the two exact supplied portraits, linked each project through quote_testimonial_id, and stored the original text with an exact compact Orr excerpt. Added source label/URL and original review date fields via an applied migration, with admin editing support. Added placement-aware 2D review cards on Home, About, Projects, and matching case studies, plus portraits, ratings, source links, and expandable full review on the 3D café board. Recorded source provenance and original review text in docs/testimonial-imports.md.\nWhy: The user supplied the exact reviews, reviewer identities/photos, ratings, source link, and Alex's original review date after the Upwork connector could not expose profile testimonials. The existing public content layer exposed only unattributed project quotes, so the import also required completing attributed testimonial display.\nGoal: Show authentic attributed client reviews without bloating the cards, keep full text available, and maintain editable source metadata and a reviewable import record.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-31T09:16:19.327Z",
+      "before": "export interface PortfolioContent {\n  profile: PortfolioProfile;\n  projects: PortfolioProject[];\n  experience: PortfolioExperience[];\n  education: PortfolioEducation[];\n  skills: PortfolioSkillGroup[];\n  openSource: PortfolioOpenSource[];\n  articles: PortfolioArticle[];\n}",
+      "after": "export interface PortfolioContent {\n  profile: PortfolioProfile;\n  projects: PortfolioProject[];\n  experience: PortfolioExperience[];\n  education: PortfolioEducation[];\n  skills: PortfolioSkillGroup[];\n  openSource: PortfolioOpenSource[];\n  articles: PortfolioArticle[];\n  testimonials: PortfolioTestimonial[];\n}",
+      "reasoning": "What changed: Published owner-supplied five-star Upwork testimonials from Alex for SBBids and Orr for Ibrani.AI, uploaded the two exact supplied portraits, linked each project through quote_testimonial_id, and stored the original text with an exact compact Orr excerpt. Added source label/URL and original review date fields via an applied migration, with admin editing support. Added placement-aware 2D review cards on Home, About, Projects, and matching case studies, plus portraits, ratings, source links, and expandable full review on the 3D café board. Recorded source provenance and original review text in docs/testimonial-imports.md.\nWhy: The user supplied the exact reviews, reviewer identities/photos, ratings, source link, and Alex's original review date after the Upwork connector could not expose profile testimonials. The existing public content layer exposed only unattributed project quotes, so the import also required completing attributed testimonial display.\nGoal: Show authentic attributed client reviews without bloating the cards, keep full text available, and maintain editable source metadata and a reviewable import record.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

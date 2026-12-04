@@ -1,0 +1,22 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/messages/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/messages/page.tsx#metadata.title",
+      "name": "title",
+      "type": "variable",
+      "signature": "title: \"Contact messages\"",
+      "description": "Browser tab title for the contact messages inbox page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/messages/page.tsx#MessagesPage",
+      "name": "MessagesPage",
+      "type": "function",
+      "signature": "export default async function MessagesPage() {",
+      "description": "Server page loading contact-form messages from Supabase for the admin inbox.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

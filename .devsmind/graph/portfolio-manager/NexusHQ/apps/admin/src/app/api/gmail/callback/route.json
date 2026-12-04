@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/api/gmail/callback/route.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/api/gmail/callback/route.ts#GET",
+      "name": "GET",
+      "type": "function",
+      "signature": "export async function GET(req: NextRequest) {",
+      "description": "Gmail OAuth callback: verifies CSRF state, exchanges the authorization code for tokens and stores the refresh token and OAuth client in Supabase Vault for the worker's email watcher.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

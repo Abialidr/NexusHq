@@ -1,0 +1,67 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/api/src/server.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/api/src/server.ts#PORT",
+      "name": "PORT",
+      "type": "variable",
+      "signature": "PORT = Number(process.env.PORT ?? 3200)",
+      "description": "Port the NexusHQ backend API listens on (env PORT, default 3200, next to the admin on 3100).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/api/src/server.ts#ALLOWED_ORIGINS",
+      "name": "ALLOWED_ORIGINS",
+      "type": "variable",
+      "signature": "ALLOWED_ORIGINS = (process.env.CORS_ORIGINS ?? \"http://localhost:3100\").split(\",\")",
+      "description": "CORS allow-list of browser origins (env CORS_ORIGINS, default the admin app) permitted to call the backend API.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/api/src/server.ts#Handler",
+      "name": "Handler",
+      "type": "type_alias",
+      "signature": "type Handler = (req: IncomingMessage, res: ServerResponse) => void | Promise<void>;",
+      "description": "Signature of a backend API route handler taking the Node HTTP request and response.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/api/src/server.ts#json",
+      "name": "json",
+      "type": "function",
+      "signature": "function json(res: ServerResponse, status: number, body: unknown) {",
+      "description": "Writes a JSON HTTP response with a status code from the backend API.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/api/src/server.ts#routes.GET /health",
+      "name": "GET /health",
+      "type": "variable",
+      "signature": "\"GET /health\": (_req, res) => json(res, 200, { ok: true, service: \"nexushq-api\", time: new Date().toISOString() })",
+      "description": "Backend API health check endpoint returning ok, service name and server time for uptime/dev checks.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/api/src/server.ts#server",
+      "name": "server",
+      "type": "variable",
+      "signature": "server = createServer(async (req, res) => {",
+      "description": "Node HTTP server for the NexusHQ backend: applies CORS, answers preflight, dispatches 'METHOD /path' routes and returns JSON 404/500 errors.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/api/src/server.ts#routes.GET /health",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/api/src/server.ts#json"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/api/src/server.ts#server",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/api/src/server.ts#ALLOWED_ORIGINS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/api/src/server.ts#server",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/api/src/server.ts#json"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "d9813192-5ad5-4dc5-8886-d91877f33bbf",
+  "node_id": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Barista.tsx#HOODIE",
+  "node_metadata": {
+    "name": "HOODIE",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/nexushq-portfolio/src/components/scene3d/Barista.tsx",
+    "signature": "HOODIE = \"#3a2c57\""
+  },
+  "session_id": "f0d760ef-f9bd-4079-bcfa-262719769bcd",
+  "created_at": "2026-10-16T09:34:42.204Z",
+  "updated_at": "2026-10-16T09:34:42.204Z",
+  "code_snapshot": "HOODIE = \"#3a2c57\"",
+  "reasoning": "What changed: Added src/components/scene3d/Barista.tsx (a simple stylized barista figure: capsule torso/arms, sphere head, apron) and placed it behind the espresso machine in CafeRoom.tsx's back bar. Tuned Scene3DRoot.tsx's background/fog color and camera start position to suit the now fully-enclosed room (darker ambient tone so the warm pendant lights and neon sign plaque read properly, instead of the old flat light background meant for an open floor).\nWhy: Continuing the cafe-realism pass: the original prototype has a visible barista character behind the counter, and the previous light flat background/fog was tuned for the old open-floor scene, not the new enclosed room with walls and overhead pendant lighting.\nGoal: Make the 'about' zone have a visible figure to click toward, and make the enclosed room read with proper atmosphere (warm light pools against a darker ambient background) instead of looking washed out.\nRequirement: \nPrevious state: \nDecision: Kept the barista as simple stylized primitive geometry (capsule/sphere), not a detailed procedural human rig, consistent with prior scope decisions for this pass; GLB character swap-in remains a later round.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-10-16T09:34:42.204Z",
+      "before": "",
+      "after": "HOODIE = \"#3a2c57\"",
+      "reasoning": "What changed: Added src/components/scene3d/Barista.tsx (a simple stylized barista figure: capsule torso/arms, sphere head, apron) and placed it behind the espresso machine in CafeRoom.tsx's back bar. Tuned Scene3DRoot.tsx's background/fog color and camera start position to suit the now fully-enclosed room (darker ambient tone so the warm pendant lights and neon sign plaque read properly, instead of the old flat light background meant for an open floor).\nWhy: Continuing the cafe-realism pass: the original prototype has a visible barista character behind the counter, and the previous light flat background/fog was tuned for the old open-floor scene, not the new enclosed room with walls and overhead pendant lighting.\nGoal: Make the 'about' zone have a visible figure to click toward, and make the enclosed room read with proper atmosphere (warm light pools against a darker ambient background) instead of looking washed out.\nRequirement: \nPrevious state: \nDecision: Kept the barista as simple stylized primitive geometry (capsule/sphere), not a detailed procedural human rig, consistent with prior scope decisions for this pass; GLB character swap-in remains a later round.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

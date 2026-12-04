@@ -1,0 +1,27 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/testimonials/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/testimonials/page.tsx#metadata.title",
+      "name": "title",
+      "type": "variable",
+      "signature": "title: \"Testimonials\"",
+      "description": "Browser tab title for the Testimonials admin page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/testimonials/page.tsx#TestimonialsPage",
+      "name": "TestimonialsPage",
+      "type": "function",
+      "signature": "export default async function TestimonialsPage() {",
+      "description": "Server page loading testimonials, requests, projects and settings, signing private media URLs for pending recordings.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/testimonials/page.tsx#TestimonialsPage",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/TestimonialsBoard.tsx#TestimonialsBoard"
+    }
+  ]
+}

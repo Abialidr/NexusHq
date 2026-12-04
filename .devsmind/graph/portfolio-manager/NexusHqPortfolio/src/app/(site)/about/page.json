@@ -1,0 +1,27 @@
+{
+  "file_path": "{portfolio-manager}/NexusHqPortfolio/src/app/(site)/about/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHqPortfolio/src/app/(site)/about/page.tsx#AboutPage",
+      "name": "AboutPage",
+      "type": "function",
+      "signature": "export default async function AboutPage() {",
+      "description": "Renders the portfolio introduction, responsive personal facts, portrait, story, availability and photo gallery on the About route.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHqPortfolio/src/app/(site)/about/page.tsx#AboutPage",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/AvailabilityTable.tsx#AvailabilityTable"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHqPortfolio/src/app/(site)/about/page.tsx#AboutPage",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/components/site/TestimonialCards.tsx#TestimonialCards"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHqPortfolio/src/app/(site)/about/page.tsx#AboutPage",
+      "target_node_id": "{portfolio-manager}/nexushq-portfolio/src/lib/content/get-portfolio-content.ts#getPortfolioContent"
+    }
+  ]
+}

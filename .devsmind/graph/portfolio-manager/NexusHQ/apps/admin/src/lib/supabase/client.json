@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/supabase/client.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/supabase/client.ts#createClient",
+      "name": "createClient",
+      "type": "function",
+      "signature": "export function createClient() {",
+      "description": "Creates the browser-side Supabase client for the admin app using the publishable key and the signed-in admin's cookie session, used for direct Storage uploads under RLS.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}
