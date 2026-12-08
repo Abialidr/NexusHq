@@ -15,7 +15,14 @@ import {
 import { loadAgentConfigs, runAgent } from "./agents.ts";
 import type { Schema } from "./json.ts";
 import { StoppedError } from "./proc.ts";
+import { notifyDraft } from "./notify.ts";
 import { runScout } from "./scout.ts";
+
+// "$45/hr" / "$300 fixed" for alerts; empty when there is no bid.
+function bidLabel(b: { amount?: number; unit?: string } | null | undefined): string | undefined {
+  if (!b || !(Number(b.amount) > 0)) return undefined;
+  return `$${b.amount}${b.unit ? ` ${b.unit}` : ""}`;
+}
 
 // The scout stops after this many hours unless --hours says otherwise (it usually stops sooner: target reached).
 const SCOUT_DEFAULT_HOURS = 10;
@@ -108,7 +115,7 @@ const PRE_RANK_SCHEMA = obj({
 const DETAIL_SCHEMA = obj({
   jobs: { type: "array", items: obj({
     id: str, description: str, client_spend_total: num, client_hire_rate_percent: num, client_feedback_score: num,
-    client_jobs_posted: num, hourly_min: num, hourly_max: num, connects_cost: num, applied: bool, can_apply: bool, bid_stats: str, screening_questions: strs,
+    client_jobs_posted: num, client_hires: num, job_interviewing: num, job_hired: num, hourly_min: num, hourly_max: num, connects_cost: num, applied: bool, can_apply: bool, bid_stats: str, screening_questions: strs,
   }) },
 });
 const SCREEN_SCHEMA = obj({
@@ -119,10 +126,12 @@ const RANK_SCHEMA = obj({
     id: str, keep: bool, fit_score: int, win_chance: int, competition: str, why: str, matched_skills: strs, missing_skills: strs,
     bid_amount: num, bid_unit: { type: "string", enum: ["hour", "fixed"] }, bid_reason: str,
     trust_score: int, trust_reason: str,
+    tier: { type: "integer", enum: [1, 2, 3, 4] }, brief: str, est_hours: num,
   }) },
 });
 const DRAFT_SCHEMA = obj({
   cover_letter: str, resume_highlights: strs, questions: strs,
+  portfolio_picks: { type: "array", items: obj({ name: str, why: str }) },
   answers: { type: "array", items: obj({ question: str, answer: str }) },
   bid: obj({ amount: num, unit: { type: "string", enum: ["hour", "fixed"] }, reason: str }),
   resume: obj({
@@ -140,7 +149,9 @@ const DRAFT_SCHEMA = obj({
 function queriesPrompt(profile: string, focus: string, n: number, history: string, tried: string[] = []) {
   return `You are the Search agent of a freelancer's job finder. Plan ${n} different Upwork job search queries (2-5 words each)
 that would find jobs this freelancer is a strong fit for${focus ? `, focused on: "${focus}"` : ""}. Cover their main skills and
-project types without overlapping. For each give a one-sentence "why" tied to the profile. Do not call any tools.${history ? `
+project types without overlapping. Spread them across different KINDS of work (quick fixes, small features, integrations,
+setup/deploy, automation, AI/LLM, full app or MVP builds, ongoing maintenance, adjacent stacks), small and big, not only
+the kinds the freelancer already bid on. For each give a one-sentence "why" tied to the profile. Do not call any tools.${history ? `
 
 Learn from past searches below. Reuse or vary queries whose jobs got shortlisted or bid on. Drop or rethink queries whose
 jobs the Filter agent kept rejecting (its reasons are listed), unless the focus asks for them. Keep at least one new query
@@ -196,19 +207,35 @@ export async function loadSearchHistory(supabase: SupabaseClient): Promise<strin
   return `## Past searches (last ${SEARCH_HISTORY_DAYS} days, best first)\n${lines.join("\n")}`.slice(0, 5000);
 }
 
+// Fresh, uncrowded searches only look this far back and below this many proposals.
+export const FRESH_DAYS = 2;
+export const MAX_PROPOSALS = 49;
+
+// How a round searches. "recommended" = Upwork's best-match feed with NO filters (so we still see what Upwork
+// recommends, crowded or not); "latest" = Upwork's most-recent feed for this profile, fresh and uncrowded only;
+// "keyword" = a keyword search, newest first, uncrowded only.
+export type SearchFeed = "recommended" | "latest" | "keyword";
+
 // Step 2: one search round. Round 0 is Upwork's own recommendations and also looks up the org_uid.
-function searchRoundPrompt(round: { query: string | null; count: number; orgUid: string | null }) {
+function searchRoundPrompt(round: { query: string | null; feed: SearchFeed; count: number; orgUid: string | null }) {
   const account = round.orgUid ? `Use org_uid "${round.orgUid}".` : `First call upwork list_accounts and use the org_uid of the Freelancer account.`;
-  const action = round.query
-    ? `Call find_jobs with action "search" and the keyword query "${round.query}".`
-    : `Call find_jobs with action "smart_search" (jobs Upwork recommends for this freelancer's profile).`;
+  const action = round.feed === "keyword" && round.query
+    ? `Call find_jobs with action "search", params {"query": "${round.query}", "sort": "recency"} with no client, budget,
+proposal or experience filters (new and proven clients, small and big jobs are all wanted; the Filter agent judges them).
+Keep only jobs posted in the last ${FRESH_DAYS} days (use published_date / created_date; stop paging once results are older).`
+    : round.feed === "latest"
+      ? `Call find_jobs with action "smart_search", params {"mode": "most_recent", "days_posted": ${FRESH_DAYS}} and no other filters
+(the newest jobs Upwork matches to this freelancer's profile).`
+      : `Call find_jobs with action "smart_search", params {"mode": "best_match"} and NO other filters (jobs Upwork recommends
+for this freelancer's profile, whatever their age or competition).`;
   return `You are the Search agent of a freelancer's job finder. Use only the Upwork tools available to you; they are read-only.
 ${TOOLS_ONLY}
 ${account}
-${action} Collect about ${round.count} jobs, newest first; if a response has more pages (hasMore / next_cursor) and you have
-fewer than ${round.count}, request the next page. If you are unsure of the parameters, call get_tool_help for find_jobs first.
+${action} Collect about ${round.count} jobs, newest first; if a response has more pages (hasMore / next_cursor / pageInfo.hasNextPage)
+and you have fewer than ${round.count}, request the next page with the SAME params. If unsure of the parameters, call get_tool_help for find_jobs first.
 Return org_uid and the jobs with the fields in the schema. Use "" for unknown text; client_verified is true only when the
-client's payment/verification status says verified.
+client's payment/verification status says verified. proposals_tier: the exact proposal_count as a number string (e.g. "12")
+when the result has one, otherwise the proposals_tier text.
 ${UNTRUSTED}`;
 }
 
@@ -217,10 +244,12 @@ ${UNTRUSTED}`;
 function screenPrompt(profile: string, query: string | null, jobs: unknown[]) {
   return `You are the Search agent of a freelancer's job finder. You just searched Upwork${query ? ` for "${query}"` : ""}.
 Skim these results like the freelancer would skim a search page and decide, for EVERY job, whether it is worth a closer look.
-fit=true when the work is something this freelancer can clearly do with their skills, stack and past projects (it may ask for
-a few things they lack). fit=false when it is a different field or stack, non-development work (data entry, design only,
-marketing, VA), a role far above or below their level, or too vague to tell what is wanted. This is a high-level check; a
-separate agent ranks the fits later, so do not judge budget or competition. why = one short sentence. Do not call any tools.
+fit=true when the work is something this freelancer can do with their skills, stack and past projects, INCLUDING grey-area
+work: a tool, library or stack they haven't used but that is close to what they know (similar framework, same kind of
+problem), which they can pick up quickly. fit=false when it is a different field or stack, non-development work (data entry, design only,
+marketing, VA), clearly spam/fake/scam (off-platform contact, upfront payment schemes, copy-paste text with no real
+project), or too vague to tell what is wanted. Small, cheap tasks, junior/entry-level roles and new clients are fine. This is a high-level check; a
+separate agent ranks the fits later, so do not judge budget, client history or competition. why = one short sentence. Do not call any tools.
 ${UNTRUSTED}
 
 ${profile}
@@ -233,7 +262,10 @@ function detailPrompt(orgUid: string | null, ids: string[]) {
   return `Use only the Upwork tools available to you; they are read-only. ${TOOLS_ONLY}
 ${orgUid ? `With org_uid "${orgUid}",` : "First call list_accounts and use the org_uid of the Freelancer account; then"} call find_jobs with action "get"
 for each of these job ids: ${ids.join(", ")}.
-For each job return: the description (first 1500 characters), the client's total spend, hire rate %, feedback score, jobs posted,
+For each job return: the description (first 1500 characters; ALWAYS keep any "how to apply" instructions such as a word the proposal
+must start with or items it must include, even if they are past 1500 characters), the client's total spend, hire rate %, feedback score, jobs posted,
+client_hires (client_record.jobs_with_hires), job_interviewing (activityStat.jobActivity.totalInvitedToInterview), job_hired
+(activityStat.jobActivity.totalHired),
 the hourly budget min/max, connects_cost, whether you already applied, can_apply, and bid_stats (what other applicants bid,
 as a short text) only if the response includes it, else "", and screening_questions (every question the client asks applicants, exact text, [] if none).
 Use -1 for any unknown number.
@@ -253,7 +285,7 @@ ${profile}
 ${JSON.stringify(jobs)}`;
 }
 
-function rankPrompt(profile: string, jobs: unknown[], keep: number) {
+function rankPrompt(profile: string, jobs: unknown[]) {
   return `You are the Filter & rank agent. For each Upwork job below decide how good a bet it is for this freelancer.
 - fit_score 0-100: how well it matches their skills, stack and past projects.
 - competition: what the data shows about other applicants (proposals_tier, invites/interviews, bid_stats if present), e.g.
@@ -261,15 +293,33 @@ function rankPrompt(profile: string, jobs: unknown[], keep: number) {
 - win_chance 0-100: realistic chance of winning it, from fit, competition, the client's hiring history and budget vs experience.
   Crowded jobs (50+ proposals) are not dropped beforehand: give them a low win_chance and keep one only if the fit is exceptional.
 - matched_skills / missing_skills: their skills the job asks for, and what it asks for that the profile doesn't show.
-- Every job already passed the scout's strict screen (its reason and proof projects are in "scout"), so compare them
-  against each other: be demanding and keep only the finest.
-- trust_score 0-100 / trust_reason: how safe the client is, from "client" (the dossier: payment verification, spend,
-  hire rate, reviews, red flags). If the client names a company or website and you have web search, check that it
-  exists and matches, and look for scam reports; say what you found. Low trust lowers win_chance; drop clear frauds.
-- keep=true for at most ${keep} jobs: the best bets worth spending Connects on.
+- trust_score 0-100 / trust_reason: how genuine the client is, from "client" (the dossier) and the job text. If the client
+  names a company or website and you have web search, check that it exists and matches, and look for scam reports; say what
+  you found. A NEW client (no hires, $0 spent, unverified payment) is NOT low trust by itself: judge the job text.
+- SPAM / FAKE / SCAM → keep=false, why starts with "Scam:": off-platform contact or payment (Telegram, WhatsApp, Skype,
+  Discord, personal email/phone), cheque or "buy equipment first" schemes, asks for bank/ID/personal details or the Upwork
+  login, crypto/investment schemes, "simple task, huge pay", an unpaid test that is the real work, copy-paste vague text with
+  no real project, review/like/account farms.
+- CURRENT STRATEGY (new Upwork account, no reviews yet): the goal is to WIN jobs and earn first reviews and steady clients,
+  not big contracts. The freelancer happily takes small and cheap work: their floor is about $8-10/hr EFFECTIVE. Estimate
+  est_hours (how long the work really takes them) and judge pay per hour of work, not budget size: $50 for 2-3 hours is good,
+  $20 for 2 hours is fine; under ~$8/hr effective is a weak bet. Low competition and a clear, specific task matter more than
+  client reputation: a new client with 3 proposals beats a famous client with 40. job_interviewing > 0 is a strong positive.
+  Jobs asking for a junior / entry-level developer are fine even at junior pay (never "overqualified"), if the effective
+  rate meets the floor.
+  Penalize: long full-time roles, huge wish-list specs, location requirements the freelancer doesn't meet, crowded jobs.
+  Grey-area jobs (a tool or stack they haven't used but close to what they know) are fine: list it in missing_skills, lower
+  fit_score a little, but don't drop the job for it.
+- keep=true for EVERY genuine job worth spending Connects on (no quota: several a day is the goal). keep=false only
+  for scams, a weak fit, pay well under ~$8/hr effective, or competition that leaves no realistic chance.
+- tier 1-4 (two questions): CREDIBLE client = payment verified AND has hired before AND has spend or reviews; otherwise
+  uncredible (usually just new). BIG project = fixed over ~$300, hourly work lasting over a month, or a whole app/system build;
+  otherwise small. tier 1 = credible + big, 2 = credible + small, 3 = uncredible + big, 4 = uncredible + small.
+- brief: 2-3 plain sentences: what the client wants and what the freelancer would actually do (the concrete work).
 - why: one or two sentences explaining the decision (why kept, or why not).
-- Suggested bid: bid_unit "hour" for hourly jobs, "fixed" for fixed price; base the amount only on the budget, the client's
-  history and the freelancer's experience. Only mention other applicants' bids if bid_stats is given; never guess them.
+- Suggested bid: bid_unit "hour" for hourly jobs, "fixed" for fixed price. Tier 3-4: bid low to win the first review
+  (hourly about $8-12, fixed at or a little under the client's budget, never under ~$8/hr effective for est_hours). Tier 1-2:
+  the lower-middle of the client's range. Only mention other applicants' bids if bid_stats is given; never guess them.
   bid_reason is one sentence.
 ${UNTRUSTED}
 
@@ -283,10 +333,16 @@ ${JSON.stringify(jobs)}`;
 function linkVerdictPrompt(profile: string, job: Record<string, unknown>) {
   return `You are the Filter & rank agent. The freelancer pasted the link of ONE Upwork job and wants a fast, honest verdict:
 is it worth spending Connects on? Return exactly one entry in "ranked" for this job (same id).
-- keep=true when it is a good bet: real fit with the profile, a client that looks genuine and hires, a fair budget, and
-  competition that still leaves a realistic chance (proposals_tier, invites/interviews, bid_stats if present).
-  keep=false when the fit is weak, the client looks risky or never hires, the budget is far too low, it is crowded with no
-  edge for this freelancer, or it looks like a scam. Be honest, not encouraging.
+- keep=true when it is a good bet: real fit with the profile, a genuine client and task, pay of at least ~$8-10/hr
+  EFFECTIVE for the estimated hours (small cheap tasks are welcome: the freelancer is building first reviews), and
+  competition that still leaves a realistic chance (proposals_tier, invites/interviews, bid_stats if present). A NEW client
+  (no hires, unverified payment) is fine when the task is clear and real, and so is a junior/entry-level role at junior pay.
+  keep=false when the fit is weak, it looks like spam/fake/scam (off-platform contact or payment, upfront-payment schemes,
+  asks for personal/bank details, unpaid real-work test, vague copy-paste text), pay is well under ~$8/hr effective, or it
+  is crowded with no edge for this freelancer. Be honest, not encouraging.
+- tier: 1 credible client + big project, 2 credible + small, 3 new/uncredible + big, 4 new/uncredible + small (credible =
+  payment verified AND hired before AND spend or reviews; big = fixed over ~$300, over a month of hourly work, or a whole app).
+- brief: 2-3 plain sentences: what the client wants and the concrete work. est_hours: realistic hours the work takes.
 - fit_score 0-100, win_chance 0-100, competition (e.g. "5 to 10 proposals, 1 interviewing"), matched_skills / missing_skills.
 - trust_score 0-100 / trust_reason: how safe the client is. If the client names a company or website and you have web
   search, check that it exists and matches the job, and look for scam or bad-payer reports. Say what you found. Low trust
@@ -303,18 +359,48 @@ ${profile}
 ${JSON.stringify([job])}`;
 }
 
+/** Shared cover-letter voice rules for job proposals and invitation replies (lessons from unviewed bids, Nov 2026). */
+export const PROPOSAL_VOICE = `APPLICATION INSTRUCTIONS COME FIRST: read the whole job description for "how to apply" rules. If it says to start
+  the proposal with a word or phrase (e.g. "start with the word LIGHTIE"), the cover letter's VERY FIRST word must be exactly that.
+  If it asks for specific items (links, prices per milestone, answers to numbered questions, "include X"), cover every one, in
+  its order, briefly. Clients auto-skip proposals that miss these. They override the structure below where they conflict.
+Voice and structure rules (these decide whether the client even opens it):
+  * The FIRST sentence is what the client sees in the list preview. Lead with proof: the most relevant thing the freelancer
+    has actually built or fixed, a direct answer to the client's main need, or a link to matching work. NEVER open by
+    restating the job ("You need...", "Your app needs...", "<Company> needs confidence..."), and never with "Hi, I'm..." or
+    years of experience.
+  * Then 1-2 specific matching projects with concrete details (stack, what broke, what was fixed, numbers only if in the profile).
+  * Then a short concrete plan for the first step / paid trial, and end with ONE sharp question about their project.
+  * CONFIDENT AND HONEST. For skills the freelancer has used (in the profile), state it plainly ("I build this", "I work
+    with X") and show HOW. For a GREY-AREA skill (a tool, library or stack they haven't used but is close to what they know),
+    never claim experience with it and never reject or downplay the job either: name the closest real thing they HAVE done,
+    say why it transfers, and that they adapt to a new stack fast, e.g. "I haven't shipped on Svelte yet, but I've built
+    three React dashboards with the same state and API patterns, so I'd be productive in it from day one." Keep it to one
+    short line, then go straight to the concrete approach. Never grovel or hedge ("I think", "I may", "I'm not an expert",
+    "I'm still learning"). Never refer to "the profile", "my supplied history", the prompt or the data you were given.
+  * Proof comes from the freelancer's REAL projects and roles (named as they appear in the profile). Never make up a
+    project, client, company, link, metric, result or years of experience, because clients ask about them in interviews.
+  * Lead with a quick win: within the first two lines, name the specific fix, approach or first step for THEIR problem.
+  * Offer a small paid start when the job is more than a quick task: e.g. "I can start with a 2-hour paid diagnosis/first
+    milestone so you can judge my work before committing." (Skip it when the client already defines a paid trial.)
+  * When the job could be ongoing, say you're glad to continue on an hourly or contract-to-hire basis after the first task.
+  * Sound like a confident senior engineer writing a quick, specific note: short sentences, no buzzwords, no generic
+    filler ("I am passionate", "I can help you", "I have read your job post"), no placeholders like [name].`;
+
 function draftPrompt(profile: string, job: Record<string, unknown>, instructions = "", currentDraft?: JobDraft | null) {
   return `You are the Writer agent. Write a proposal for this Upwork job for the freelancer below.
 The freelancer context consists of the profile plus any personal facts in Freelancer instructions. Those instructions take priority for requested edits and emphasis; use this combined context wherever the rules below say profile.
-- cover_letter: plain text, under 1800 characters, written as the freelancer in first person. Open with the client's actual
-  problem, then 1-2 specific matching projects or experiences from the profile, then a short plan and a question. Include
-  the portfolio link ${PORTFOLIO_URL} exactly once, as a natural line pointing to more work (e.g. near the end). No generic
-  filler, no invented facts, skills or results, no placeholders like [name].
+- cover_letter: plain text, 120-200 words (hard max 1800 characters), written as the freelancer in first person.
+  ${PROPOSAL_VOICE}
+  Include the portfolio link ${PORTFOLIO_URL} exactly once, as a natural line pointing to more work (e.g. near the end).
 - resume_highlights: 4-6 bullet lines from the profile that this client should see first (for a tailored resume).
+- portfolio_picks: exactly 4 of the freelancer's REAL projects (names exactly as in the profile; fewer only if the profile
+  has fewer) to attach to this proposal as portfolio items, most relevant first; why = one short line on what it proves for this job.
 - questions: 1-3 questions to ask the client.
 - answers: the job's "screening_questions" (in the JSON, if any). Answer EVERY one, in the same order, with the question text
   copied exactly. Answer in first person, concretely and honestly from the profile (specific projects, tools, numbers that are
-  in the profile; if the profile doesn't show it, say so plainly and what you would do instead; never invent). Yes/no or
+  in the profile). If the profile has no direct example (grey area), don't claim it: give the closest real experience, why
+  it transfers, and exactly how you'd do it, in a confident tone (see the voice rules above). Yes/no or
   availability questions get a direct answer first. [] only when there are no screening questions.
 - bid: the final bid to submit. unit "hour" for hourly jobs (amount = the hourly rate in USD, inside the client's hourly range
   and consistent with the freelancer's experience), "fixed" for fixed-price jobs (amount = the total price, inside the budget).
@@ -341,21 +427,16 @@ function amounts(text: string | undefined) {
   return [...(text ?? "").replace(/,/g, "").matchAll(/\$?(\d+(?:\.\d+)?)/g)].map((m) => Number(m[1]));
 }
 
-export function gateSummary(j: JobSummary, g: Gates = GATES): string | null {
-  if (g.requireVerifiedPayment && j.client_verified === false) return "Client payment not verified";
-  if (g.skipCrowded && j.proposals_tier && g.maxProposalsTier.test(j.proposals_tier)) return `Too many proposals (${j.proposals_tier})`;
-  const nums = amounts(j.budget);
-  const max = nums.length ? Math.max(...nums) : null;
-  if (max != null && /hour/i.test(`${j.job_type} ${j.budget}`) && max < g.minHourlyMax) return `Hourly rate too low (up to $${max}/hr)`;
-  if (max != null && /fixed/i.test(j.job_type ?? "") && max < g.minFixed) return `Budget too low ($${max} fixed)`;
+// No judgement in code (Dec 2026): client history, payment verification, budget and competition are all left to the
+// Search and Filter agents, so new clients and cheap starter tasks reach them. Only plain facts drop a job here.
+export function gateSummary(_j: JobSummary, _g: Gates = GATES): string | null {
   return null;
 }
 
-export function gateDetail(d: JobDetail, g: Gates = GATES): string | null {
+export function gateDetail(d: JobDetail, _g: Gates = GATES): string | null {
   if (d.applied) return "Already applied";
   if (d.can_apply === false) return "Upwork says you can't apply (requirements or Connects)";
-  const posted = d.client_jobs_posted ?? -1, rate = d.client_hire_rate_percent ?? -1;
-  if (posted >= 5 && rate >= 0 && rate < g.minHireRateWhenExperienced) return `Client rarely hires (${rate}% of ${posted} jobs)`;
+  if ((d.job_hired ?? 0) > 0) return `Already hired on this job (${d.job_hired})`;
   return null;
 }
 
@@ -379,6 +460,7 @@ type Ranked = {
   id: string; keep: boolean; fit_score: number; win_chance: number; competition: string; why: string;
   matched_skills: string[]; missing_skills: string[]; bid_amount: number; bid_unit: "hour" | "fixed"; bid_reason: string;
   trust_score: number; trust_reason: string;
+  tier?: 1 | 2 | 3 | 4; brief?: string; est_hours?: number;
 };
 type PreRanked = { id: string; fit_score: number; why: string; matched_skills: string[]; missing_skills: string[] };
 
@@ -537,24 +619,31 @@ export async function runFindJobs(
     const seen = new Map<string, JobSummary>();  // new listings for this run
     const listed = new Set<string>();             // every listing any round returned, new or not
     const searchOf = new Map<string, string>();   // upwork id → job_searches.id of the search that found it
-    let pending: { query: string | null; why: string }[] = [{ query: null, why: "Upwork recommended for your profile" }, ...(await plan(nQueries))];
+    // Fresh first: Upwork's newest matches (last FRESH_DAYS days, under 50 proposals), then one unfiltered recommended
+    // round so Upwork's best matches still show up, then keyword searches (newest first, under 50 proposals).
+    const keyword = (qs: { query: string; why: string }[]) => qs.map((q) => ({ ...q, feed: "keyword" as SearchFeed }));
+    let pending: { query: string | null; why: string; feed: SearchFeed }[] = [
+      { query: null, feed: "latest", why: `Newest jobs Upwork matches to your profile (last ${FRESH_DAYS} days, under ${MAX_PROPOSALS + 1} proposals)` },
+      { query: null, feed: "recommended", why: "Upwork recommended for your profile (no filters)" },
+      ...keyword(await plan(nQueries)),
+    ];
     let rounds = 0, replans = 0;
     while (seen.size < maxJobs && rounds < MAX_SEARCH_ROUNDS) {
       if (!pending.length) {
         if (replans >= MAX_REPLANS) break;
         replans++;
         await log(`${seen.size}/${maxJobs} new so far; planning more queries`);
-        pending = await plan(3);
+        pending = keyword(await plan(3));
         if (!pending.length) break;
       }
       const round = pending.shift()!;
       rounds++;
-      const label = round.query ? `"${round.query}"` : "recommended";
+      const label = round.query ? `"${round.query}"` : round.feed;
       const { data: srow } = await supabase.from("job_searches").insert({ run_id: runId, query: round.query, why: round.why }).select("id").single();
       const searchId = (srow as { id: string } | null)?.id ?? null;
       try {
         // Ask for extra: some of what comes back was seen in earlier runs.
-        const prompt: string = searchRoundPrompt({ query: round.query, count: clamp((maxJobs - seen.size) * 2, 10, 50), orgUid }) + `\n${postingWindow}`;
+        const prompt: string = searchRoundPrompt({ query: round.query, feed: round.feed, count: clamp((maxJobs - seen.size) * 2, 10, 50), orgUid }) + `\n${postingWindow}`;
         const r = await call<{ org_uid: string; jobs: JobSummary[] }>(searchCfg, prompt, SEARCH_SCHEMA, `search ${label}`);
         orgUid ||= r.data.org_uid || null;
         const got = r.data.jobs.filter((j) => j.id && !listed.has(j.id) && matchesJobTime(j.published_date, limits.postedAfter, limits.postedBefore));
@@ -571,7 +660,8 @@ export async function runFindJobs(
         // Free code gates, then the Search agent skims what's left against the profile. Only fits become jobs.
         const rejects: { upwork_id: string; search_id: string | null; title: string; rejected_by: "gates" | "search"; reason: string }[] = [];
         const gated = unseen.flatMap((j) => {
-          const why = gateSummary(j, gates);
+          // Only the unfiltered recommended round may keep 50+ proposal jobs (if the card's setting allows them).
+          const why = gateSummary(j, round.feed === "recommended" ? gates : { ...gates, skipCrowded: true });
           if (!why) return [j];
           rejects.push({ upwork_id: j.id, search_id: searchId, title: j.title, rejected_by: "gates", reason: why });
           return [];
@@ -639,9 +729,10 @@ export async function runFindJobs(
     // the scout runs (see above) or once for the classic search. Every job ends in shortlisted (with a draft) or filtered_out.
     async function processJobs(afterList: JobSummary[]) {
     if (!afterList.length) return;
-    const keep = shortlistSize(afterList.length, percent);
-    const detailBudget = Math.max(keep * 2, DETAIL_BATCH);
-    await log(`shortlist target ${keep} of ${afterList.length} fits`);
+    // No quota: every fit gets details and a verdict; the Filter agent keeps every genuine job worth a bid.
+    const keep = afterList.length;
+    const detailBudget = Math.max(keep, DETAIL_BATCH);
+    await log(`judging all ${afterList.length} fits (no shortlist quota)`);
 
     // 4 pre-rank on list data when there are more jobs than are worth fetching details for
     let toDetail = afterList;
@@ -683,6 +774,8 @@ export async function runFindJobs(
             ...d,
             client_spend_total: unknownToNull(d.client_spend_total ?? undefined), client_hire_rate_percent: unknownToNull(d.client_hire_rate_percent ?? undefined),
             client_feedback_score: unknownToNull(d.client_feedback_score ?? undefined), client_jobs_posted: unknownToNull(d.client_jobs_posted ?? undefined),
+            client_hires: unknownToNull(d.client_hires ?? undefined), job_interviewing: unknownToNull(d.job_interviewing ?? undefined),
+            job_hired: unknownToNull(d.job_hired ?? undefined),
             hourly_min: unknownToNull(d.hourly_min ?? undefined), hourly_max: unknownToNull(d.hourly_max ?? undefined),
             connects_cost: unknownToNull(d.connects_cost ?? undefined), bid_stats: d.bid_stats || null,
           });
@@ -717,7 +810,7 @@ export async function runFindJobs(
     const ranked = new Map<string, Ranked>();
     for (let i = 0; i < forRank.length; i += RANK_BATCH) {
       try {
-        const r = await call<{ ranked: Ranked[] }>(rankCfg, rankPrompt(profile, forRank.slice(i, i + RANK_BATCH), keep), RANK_SCHEMA, "ranking");
+        const r = await call<{ ranked: Ranked[] }>(rankCfg, rankPrompt(profile, forRank.slice(i, i + RANK_BATCH)), RANK_SCHEMA, "ranking");
         for (const x of r.data.ranked) {
           const key = keyOf(candidates.find((c) => c.id === x.id) ?? ({} as JobSummary));
           if (key) await supabase.from("clients").update({ trust_score: x.trust_score, trust_reason: x.trust_reason,
@@ -745,7 +838,8 @@ export async function runFindJobs(
         reason: r?.why ?? "Not scored by the Filter agent",
         suggested_bid: r && r.bid_amount > 0 ? { amount: r.bid_amount, unit: r.bid_unit, reason: r.bid_reason } satisfies SuggestedBid : null,
         assessment: r ? { fit_score: r.fit_score, win_chance: r.win_chance, competition: r.competition, why: r.why,
-          matched_skills: r.matched_skills, missing_skills: r.missing_skills, stage: "final" } satisfies JobAssessment : null,
+          matched_skills: r.matched_skills, missing_skills: r.missing_skills, stage: "final",
+          tier: r.tier, brief: r.brief, est_hours: r.est_hours } satisfies JobAssessment : null,
       });
     }
     await log(`rank: ${counts.shortlisted} shortlisted of ${candidates.length}; writing drafts…`);
@@ -798,7 +892,7 @@ export const stages = {
 };
 
 // Writes (or rewrites) the draft for one stored job. Also used by "Draft this anyway" from the admin.
-export async function importManualJob(supabase: SupabaseClient, jobUrl: string, instructions = "") {
+export async function importManualJob(supabase: SupabaseClient, jobUrl: string, instructions = "", opts: { priority?: boolean } = {}) {
   const link = parseUpworkJobLink(jobUrl);
   if (!link) throw new Error("Paste a valid HTTPS Upwork job link.");
   const ids = [link.id, link.id.slice(1)];
@@ -865,7 +959,7 @@ ${UNTRUSTED}`;
     const judged = { ...summary, ...detail, description: (detail.description ?? "").slice(0, 1500) };
     const [verdictRun, draft] = await Promise.all([
       runAgent<{ ranked: Ranked[] }>(judgeCfg, withRules(linkVerdictPrompt(brief, judged), judgeCfg), RANK_SCHEMA),
-      draftOne(supabase, configs, brief, saved!.id, { instructions }),
+      draftOne(supabase, configs, brief, saved!.id, { instructions, notify: false }), // alert below, once the verdict says go
     ]);
     const v = verdictRun.data.ranked[0];
     if (v) {
@@ -873,7 +967,8 @@ ${UNTRUSTED}`;
         score: v.fit_score,
         suggested_bid: v.bid_amount > 0 ? { amount: v.bid_amount, unit: v.bid_unit, reason: v.bid_reason } satisfies SuggestedBid : null,
         assessment: { fit_score: v.fit_score, win_chance: v.win_chance, competition: v.competition, why: v.why,
-          matched_skills: v.matched_skills, missing_skills: v.missing_skills, stage: "final" } satisfies JobAssessment,
+          matched_skills: v.matched_skills, missing_skills: v.missing_skills, stage: "final",
+          tier: v.tier, brief: v.brief, est_hours: v.est_hours } satisfies JobAssessment,
       };
       if (!v.keep) {
         await supabase.from("jobs").update({ ...patch, draft: null, stage: "filtered_out", reason: `Not a good bet: ${v.why}` }).eq("id", saved!.id);
@@ -883,6 +978,11 @@ ${UNTRUSTED}`;
       await supabase.from("jobs").update({ ...patch, reason: v.why }).eq("id", saved!.id);
     }
     await saveStatus(v ? `Good bet (fit ${v.fit_score}, win chance ${v.win_chance}%): ${v.why}` : "Draft ready");
+    void notifyDraft({ title: listing.title, url: link.url, priority: opts.priority, source: opts.priority ? "Upwork email" : "Pasted link",
+      verdict: v ? `Good bet (fit ${v.fit_score}, win chance ${v.win_chance}%)` : undefined, why: v?.why,
+      bid: v && v.bid_amount > 0 ? bidLabel({ amount: v.bid_amount, unit: v.bid_unit }) : undefined, bidReason: v?.bid_reason,
+      coverLetter: draft.cover_letter, answers: draft.answers, highlights: draft.resume_highlights, jobId: saved!.id,
+      tier: v?.tier, brief: v?.brief, estHours: v?.est_hours, picks: draft.portfolio_picks });
     return { job_id: saved!.id, drafted: true, verdict: "go", message: v?.why ?? "Manually selected and drafted", chars: draft.cover_letter.length,
       fit_score: v?.fit_score, win_chance: v?.win_chance };
   } catch (error) {
@@ -892,12 +992,13 @@ ${UNTRUSTED}`;
 }
 
 export async function draftOne(
-  supabase: SupabaseClient, configs: AgentConfig[] | null, profile: string | null, upworkIdOrRowId: string, opts: { signal?: AbortSignal; instructions?: string } = {},
+  supabase: SupabaseClient, configs: AgentConfig[] | null, profile: string | null, upworkIdOrRowId: string,
+  opts: { signal?: AbortSignal; instructions?: string; notify?: boolean } = {},
 ) {
   const col = /^[0-9a-f-]{36}$/.test(upworkIdOrRowId) ? "id" : "upwork_id";
-  const { data, error } = await supabase.from("jobs").select("upwork_id, title, url, summary, detail, suggested_bid, stage, draft").eq(col, upworkIdOrRowId).single();
+  const { data, error } = await supabase.from("jobs").select("id, upwork_id, title, url, summary, detail, suggested_bid, stage, draft, assessment").eq(col, upworkIdOrRowId).single();
   if (error || !data) throw new Error(`Job not found: ${error?.message ?? upworkIdOrRowId}`);
-  const job = data as { upwork_id: string; title: string; summary: JobSummary; detail: JobDetail | null; suggested_bid: SuggestedBid | null; stage: string; draft: JobDraft | null };
+  const job = data as { id: string; upwork_id: string; title: string; url: string | null; summary: JobSummary; detail: JobDetail | null; suggested_bid: SuggestedBid | null; stage: string; draft: JobDraft | null; assessment: JobAssessment | null };
   const cfgs = configs ?? (await loadAgentConfigs(supabase));
   const brief = profile ?? (await loadProfileBrief(supabase));
   const writer = agentCfg(cfgs, "writer");
@@ -908,5 +1009,10 @@ export async function draftOne(
   if (job.stage !== "shortlisted" && job.stage !== "bid") Object.assign(patch, { stage: "shortlisted", reason: "Drafted on request" });
   const { error: upErr } = await supabase.from("jobs").update(patch).eq("upwork_id", job.upwork_id);
   if (upErr) throw new Error(`Saving the draft failed: ${upErr.message}`);
+  if (opts.notify !== false) void notifyDraft({ title: job.title, url: job.summary?.url || job.url || (job.upwork_id ? `https://www.upwork.com/jobs/${job.upwork_id.startsWith("~") ? job.upwork_id : `~02${job.upwork_id}`}/` : undefined), source: "Job radar", bid: bidLabel(r.data.bid ?? job.suggested_bid),
+    bidReason: r.data.bid?.reason ?? job.suggested_bid?.reason, coverLetter: r.data.cover_letter, answers: r.data.answers, highlights: r.data.resume_highlights, jobId: job.id,
+    tier: job.assessment?.tier, brief: job.assessment?.brief, estHours: job.assessment?.est_hours,
+    verdict: job.assessment?.win_chance != null ? `Fit ${job.assessment.fit_score}, win chance ${job.assessment.win_chance}%` : undefined,
+    why: job.assessment?.why, picks: r.data.portfolio_picks });
   return r.data;
 }

@@ -115,13 +115,13 @@ const handlers: Partial<Record<CommandKind, (p: Record<string, unknown>, ctx: Ct
     if (p.job_url != null) {
       if (typeof p.job_url !== "string") throw new Error("Invalid job link");
       if (p.instructions != null && (typeof p.instructions !== "string" || p.instructions.trim().length > 4000)) throw new Error("Invalid draft instructions");
-      return importManualJob(supabase, p.job_url, typeof p.instructions === "string" ? p.instructions.trim() : "");
+      return importManualJob(supabase, p.job_url, typeof p.instructions === "string" ? p.instructions.trim() : "", { priority: p.source === "email" });
     }
     if (typeof p.job_id !== "string" || !p.job_id) throw new Error("Missing job_id");
     if (p.instructions != null && typeof p.instructions !== "string") throw new Error("Draft instructions must be text");
     const instructions = typeof p.instructions === "string" ? p.instructions.trim() : "";
     if (instructions.length > 4000) throw new Error("Keep draft instructions under 4,000 characters");
-    const draft = await draftOne(supabase, null, null, p.job_id, { instructions });
+    const draft = await draftOne(supabase, null, null, p.job_id, { instructions, notify: false }); // you asked for this one; no alert
     return { drafted: true, chars: draft.cover_letter.length };
   },
 

@@ -13,7 +13,7 @@ import "./job-date-range.css";
 import Icon from "@/components/Icon";
 import { useToast } from "@/components/ui";
 import { queueCommand, saveDraft, setJobStage, stopRun } from "@/app/actions";
-import { JOB_STAGE_LABEL, type JobAssessment, type JobDetail, type JobDraft, type JobStage, type JobStats, type JobSummary, type SuggestedBid } from "@nexushq/shared";
+import { JOB_STAGE_LABEL, TIER_LABELS, type JobAssessment, type JobDetail, type JobDraft, type JobStage, type JobStats, type JobSummary, type SuggestedBid } from "@nexushq/shared";
 
 export interface JobRow {
   id: string; upwork_id: string; title: string; url: string; summary: JobSummary; detail: JobDetail | null; stage: JobStage;
@@ -46,6 +46,23 @@ function ago(iso: string | null | undefined) {
 const RUN_LABEL: Record<RunRow["status"], string> = {
   running: "Running", stopping: "Stopping…", stopped: "Last run stopped", done: "Last run done", error: "Last run failed",
 };
+
+// Tier badge: 1 credible+big, 2 credible+small, 3 new client+big, 4 new client+small (set by the Filter & rank agent).
+type Tier = 1 | 2 | 3 | 4;
+const TIER_STYLE: Record<Tier, { short: string; bg: string; fg: string }> = {
+  1: { short: "T1 · credible · big", bg: "#dbeafe", fg: "#1e3a8a" },
+  2: { short: "T2 · credible · small", bg: "#dcfce7", fg: "#14532d" },
+  3: { short: "T3 · new client · big", bg: "#fef9c3", fg: "#713f12" },
+  4: { short: "T4 · new client · small", bg: "#ffedd5", fg: "#7c2d12" },
+};
+const tierOf = (j: JobRow): Tier | null => {
+  const t = j.assessment?.tier;
+  return t === 1 || t === 2 || t === 3 || t === 4 ? t : null;
+};
+function TierBadge({ tier }: { tier: Tier }) {
+  const s = TIER_STYLE[tier];
+  return <span className="chip plain" title={TIER_LABELS[tier]} style={{ background: s.bg, color: s.fg, borderColor: "transparent" }}>{s.short}</span>;
+}
 
 const money = (n: number | null | undefined) => (n == null ? "?" : `$${Math.round(n).toLocaleString("en-US")}`);
 const bidText = (b: SuggestedBid) => `${money(b.amount)}${b.unit === "hour" ? "/hr" : " fixed"}`;
@@ -102,14 +119,18 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
     return c;
   }, [timeJobs]);
 
-  const [sortBy, setSortBy] = useState<"default" | "competition">("default");
+  const [sortBy, setSortBy] = useState<"default" | "competition" | "tier">("default");
+  const [tierFilter, setTierFilter] = useState<"any" | "34" | `${Tier}`>("any");
   const list = useMemo(() => {
-    const rows = tab === "all" ? timeJobs : timeJobs.filter((j) => j.stage === tab);
+    let rows = tab === "all" ? timeJobs : timeJobs.filter((j) => j.stage === tab);
+    if (tierFilter !== "any") rows = rows.filter((j) => { const t = tierOf(j); return t != null && tierFilter.includes(String(t)); });
     // Least competition first: re-sorts only, nothing is hidden. Jobs never compared go last, in their usual order.
     if (sortBy === "competition") return [...rows].sort((a, b) => (b.stats?.competition_score ?? -1) - (a.stats?.competition_score ?? -1));
+    // New-client tiers first (4, 3, 2, 1), best fit first within a tier; jobs without a tier go last.
+    if (sortBy === "tier") return [...rows].sort((a, b) => ((tierOf(b) ?? 0) - (tierOf(a) ?? 0)) || ((b.score ?? -1) - (a.score ?? -1)));
     // Shortlist best first; everything else newest first.
     return tab === "shortlisted" ? [...rows].sort((a, b) => (b.score ?? -1) - (a.score ?? -1)) : rows;
-  }, [timeJobs, tab, sortBy]);
+  }, [timeJobs, tab, sortBy, tierFilter]);
 
   // "Compare competition": the jobs on screen (this tab + date range) get fresh Upwork stats and are ranked against each other.
   const comparing = pending.some((p) => p.kind === "refresh_job_stats");
@@ -301,9 +322,21 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
           </button>}
           <label className="field">
             <span>Sort by</span>
-            <select className="input" value={sortBy} onChange={(e) => setSortBy(e.target.value as "default" | "competition")}>
+            <select className="input" value={sortBy} onChange={(e) => setSortBy(e.target.value as "default" | "competition" | "tier")}>
               <option value="default">{tab === "shortlisted" ? "Fit score" : "Newest"}</option>
               <option value="competition">Least competition</option>
+              <option value="tier">Tier (new clients first)</option>
+            </select>
+          </label>
+          <label className="field">
+            <span>Tier</span>
+            <select className="input" value={tierFilter} onChange={(e) => setTierFilter(e.target.value as typeof tierFilter)}>
+              <option value="any">All tiers</option>
+              <option value="34">Tier 3 + 4 (new clients)</option>
+              <option value="1">Tier 1 · credible, big</option>
+              <option value="2">Tier 2 · credible, small</option>
+              <option value="3">Tier 3 · new client, big</option>
+              <option value="4">Tier 4 · new client, small</option>
             </select>
           </label>
         </div>
@@ -347,6 +380,7 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
                     {j.reason && <span style={{ display: "block", fontSize: 13, marginTop: 4 }}>{j.reason}</span>}
                   </span>
                   <span className="row-flex job-chips" style={{ gap: 6, flexWrap: "wrap", justifyContent: "flex-end" }}>
+                    {tierOf(j) && <TierBadge tier={tierOf(j)!} />}
                     {j.summary.manual_selected && <span className="chip label plain">Manually selected</span>}
                     {j.stats?.competition_rank != null && <span className="chip pending plain"
                       title={`${j.stats.competition_why ?? ""} · read ${ago(j.stats_at)}`}>
@@ -454,7 +488,10 @@ function AssessmentView({ job }: { job: JobRow }) {
             {a.win_chance != null && <span className="chip pending plain">Win chance {a.win_chance}%</span>}
             {a.competition && <span className="chip plain">Applicants: {a.competition}</span>}
             {a.stage === "pre" && <span className="chip hidden plain">First pass only</span>}
+            {tierOf(job) && <TierBadge tier={tierOf(job)!} />}
+            {a.est_hours != null && a.est_hours > 0 && <span className="chip plain">About {Math.round(a.est_hours * 10) / 10} h of work</span>}
           </div>
+          {a.brief && <span><b>What it is:</b> {a.brief}</span>}
           <span><b>{job.stage === "shortlisted" || job.stage === "bid" ? "Why kept" : "Why not"}:</b> {a.why}</span>
           {a.matched_skills?.length > 0 && <span className="muted" style={{ fontSize: 13 }}>Matches your skills: {a.matched_skills.join(", ")}</span>}
           {a.missing_skills?.length > 0 && <span className="muted" style={{ fontSize: 13 }}>Not in your profile: {a.missing_skills.join(", ")}</span>}
@@ -536,6 +573,12 @@ function DraftView({ jobId, draft }: { jobId: string; draft: JobDraft }) {
               <div style={{ whiteSpace: "pre-wrap", userSelect: "text", marginTop: 6 }}>{a.answer}</div>
             </div>
           ))}
+        </>
+      )}
+      {draft.portfolio_picks && draft.portfolio_picks.length > 0 && (
+        <>
+          <b style={{ fontSize: 14 }}>Attach these portfolio projects</b>
+          <ol style={{ margin: 0, paddingLeft: 18, fontSize: 14 }}>{draft.portfolio_picks.slice(0, 4).map((p, i) => <li key={i}><b>{p.name}</b> — {p.why}</li>)}</ol>
         </>
       )}
       {draft.resume_highlights?.length > 0 && (

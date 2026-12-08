@@ -12,7 +12,7 @@
 //     add --hours=8 --progress=2                scout time cap (default 10 h) and progress report every N minutes (default 2)
 //     add --classic-search                      old one-shot search rounds instead of the scout
 //   npm run worker -- check                     are the 3 CLIs signed in and connected to the Upwork MCP? (exit 0/1)
-//   npm run worker -- keys set worker_password  store the worker's Supabase password (asked for without echo)
+//   npm run worker -- keys set worker_password  store the worker's Supabase password (typed characters are shown)
 //   npm run worker -- keys list | unset worker_password
 import { MCP_CLI_CAPS, MCP_CLIS } from "@nexushq/shared";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -20,7 +20,9 @@ import os from "node:os";
 import { readFileSync } from "node:fs";
 import { loadAgentConfigs } from "./agents.ts";
 import { handleCommand, type CommandRow } from "./commands.ts";
+import { GMAIL_POLL_MS, pollGmail } from "./gmail.ts";
 import { detectHardware } from "./hardware.ts";
+import { pollTelegramButtons } from "./notify.ts";
 import { runFindJobs } from "./pipeline.ts";
 import { isLocalSecretName, loadLocalSecrets, LOCAL_SECRET_NAMES, promptHidden, setLocalSecret, syncSecrets } from "./secrets.ts";
 import { Status } from "./status.ts";
@@ -226,6 +228,38 @@ async function runWorker() {
         log(`fast lane error: ${(e as Error).message}`);
       }
       await new Promise((r) => setTimeout(r, FAST_POLL_MS));
+    }
+  })();
+
+  // Gmail watcher: Upwork invitation / job-alert emails become priority link-check commands (the fast lane above picks
+  // them up). Does nothing until Gmail is connected in the admin; backs off up to 10 min while Gmail errors.
+  void (async () => {
+    let wait = GMAIL_POLL_MS;
+    while (!stopping) {
+      try {
+        const n = await pollGmail(supabase);
+        if (n) log(`gmail: queued ${n} priority job(s) from Upwork emails`);
+        wait = GMAIL_POLL_MS;
+      } catch (e) {
+        log(`gmail watcher error: ${(e as Error).message}`);
+        wait = Math.min(wait * 2, 600_000);
+      }
+      await new Promise((r) => setTimeout(r, wait));
+    }
+  })();
+
+  // Telegram buttons: taps on "I will bid" / "Skip" under a draft alert update the job's stage. Idle until the bot is set up.
+  void (async () => {
+    let wait = 0;
+    while (!stopping) {
+      try {
+        const configured = await pollTelegramButtons(supabase);
+        wait = configured ? 0 : 30_000;
+      } catch (e) {
+        log(`telegram buttons error: ${(e as Error).message}`);
+        wait = Math.min((wait || 2_000) * 2, 120_000);
+      }
+      if (wait) await new Promise((r) => setTimeout(r, wait));
     }
   })();
 

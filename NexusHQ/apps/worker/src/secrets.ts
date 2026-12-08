@@ -37,7 +37,9 @@ export function promptHidden(question: string): Promise<string> {
     if (stdin.isTTY) stdin.setRawMode(true);
     stdin.resume();
     stdin.setEncoding("utf8");
-    const onData = (ch: string) => {
+    const onData = (raw: string) => {
+      // Drop terminal escape sequences (focus/status reports, arrow keys) so they never end up in the secret.
+      const ch = raw.replace(/\x1b(\[[0-?]*[ -\/]*[@-~]|\][^\x07\x1b]*(\x07|\x1b\\)|[@-_])/g, "").replace(/\x1b/g, "");
       for (const c of ch) {
         if (c === "\r" || c === "\n") {
           stdin.off("data", onData);
@@ -47,8 +49,13 @@ export function promptHidden(question: string): Promise<string> {
           return resolve(value);
         }
         if (c === "\u0003") process.exit(130);
-        if (c === "\u0008" || c === "\u007f") value = value.slice(0, -1);
-        else value += c;
+        if (c === "\u0008" || c === "\u007f") {
+          if (value) process.stdout.write("\b \b");
+          value = value.slice(0, -1);
+        } else {
+          value += c;
+          process.stdout.write(c);
+        }
       }
     };
     stdin.on("data", onData);

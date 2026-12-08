@@ -121,6 +121,7 @@ export type Database = {
       agent_secret_status: { Args: never; Returns: { name: string; is_set: boolean; updated_at: string | null }[] };
       claim_next_command: { Args: never; Returns: Database["public"]["Tables"]["commands"]["Row"][] };
       get_agent_secrets: { Args: never; Returns: Json };
+      get_gmail_oauth_client: { Args: never; Returns: Json };
       set_agent_secret: { Args: { p_name: string; p_value: string }; Returns: undefined };
       is_admin: { Args: never; Returns: boolean };
       is_worker: { Args: never; Returns: boolean };

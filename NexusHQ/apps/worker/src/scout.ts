@@ -97,23 +97,44 @@ STEPS
 2. ${t("get_lessons")}: past searches and outcomes, what Claude kept/dropped, what the freelancer bid on or skipped, earlier lessons.
    Derive today's criteria from them yourself (patterns in what wins and what gets dropped).
 3. Plan searches (2-5 keyword queries each) from the fit card + lessons: reuse winners, avoid wasters, always explore some new.
-4. For each search: ${t("start_search")} → Upwork list_accounts (once, for org_uid) → find_jobs ("search" with the query, or
-   "smart_search" for recommended; page through results) → ${t("check_seen")} on the ids (ALWAYS, before judging; never
+   VARIETY: the freelancer's past bids show what they bid on, NOT the only thing to look for. Spread every session across
+   different kinds of work: quick fixes/bugs, small features, integrations/APIs, setup/deploy/DevOps, automation/scripts,
+   AI/LLM work, full app or MVP builds (big projects too), maintenance/ongoing help, and adjacent stacks close to their
+   skills. At most one query per session may repeat a kind they already bid on heavily; the rest explore other kinds.
+   SEARCH MIX (the WHOLE range: new and proven clients, small and big jobs; do this every session):
+   - FIRST: find_jobs "smart_search" {"mode": "most_recent", "days_posted": 2}: the newest jobs matched to the profile.
+   - Keyword searches: find_jobs "search" {"query": ..., "sort": "recency"}; stop paging once results are older than 2 days.
+   - ONCE per session: find_jobs "smart_search" {"mode": "best_match"}, so Upwork's recommendations are still seen.
+   Do NOT add "verified_payment_only", "client_hires_min", "proposals_max" or an experience_level filter: new clients with
+   no hires and unverified payment are welcome (they are where a freelancer without reviews wins first jobs), and so are
+   small cheap tasks. Competition is judged, not filtered.
+   STRATEGY: the freelancer is building first reviews. Their floor is about $8-10/hr EFFECTIVE (a $50 task that takes 2-3
+   hours is good; $20 for 2 hours is fine). Low competition matters more than client reputation. Jobs asking for a
+   junior / entry-level developer are WELCOME, even at junior pay, as long as the effective rate meets that floor.
+   The only automatic reject without judging: this posting already hired someone (jobActivity.totalHired > 0) or is closed.
+   Interviews happening on the posting (totalInvitedToInterview > 0) is a strong sign the client is hiring now.
+4. For each search: ${t("start_search")} → Upwork list_accounts (once, for org_uid) → find_jobs (per the search mix above;
+   page through results) → ${t("check_seen")} on the ids (ALWAYS, before judging; never
    judge a seen id) → first skip jobs outside the posting window above (or whose posting date is unknown when a window is specified),
    without accept_job or reject_job: they may fit a later search. A job that is closed or already hired/filled gets
    ${t("reject_job")} right away ("closed" / "already hired") WITHOUT opening it.
    Then judge every remaining UNSEEN job:
    a) Can the freelancer do it? Name the project(s)/role that prove it. If unsure, ${t("get_project")} to check.
+      GREY AREA counts as yes: a tool or stack they haven't used but close to what they know (similar framework, same kind
+      of problem). Name the closest real project as proof and note "adjacent: <skill>" in why.
    b) Is it real work? Clear scope; not spam, not a disguised free "test task", not vague.
    c) Is the client trustworthy? Open the job (find_jobs "get") for client facts. ${t("get_client")} first; build the dossier:
       payment verified, total spent, hire rate, jobs posted, rating, member since, country, notable review quotes,
       company + website if stated, red flags.
-      HARD REJECT: asks to contact/pay outside Upwork (Telegram, WhatsApp, email), asks to install/run something,
-      unpaid test that is the real work, reviews mentioning non-payment or scams.
-      SOFT FLAGS (record in red_flags, still may accept): unverified payment with $0 spent, low hire rate with many posts,
-      brand-new account claiming a big company, budget far above the scope.
-   Accept only when (a), (b), (c) all pass: ${t("accept_job")} with why, proof and the client dossier.
-   Otherwise ${t("reject_job")} with a one-sentence reason. Unsure after checking → reject. Every unseen job gets one decision.
+      HARD REJECT (spam / fake / scam, never let these through): asks to contact or pay outside Upwork (Telegram,
+      WhatsApp, Skype, Discord, personal email/phone), asks to install/run something, cheque or "buy equipment first"
+      schemes, asks for bank/ID/personal details or Upwork login, crypto/investment schemes, "simple task, huge pay",
+      unpaid test that is the real work, copy-paste vague text with no real project, review/like/account farms,
+      reviews mentioning non-payment or scams.
+      NOT a reject on its own (record in red_flags and accept if the work is real): unverified payment, $0 spent, no hires
+      yet, brand-new account, low budget. A new client with a clear, specific, realistic task is a GOOD target.
+   Accept when (a) and (b) pass and (c) shows no hard-reject sign: ${t("accept_job")} with why, proof and the client dossier.
+   Otherwise ${t("reject_job")} with a one-sentence reason. Every unseen job gets one decision.
 5. After each search: ${t("scratchpad_write")} section "searches": the query, how many judged, accepted, and what kind of
    junk it brought (so later sessions and days learn).
 6. Stop when accept_job says the target is reached, or when good searches keep returning only seen/rejected jobs.

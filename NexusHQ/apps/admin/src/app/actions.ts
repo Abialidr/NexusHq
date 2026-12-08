@@ -13,7 +13,7 @@ import { LIST_SECTIONS, allFields, slugify, type Field, type ListTable } from "@
 import type { Database, Json } from "@/lib/database.types";
 import {
   AGENTS, COMING_LATER, COST_LIMITS, INSTRUCTIONS_MAX, LISTINGS_LIMITS, MESSAGE_MAX, PROFILE_ACTIONS, SHORTLIST_LIMITS,
-  checkProfileParams, isInviteDuration, isProfileAction, isBackend, isMcpCli, isMcpServerId, isModeEnabled, isProviderEnabled, isProviderId, isSecretName, PROVIDERS, V1_COMMANDS,
+  checkProfileParams, isInviteDuration, isProfileAction, isBackend, isMcpCli, isMcpServerId, isModeEnabled, isProviderEnabled, isProviderId, isSecretName, INTEGRATION_GROUPS, PROVIDERS, SECRETS, V1_COMMANDS,
   type AgentId, type CommandKind, type ProviderChoice,
 } from "@nexushq/shared";
 
@@ -252,8 +252,9 @@ export async function saveAgentSettings(agent: string, values: Values): Promise<
 export async function setAgentSecret(name: string, value: string): Promise<ActionResult> {
   await requireAdmin();
   if (HOSTED) return { ok: false, error: HOSTED_ONLY_LOCAL };
-  if (!isModeEnabled("cloud")) return { ok: false, error: COMING_LATER }; // keys are unused in the CLI-only version
   if (!isSecretName(name)) return { ok: false, error: "Unknown key." };
+  const integration = SECRETS.some((s) => s.name === name && INTEGRATION_GROUPS.includes(s.group));
+  if (!integration && !isModeEnabled("cloud")) return { ok: false, error: COMING_LATER }; // cloud keys are unused in the CLI-only version
   const v = str(value);
   if (v.length > 8000) return { ok: false, error: "That value is too long." };
   const supabase = await createClient();

@@ -11,7 +11,7 @@ import McpConnections, { cliUsers } from "@/components/McpConnections";
 import { useToast } from "@/components/ui";
 import { queueCommand, saveAgentSettings, setAgentSecret } from "@/app/actions";
 import {
-  AGENTS, COMING_LATER, COST_LIMITS, GATES, INSTRUCTIONS_MAX, LISTINGS_LIMITS, MODES, PROVIDERS, SECRETS, SHORTLIST_LIMITS, WORKER_ONLINE_MS, describeHardware, isModeEnabled,
+  AGENTS, COMING_LATER, COST_LIMITS, GATES, INSTRUCTIONS_MAX, LISTINGS_LIMITS, EMAIL_GROUP, INTEGRATION_GROUPS, MODES, NOTIFY_GROUP, PROVIDERS, SECRETS, SHORTLIST_LIMITS, WORKER_ONLINE_MS, describeHardware, isModeEnabled,
   providersFor, recommendLocalModels,
   type AgentId, type AgentOptions, type AgentTest, type Backend, type Fit, type Hardware, type Mode, type ProviderChoice,
   type McpStatusMap, type ProviderId, type ProviderStatus,
@@ -138,7 +138,9 @@ export default function AgentSettings({ settings, status, commands, secrets }: {
       {/* status.mcp is missing (not just empty) only while the mcp migration isn't applied */}
       <McpConnections mcp={status ? status.mcp : {}} cliStatus={status?.providers ?? {}} online={online} usedBy={cliUsers(settings)} commands={commands} send={send} now={now} />
 
-      <SecretsCard secrets={secrets} now={now} />
+      <SecretsCard secrets={secrets} now={now} kind="email" />
+      <SecretsCard secrets={secrets} now={now} kind="notify" />
+      <SecretsCard secrets={secrets} now={now} kind="cloud" />
 
       {AGENTS.map((a) => {
         const row = settings.find((s) => s.agent === a.id);
@@ -387,14 +389,27 @@ function ConnectionSign({ ps, online, label }: { ps: ProviderStatus | undefined;
 
 // Provider API keys and cloud credentials, stored encrypted in Supabase Vault. Write-only: the page only knows
 // whether each is set; saving replaces, Clear removes. The worker fetches the values itself.
-function SecretsCard({ secrets, now }: { secrets: SecretStatus[]; now: number }) {
+// Three separate cards share this component: "email" (Gmail watcher for Upwork emails), "notify" (Telegram draft alerts)
+// and "cloud" (provider API keys). The first two are always on; cloud is greyed while only the CLI mode is enabled.
+type CardKind = "email" | "notify" | "cloud";
+const CARD_TITLE: Record<CardKind, string> = { email: "Email: Gmail watcher", notify: "Notifications: Telegram", cloud: "API keys & credentials" };
+const CARD_BLURB: Record<CardKind, string> = {
+  email: "Reads your Gmail (read-only) for Upwork invitation and job emails, then checks and drafts those jobs first. Stored encrypted in Supabase Vault.",
+  notify: "Sends a Telegram message whenever a draft is made. Stored encrypted in Supabase Vault.",
+  cloud: "Stored encrypted in Supabase Vault. Only the worker can read them back; this page only shows whether each is set.",
+};
+function SecretsCard({ secrets, now, kind }: { secrets: SecretStatus[]; now: number; kind: CardKind }) {
   const toast = useToast();
   const router = useRouter();
   const [values, setValues] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState("");
   const isSet = (n: string) => secrets.find((s) => s.name === n);
-  const groups = [...new Set(SECRETS.map((s) => s.group))];
-  const enabled = isModeEnabled("cloud"); // keys only matter for cloud APIs / API-key billing, both switched off for now
+  const inCard = (g: string) => kind === "email" ? g === EMAIL_GROUP : kind === "notify" ? g === NOTIFY_GROUP : !INTEGRATION_GROUPS.includes(g);
+  const visible = SECRETS.filter((s) => !s.hidden && inCard(s.group));
+  const groups = [...new Set(visible.map((s) => s.group))];
+  const enabled = kind !== "cloud" || isModeEnabled("cloud"); // cloud keys only matter for cloud APIs / API-key billing, both switched off for now
+  const gmailOn = !!isSet("gmail_refresh_token")?.is_set;
+  const clientReady = !!isSet("gmail_client_id")?.is_set && !!isSet("gmail_client_secret")?.is_set;
 
   const save = async (name: string, value: string, label: string) => {
     setBusy(name);
@@ -410,8 +425,8 @@ function SecretsCard({ secrets, now }: { secrets: SecretStatus[]; now: number })
     <div className="card agent-card" data-disabled={!enabled || undefined}>
       <div className="card-head" style={{ flexWrap: "wrap" }}>
         <div>
-          <b style={{ fontSize: 16 }}>API keys &amp; credentials {!enabled && <span className="chip draft plain">Coming later</span>}</b>
-          <div className="faint" style={{ fontSize: 13 }}>Stored encrypted in Supabase Vault. Only the worker can read them back; this page only shows whether each is set.</div>
+          <b style={{ fontSize: 16 }}>{CARD_TITLE[kind]} {!enabled && <span className="chip draft plain">Coming later</span>}</b>
+          <div className="faint" style={{ fontSize: 13 }}>{CARD_BLURB[kind]}</div>
         </div>
       </div>
       {!enabled && (
@@ -424,7 +439,7 @@ function SecretsCard({ secrets, now }: { secrets: SecretStatus[]; now: number })
         {groups.map((g) => (
           <fieldset className="fieldset" key={g}><legend>{g}</legend>
             <ul className="secret-list">
-              {SECRETS.filter((s) => s.group === g).map((s) => {
+              {visible.filter((s) => s.group === g).map((s) => {
                 const st = isSet(s.name);
                 const v = values[s.name] ?? "";
                 return (
@@ -448,8 +463,19 @@ function SecretsCard({ secrets, now }: { secrets: SecretStatus[]; now: number })
             </ul>
           </fieldset>
         ))}
+        {kind === "email" && (
+          <div className="row-flex" style={{ gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+            {gmailOn ? <span className="chip pub plain">Connected</span> : <span className="chip hidden plain">Not connected</span>}
+            {clientReady
+              ? <a className="btn sm primary" href="/api/gmail/connect">{gmailOn ? "Reconnect Gmail" : "Connect Gmail"}</a>
+              : <button className="btn sm primary" disabled>Save client ID and secret first</button>}
+            {gmailOn && <button className="btn sm ghost danger" disabled={busy === "gmail_refresh_token"} onClick={() => save("gmail_refresh_token", "", "Gmail connection")}>Disconnect</button>}
+            <span className="hint">On the Google OAuth client, add &lt;this admin&apos;s URL&gt;/api/gmail/callback as an authorized redirect URI.</span>
+          </div>
+        )}
         <p className="faint" style={{ margin: 0, fontSize: 13 }}>
-          The worker picks up changes on its next command or heartbeat (within ~30 s). Subscription CLIs (Claude Code, Codex, Antigravity CLI on the login backend) need no key here: they use the login stored on the worker machine.
+          The worker picks up changes on its next command or heartbeat (within ~30 s).
+          {kind === "cloud" && " Subscription CLIs (Claude Code, Codex, Antigravity CLI on the login backend) need no key here: they use the login stored on the worker machine."}
         </p>
       </div>
       </fieldset>

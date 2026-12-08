@@ -21,7 +21,7 @@ export interface CommandPayloads {
   pause: Record<string, never>;
   resume: Record<string, never>;
   regenerate_draft: { job_id: string };
-  draft_job: (({ job_id: string; job_url?: never } | { job_url: string; job_id?: never }) & { instructions?: string; mode?: never })
+  draft_job: (({ job_id: string; job_url?: never } | { job_url: string; job_id?: never }) & { instructions?: string; mode?: never; source?: "email" })
     | { mode: "chat"; job_id: string; message: string };
   upwork_sync: Record<string, never>;    // "Check Upwork": read activity, brief it, draft replies (read-only)
   profile_sync: Record<string, never>;   // compare admin profile with Upwork, propose updates as draft actions

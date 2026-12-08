@@ -13,7 +13,8 @@ import {
 } from "@nexushq/shared";
 import { loadAgentConfigs, runAgent } from "./agents.ts";
 import type { Schema } from "./json.ts";
-import { TOOLS_ONLY, UNTRUSTED, loadProfileBrief, obj, str, strs, bool, withRules } from "./pipeline.ts";
+import { notifyDraft } from "./notify.ts";
+import { PROPOSAL_VOICE, TOOLS_ONLY, UNTRUSTED, loadProfileBrief, obj, str, strs, bool, withRules } from "./pipeline.ts";
 
 // The agent's settings with Upwork tools: the read-only activity set, plus at most one confirmed write tool.
 async function upworkCfg(supabase: SupabaseClient, agent: AgentId, write?: (typeof UPWORK_WRITE_TOOLS)[number]): Promise<AgentConfig> {
@@ -38,7 +39,7 @@ const ACTIVITY_SCHEMA = obj({
   brief: str,
   dashboard: str,
   connects_balance: { type: "number" },
-  proposals: arr(obj({ id: str, job_title: str, status_label: str, created: str, viewed_by_client: bool, bid: str })),
+  proposals: arr(obj({ id: str, job_id: str, job_title: str, status_label: str, created: str, viewed_by_client: bool, bid: str })),
   invitations: arr(obj({ id: str, job_id: str, job_title: str, client: str, created: str, note: str })),
   offers: arr(obj({ id: str, title: str, client: str, status: str, terms: str })),
   contracts: arr(obj({ id: str, title: str, client: str, status: str, started: str })),
@@ -53,7 +54,10 @@ function activityPrompt() {
 read-only. ${TOOLS_ONLY}
 1. Call list_accounts and use the org_uid of the Freelancer account.
 2. Call get_freelancer_dashboard (action "check").
-3. Call list_freelancer_proposals action "list" (status Accepted, limit 10) and action "invitations" (status pending, limit 10).
+3. Call list_freelancer_proposals action "list" for EVERY proposal you submitted (all statuses: active/submitted,
+   viewed, interviewing, accepted, declined, archived; page through or repeat per status, up to 100 in all), and action
+   "invitations" (status pending, limit 10). For each proposal return job_id = the job's ciphertext id starting with "~"
+   (e.g. "~021234567890123456"), as in the job's URL; "" if not shown.
 4. Call list_offers action "list_mine", and list_contracts (call get_tool_help for list_contracts first if unsure) for active contracts.
 Return what you found in the schema ("" for unknown text, -1 for an unknown number, empty lists when there is nothing).
 - dashboard: 2-4 short lines of what the dashboard shows (new invites, offers, messages, contract updates).
@@ -108,6 +112,7 @@ export async function syncUpwork(supabase: SupabaseClient) {
     snap("proposals", a.proposals), snap("invitations", a.invitations), snap("offers", a.offers), snap("contracts", a.contracts),
   ]);
   if (sErr) throw new Error(`Saving Upwork activity failed: ${sErr.message}`);
+  const bids = await recordProposalsAsBids(supabase, a.proposals as Proposal[]);
 
   const r = (await runAgent<{ rooms: RoomOut[] }>(cfg, withRules(roomsPrompt(profile, a.org_uid), cfg), ROOMS_SCHEMA)).data;
   // Keep a reply you were editing when the conversation hasn't moved since.
@@ -130,7 +135,38 @@ export async function syncUpwork(supabase: SupabaseClient) {
   }
   const cutoff = new Date(Date.now() - ROOM_RETENTION_DAYS * 86_400_000).toISOString();
   await supabase.from("upwork_rooms").delete().lt("synced_at", cutoff);
-  return { rooms: rows.length, waiting_on_you: rows.filter((x) => x.awaiting_reply_from === "you").length, proposals: a.proposals.length, invitations: a.invitations.length };
+  return { rooms: rows.length, waiting_on_you: rows.filter((x) => x.awaiting_reply_from === "you").length, proposals: a.proposals.length, invitations: a.invitations.length, ...bids };
+}
+
+type Proposal = { id: string; job_id: string; job_title: string; status_label: string; created: string; bid: string };
+
+// Every proposal you sent on Upwork becomes a "bid" job, so the scout's lessons (get_lessons) and the Job radar know
+// exactly what you already bid on, including bids placed straight on Upwork. Existing jobs are moved to "bid";
+// unknown ones are added. A job you skipped stays skipped only if you never proposed on it.
+async function recordProposalsAsBids(supabase: SupabaseClient, proposals: Proposal[]) {
+  const ids = [...new Set(proposals.map((p) => (p.job_id ?? "").trim()).filter((id) => /^~\d{6,30}$/.test(id)))];
+  if (!ids.length) return { bids_marked: 0, bids_added: 0 };
+  const { data: existing, error } = await supabase.from("jobs").select("upwork_id, stage").in("upwork_id", ids);
+  if (error) throw new Error(`Reading jobs failed: ${error.message}`);
+  const have = new Map(((existing ?? []) as { upwork_id: string; stage: string }[]).map((j) => [j.upwork_id, j.stage]));
+  const toMark = ids.filter((id) => have.has(id) && have.get(id) !== "bid");
+  if (toMark.length) {
+    const { error: e } = await supabase.from("jobs").update({ stage: "bid", reason: "Proposal sent on Upwork" }).in("upwork_id", toMark);
+    if (e) throw new Error(`Marking bids failed: ${e.message}`);
+  }
+  const byId = new Map(proposals.map((p) => [(p.job_id ?? "").trim(), p]));
+  const toAdd = ids.filter((id) => !have.has(id)).map((id) => {
+    const p = byId.get(id)!;
+    const url = `https://www.upwork.com/jobs/${id}/`;
+    return { upwork_id: id, title: p.job_title || "Upwork proposal", url, stage: "bid",
+      reason: `Proposal sent on Upwork${p.status_label ? ` (${p.status_label})` : ""}${p.bid ? `, bid ${p.bid}` : ""}`,
+      summary: { id, title: p.job_title || "Upwork proposal", url, found_by: "Your Upwork proposals" } };
+  });
+  if (toAdd.length) {
+    const { error: e } = await supabase.from("jobs").upsert(toAdd, { onConflict: "upwork_id", ignoreDuplicates: true });
+    if (e) throw new Error(`Adding bids failed: ${e.message}`);
+  }
+  return { bids_marked: toMark.length, bids_added: toAdd.length };
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -278,6 +314,9 @@ they are read-only. ${TOOLS_ONLY}
 3. Write the proposal the freelancer would submit when accepting the invitation (client: ${inv.client ?? ""}):
    - cover_letter: max 4500 characters, first person, specific to THIS job, built ONLY from the freelancer profile below
      (real projects and skills; never invent facts, clients or numbers). If client_feedback names a contact, greet them by name.
+     Aim for 120-250 words. The client invited the freelancer, so be warm and direct.
+     ${PROPOSAL_VOICE}
+     The same voice rules apply to every screening answer: no disclaimers about missing experience.
      Include the Portfolio URL from the freelancer profile below exactly once, naturally near the end, as a link to relevant work.
    - bid: the hourly rate (e.g. "35") or fixed price as a plain number string, inside the job's budget when it has one; "" if unclear.
    - job_type: "fixed" or "hourly" (contractTerms.contractType of the job).
@@ -306,6 +345,8 @@ ${profile}`;
       payment_mode: fixed ? "by_project" : "" },
   });
   if (error) throw new Error(`Saving the draft failed: ${error.message}`);
+  void notifyDraft({ title: `Invitation reply: ${inv.job_title || "Invitation"}`, url: `https://www.upwork.com/jobs/${inv.job_id}/`, source: "Upwork invitation",
+    bid: r.bid ? `$${r.bid}${fixed ? " fixed" : "/hr"}` : undefined, notes: r.notes, coverLetter: r.cover_letter, answers: r.answers });
   return { drafted: true, chars: r.cover_letter.length, answers: r.answers.length };
 }
 

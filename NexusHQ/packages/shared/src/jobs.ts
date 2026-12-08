@@ -58,7 +58,17 @@ export interface JobAssessment {
   matched_skills: string[]; // your skills this job asks for
   missing_skills: string[]; // what it asks for that your profile doesn't show
   stage: "pre" | "final";   // pre = list data only, final = with job details
+  tier?: 1 | 2 | 3 | 4;     // 1 credible+big, 2 credible+small, 3 uncredible(new)+big, 4 uncredible(new)+small
+  brief?: string;           // 2-3 sentences: what the client wants and what the work is
+  est_hours?: number;       // the Filter agent's estimate of the hours the work takes (for effective $/hr)
 }
+
+export const TIER_LABELS: Record<1 | 2 | 3 | 4, string> = {
+  1: "Tier 1 · credible client, big project",
+  2: "Tier 2 · credible client, small project",
+  3: "Tier 3 · new client, big project",
+  4: "Tier 4 · new client, small project",
+};
 
 // Live competition stats the "Compare competition" button reads from Upwork for one job (public.jobs.stats).
 // Unknown values are null. The rank fields are relative to the batch that was compared together.
@@ -146,6 +156,9 @@ export interface JobDetail {
   client_hire_rate_percent?: number | null;
   client_feedback_score?: number | null;
   client_jobs_posted?: number | null;
+  client_hires?: number | null;      // client_record.jobs_with_hires: jobs this client has ever hired on
+  job_interviewing?: number | null;  // jobActivity.totalInvitedToInterview on THIS posting: is the client actively hiring now?
+  job_hired?: number | null;         // jobActivity.totalHired on THIS posting
   hourly_min?: number | null;
   hourly_max?: number | null;
   connects_cost?: number | null;
@@ -164,6 +177,7 @@ export interface SuggestedBid {
 export interface JobDraft {
   cover_letter: string;
   resume_highlights: string[];
+  portfolio_picks?: { name: string; why: string }[]; // 4 real projects to attach to the proposal
   questions?: string[];
   answers?: { question: string; answer: string }[]; // one answer per screening question of the job
   bid?: { amount: number; unit: "hour" | "fixed"; reason: string }; // the Writer's final bid
@@ -176,9 +190,10 @@ export const GATES = {
   requireVerifiedPayment: true,
   skipCrowded: false,                       // off: 50+ proposal jobs go to the ranking, which lowers their win chance
   maxProposalsTier: /50\+|more than 50/i,   // proposals_tier text that means too crowded
-  minHourlyMax: 20,                         // USD/hr: drop hourly jobs whose top rate is below this
-  minFixed: 100,                            // USD: drop fixed-price jobs below this
-  minHireRateWhenExperienced: 15,           // %: clients with 5+ posts who almost never hire
+  minHourlyMax: 10,                         // USD/hr: drop hourly jobs whose top rate is below this (low while building reviews)
+  minFixed: 30,                             // USD: drop fixed-price jobs below this (small starter tasks are welcome)
+  minHireRateWhenExperienced: 40,           // %: clients with 3+ posts who hire on fewer than this share of jobs
+  requireHiredBefore: true,                 // drop clients who have never hired anyone on Upwork (ghost / window-shopping posts)
 };
 
 export type Gates = typeof GATES;
