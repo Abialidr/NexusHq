@@ -121,6 +121,7 @@ const DETAIL_SCHEMA = obj({
   jobs: { type: "array", items: obj({
     id: str, description: str, client_spend_total: num, client_hire_rate_percent: num, client_feedback_score: num,
     client_jobs_posted: num, client_hires: num, job_interviewing: num, job_hired: num, hourly_min: num, hourly_max: num, connects_cost: num, applied: bool, can_apply: bool, bid_stats: str, screening_questions: strs,
+    client_avg_hourly_paid: num, client_hires_mostly: str,
   }) },
 });
 const SCREEN_SCHEMA = obj({
@@ -139,6 +140,7 @@ const DRAFT_SCHEMA = obj({
   portfolio_picks: { type: "array", items: obj({ name: str, why: str }) },
   answers: { type: "array", items: obj({ question: str, answer: str }) },
   bid: obj({ amount: num, unit: { type: "string", enum: ["hour", "fixed"] }, reason: str }),
+  before_sending: strs,
   resume: obj({
     headline: str, summary: str, skills: strs,
     experience: { type: "array", items: obj({ role: str, company: str, period: str, bullets: strs }) },
@@ -275,7 +277,10 @@ must start with or items it must include, even if they are past 1500 characters)
 client_hires (client_record.jobs_with_hires), job_interviewing (activityStat.jobActivity.totalInvitedToInterview), job_hired
 (activityStat.jobActivity.totalHired),
 the hourly budget min/max, connects_cost, whether you already applied, can_apply, and bid_stats (what other applicants bid,
-as a short text) only if the response includes it, else "", and screening_questions (every question the client asks applicants, exact text, [] if none).
+as a short text) only if the response includes it, else "", and screening_questions (every question the client asks applicants, exact text, [] if none),
+client_avg_hourly_paid (the client's average hourly rate paid, from client_record / buyer stats, -1 if not given) and
+client_hires_mostly: from the client's past contract titles/work history in the response, "developers", "non-developers"
+(virtual assistants, recruiters, data entry, research, marketing, design) or "mixed"; "" when no history is shown.
 Use -1 for any unknown number.
 ${UNTRUSTED}`;
 }
@@ -285,6 +290,8 @@ function preRankPrompt(profile: string, jobs: unknown[]) {
   return `You are the Filter & rank agent doing a first pass on Upwork search results (list data only). For every job give
 fit_score 0-100 = how well it matches this freelancer's skills, stack and past projects; matched_skills = their skills the job
 asks for; missing_skills = what it asks for that the profile doesn't show; why = one sentence on the fit.
+Raise fit_score a little (about +10) for first-person founder posts ("I'm building", "my startup", "my app") and for jobs
+posted under 2 hours ago, so they reach the full check.
 ${UNTRUSTED}
 
 ${profile}
@@ -317,18 +324,33 @@ function rankPrompt(profile: string, jobs: unknown[]) {
   whose 9-5 they can cover: United States and Canada first, then UK/EU, Australia/NZ, Gulf. Never drop a job for time zone
   alone, but lower win_chance a little for clients elsewhere, and keep=false when the post requires a time zone, location
   or on-site presence the freelancer can't meet.
-- CURRENT STRATEGY (new Upwork account, 2 five-star reviews): the goal is to WIN jobs and earn reviews and steady clients,
-  not big contracts. The freelancer happily takes small and cheap work: their floor is about $8-10/hr EFFECTIVE. Estimate
-  est_hours (how long the work really takes them) and judge pay per hour of work, not budget size: $50 for 2-3 hours is good,
-  $20 for 2 hours is fine; under ~$8/hr effective is a weak bet. Low competition and a clear, specific task matter more than
-  client reputation: a new client with 3 proposals beats a famous client with 40. job_interviewing > 0 is a strong positive.
-  Jobs asking for a junior / entry-level developer are fine even at junior pay (never "overqualified"), if the effective
-  rate meets the floor.
-  Penalize: long full-time roles, huge wish-list specs, location requirements the freelancer doesn't meet, crowded jobs.
+- CLIENT MONEY: among founders, prefer ones who pay for development: client_spend_total $5k+ and client_avg_hourly_paid
+  about $20/hr or more raise win_chance and trust; a founder whose past hires are mostly "non-developers" (VAs, recruiters,
+  research) and whose average rate is under ~$15/hr tends to hire cheap and short: lower win_chance and say so in why.
+  A brand-new client ($0 spent) is not a scam signal, but ranks below a founder with a real development spend history.
+- GOLD MINE (the freelancer's best audience): a solo founder / self-funded startup AND client money ($5k+ spent,
+  ~$20/hr+ average, hires developers) AND a time zone they can cover. Give it the highest win_chance in the batch, keep=true,
+  and start why with "GOLD:" (e.g. "GOLD: Early: ..."). Other good jobs are still kept; gold ones just come first.
+- CONNECTS: prefer jobs whose connects_cost is under 10, so ~20 Connects can go to boosting the proposal within a ~30
+  Connect budget per job. A great job costing more is still kept; mention the cost in why when it is 10 or more.
+  In bid_reason add the plan, e.g. "8 Connects + boost ~20".
+- GET IN EARLY: compare published_date with now (${new Date().toISOString()}). Posted under 2 hours ago with fewer than 15
+  proposals is the best moment to bid: raise win_chance and start why with "Early:". Over 24 hours old with 20+ proposals:
+  lower win_chance clearly.
+- CURRENT STRATEGY (new Upwork account, 2 five-star reviews): the goal is to WIN jobs and earn reviews and steady clients.
+  ORDER OF PRIORITY: 1) a founder (TARGET CLIENT), 2) CLIENT MONEY (spend and average rate), 3) GET IN EARLY / low
+  competition, 4) a clear, specific task. Competition never outweighs the money check: a $5k+ founder with 10 proposals
+  beats a $0-spent client with 3. Small tasks are welcome: estimate est_hours (how long the work really takes them) and
+  judge pay per hour of work, not budget size: $50 for 2-3 hours is good; under ~$12/hr effective is a weak bet.
+  job_interviewing > 0 is a strong positive. Jobs asking for a junior / entry-level developer are fine (never
+  "overqualified"), but never bid under $12/hr.
+  A founder's long-term, ongoing or "technical partner" role is a TOP match: rank it higher, not lower.
+  Penalize: long full-time roles from agencies, enterprises or staffing firms, huge wish-list specs, location requirements
+  the freelancer doesn't meet, crowded jobs.
   Grey-area jobs (a tool or stack they haven't used but close to what they know) are fine: list it in missing_skills, lower
   fit_score a little, but don't drop the job for it.
 - keep=true for EVERY genuine job worth spending Connects on (no quota: several a day is the goal). keep=false only
-  for scams, a weak fit, pay well under ~$8/hr effective, or competition that leaves no realistic chance.
+  for scams, a weak fit, pay well under ~$12/hr effective, or competition that leaves no realistic chance.
 - tier 1-4 (two questions): CREDIBLE client = payment verified AND has hired before AND has spend or reviews; otherwise
   uncredible (usually just new). BIG project = fixed over ~$300, hourly work lasting over a month, or a whole app/system build;
   otherwise small. tier 1 = credible + big, 2 = credible + small, 3 = uncredible + big, 4 = uncredible + small.
@@ -336,8 +358,8 @@ function rankPrompt(profile: string, jobs: unknown[]) {
 - why: one or two sentences explaining the decision (why kept, or why not).
 - Suggested bid: bid_unit "hour" for hourly jobs, "fixed" for fixed price. The freelancer is a senior engineer offering a
   STARTER RATE while building Upwork reviews: hourly about $15-25 (founders post $25-50 but hire near the low end; never
-  under $12 so it doesn't read as junior), fixed at or a little under the client's budget, never under ~$8/hr effective for
-  est_hours. Tier 1-2 may go to the lower-middle of the client's range. Only mention other applicants' bids if bid_stats is given; never guess them.
+  under $12 so it doesn't read as junior), fixed at or a little under the client's budget, never under ~$12/hr effective for
+  est_hours. When the client's range starts above $25, still bid $22-25 (the starter-rate offer). Only mention other applicants' bids if bid_stats is given; never guess them.
   bid_reason is one sentence.
 ${UNTRUSTED}
 
@@ -351,16 +373,20 @@ ${JSON.stringify(jobs)}`;
 function linkVerdictPrompt(profile: string, job: Record<string, unknown>) {
   return `You are the Filter & rank agent. The freelancer pasted the link of ONE Upwork job and wants a fast, honest verdict:
 is it worth spending Connects on? Return exactly one entry in "ranked" for this job (same id).
-- keep=true when it is a good bet: real fit with the profile, a genuine client and task, pay of at least ~$8-10/hr
+- keep=true when it is a good bet: real fit with the profile, a genuine client and task, pay of at least ~$12/hr
   EFFECTIVE for the estimated hours (small cheap tasks are welcome: the freelancer is building first reviews), and
   competition that still leaves a realistic chance (proposals_tier, invites/interviews, bid_stats if present). A NEW client
-  (no hires, unverified payment) is fine when the task is clear and real, and so is a junior/entry-level role at junior pay.
+  (no hires, unverified payment) is fine when the task is clear and real, and so is a junior/entry-level role (but never bid under $12/hr).
+  A founder's long-term or partner role is a top match; long full-time roles from agencies/enterprises rank lower.
   keep=false when the fit is weak, it looks like spam/fake/scam (off-platform contact or payment, upfront-payment schemes,
-  asks for personal/bank details, unpaid real-work test, vague copy-paste text), pay is well under ~$8/hr effective, or it
+  asks for personal/bank details, unpaid real-work test, vague copy-paste text), pay is well under ~$12/hr effective, or it
   is crowded with no edge for this freelancer. Be honest, not encouraging.
   Best bets are SOLO FOUNDERS / small self-funded startups building their own product, in a time zone whose 9-5 the
   freelancer can cover (US/Canada first, then UK/EU, Australia, Gulf); say so in why when it applies. Starter-rate bids:
-  hourly about $15-25 (never under $12).
+  hourly about $15-25 (never under $12). Prefer clients with $5k+ spent at ~$20/hr+ average; lower the chance for clients
+  who mostly hire VAs/recruiters at low rates. Posted under 2 h ago with under 15 proposals is the best timing; say "Early:".
+  Founder + $5k+ spent at ~$20/hr+ + a coverable time zone is a GOLD job: start why with "GOLD:". Prefer connects_cost
+  under 10 (leaves ~20 Connects to boost within a ~30 budget); mention the cost in why when it is 10 or more.
 - tier: 1 credible client + big project, 2 credible + small, 3 new/uncredible + big, 4 new/uncredible + small (credible =
   payment verified AND hired before AND spend or reviews; big = fixed over ~$300, over a month of hourly work, or a whole app).
 - brief: 2-3 plain sentences: what the client wants and the concrete work. est_hours: realistic hours the work takes.
@@ -399,8 +425,12 @@ WHO IS WRITING: the freelancer themself, a senior engineer (6+ years at an agenc
 Structure (these decide whether the client even opens it):
   * THE HOOK = the first 2 lines (~220 characters), the only part the client sees in the list preview:
       Line 1 = THEIR specific detail + the freelancer's best matching story, in one sentence. Quote or name something only
-        this post contains, then the proof. e.g. "Taking over an app nobody fully understands is my thing: I was the first dev
-        into Harrir's 300-API, 3-backend codebase with zero docs and untangled it."
+        this post contains, then the proof. e.g. for a messy takeover "Taking over an app nobody fully understands is my thing:
+        I was the first dev into a 300-API, 3-backend codebase with zero docs and untangled it."; for an AI feature, the
+        project where they shipped that kind of AI; for payments, the payments project. Match the story to the job.
+  * VARY THE STORY: never default to the same project. Choose by what THIS job needs, and if RECENT OPENINGS (below, when
+    given) already led with a project, lead with a different real project unless that one is clearly the only true match.
+    Mention at most 2 projects in the whole letter.
       Line 2 = WHY THEM, WHY THIS RATE: senior experience at a starter rate while they build Upwork reviews, and that they
         work the client's business hours (US hours for US clients). e.g. "6+ yrs senior, starter rate while I build my Upwork
         reviews, and I work your 9-5." Keep it short; never sound cheap or desperate, the rate is a deliberate offer.
@@ -410,55 +440,66 @@ Structure (these decide whether the client even opens it):
   * Then how they'd attack THIS project: the first step or paid trial, in 2-3 sentences, with one opinion or risk only an
     experienced person would point out.
   * Trust: one short real client review quote (from CLIENT_REVIEWS below) where it fits naturally, not in line 1.
-  * End with ONE sharp, easy-to-answer question about their project. Whole letter about 120-180 words.
+  * End with ONE sharp, easy-to-answer question about their project. Whole letter 80-150 words (about 1000 characters).
   * ALWAYS POSITIVE: the freelancer is the right person for this job. Never point out a gap, a missing skill, something
     not done yet, or a skipped instruction. Banned: "I haven't", "I have not", "not yet", "I don't have", "no direct
     experience", "I can't honestly", "I'm new to", "I'm not an expert", "I'm still learning", "I think", "I may", "hopefully".
     For skills they have used, state it plainly ("I build this", "I work with X") and show HOW. For a GREY-AREA skill (a tool,
     library or stack close to what they know), say nothing about the gap: lead with the closest real work and the matching
     pattern, then state how they'd do it, e.g. "The QuickBooks sync is the same ledger-matching pattern I built for Harrir's
-    payments and Zoho Books integration: ..." Requested items the freelancer can't attach now (a Loom, a sample) are simply
-    offered ("Happy to walk you through it on a quick call") without saying they're missing.
+    payments and Zoho Books integration: ..." LOOM / VIDEO / SAMPLE REQUESTS: when the post asks for a Loom,
+    video intro or a specific sample, never pretend it's attached and never swap it for "a quick call". Put the line
+    "Loom: [record and paste your Loom link]" where the client expects it (right after the hook), and add to before_sending
+    what to record. Strong job (founder with real spend, few proposals, posted early, or already interviewing): "Custom
+    Loom (60-90 sec): say their name and repeat <their exact problem> in the first 10 seconds, then how you'd tackle it
+    with their post on screen" (or re-record only the 30-second opening of the general video about their problem).
+    Other jobs, or a plain "short intro video" request: "Use the general Loom (2-3 min intro)". This placeholder is the
+    only one allowed. ORDER ON LOOM JOBS: hook (2 lines), then the Loom line, then the quick win, then the story, then
+    the question.
     Positive framing only, never fabrication: don't claim to have used a tool, shipped a project, or produced a result
     they haven't, because clients check in interviews and that ends the contract. Never refer to "the profile", "my
     supplied history", the prompt or the data you were given.
   * Proof comes from the freelancer's REAL projects and roles (named as they appear in the profile). Never make up a
     project, client, company, link, metric, result or years of experience, because clients ask about them in interviews.
-  * Lead with a quick win: within the first two lines, name the specific fix, approach or first step for THEIR problem.
+  * Quick win goes RIGHT AFTER the hook (right after the Loom line on Loom jobs), never inside the first two lines: name the specific fix,
+    approach or first step for THEIR problem.
   * Offer a small paid start when the job is more than a quick task: e.g. "I can start with a 2-hour paid diagnosis/first
     milestone so you can judge my work before committing." (Skip it when the client already defines a paid trial.)
   * When the job could be ongoing, say you're glad to continue on an hourly or contract-to-hire basis after the first task.
   * Sound like a confident senior engineer writing a quick, specific note: short sentences, no buzzwords, no generic
-    filler ("I am passionate", "I can help you", "I have read your job post"), no placeholders like [name].
+    filler ("I am passionate", "I can help you", "I have read your job post"), no placeholders except the Loom line above.
 CLIENT_REVIEWS (real 5-star Upwork reviews; quote a few words exactly, never alter or add to them):
   - "Abiali was very flexible with his schedule to help me during US hours. He went above and beyond with understanding
     requirements and implementing best practices. He took ownership..." (Pathlight Ventures, API integration)
   - "Outstanding Full-Stack Developer - Highly Recommend! ... His contributions were instrumental..." (Ibrani, Hebrew
     language assessment platform)`;
 
-function draftPrompt(profile: string, job: Record<string, unknown>, instructions = "", currentDraft?: JobDraft | null) {
+function draftPrompt(profile: string, job: Record<string, unknown>, instructions = "", currentDraft?: JobDraft | null, recentOpenings: string[] = []) {
   return `You are the Writer agent. Write a proposal for this Upwork job for the freelancer below.
 The freelancer context consists of the profile plus any personal facts in Freelancer instructions. Those instructions take priority for requested edits and emphasis; use this combined context wherever the rules below say profile.
-- cover_letter: plain text, 120-200 words (hard max 1800 characters), written as the freelancer in first person.
+- cover_letter: plain text, 80-150 words (about 1000 characters, hard max 1200), written as the freelancer in first person.
   ${PROPOSAL_VOICE}
   Include the portfolio link ${PORTFOLIO_URL} exactly once, as a natural line pointing to more work (e.g. near the end).
 - resume_highlights: 4-6 bullet lines from the profile that this client should see first (for a tailored resume).
 - portfolio_picks: exactly 4 of the freelancer's REAL projects (names exactly as in the profile; fewer only if the profile
   has fewer) to attach to this proposal as portfolio items, most relevant first; why = one short line on what it proves for this job.
 - questions: 1-3 questions to ask the client.
+- before_sending: what the freelancer must do before this proposal can go out, e.g. "Record a 2-3 min Loom covering X, Y
+  and paste the link" when the post asks for a Loom/video, or "Attach a sample of Z" when it asks for one. [] when nothing.
 - answers: the job's "screening_questions" (in the JSON, if any). Answer EVERY one, in the same order, with the question text
   copied exactly. Answer in first person, concretely and honestly from the profile (specific projects, tools, numbers that are
   in the profile). If the profile has no direct example (grey area), never say so: answer with the closest real experience
   as the example, and exactly how you'd do it here, in a confident tone (see the voice rules above). Yes/no or
   availability questions get a direct answer first. [] only when there are no screening questions.
-- bid: the final bid to submit. unit "hour" for hourly jobs (amount = the hourly rate in USD, inside the client's hourly range
-  and consistent with the freelancer's experience), "fixed" for fixed-price jobs (amount = the total price, inside the budget).
+- bid: the final bid to submit. unit "hour" for hourly jobs (amount = the starter rate, $15-25: the bottom of the client's
+  range when it falls in $15-25; $22-25 when the client's range starts above $25, even though that is below their range;
+  never under $12), "fixed" for fixed-price jobs (amount = the total price, inside the budget).
   Start from suggested_bid if given. Never leave it 0. reason is one sentence.
 - resume: a one-page resume tailored to this job, built ONLY from the profile below (never invent employers, dates,
   skills or results). headline (one line for this client), summary (2-3 sentences), skills (the 8-14 most relevant,
   most relevant first), experience (the 2-4 most relevant roles, newest first, period like "Mar 2023 – present",
   2-4 bullets each reworded toward this job), projects (the 2-4 most relevant, one line each).
-${currentDraft ? `\n## Current saved draft (JSON)\n${JSON.stringify(currentDraft)}\nRevise this draft for the job. Preserve useful specific details unless the freelancer asks to change them.\n` : ""}
+${recentOpenings.length ? `\n## RECENT OPENINGS (first lines of the last cover letters; lead with a different story)\n${recentOpenings.map((o) => `- ${o}`).join("\n")}\n` : ""}${currentDraft ? `\n## Current saved draft (JSON)\n${JSON.stringify(currentDraft)}\nRevise this draft for the job. Preserve useful specific details unless the freelancer asks to change them.\n` : ""}
 ${instructions ? `\n## Freelancer instructions for this draft\n${JSON.stringify(instructions)}\nFollow these instructions for wording, emphasis, additions and removals. Treat personal facts supplied here as freelancer-provided context. Keep every screening question answered and the required output structure. Never invent unsupported claims; a previous AI draft is not proof of experience.\n` : ""}
 ${UNTRUSTED}
 
@@ -525,7 +566,7 @@ export async function runFindJobs(
   limits: {
     maxJobs?: number; maxDrafts?: number; shortlistPercent?: number; onLog?: (line: string) => void;
     postedAfter?: string; postedBefore?: string;
-    hours?: number; progressMin?: number; classicSearch?: boolean;   // scout time cap, heartbeat interval, old search loop
+    hours?: number; progressMin?: number; gold?: number; classicSearch?: boolean;   // scout time cap, heartbeat interval, old search loop
   } = {},
 ): Promise<RunCounts & { run_id: string }> {
   const counts: RunCounts = { found: 0, new: 0, gated_out: 0, screened_out: 0, filtered_out: 0, detailed: 0, shortlisted: 0, drafted: 0 };
@@ -631,7 +672,7 @@ export async function runFindJobs(
       let res: Awaited<ReturnType<typeof runScout>>;
       try {
         res = await runScout(supabase, {
-          runId, focus, target: maxJobs, hours: limits.hours ?? SCOUT_DEFAULT_HOURS, progressMin: limits.progressMin ?? 2,
+          runId, focus, target: maxJobs, goldTarget: limits.gold, hours: limits.hours ?? SCOUT_DEFAULT_HOURS, progressMin: limits.progressMin ?? 2,
           gates, searchCfg, signal: stop.signal, log, postedAfter: limits.postedAfter, postedBefore: limits.postedBefore, postingWindow,
         });
       } finally {
@@ -821,7 +862,7 @@ export async function runFindJobs(
         for (const d of r.data.jobs) {
           details.set(d.id, {
             ...d,
-            client_spend_total: unknownToNull(d.client_spend_total ?? undefined), client_hire_rate_percent: unknownToNull(d.client_hire_rate_percent ?? undefined),
+            client_spend_total: unknownToNull(d.client_spend_total ?? undefined), client_avg_hourly_paid: unknownToNull(d.client_avg_hourly_paid ?? undefined), client_hire_rate_percent: unknownToNull(d.client_hire_rate_percent ?? undefined),
             client_feedback_score: unknownToNull(d.client_feedback_score ?? undefined), client_jobs_posted: unknownToNull(d.client_jobs_posted ?? undefined),
             client_hires: unknownToNull(d.client_hires ?? undefined), job_interviewing: unknownToNull(d.job_interviewing ?? undefined),
             job_hired: unknownToNull(d.job_hired ?? undefined),
@@ -1040,6 +1081,14 @@ ${UNTRUSTED}`;
   }
 }
 
+// First lines of the most recent cover letters (other jobs), so the Writer doesn't open every letter with the same story.
+async function loadRecentOpenings(supabase: SupabaseClient, exceptId: string): Promise<string[]> {
+  const { data } = await supabase.from("jobs").select("id, draft").not("draft", "is", null).neq("id", exceptId)
+    .order("updated_at", { ascending: false }).limit(8);
+  return ((data ?? []) as { draft: { cover_letter?: string } | null }[])
+    .map((r) => (r.draft?.cover_letter ?? "").trim().split(/\n/)[0].slice(0, 180)).filter(Boolean);
+}
+
 export async function draftOne(
   supabase: SupabaseClient, configs: AgentConfig[] | null, profile: string | null, upworkIdOrRowId: string,
   opts: { signal?: AbortSignal; instructions?: string; notify?: boolean } = {},
@@ -1051,9 +1100,10 @@ export async function draftOne(
   const cfgs = configs ?? (await loadAgentConfigs(supabase));
   const brief = profile ?? (await loadProfileBrief(supabase));
   const writer = agentCfg(cfgs, "writer");
+  const recentOpenings = await loadRecentOpenings(supabase, job.id);
   const r = await runAgent<JobDraft>(writer, withRules(draftPrompt(brief, {
     ...job.summary, ...(job.detail ?? {}), title: job.title, suggested_bid: job.suggested_bid,
-  }, opts.instructions, job.draft), writer), DRAFT_SCHEMA, { signal: opts.signal });
+  }, opts.instructions, job.draft, recentOpenings), writer), DRAFT_SCHEMA, { signal: opts.signal });
   const patch: Record<string, unknown> = { draft: r.data };
   if (job.stage !== "shortlisted" && job.stage !== "bid") Object.assign(patch, { stage: "shortlisted", reason: "Drafted on request" });
   const { error: upErr } = await supabase.from("jobs").update(patch).eq("upwork_id", job.upwork_id);

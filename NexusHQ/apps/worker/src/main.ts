@@ -105,9 +105,9 @@ const numFlag = (name: string) => {
 };
 const findJobs = flag("find-jobs")?.slice(0, 200) ?? null;
 // --hours=H caps the scout's search time (default 10), --progress=M sets the progress-report interval in minutes
-// (default 2), --classic-search uses the old one-shot search rounds instead of the scout.
+// (default 2), --gold=N keeps the scout searching past --listings until N GOLD jobs are saved (or the time cap), --classic-search uses the old one-shot search rounds instead of the scout.
 const findLimits = {
-  maxJobs: numFlag("listings"), shortlistPercent: numFlag("shortlist"), hours: numFlag("hours"), progressMin: numFlag("progress"),
+  maxJobs: numFlag("listings"), shortlistPercent: numFlag("shortlist"), hours: numFlag("hours"), progressMin: numFlag("progress"), gold: numFlag("gold"),
   classicSearch: flag("classic-search") !== null,
 };
 // --estimate=H and --repeat=H override the Search agent's "Run time estimate" and "Repeat every" from the admin.

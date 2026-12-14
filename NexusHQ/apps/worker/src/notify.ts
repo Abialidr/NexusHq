@@ -82,7 +82,10 @@ function chunk(text: string, max = 2800): string[] {
 export function notifyDraft(a: DraftAlert): Promise<void> {
   const admin = process.env.NEXUSHQ_ADMIN_URL?.replace(/\/$/, "");
   const jobId = a.url?.match(/~\d+/)?.[0];
+  // GOLD = founder + real spend + coverable time zone; the judge starts its reason with "GOLD:".
+  const gold = /(^|\s)GOLD:/i.test(a.why ?? "");
   const head = [
+    gold ? "🥇🥇🥇 <b>GOLD JOB</b> 🥇🥇🥇\n🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨" : "",
     `${a.priority ? "🔥 <b>PRIORITY</b>" : "✍️ <b>Draft ready</b>"}${a.source ? ` · ${esc(a.source)}` : ""}`,
     `<b>${esc(a.title || "Untitled job")}</b>`,
     a.tier && TIER_TEXT[a.tier] ? TIER_TEXT[a.tier]! : "",

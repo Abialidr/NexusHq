@@ -59,6 +59,12 @@ const tierOf = (j: JobRow): Tier | null => {
   const t = j.assessment?.tier;
   return t === 1 || t === 2 || t === 3 || t === 4 ? t : null;
 };
+// GOLD = founder + real spend + coverable time zone: the judge (or scout) starts its reason with "GOLD:".
+const isGold = (j: JobRow) => /(^|\s)GOLD:/i.test(`${j.assessment?.why ?? ""} ${j.reason ?? ""}`);
+function GoldBadge() {
+  return <span className="chip plain" title="Gold: founder with real spend in a time zone you cover"
+    style={{ background: "linear-gradient(90deg,#fde68a,#f59e0b)", color: "#78350f", borderColor: "transparent", fontWeight: 700 }}>🥇 GOLD</span>;
+}
 function TierBadge({ tier }: { tier: Tier }) {
   const s = TIER_STYLE[tier];
   return <span className="chip plain" title={TIER_LABELS[tier]} style={{ background: s.bg, color: s.fg, borderColor: "transparent" }}>{s.short}</span>;
@@ -120,10 +126,11 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
   }, [timeJobs]);
 
   const [sortBy, setSortBy] = useState<"default" | "competition" | "tier">("default");
-  const [tierFilter, setTierFilter] = useState<"any" | "34" | `${Tier}`>("any");
+  const [tierFilter, setTierFilter] = useState<"any" | "gold" | "34" | `${Tier}`>("any");
   const list = useMemo(() => {
     let rows = tab === "all" ? timeJobs : timeJobs.filter((j) => j.stage === tab);
-    if (tierFilter !== "any") rows = rows.filter((j) => { const t = tierOf(j); return t != null && tierFilter.includes(String(t)); });
+    if (tierFilter === "gold") rows = rows.filter(isGold);
+    else if (tierFilter !== "any") rows = rows.filter((j) => { const t = tierOf(j); return t != null && tierFilter.includes(String(t)); });
     // Least competition first: re-sorts only, nothing is hidden. Jobs never compared go last, in their usual order.
     if (sortBy === "competition") return [...rows].sort((a, b) => (b.stats?.competition_score ?? -1) - (a.stats?.competition_score ?? -1));
     // New-client tiers first (4, 3, 2, 1), best fit first within a tier; jobs without a tier go last.
@@ -332,6 +339,7 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
             <span>Tier</span>
             <select className="input" value={tierFilter} onChange={(e) => setTierFilter(e.target.value as typeof tierFilter)}>
               <option value="any">All tiers</option>
+              <option value="gold">🥇 Gold only</option>
               <option value="34">Tier 3 + 4 (new clients)</option>
               <option value="1">Tier 1 · credible, big</option>
               <option value="2">Tier 2 · credible, small</option>
@@ -380,6 +388,7 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
                     {j.reason && <span style={{ display: "block", fontSize: 13, marginTop: 4 }}>{j.reason}</span>}
                   </span>
                   <span className="row-flex job-chips" style={{ gap: 6, flexWrap: "wrap", justifyContent: "flex-end" }}>
+                    {isGold(j) && <GoldBadge />}
                     {tierOf(j) && <TierBadge tier={tierOf(j)!} />}
                     {j.summary.manual_selected && <span className="chip label plain">Manually selected</span>}
                     {j.stats?.competition_rank != null && <span className="chip pending plain"
@@ -488,6 +497,7 @@ function AssessmentView({ job }: { job: JobRow }) {
             {a.win_chance != null && <span className="chip pending plain">Win chance {a.win_chance}%</span>}
             {a.competition && <span className="chip plain">Applicants: {a.competition}</span>}
             {a.stage === "pre" && <span className="chip hidden plain">First pass only</span>}
+            {isGold(job) && <GoldBadge />}
             {tierOf(job) && <TierBadge tier={tierOf(job)!} />}
             {a.est_hours != null && a.est_hours > 0 && <span className="chip plain">About {Math.round(a.est_hours * 10) / 10} h of work</span>}
           </div>
@@ -547,7 +557,13 @@ function DraftView({ jobId, draft }: { jobId: string; draft: JobDraft }) {
 
   return (
     <fieldset className="fieldset">
-      <legend>Application draft · ready to copy</legend>
+      <legend>{draft.before_sending?.length ? "Application draft · do this before sending" : "Application draft · ready to copy"}</legend>
+      {draft.before_sending && draft.before_sending.length > 0 && (
+        <div role="alert" style={{ border: "1px solid var(--warn, #d97706)", borderRadius: 8, padding: "8px 12px", fontSize: 14 }}>
+          <b>Before you send</b>
+          <ul style={{ margin: "4px 0 0", paddingLeft: 18 }}>{draft.before_sending.map((t, i) => <li key={i}>{t}</li>)}</ul>
+        </div>
+      )}
       <div className="row-flex" style={{ gap: 6 }}>
         <b style={{ fontSize: 14 }}>Cover letter</b>
         <button className="btn sm ghost" style={{ marginLeft: "auto" }} onClick={() => setEditing(true)}>Edit</button>

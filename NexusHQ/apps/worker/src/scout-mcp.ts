@@ -20,13 +20,14 @@ export interface ScoutRun {
   supabase: SupabaseClient;
   runId: string;
   target: number;
+  goldTarget: number;   // keep searching past target until this many GOLD jobs (why starts with "GOLD:")
   postedAfter?: string;
   postedBefore?: string;
   gates: Gates;
   gate: (j: JobSummary, g: Gates) => string | null;
   lessons: () => Promise<string>;
   log: (line: string) => Promise<void>;
-  stats: { accepted: number; rejected: number; judged: number; searches: number; query: string; reasons: Map<string, number>; lastAgentAt: number; lastAgentLine: string };
+  stats: { accepted: number; gold: number; rejected: number; judged: number; searches: number; query: string; reasons: Map<string, number>; lastAgentAt: number; lastAgentLine: string };
 }
 
 let current: ScoutRun | null = null;
@@ -123,7 +124,11 @@ const TOOLS: { name: string; description: string; inputSchema: unknown; run: (a:
     run: async (a, r) => {
       const job = a.job as JobSummary;
       if (!job?.id || !UPWORK_ID.test(String(job.id))) return fail("job.id must be the real Upwork job id from find_jobs.");
-      if (r.stats.accepted >= r.target) return fail(`Target of ${r.target} already reached. Stop searching and write your lessons.`);
+      const isGold = /^\s*GOLD:/i.test(String(a.why ?? ""));
+      if (r.stats.accepted >= r.target) {
+        if (r.stats.gold >= r.goldTarget) return fail(`Target of ${r.target} already reached. Stop searching and write your lessons.`);
+        if (!isGold) return fail(`Target of ${r.target} reached; only GOLD jobs are saved now (${r.stats.gold}/${r.goldTarget} gold). Skip this one without reject_job and keep looking for gold.`);
+      }
       if ((await seenIds(r.supabase, [job.id])).has(job.id)) return fail("Already seen in an earlier run; skip it.");
       if (!matchesJobTime(job.published_date, r.postedAfter, r.postedBefore)) return fail("Outside the requested posting window or missing published_date. Skip without reject_job; this job may match a later search.");
       const gate = r.gate(job, r.gates);
@@ -138,10 +143,10 @@ const TOOLS: { name: string; description: string; inputSchema: unknown; run: (a:
         proof: { why: a.why, projects: a.proof ?? [] },
       });
       if (error) return fail(error.message);
-      r.stats.accepted++; r.stats.judged++;
+      r.stats.accepted++; r.stats.judged++; if (isGold) r.stats.gold++;
       await bumpSearch(r.supabase, a.search_id, "accepted");
       await r.log(`✅ accepted ${r.stats.accepted}/${r.target}: "${job.title.slice(0, 70)}" — ${String(a.why).slice(0, 160)}`);
-      return `Saved. ${r.stats.accepted}/${r.target} accepted.`;
+      return `Saved. ${r.stats.accepted}/${r.target} accepted, ${r.stats.gold}/${r.goldTarget} gold.`;
     } },
   { name: "reject_job", description: "Record a job you won't save, with a one-sentence reason. Every judged job must be accepted or rejected.",
     inputSchema: schema({ search_id: s, job_id: s, title: s, why: s, client: CLIENT }, ["search_id", "job_id", "title", "why"]),

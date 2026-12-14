@@ -317,6 +317,7 @@ they are read-only. ${TOOLS_ONLY}
      Aim for 120-250 words. The client invited the freelancer, so be warm and direct.
      ${PROPOSAL_VOICE}
      The same voice rules apply to every screening answer: no disclaimers about missing experience.
+     There is no before_sending field here: put anything the freelancer must do before sending (e.g. record the Loom) in notes.
      Include the Portfolio URL from the freelancer profile below exactly once, naturally near the end, as a link to relevant work.
    - bid: the hourly rate (e.g. "35") or fixed price as a plain number string, inside the job's budget when it has one; "" if unclear.
    - job_type: "fixed" or "hourly" (contractTerms.contractType of the job).
@@ -363,6 +364,8 @@ export async function prepareProposal(supabase: SupabaseClient, jobRowId: string
   if (jErr || !job) throw new Error(`Job not found: ${jErr?.message ?? jobRowId}`);
   const draft = job.draft as { cover_letter?: string; answers?: { question: string; answer: string }[]; bid?: { amount: number; unit: string } } | null;
   if (!draft?.cover_letter?.trim()) throw new Error("This job has no cover letter yet. Draft it first.");
+  if (/\[record and paste your Loom link\]/i.test(draft.cover_letter))
+    throw new Error("The client asked for a Loom: record it, paste the link into the cover letter, then apply.");
   const bidHint = (draft.bid?.amount ? draft.bid : job.suggested_bid) as { amount?: number; unit?: string } | null;
   const savedAnswers = (draft.answers ?? []).filter((a) => a.question && a.answer?.trim());
   const cfg = await upworkCfg(supabase, "inbox");

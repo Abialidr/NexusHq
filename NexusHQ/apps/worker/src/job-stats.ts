@@ -97,7 +97,7 @@ export async function refreshJobStats(supabase: SupabaseClient, jobIds: string[]
     const { error: upErr } = await supabase.from("jobs").update(patch).eq("id", f.id);
     if (upErr) throw new Error(`Saving stats failed: ${upErr.message}`);
   }
-  const ranked = rankByCompetition(keep);
+  const ranked = rankByCompetition(keep.map((k) => ({ ...k, publishedAt: rowOf.get(k.id)?.summary?.published_date ?? null })));
   for (const [id, stats] of ranked) {
     const { error: upErr } = await supabase.from("jobs").update({ stats, stats_at: now }).eq("id", id);
     if (upErr) throw new Error(`Saving stats failed: ${upErr.message}`);

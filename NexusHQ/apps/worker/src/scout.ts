@@ -74,14 +74,17 @@ export async function loadLessons(supabase: SupabaseClient): Promise<string> {
   return parts.join("\n\n").slice(0, 20_000);
 }
 
-function scoutPrompt(o: { target: number; accepted: number; focus: string; resumed: number; postingWindow?: string }) {
+function scoutPrompt(o: { target: number; gold: number; goldFound: number; accepted: number; focus: string; resumed: number; postingWindow?: string }) {
   const t = (n: string) => `${SCOUT_SERVER}__${n}`;
   return `You are the scout: the Search agent of a freelancer's Upwork job finder. Your job decides everything after you:
 only jobs you save reach the Filter agent (Claude), who picks the finest to bid on. Save NO garbage. Quality over speed;
 take as long as you need.
 
 GOAL: ${o.target - o.accepted} more good, never-seen jobs (target ${o.target}, ${o.accepted} saved so far)${o.focus ? `, focused on: "${o.focus}"` : ""}.
-${o.postingWindow || "Only consider jobs posted within the last 7 days."}
+${o.gold ? `GOLD TARGET: also find at least ${o.gold} GOLD jobs (${o.goldFound} so far): start why with "GOLD:" only when it truly is one
+(founder + $5k+ spent at ~$20/hr+ + a coverable time zone). After the main target is reached, only GOLD jobs are saved, so
+aim searches at founders with real spend until the gold target is met.
+` : ""}${o.postingWindow || "Only consider jobs posted within the last 7 days."}
 ${o.resumed ? `This is session ${o.resumed + 1}: an earlier session stopped. Read the scratchpad and continue where it left off; do not repeat searches it lists unless they may have new jobs.\n` : ""}
 TOOLS: NexusHQ tools (${t("…")}) for the freelancer's data, your scratchpad and your decisions; Upwork tools (read-only)
 for searching. Call tools directly, one at a time. No shell commands, scripts or files. Never call a tool just to test
@@ -117,9 +120,12 @@ STEPS
    Australia/NZ, Gulf. Never reject for time zone alone; reject only when the post requires a location, time zone or
    on-site presence the freelancer can't meet.
    STRATEGY: the freelancer (senior, 2 five-star reviews) is building reviews at a STARTER RATE: suggest hourly bids of
-   about $15-25 (never under $12). Their floor is about $8-10/hr EFFECTIVE (a $50 task that takes 2-3
-   hours is good; $20 for 2 hours is fine). Low competition matters more than client reputation. Jobs asking for a
-   junior / entry-level developer are WELCOME, even at junior pay, as long as the effective rate meets that floor.
+   about $15-25 (never under $12, also for small tasks: a $50 task that takes 2-3 hours is good). Priority: founder
+   first, then client money ($5k+ spent, ~$20/hr+ average), then getting in early / low competition. A founder's
+   long-term or partner role is a top match; penalise long full-time roles only from agencies/enterprises. Jobs asking
+   for a junior / entry-level developer are WELCOME, but the bid never goes under $12/hr.
+   GOLD MINE: a founder + $5k+ spent at ~$20/hr+ + a coverable time zone is the best audience: start why with "GOLD:".
+   Prefer jobs costing under 10 Connects (leaves ~20 to boost within a ~30 budget); note the cost when it is 10 or more.
    The only automatic reject without judging: this posting already hired someone (jobActivity.totalHired > 0) or is closed.
    Interviews happening on the posting (totalInvitedToInterview > 0) is a strong sign the client is hiring now.
 4. For each search: ${t("start_search")} → Upwork list_accounts (once, for org_uid) → find_jobs (per the search mix above;
@@ -133,7 +139,8 @@ STEPS
       of problem). Name the closest real project as proof and note "adjacent: <skill>" in why.
    b) Is it real work? Clear scope; not spam, not a disguised free "test task", not vague.
    c) Is the client trustworthy? Open the job (find_jobs "get") for client facts. ${t("get_client")} first; build the dossier:
-      payment verified, total spent, hire rate, jobs posted, rating, member since, country, notable review quotes,
+      payment verified, total spent, average hourly rate paid, whether past hires are mostly developers or
+      non-developers (VAs, recruiters, research), hire rate, jobs posted, rating, member since, country, notable review quotes,
       company + website if stated, red flags.
       HARD REJECT (spam / fake / scam, never let these through): asks to contact or pay outside Upwork (Telegram,
       WhatsApp, Skype, Discord, personal email/phone), asks to install/run something, cheque or "buy equipment first"
@@ -160,7 +167,7 @@ ${UNTRUSTED}`;
 export interface ScoutResult { accepted: number; rejected: number; searches: number; status: string; minutes: number }
 
 export async function runScout(supabase: SupabaseClient, o: {
-  runId: string; focus: string; target: number; hours: number; progressMin: number; gates: Gates;
+  runId: string; focus: string; target: number; goldTarget?: number; hours: number; progressMin: number; gates: Gates;
   searchCfg: AgentConfig; signal: AbortSignal; log: (line: string) => Promise<void>;
   postedAfter?: string; postedBefore?: string; postingWindow?: string;
 }): Promise<ScoutResult> {
@@ -171,28 +178,30 @@ export async function runScout(supabase: SupabaseClient, o: {
     mcp: { server: "upwork", allow: UPWORK_READ_TOOLS, deny: UPWORK_WRITE_TOOLS, extra: [{ server: SCOUT_SERVER, allow: SCOUT_TOOLS }] },
   };
   const started = Date.now();
-  const stats: ScoutRun["stats"] = { accepted: 0, rejected: 0, judged: 0, searches: 0, query: "", reasons: new Map(), lastAgentAt: Date.now(), lastAgentLine: "" };
+  const goldTarget = Math.max(0, Math.round(o.goldTarget ?? 0));
+  const done = () => stats.accepted >= o.target && stats.gold >= goldTarget;
+  const stats: ScoutRun["stats"] = { accepted: 0, gold: 0, rejected: 0, judged: 0, searches: 0, query: "", reasons: new Map(), lastAgentAt: Date.now(), lastAgentLine: "" };
   const log = async (line: string) => { stats.lastAgentLine = line; await o.log(line); };
-  setScoutRun({ supabase, runId: o.runId, target: o.target, gates: o.gates, gate: gateSummary, postedAfter: o.postedAfter, postedBefore: o.postedBefore, lessons: () => loadLessons(supabase), log, stats });
+  setScoutRun({ supabase, runId: o.runId, target: o.target, goldTarget, gates: o.gates, gate: gateSummary, postedAfter: o.postedAfter, postedBefore: o.postedBefore, lessons: () => loadLessons(supabase), log, stats });
 
   const mins = () => Math.round((Date.now() - started) / 60_000);
   const heartbeat = setInterval(() => {
     const top = [...stats.reasons.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([r, n]) => `${r} (${n})`).join(", ");
     const silent = Date.now() - stats.lastAgentAt;
-    void o.log(`⏱ ${mins()} min · accepted ${stats.accepted}/${o.target} · rejected ${stats.rejected} · searches ${stats.searches}` +
+    void o.log(`⏱ ${mins()} min · accepted ${stats.accepted}/${o.target}${goldTarget ? ` · gold ${stats.gold}/${goldTarget}` : ""} · rejected ${stats.rejected} · searches ${stats.searches}` +
       (stats.query ? ` · now: "${stats.query}"` : "") + (top ? ` · top rejects: ${top}` : "") +
       (silent > SILENT_WARN_MS ? ` · ⚠ agent silent ${Math.round(silent / 60_000)} min (still thinking or stuck in a tool call)` : ""));
   }, o.progressMin * 60_000);
 
   let status = "continue", idle = 0, session = 0;
   try {
-    while (stats.accepted < o.target && Date.now() - started < o.hours * 3_600_000) {
+    while (!done() && Date.now() - started < o.hours * 3_600_000) {
       if (o.signal.aborted) throw new StoppedError();
       const before = stats.judged;
       await o.log(`🤖 scout session ${session + 1} starting (${stats.accepted}/${o.target} accepted)`);
       try {
         const r = await adapterFor(cfg.provider).complete<{ status: string; summary: string }>(
-          scoutPrompt({ target: o.target, accepted: stats.accepted, focus: o.focus, resumed: session, postingWindow: o.postingWindow }), SCOUT_SCHEMA, cfg, { signal: o.signal });
+          scoutPrompt({ target: o.target, gold: goldTarget, goldFound: stats.gold, accepted: stats.accepted, focus: o.focus, resumed: session, postingWindow: o.postingWindow }), SCOUT_SCHEMA, cfg, { signal: o.signal });
         status = r.data.status;
         await o.log(`🤖 session ${session + 1} ended: ${status} — ${r.data.summary.slice(0, 400)}`);
       } catch (e) {
@@ -211,7 +220,7 @@ export async function runScout(supabase: SupabaseClient, o: {
         status = "continue";
       }
       session++;
-      if (status === "exhausted" || stats.accepted >= o.target) break;
+      if (status === "exhausted" || done()) break;
       idle = stats.judged === before ? idle + 1 : 0;
       if (idle >= MAX_IDLE_SESSIONS) { await o.log(`scout made no progress in ${idle} sessions in a row; stopping the search`); break; }
       if (idle > 0) {
@@ -225,7 +234,7 @@ export async function runScout(supabase: SupabaseClient, o: {
     clearInterval(heartbeat);
     setScoutRun(null);
   }
-  if (stats.accepted >= o.target) status = "target_reached";
+  if (done()) status = "target_reached";
   else if (status === "continue") status = Date.now() - started >= o.hours * 3_600_000 ? "time_cap" : "stopped_early";
   return { accepted: stats.accepted, rejected: stats.rejected, searches: stats.searches, status, minutes: mins() };
 }

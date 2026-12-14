@@ -130,12 +130,26 @@ export function compareDropReason(s: JobStats, publishedAt?: string | null, now 
   return null;
 }
 
+/** Getting in early: a job this new with this few proposals is the best moment to bid. */
+export const EARLY = { hours: 2, proposals: 15 };
+
+/** 1 for a job posted within EARLY.hours, falling to 0 at 48 h; null when the posting time is unknown. */
+export function freshness(publishedAt?: string | null, now = Date.now()): number | null {
+  const t = publishedAt ? Date.parse(publishedAt) : NaN;
+  if (!Number.isFinite(t)) return null;
+  const h = (now - t) / 3_600_000;
+  return h <= EARLY.hours ? 1 : Math.max(0, 1 - (h - EARLY.hours) / 46);
+}
+
 /**
  * Ranks jobs against each other: best = the highest chance the client opens your proposal and hires you. Weights:
- * crowding 50% (fewer proposals), client activity 30% (invites/interviews prove the client is reviewing applicants now;
- * a little activity is best, a lot means the shortlist is filling), client quality 20%. Offers push a job down.
+ * crowding 35% (fewer proposals), freshness 20% (posted under 2 h ago is best), client activity 25% (invites/interviews
+ * prove the client is reviewing applicants now; a little is best, a lot means the shortlist is filling), client quality
+ * 20% (hire rate, feedback, spend). Early jobs (under 2 h, under 15 proposals) get a bonus. Offers push a job down.
  */
-export function rankByCompetition(items: { id: string; stats: JobStats }[]): Map<string, JobStats> {
+export function rankByCompetition(items: { id: string; stats: JobStats; publishedAt?: string | null }[], now = Date.now()): Map<string, JobStats> {
+  const fresh = items.map((it) => freshness(it.publishedAt, now));
+  const spend = percentiles(items.map(({ stats: s }) => s.client_spend), false);
   const crowd = items.map(({ stats: s }) => proposalCount(s));
   const activity = items.map(({ stats: s }) => {
     if (s.interviewing == null && s.invites_sent == null) return null;
@@ -152,8 +166,10 @@ export function rankByCompetition(items: { id: string; stats: JobStats }[]): Map
   };
   const scored = items.map((it, i) => {
     const s = it.stats;
-    const clientQ = weighted([[hire[i], 1], [feedback[i], 1]]);
-    let raw = weighted([[pCrowd[i], 0.5], [pPressure[i], 0.3], [hire[i] == null && feedback[i] == null ? null : clientQ, 0.2]]);
+    const clientQ = weighted([[hire[i], 1], [feedback[i], 1], [spend[i], 1]]);
+    let raw = weighted([[pCrowd[i], 0.35], [fresh[i], 0.2], [pPressure[i], 0.25],
+      [hire[i] == null && feedback[i] == null && spend[i] == null ? null : clientQ, 0.2]]);
+    if (fresh[i] === 1 && crowd[i] != null && crowd[i]! < EARLY.proposals) raw = Math.min(1, raw + 0.15); // get in early
     if (s.closed || (s.hired ?? 0) > 0 || (s.offered ?? 0) > 0) raw *= 0.25; // already moving: a weaker bet than an untouched job
     return { id: it.id, stats: s, raw, crowd: crowd[i] };
   });
@@ -161,7 +177,9 @@ export function rankByCompetition(items: { id: string; stats: JobStats }[]): Map
   const out = new Map<string, JobStats>();
   scored.forEach((x, i) => {
     const s = x.stats;
+    const f = fresh[items.findIndex((it) => it.id === x.id)];
     const why = [
+      f === 1 && x.crowd != null && x.crowd < EARLY.proposals ? "early: under 2 h, few proposals" : null,
       s.closed ? "closed" : null,
       s.proposals != null ? `${s.proposals} proposals` : s.proposals_tier ? `${s.proposals_tier} proposals` : "proposal count unknown",
       s.interviewing ? `${s.interviewing} interviewing` : null,
@@ -191,6 +209,8 @@ export interface JobDetail {
   can_apply?: boolean;
   bid_stats?: string | null; // only on Freelancer Plus
   screening_questions?: string[]; // the client's questions the proposal must answer
+  client_avg_hourly_paid?: number | null; // USD/hr the client has paid on average (-1/null unknown)
+  client_hires_mostly?: string | null;    // "developers" | "non-developers" | "mixed" | "" from the client's past hires
 }
 
 export interface SuggestedBid {
@@ -207,6 +227,7 @@ export interface JobDraft {
   answers?: { question: string; answer: string }[]; // one answer per screening question of the job
   bid?: { amount: number; unit: "hour" | "fixed"; reason: string }; // the Writer's final bid
   resume?: TailoredResume; // roadmap H3: the resume tailored to this job (drafts written before H have none)
+  before_sending?: string[]; // things the freelancer must do before sending (e.g. record the Loom the client asked for)
 }
 
 // Free checks (no tokens) that drop obvious misses before Claude sees a job. Kept lenient on purpose: anything
