@@ -108,7 +108,16 @@ STEPS
    Do NOT add "verified_payment_only", "client_hires_min", "proposals_max" or an experience_level filter: new clients with
    no hires and unverified payment are welcome (they are where a freelancer without reviews wins first jobs), and so are
    small cheap tasks. Competition is judged, not filtered.
-   STRATEGY: the freelancer is building first reviews. Their floor is about $8-10/hr EFFECTIVE (a $50 task that takes 2-3
+   TARGET CLIENT: solo founders and small self-funded startups building or fixing their own product (first-person posts:
+   "my app", "I'm building", "my startup"; an MVP, paid trial or long-term build). They read proposals themselves and decide
+   fast. Phrase at least half the keyword queries the way founders write posts ("MVP developer", "technical cofounder",
+   "fix my SaaS app", "take over existing codebase", "AI agent for my startup"). Prefer them over agencies, enterprises,
+   recruiters and staffing posts, and say "founder" in why when it applies.
+   TIME ZONE: the freelancer covers the client's 9-5 from their own location, so prefer US/Canada clients first, then UK/EU,
+   Australia/NZ, Gulf. Never reject for time zone alone; reject only when the post requires a location, time zone or
+   on-site presence the freelancer can't meet.
+   STRATEGY: the freelancer (senior, 2 five-star reviews) is building reviews at a STARTER RATE: suggest hourly bids of
+   about $15-25 (never under $12). Their floor is about $8-10/hr EFFECTIVE (a $50 task that takes 2-3
    hours is good; $20 for 2 hours is fine). Low competition matters more than client reputation. Jobs asking for a
    junior / entry-level developer are WELCOME, even at junior pay, as long as the effective rate meets that floor.
    The only automatic reject without judging: this posting already hired someone (jobActivity.totalHired > 0) or is closed.

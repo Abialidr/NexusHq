@@ -1,8 +1,8 @@
 // "Compare competition" (Job radar button): re-reads live Upwork stats for the jobs the admin has on screen, saves them
-// on each job row (jobs.stats) and ranks the batch against itself. Read-only on Upwork; nothing is filtered or dropped,
-// the admin simply re-sorts the list best -> worst. Runs only when the button is pressed.
+// on each job row (jobs.stats), moves junk to "Filtered out" (compareDropReason: closed/hired, 70+ proposals, inactive
+// client) and ranks the rest by the chance the client opens your proposal. Read-only on Upwork. Runs only on the button.
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { UPWORK_READ_TOOLS, UPWORK_WRITE_TOOLS, rankByCompetition, type AgentConfig, type JobStats } from "@nexushq/shared";
+import { UPWORK_READ_TOOLS, UPWORK_WRITE_TOOLS, compareDropReason, rankByCompetition, type AgentConfig, type JobStats } from "@nexushq/shared";
 import { loadAgentConfigs, runAgent } from "./agents.ts";
 import { TOOLS_ONLY, UNTRUSTED, num, obj, str, bool, withRules } from "./pipeline.ts";
 
@@ -53,7 +53,7 @@ function cfgWithUpwork(configs: AgentConfig[]): AgentConfig {
 export async function refreshJobStats(supabase: SupabaseClient, jobIds: string[]) {
   const ids = [...new Set(jobIds)].slice(0, MAX_JOBS);
   if (!ids.length) throw new Error("No jobs to compare.");
-  const { data: rows, error } = await supabase.from("jobs").select("id, upwork_id, title").in("id", ids);
+  const { data: rows, error } = await supabase.from("jobs").select("id, upwork_id, title, stage, summary").in("id", ids);
   if (error) throw new Error(`Reading jobs failed: ${error.message}`);
   if (!rows?.length) throw new Error("None of these jobs exist any more.");
   const cfg = cfgWithUpwork(await loadAgentConfigs(supabase));
@@ -82,12 +82,25 @@ export async function refreshJobStats(supabase: SupabaseClient, jobIds: string[]
     }
   }
   if (!fresh.length) throw new Error("Upwork returned no stats for these jobs. Check the Upwork connection and try again.");
-  // Rank this batch against itself, then save every job's stats with its rank.
-  const ranked = rankByCompetition(fresh);
+  // Junk out: closed/hired, over 70 proposals, or a client with no activity 3+ h after posting. Removed jobs go to
+  // "Filtered out" with the reason (jobs you already bid on or skipped keep their stage). The rest are ranked together.
   const now = new Date().toISOString();
+  const rowOf = new Map(rows.map((r) => [r.id as string, r as { id: string; stage: string; summary: { published_date?: string } | null }]));
+  const keep: typeof fresh = [];
+  let removed = 0;
+  for (const f of fresh) {
+    const row = rowOf.get(f.id)!;
+    const why = compareDropReason(f.stats, row.summary?.published_date);
+    if (!why) { keep.push(f); continue; }
+    const patch: Record<string, unknown> = { stats: { ...f.stats, competition_why: `Removed: ${why}` }, stats_at: now };
+    if (row.stage === "found" || row.stage === "shortlisted") { Object.assign(patch, { stage: "filtered_out", reason: `Compare: ${why}` }); removed++; }
+    const { error: upErr } = await supabase.from("jobs").update(patch).eq("id", f.id);
+    if (upErr) throw new Error(`Saving stats failed: ${upErr.message}`);
+  }
+  const ranked = rankByCompetition(keep);
   for (const [id, stats] of ranked) {
     const { error: upErr } = await supabase.from("jobs").update({ stats, stats_at: now }).eq("id", id);
     if (upErr) throw new Error(`Saving stats failed: ${upErr.message}`);
   }
-  return { compared: ranked.size, failed: failed.length, failed_titles: failed.slice(0, 10) };
+  return { compared: fresh.length, kept: ranked.size, removed, failed: failed.length, failed_titles: failed.slice(0, 10) };
 }

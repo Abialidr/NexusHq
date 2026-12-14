@@ -11,10 +11,11 @@
 //     add --listings=20 --shortlist=15          this run's accepted (never-seen) listings and shortlist % (instead of the admin's)
 //     add --hours=8 --progress=2                scout time cap (default 10 h) and progress report every N minutes (default 2)
 //     add --classic-search                      old one-shot search rounds instead of the scout
+//     add --estimate=1 --repeat=3               auto-repeat: 1 h slot per run, then 3 h gap, then run again (instead of the admin's)
 //   npm run worker -- check                     are the 3 CLIs signed in and connected to the Upwork MCP? (exit 0/1)
 //   npm run worker -- keys set worker_password  store the worker's Supabase password (typed characters are shown)
 //   npm run worker -- keys list | unset worker_password
-import { MCP_CLI_CAPS, MCP_CLIS } from "@nexushq/shared";
+import { MCP_CLI_CAPS, MCP_CLIS, nextAutoRunAt } from "@nexushq/shared";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import os from "node:os";
 import { readFileSync } from "node:fs";
@@ -109,6 +110,9 @@ const findLimits = {
   maxJobs: numFlag("listings"), shortlistPercent: numFlag("shortlist"), hours: numFlag("hours"), progressMin: numFlag("progress"),
   classicSearch: flag("classic-search") !== null,
 };
+// --estimate=H and --repeat=H override the Search agent's "Run time estimate" and "Repeat every" from the admin.
+// Auto-repeat runs also reuse the --listings/--shortlist/--hours/--progress flags above.
+const repeatFlags = { runEstimateHours: numFlag("estimate"), repeatGapHours: numFlag("repeat") };
 
 // All three CLIs installed and signed in, and each connected to the Upwork MCP. Prints one line per check, saves the
 // result to worker_status (so the admin shows it too) and returns whether everything passed.
@@ -273,6 +277,7 @@ async function runWorker() {
         continue; // drain the queue before sleeping
       }
       if (Date.now() - lastBeat > HEARTBEAT_MS) {
+        if (await autoRunIfDue(supabase, status)) { lastBeat = Date.now(); continue; }
         await resetOrphanedRuns(supabase);
         await syncSecrets(supabase);
         status.row.hardware = { ...status.row.hardware, freeRamGb: (await detectHardware()).freeRamGb };
@@ -292,6 +297,37 @@ const [cmd, ...rest] = process.argv.slice(2);
   console.error(e.message);
   process.exit(1);
 });
+
+// Auto-repeat (Search agent → "Repeat every"): when the worker is idle and the last run's slot + gap has passed, start a
+// Find jobs run with the admin's settings. Never overlaps: it is only called between commands, and skips while a run is open.
+// Nothing happens until there is at least one finished run to time from.
+async function autoRunIfDue(supabase: SupabaseClient, status: Status): Promise<boolean> {
+  const search = (await loadAgentConfigs(supabase)).find((c) => c.agent === "search");
+  const opts = {
+    ...search?.options,
+    runEstimateHours: repeatFlags.runEstimateHours ?? search?.options.runEstimateHours,
+    repeatGapHours: repeatFlags.repeatGapHours ?? search?.options.repeatGapHours,
+  };
+  if (!opts.repeatGapHours) return false;
+  const { data } = await supabase.from("job_runs").select("started_at, finished_at, status").order("started_at", { ascending: false }).limit(1);
+  const last = (data as { started_at: string; finished_at: string | null; status: string }[] | null)?.[0] ?? null;
+  if (!last || last.status === "running" || last.status === "stopping") return false;
+  const due = nextAutoRunAt(opts, last);
+  if (!due || Date.now() < due.getTime()) return false;
+  log(`→ auto-repeat: next run was due ${due.toISOString().slice(11, 16)} UTC, starting Find jobs`);
+  const beat = setInterval(() => { status.save().catch(() => {}); }, HEARTBEAT_MS);
+  try {
+    await syncSecrets(supabase);
+    const r = await runFindJobs(supabase, findJobs ?? "", { ...findLimits, onLog: (line) => console.log(`  ${line}`) });
+    log(`✓ auto-repeat run ${r.run_id}: ${r.new} saved, ${r.shortlisted} shortlisted, ${r.drafted} drafted`);
+  } catch (e) {
+    log(`✗ auto-repeat run: ${(e as Error).message}`); // the failed run's finish time starts the next slot + gap
+  } finally {
+    clearInterval(beat);
+  }
+  await status.save();
+  return true;
+}
 
 // Only called while no command is running, so any run still marked running/stopping lost its worker (crash or restart).
 async function resetOrphanedRuns(supabase: SupabaseClient) {

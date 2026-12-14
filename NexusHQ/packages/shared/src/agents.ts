@@ -18,6 +18,10 @@ export interface AgentOptions {
   effort?: "low" | "medium" | "high" | "xhigh" | "max"; // Claude Code / Codex CLI only: thinking effort passed to the CLI
   dailyCap?: number;
   maxListings?: number;      // Search agent: listings to collect per Find jobs run (LISTINGS_LIMITS)
+  // Search agent auto-repeat: each run gets a time slot of runEstimateHours (a run that ends early waits out the rest),
+  // then the worker waits repeatGapHours and starts the next run. repeatGapHours unset = no auto-repeat.
+  runEstimateHours?: number;
+  repeatGapHours?: number;
   shortlistPercent?: number; // Filter & rank agent: % of collected listings to shortlist and draft (SHORTLIST_LIMITS)
   instructions?: string;     // any agent: your own rules, added to the end of its prompt (INSTRUCTIONS_MAX chars)
   maxCostUsd?: number;       // Filter & rank agent: stop AI calls in a run once reported cost passes this (COST_LIMITS)
@@ -30,6 +34,15 @@ export interface AgentOptions {
 
 export const LISTINGS_LIMITS = { min: 10, max: 300, default: 40 };
 export const SHORTLIST_LIMITS = { min: 1, max: 25, default: 10 };
+export const REPEAT_LIMITS = { estimateDefault: 1, estimateMax: 12, gapMin: 0.25, gapMax: 48 };
+
+// When the next automatic Find jobs run is due: start + max(actual run time, estimate) + gap. Null when auto-repeat is off.
+export function nextAutoRunAt(o: AgentOptions, last: { started_at: string; finished_at: string | null } | null): Date | null {
+  if (!o.repeatGapHours || !last?.finished_at) return null;
+  const h = 3_600_000;
+  const slotEnd = Math.max(Date.parse(last.finished_at), Date.parse(last.started_at) + (o.runEstimateHours ?? REPEAT_LIMITS.estimateDefault) * h);
+  return new Date(slotEnd + o.repeatGapHours * h);
+}
 export const COST_LIMITS = { min: 0.1, max: 50 };
 export const INSTRUCTIONS_MAX = 2000;
 

@@ -77,11 +77,22 @@ export async function saveRow(section: string, id: string | null, values: Values
   if (!def) return { ok: false, error: "Unknown section" };
 
   const row: Values = {};
+  const privateVals: { table: "project_backstories"; k: string; v: unknown }[] = [];
   for (const f of allFields(def)) {
     if (!(f.k in values)) continue;
-    row[f.k] = coerce(f, values[f.k]);
-    if (f.required && !row[f.k]) return { ok: false, error: `${f.label} is required.` };
+    const v = coerce(f, values[f.k]);
+    if (f.required && !v) return { ok: false, error: `${f.label} is required.` };
+    if (f.privateTable) privateVals.push({ table: f.privateTable, k: f.k, v });
+    else row[f.k] = v;
   }
+  // Admin-only side table (project backstory): never a column on the public row.
+  const savePrivate = async (rowId: string): Promise<ActionResult> => {
+    for (const p of privateVals) {
+      const { error } = await supabase.from(p.table as never).upsert({ project_id: rowId, [p.k]: p.v, updated_at: new Date().toISOString() } as never);
+      if (error) return fail(error);
+    }
+    return { ok: true };
+  };
   if (def.slug && !row.slug) row.slug = slugify(str(row[def.titleKey])) || crypto.randomUUID().slice(0, 8);
   if (def.table === "articles" && typeof row.body_md === "string") {
     row.read_minutes = Math.max(1, Math.round(row.body_md.split(/\s+/).filter(Boolean).length / 220));
@@ -91,6 +102,8 @@ export async function saveRow(section: string, id: string | null, values: Values
   if (id) {
     const { error } = await supabase.from(def.table as ListTable).update(row as never).eq("id", id);
     if (error) return fail(error);
+    const priv = await savePrivate(id);
+    if (!priv.ok) return priv;
     revalidatePath(`/${section}`);
     return { ok: true, id };
   }
@@ -99,6 +112,8 @@ export async function saveRow(section: string, id: string | null, values: Values
   row.sort_order = ((last?.[0] as { sort_order?: number } | undefined)?.sort_order ?? -1) + 1;
   const { data, error } = await supabase.from(def.table as ListTable).insert(row as never).select("id").single();
   if (error) return fail(error);
+  const priv = await savePrivate(data.id);
+  if (!priv.ok) return priv;
   revalidatePath(`/${section}`);
   return { ok: true, id: data.id };
 }
@@ -231,6 +246,8 @@ export async function saveAgentSettings(agent: string, values: Values): Promise<
     dailyCap: numOpt(o.dailyCap, 0, 100_000),
     // Role-specific sizes; stored only on the agent they belong to.
     maxListings: agent === "search" ? numOpt(o.maxListings, LISTINGS_LIMITS.min, LISTINGS_LIMITS.max) : undefined,
+    runEstimateHours: agent === "search" ? numOpt(o.runEstimateHours, 0.25, 12) : undefined,
+    repeatGapHours: agent === "search" ? numOpt(o.repeatGapHours, 0.25, 48) : undefined,
     shortlistPercent: agent === "filter" ? numOpt(o.shortlistPercent, SHORTLIST_LIMITS.min, SHORTLIST_LIMITS.max) : undefined,
     maxCostUsd: agent === "filter" ? numOpt(o.maxCostUsd, COST_LIMITS.min, COST_LIMITS.max) : undefined,
     gateMinHourly: agent === "filter" ? numOpt(o.gateMinHourly, 0, 500) : undefined,

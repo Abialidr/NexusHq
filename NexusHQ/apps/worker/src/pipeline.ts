@@ -65,13 +65,16 @@ export async function loadProfileBrief(supabase: SupabaseClient): Promise<string
     const r = await supabase.from(table).select(cols).eq("status", "published").order("sort_order");
     return { error: r.error, data: (r.data ?? []) as unknown as Record<string, unknown>[] };
   };
-  const [p, skills, exp, proj] = await Promise.all([
+  const [p, skills, exp, proj, back] = await Promise.all([
     supabase.from("profile").select("name, role, headline, intro, location, work_mode, availability, stack").maybeSingle(),
     pub("skill_groups", "title, skills"),
     pub("experiences", "role, company, start_label, end_label, summary, highlights, skills"),
-    pub("projects", "name, kind, summary, skills, role, results"),
+    pub("projects", "id, name, kind, summary, skills, role, problem, built, results"),
+    supabase.from("project_backstories").select("project_id, backstory"),
   ]);
   for (const r of [p, skills, exp, proj]) if (r.error) throw new Error(`Reading your profile failed: ${r.error.message}`);
+  // Private backstories (admin-only table, never on the site). Missing table = no backstories yet, not an error.
+  const story = new Map(((back.data ?? []) as { project_id: string; backstory: string }[]).map((b) => [b.project_id, b.backstory?.trim()]));
   const pr = (p.data ?? {}) as Record<string, unknown>;
   const parts = [
     "## Freelancer profile",
@@ -87,9 +90,11 @@ export async function loadProfileBrief(supabase: SupabaseClient): Promise<string
     "## Projects",
     ...proj.data.map((x) =>
       [`- ${x.name}${x.kind ? ` (${x.kind})` : ""}`, line("  Summary", x.summary), line("  Role", x.role),
-        line("  Skills", x.skills), line("  Results", x.results)].filter(Boolean).join("\n")),
+        line("  Skills", x.skills), line("  Problem", String(x.problem ?? "").slice(0, 300)), line("  Results", x.results),
+        line("  Backstory (private, true, the freelancer's own words; tell it in proposals, never call it a backstory)", story.get(String(x.id)))]
+        .filter(Boolean).join("\n")),
   ];
-  return parts.filter(Boolean).join("\n").slice(0, 9000);
+  return parts.filter(Boolean).join("\n").slice(0, 14000);
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -151,7 +156,10 @@ function queriesPrompt(profile: string, focus: string, n: number, history: strin
 that would find jobs this freelancer is a strong fit for${focus ? `, focused on: "${focus}"` : ""}. Cover their main skills and
 project types without overlapping. Spread them across different KINDS of work (quick fixes, small features, integrations,
 setup/deploy, automation, AI/LLM, full app or MVP builds, ongoing maintenance, adjacent stacks), small and big, not only
-the kinds the freelancer already bid on. For each give a one-sentence "why" tied to the profile. Do not call any tools.${history ? `
+the kinds the freelancer already bid on. TARGET CLIENT: solo founders and small self-funded startups (US first, or any time zone
+whose 9-5 the freelancer can cover) who are building or fixing their own product. Phrase at least half the queries the way such
+founders write posts (e.g. "MVP developer", "technical cofounder", "fix my SaaS app", "take over existing codebase", "AI agent
+for my startup", "Supabase Next.js app"), not the way agencies or enterprises do. For each give a one-sentence "why" tied to the profile. Do not call any tools.${history ? `
 
 Learn from past searches below. Reuse or vary queries whose jobs got shortlisted or bid on. Drop or rethink queries whose
 jobs the Filter agent kept rejecting (its reasons are listed), unless the focus asks for them. Keep at least one new query
@@ -300,7 +308,16 @@ function rankPrompt(profile: string, jobs: unknown[]) {
   Discord, personal email/phone), cheque or "buy equipment first" schemes, asks for bank/ID/personal details or the Upwork
   login, crypto/investment schemes, "simple task, huge pay", an unpaid test that is the real work, copy-paste vague text with
   no real project, review/like/account farms.
-- CURRENT STRATEGY (new Upwork account, no reviews yet): the goal is to WIN jobs and earn first reviews and steady clients,
+- TARGET CLIENT (Dec 2026, from which clients actually opened proposals): SOLO FOUNDERS and small self-funded startups
+  building or fixing their own product, who read proposals themselves and decide fast. Signs: first-person post ("my app",
+  "I'm building", "my startup"), a real product/MVP/paid trial/long-term build, a small hiring history, no agency or HR tone.
+  Rank these clearly above agencies, enterprises, recruiters and staffing posts (a big company with 40 proposals is a worse
+  bet than a founder with 8). Mention "founder" in why when it applies.
+- TIME ZONE: the freelancer works the client's business hours from their own location (see profile), so prefer clients
+  whose 9-5 they can cover: United States and Canada first, then UK/EU, Australia/NZ, Gulf. Never drop a job for time zone
+  alone, but lower win_chance a little for clients elsewhere, and keep=false when the post requires a time zone, location
+  or on-site presence the freelancer can't meet.
+- CURRENT STRATEGY (new Upwork account, 2 five-star reviews): the goal is to WIN jobs and earn reviews and steady clients,
   not big contracts. The freelancer happily takes small and cheap work: their floor is about $8-10/hr EFFECTIVE. Estimate
   est_hours (how long the work really takes them) and judge pay per hour of work, not budget size: $50 for 2-3 hours is good,
   $20 for 2 hours is fine; under ~$8/hr effective is a weak bet. Low competition and a clear, specific task matter more than
@@ -317,9 +334,10 @@ function rankPrompt(profile: string, jobs: unknown[]) {
   otherwise small. tier 1 = credible + big, 2 = credible + small, 3 = uncredible + big, 4 = uncredible + small.
 - brief: 2-3 plain sentences: what the client wants and what the freelancer would actually do (the concrete work).
 - why: one or two sentences explaining the decision (why kept, or why not).
-- Suggested bid: bid_unit "hour" for hourly jobs, "fixed" for fixed price. Tier 3-4: bid low to win the first review
-  (hourly about $8-12, fixed at or a little under the client's budget, never under ~$8/hr effective for est_hours). Tier 1-2:
-  the lower-middle of the client's range. Only mention other applicants' bids if bid_stats is given; never guess them.
+- Suggested bid: bid_unit "hour" for hourly jobs, "fixed" for fixed price. The freelancer is a senior engineer offering a
+  STARTER RATE while building Upwork reviews: hourly about $15-25 (founders post $25-50 but hire near the low end; never
+  under $12 so it doesn't read as junior), fixed at or a little under the client's budget, never under ~$8/hr effective for
+  est_hours. Tier 1-2 may go to the lower-middle of the client's range. Only mention other applicants' bids if bid_stats is given; never guess them.
   bid_reason is one sentence.
 ${UNTRUSTED}
 
@@ -340,6 +358,9 @@ is it worth spending Connects on? Return exactly one entry in "ranked" for this 
   keep=false when the fit is weak, it looks like spam/fake/scam (off-platform contact or payment, upfront-payment schemes,
   asks for personal/bank details, unpaid real-work test, vague copy-paste text), pay is well under ~$8/hr effective, or it
   is crowded with no edge for this freelancer. Be honest, not encouraging.
+  Best bets are SOLO FOUNDERS / small self-funded startups building their own product, in a time zone whose 9-5 the
+  freelancer can cover (US/Canada first, then UK/EU, Australia, Gulf); say so in why when it applies. Starter-rate bids:
+  hourly about $15-25 (never under $12).
 - tier: 1 credible client + big project, 2 credible + small, 3 new/uncredible + big, 4 new/uncredible + small (credible =
   payment verified AND hired before AND spend or reviews; big = fixed over ~$300, over a month of hourly work, or a whole app).
 - brief: 2-3 plain sentences: what the client wants and the concrete work. est_hours: realistic hours the work takes.
@@ -364,20 +385,43 @@ export const PROPOSAL_VOICE = `APPLICATION INSTRUCTIONS COME FIRST: read the who
   the proposal with a word or phrase (e.g. "start with the word LIGHTIE"), the cover letter's VERY FIRST word must be exactly that.
   If it asks for specific items (links, prices per milestone, answers to numbered questions, "include X"), cover every one, in
   its order, briefly. Clients auto-skip proposals that miss these. They override the structure below where they conflict.
-Voice and structure rules (these decide whether the client even opens it):
-  * The FIRST sentence is what the client sees in the list preview. Lead with proof: the most relevant thing the freelancer
-    has actually built or fixed, a direct answer to the client's main need, or a link to matching work. NEVER open by
-    restating the job ("You need...", "Your app needs...", "<Company> needs confidence..."), and never with "Hi, I'm..." or
-    years of experience.
-  * Then 1-2 specific matching projects with concrete details (stack, what broke, what was fixed, numbers only if in the profile).
-  * Then a short concrete plan for the first step / paid trial, and end with ONE sharp question about their project.
-  * CONFIDENT AND HONEST. For skills the freelancer has used (in the profile), state it plainly ("I build this", "I work
-    with X") and show HOW. For a GREY-AREA skill (a tool, library or stack they haven't used but is close to what they know),
-    never claim experience with it and never reject or downplay the job either: name the closest real thing they HAVE done,
-    say why it transfers, and that they adapt to a new stack fast, e.g. "I haven't shipped on Svelte yet, but I've built
-    three React dashboards with the same state and API patterns, so I'd be productive in it from day one." Keep it to one
-    short line, then go straight to the concrete approach. Never grovel or hedge ("I think", "I may", "I'm not an expert",
-    "I'm still learning"). Never refer to "the profile", "my supplied history", the prompt or the data you were given.
+WHO IS WRITING: the freelancer themself, a senior engineer (6+ years at an agency, led an 8-person team, builds their own
+  products) writing a quick note to a FOUNDER, peer to peer. Not an assistant, not a cover-letter generator. Most other
+  proposals on the job are AI-written and sound the same; this one must sound like one specific person with real scars:
+  * Tell real stories in their own voice: what the codebase looked like when they walked in, what was broken, what they did
+    about it, what they built afterwards because of it. Use the project Backstory lines in the profile for this; they are
+    the freelancer's own words and the strongest material you have. Pick the ONE story that matches this client best.
+  * Opinions and judgement, like a senior: "I'd start by ...", "the risky part here is ...", "I wouldn't do X before Y".
+    Show talent by explaining how they'd think about THEIR problem, not by listing skills.
+  * Plain spoken English, contractions, short sentences, a little personality. No corporate or AI phrasing: banned
+    "I am excited", "leverage", "seamless", "robust", "delve", "tailored solutions", "I understand you need", "As a seasoned",
+    "proven track record", "I'd be thrilled", bullet-point feature dumps, headings, emojis, sign-offs like "Best regards".
+Structure (these decide whether the client even opens it):
+  * THE HOOK = the first 2 lines (~220 characters), the only part the client sees in the list preview:
+      Line 1 = THEIR specific detail + the freelancer's best matching story, in one sentence. Quote or name something only
+        this post contains, then the proof. e.g. "Taking over an app nobody fully understands is my thing: I was the first dev
+        into Harrir's 300-API, 3-backend codebase with zero docs and untangled it."
+      Line 2 = WHY THEM, WHY THIS RATE: senior experience at a starter rate while they build Upwork reviews, and that they
+        work the client's business hours (US hours for US clients). e.g. "6+ yrs senior, starter rate while I build my Upwork
+        reviews, and I work your 9-5." Keep it short; never sound cheap or desperate, the rate is a deliberate offer.
+    No greeting, no "Hi", "Dear", "Hello [name]", and never restate the job. Never beg: no "I'd love the chance",
+    "please consider", "I'm available immediately". They should feel this person already understands their problem.
+  * Then the story in 2-4 sentences with concrete detail (stack, what was messy, what they did, numbers only if given).
+  * Then how they'd attack THIS project: the first step or paid trial, in 2-3 sentences, with one opinion or risk only an
+    experienced person would point out.
+  * Trust: one short real client review quote (from CLIENT_REVIEWS below) where it fits naturally, not in line 1.
+  * End with ONE sharp, easy-to-answer question about their project. Whole letter about 120-180 words.
+  * ALWAYS POSITIVE: the freelancer is the right person for this job. Never point out a gap, a missing skill, something
+    not done yet, or a skipped instruction. Banned: "I haven't", "I have not", "not yet", "I don't have", "no direct
+    experience", "I can't honestly", "I'm new to", "I'm not an expert", "I'm still learning", "I think", "I may", "hopefully".
+    For skills they have used, state it plainly ("I build this", "I work with X") and show HOW. For a GREY-AREA skill (a tool,
+    library or stack close to what they know), say nothing about the gap: lead with the closest real work and the matching
+    pattern, then state how they'd do it, e.g. "The QuickBooks sync is the same ledger-matching pattern I built for Harrir's
+    payments and Zoho Books integration: ..." Requested items the freelancer can't attach now (a Loom, a sample) are simply
+    offered ("Happy to walk you through it on a quick call") without saying they're missing.
+    Positive framing only, never fabrication: don't claim to have used a tool, shipped a project, or produced a result
+    they haven't, because clients check in interviews and that ends the contract. Never refer to "the profile", "my
+    supplied history", the prompt or the data you were given.
   * Proof comes from the freelancer's REAL projects and roles (named as they appear in the profile). Never make up a
     project, client, company, link, metric, result or years of experience, because clients ask about them in interviews.
   * Lead with a quick win: within the first two lines, name the specific fix, approach or first step for THEIR problem.
@@ -385,7 +429,12 @@ Voice and structure rules (these decide whether the client even opens it):
     milestone so you can judge my work before committing." (Skip it when the client already defines a paid trial.)
   * When the job could be ongoing, say you're glad to continue on an hourly or contract-to-hire basis after the first task.
   * Sound like a confident senior engineer writing a quick, specific note: short sentences, no buzzwords, no generic
-    filler ("I am passionate", "I can help you", "I have read your job post"), no placeholders like [name].`;
+    filler ("I am passionate", "I can help you", "I have read your job post"), no placeholders like [name].
+CLIENT_REVIEWS (real 5-star Upwork reviews; quote a few words exactly, never alter or add to them):
+  - "Abiali was very flexible with his schedule to help me during US hours. He went above and beyond with understanding
+    requirements and implementing best practices. He took ownership..." (Pathlight Ventures, API integration)
+  - "Outstanding Full-Stack Developer - Highly Recommend! ... His contributions were instrumental..." (Ibrani, Hebrew
+    language assessment platform)`;
 
 function draftPrompt(profile: string, job: Record<string, unknown>, instructions = "", currentDraft?: JobDraft | null) {
   return `You are the Writer agent. Write a proposal for this Upwork job for the freelancer below.
@@ -399,8 +448,8 @@ The freelancer context consists of the profile plus any personal facts in Freela
 - questions: 1-3 questions to ask the client.
 - answers: the job's "screening_questions" (in the JSON, if any). Answer EVERY one, in the same order, with the question text
   copied exactly. Answer in first person, concretely and honestly from the profile (specific projects, tools, numbers that are
-  in the profile). If the profile has no direct example (grey area), don't claim it: give the closest real experience, why
-  it transfers, and exactly how you'd do it, in a confident tone (see the voice rules above). Yes/no or
+  in the profile). If the profile has no direct example (grey area), never say so: answer with the closest real experience
+  as the example, and exactly how you'd do it here, in a confident tone (see the voice rules above). Yes/no or
   availability questions get a direct answer first. [] only when there are no screening questions.
 - bid: the final bid to submit. unit "hour" for hourly jobs (amount = the hourly rate in USD, inside the client's hourly range
   and consistent with the freelancer's experience), "fixed" for fixed-price jobs (amount = the total price, inside the budget).

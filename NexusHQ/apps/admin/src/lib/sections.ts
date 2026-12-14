@@ -14,6 +14,7 @@ export interface Field {
   hint?: string;
   required?: boolean;
   placeholder?: string;
+  privateTable?: "project_backstories"; // stored in this admin-only side table, never on the public row
 }
 export type FieldGroup = { group: string; fields: Field[] };
 
@@ -126,6 +127,11 @@ export const LIST_SECTIONS: Record<string, SectionDef> = {
         { k: "decisions", label: "Key decisions", type: "lines", full: true },
         { k: "results", label: "Results", type: "textarea", full: true },
         { k: "quote_testimonial_id", label: "Client quote", type: "select", full: true, hint: "Pick from approved testimonials" },
+      ] },
+      { group: "Backstory (private, for agents)", fields: [
+        { k: "backstory", label: "Backstory", type: "textarea", full: true, privateTable: "project_backstories",
+          hint: "Never shown on the site. The real story the Writer can tell in proposals: what state it was in when you joined, what was messy, what you untangled, numbers, what only you know.",
+          placeholder: "e.g. First dev on it: 300+ APIs, 3 backends, 2 frontends, zero docs, unknown envs. I mapped it, cleaned it up, then led 8 devs on it…" },
       ] },
       publishing,
     ],

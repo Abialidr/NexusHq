@@ -109,18 +109,42 @@ function percentiles(values: (number | null)[], lowerIsBetter: boolean): (number
   });
 }
 
+// Compare competition drops jobs that are a waste of Connects (the Job radar's goal: the best chance the client opens
+// your proposal and hires you). Upwork exposes no "client viewed proposals" flag, so "client is active" means at least
+// one invite sent or one applicant invited to interview on this posting.
+export const COMPARE_RULES = { maxProposals: 70, graceHours: 3 };
+export const proposalCount = (s: JobStats) =>
+  s.proposals ?? (s.proposals_tier ? TIER_GUESS.find(([re]) => re.test(s.proposals_tier!))?.[1] ?? null : null);
+
+/** Why Compare competition removes this job, or null to keep it. publishedAt: the job's posting time (ISO) if known. */
+export function compareDropReason(s: JobStats, publishedAt?: string | null, now = Date.now()): string | null {
+  if (s.closed) return "Job is closed";
+  if ((s.hired ?? 0) > 0) return `Client already hired (${s.hired})`;
+  if (s.proposals != null && s.proposals > COMPARE_RULES.maxProposals) return `${s.proposals} proposals: too crowded (over ${COMPARE_RULES.maxProposals})`;
+  const ageH = publishedAt && Date.parse(publishedAt) ? (now - Date.parse(publishedAt)) / 3_600_000 : Infinity;
+  if (ageH < COMPARE_RULES.graceHours) return null; // too new to expect client activity yet
+  const activityKnown = s.invites_sent != null || s.interviewing != null || s.offered != null;
+  if (!activityKnown) return "No client activity data from Upwork";
+  if ((s.invites_sent ?? 0) === 0 && (s.interviewing ?? 0) === 0 && (s.offered ?? 0) === 0)
+    return `Client inactive: no invites or interviews after ${Number.isFinite(ageH) ? `${Math.floor(ageH)} h` : "posting"}`;
+  return null;
+}
+
 /**
- * Ranks jobs against each other (best = least competition). It judges by comparison, not thresholds: everything in the
- * batch may be good, the question is which stands out. Weights: crowding 55%, how far hiring has progressed 25%, client
- * quality 20%. Jobs that are closed or already hired/offered are pushed to the bottom. Returns stats with the score fields set.
+ * Ranks jobs against each other: best = the highest chance the client opens your proposal and hires you. Weights:
+ * crowding 50% (fewer proposals), client activity 30% (invites/interviews prove the client is reviewing applicants now;
+ * a little activity is best, a lot means the shortlist is filling), client quality 20%. Offers push a job down.
  */
 export function rankByCompetition(items: { id: string; stats: JobStats }[]): Map<string, JobStats> {
-  const crowd = items.map(({ stats: s }) => s.proposals ?? (s.proposals_tier ? TIER_GUESS.find(([re]) => re.test(s.proposals_tier!))?.[1] ?? null : null));
-  const pressure = items.map(({ stats: s }) => s.hired == null && s.offered == null && s.interviewing == null && s.invites_sent == null ? null
-    : (s.hired ?? 0) * 3 + (s.offered ?? 0) * 3 + (s.interviewing ?? 0) + (s.invites_sent ?? 0) * 0.5);
+  const crowd = items.map(({ stats: s }) => proposalCount(s));
+  const activity = items.map(({ stats: s }) => {
+    if (s.interviewing == null && s.invites_sent == null) return null;
+    const a = (s.interviewing ?? 0) + (s.invites_sent ?? 0) * 0.5;
+    return a === 0 ? 0 : a <= 6 ? 1 : Math.max(0.3, 1 - (a - 6) / 20); // active but not saturated scores highest
+  });
   const hire = percentiles(items.map(({ stats: s }) => s.client_hire_rate), false);
   const feedback = percentiles(items.map(({ stats: s }) => s.client_feedback), false);
-  const pCrowd = percentiles(crowd, true), pPressure = percentiles(pressure, true);
+  const pCrowd = percentiles(crowd, true), pPressure = activity;
   const weighted = (parts: [number | null, number][]) => {
     const used = parts.filter(([v]) => v != null) as [number, number][];
     const total = used.reduce((a, [, w]) => a + w, 0);
@@ -129,7 +153,7 @@ export function rankByCompetition(items: { id: string; stats: JobStats }[]): Map
   const scored = items.map((it, i) => {
     const s = it.stats;
     const clientQ = weighted([[hire[i], 1], [feedback[i], 1]]);
-    let raw = weighted([[pCrowd[i], 0.55], [pPressure[i], 0.25], [hire[i] == null && feedback[i] == null ? null : clientQ, 0.2]]);
+    let raw = weighted([[pCrowd[i], 0.5], [pPressure[i], 0.3], [hire[i] == null && feedback[i] == null ? null : clientQ, 0.2]]);
     if (s.closed || (s.hired ?? 0) > 0 || (s.offered ?? 0) > 0) raw *= 0.25; // already moving: a weaker bet than an untouched job
     return { id: it.id, stats: s, raw, crowd: crowd[i] };
   });
@@ -141,6 +165,7 @@ export function rankByCompetition(items: { id: string; stats: JobStats }[]): Map
       s.closed ? "closed" : null,
       s.proposals != null ? `${s.proposals} proposals` : s.proposals_tier ? `${s.proposals_tier} proposals` : "proposal count unknown",
       s.interviewing ? `${s.interviewing} interviewing` : null,
+      s.invites_sent ? `${s.invites_sent} invited` : null,
       s.hired ? `${s.hired} hired` : null,
       s.offered ? `${s.offered} offered` : null,
       s.client_hire_rate != null ? `client hires ${Math.round(s.client_hire_rate)}%` : null,

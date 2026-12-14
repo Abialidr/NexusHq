@@ -312,6 +312,25 @@ function AgentCard({ agent, row, status, hw, online, send, now }: {
             </span>
           </div>
         )}
+        {agent.id === "search" && (
+          <div className="field">
+            <label htmlFor={`est-${agent.id}`}>Run time estimate (hours)</label>
+            <input id={`est-${agent.id}`} type="number" min={0.25} max={12} step={0.25}
+              value={draft.options.runEstimateHours ?? ""} placeholder="1" onChange={(e) => setOpt("runEstimateHours", e.target.value)} />
+            <span className="hint">The time slot one run gets. If a run finishes early, the worker waits out the rest of the slot before the gap starts.</span>
+          </div>
+        )}
+        {agent.id === "search" && (
+          <div className="field">
+            <label htmlFor={`gap-${agent.id}`}>Repeat every (hours after the slot)</label>
+            <input id={`gap-${agent.id}`} type="number" min={0.25} max={48} step={0.5}
+              value={draft.options.repeatGapHours ?? ""} placeholder="off" onChange={(e) => setOpt("repeatGapHours", e.target.value)} />
+            <span className="hint">
+              Leave empty to turn auto-repeat off. Example: estimate 1 h, gap 3 h: a run starting at 12:00 ends at 12:40, waits until
+              1:00 (slot), then 3 h, and the next run starts at 4:00. Only while the worker is running.
+            </span>
+          </div>
+        )}
         {agent.id === "filter" && (
           <div className="field">
             <label htmlFor={`pct-${agent.id}`}>Shortlist %</label>

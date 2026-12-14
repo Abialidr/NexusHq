@@ -42,10 +42,15 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
 
   // Projects can quote an approved testimonial.
   let options;
+  let rows = (data ?? []) as Record<string, unknown>[];
   if (section === "projects") {
+    // Private backstory lives in an admin-only side table; merge it in for the editor only.
+    const { data: b } = await supabase.from("project_backstories" as never).select("project_id, backstory");
+    const byId = new Map(((b ?? []) as { project_id: string; backstory: string }[]).map((x) => [x.project_id, x.backstory]));
+    rows = rows.map((r) => ({ ...r, backstory: byId.get(String(r.id)) ?? "" }));
     const { data: t } = await supabase.from("testimonials").select("id, name, pull_quote, quote").eq("state", "approved").order("created_at", { ascending: false });
     options = { quote_testimonial_id: (t ?? []).map((x) => ({ value: x.id, label: `${x.name}: “${(x.pull_quote || x.quote).slice(0, 60)}”` })) };
   }
 
-  return <SectionList key={section} section={section} rows={(data ?? []) as never} options={options} />;
+  return <SectionList key={section} section={section} rows={rows as never} options={options} />;
 }

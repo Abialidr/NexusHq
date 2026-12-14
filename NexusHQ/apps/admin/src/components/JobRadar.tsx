@@ -136,7 +136,7 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
   const comparing = pending.some((p) => p.kind === "refresh_job_stats");
   const wasComparing = useRef(false);
   useEffect(() => {
-    if (wasComparing.current && !comparing) { setSortBy("competition"); toast("Competition compared. Sorted from least to most competition."); }
+    if (wasComparing.current && !comparing) { setSortBy("competition"); toast("Compared. Junk moved to Filtered out; the rest sorted by best chance the client opens your proposal."); }
     wasComparing.current = comparing;
   }, [comparing, toast]);
   const compare = () => start(async () => {
@@ -317,7 +317,7 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
           </div>
           <span className="faint" aria-live="polite">{timeJobs.length} of {jobs.length} loaded jobs</span>
           {<button className="btn sm primary" onClick={compare} disabled={!online || comparing || busy || needsMigration || invalidRange || !list.length}
-            title={!online ? "The worker is offline" : "Reads live Upwork stats for the jobs shown below and sorts them from least to most competition. Nothing is hidden."}>
+            title={!online ? "The worker is offline" : "Reads live Upwork stats for the jobs shown below. Moves junk to Filtered out (closed or hired, over 70 proposals, or no client invites/interviews 3+ hours after posting) and sorts the rest by best chance the client opens your proposal."}>
             <Icon name="search" /> {comparing ? "Comparing competition…" : `Compare competition (${Math.min(list.length, 60)})`}
           </button>}
           <label className="field">

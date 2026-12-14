@@ -114,7 +114,14 @@ export function notifyDraft(a: DraftAlert): Promise<void> {
   if (a.picks?.length) parts.push(`<b>Attach these 4 portfolio projects</b>\n${a.picks.slice(0, 4).map((p, i) => `${i + 1}. <b>${esc(p.name)}</b> — ${esc(p.why)}`).join("\n").slice(0, 3500)}`);
   if (a.highlights?.length) parts.push(`<b>Resume highlights</b>\n${a.highlights.map((h) => `• ${esc(h)}`).join("\n").slice(0, 3500)}`);
   const buttons: Button[] | undefined = a.jobId ? [["✅ I will bid", `bid:${a.jobId}`], ["⏭ Skip", `skip:${a.jobId}`]] : undefined;
-  return (async () => { for (let i = 0; i < parts.length; i++) await notify(parts[i], i === parts.length - 1 ? buttons : undefined); })();
+  // Pack the sections into as few messages as Telegram allows (normally ONE per job); each <pre> block stays tap-to-copy.
+  const msgs: string[] = [];
+  for (const p of parts) {
+    const last = msgs.length ? msgs[msgs.length - 1]! : null;
+    if (last !== null && last.length + p.length + 2 <= 4000) msgs[msgs.length - 1] = `${last}\n\n${p}`;
+    else msgs.push(p);
+  }
+  return (async () => { for (let i = 0; i < msgs.length; i++) await notify(msgs[i]!, i === msgs.length - 1 ? buttons : undefined); })();
 }
 
 // ---- Button taps (Telegram long polling) -------------------------------------------------------------------------
