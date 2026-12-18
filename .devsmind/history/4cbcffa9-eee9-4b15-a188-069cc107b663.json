@@ -1,0 +1,23 @@
+{
+  "id": "4cbcffa9-eee9-4b15-a188-069cc107b663",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.payment_mode",
+  "node_metadata": {
+    "name": "payment_mode",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts",
+    "signature": "payment_mode: str"
+  },
+  "session_id": "838b715f-64b0-4c55-8491-d4bf0aa46cbe",
+  "created_at": "2026-12-16T09:29:59.094Z",
+  "updated_at": "2026-12-16T09:29:59.094Z",
+  "code_snapshot": "payment_mode: str",
+  "reasoning": "What changed: Removed stash conflict markers from four worker files.\nWhy: The current branch already contains the relevant worker functionality and newer ranking and drafting behavior.\nGoal: Resolve the unmerged Git paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-16T09:29:59.094Z",
+      "before": "",
+      "after": "payment_mode: str",
+      "reasoning": "What changed: Removed stash conflict markers from four worker files.\nWhy: The current branch already contains the relevant worker functionality and newer ranking and drafting behavior.\nGoal: Resolve the unmerged Git paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

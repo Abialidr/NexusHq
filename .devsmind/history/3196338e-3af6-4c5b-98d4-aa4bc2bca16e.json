@@ -1,0 +1,23 @@
+{
+  "id": "3196338e-3af6-4c5b-98d4-aa4bc2bca16e",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#FRESH_DAYS",
+  "node_metadata": {
+    "name": "FRESH_DAYS",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts",
+    "signature": "FRESH_DAYS = 3"
+  },
+  "session_id": "eabedf03-d75c-4dd5-ae1a-6afc9de05be9",
+  "created_at": "2026-12-18T05:08:23.970Z",
+  "updated_at": "2026-12-18T05:08:23.970Z",
+  "code_snapshot": "FRESH_DAYS = 3",
+  "reasoning": "What changed: screenPrompt: short/vague posts no longer fit=false; only non-dev, other field or spam. scoutPrompt: (b) real-work check allows short founder posts, reject for vagueness only when you can't tell what's being built; title searches 1-2 words (one preferred) and founder keywords rewritten as 1-2 word titles (MVP, cofounder, SaaS, startup, prototype); posting window 2->3 days (smart_search days_posted and paging); unknown posting date is judged, not skipped; per-session searches 3->5. FRESH_DAYS 2->3 for the classic pipeline.\nWhy: Screening saw only list snippets and dropped founders' two-line posts as vague; title search ANDs every word so the 2-5 word founder phrases like 'fix my SaaS app' returned almost nothing; 3 searches per session and a 2-day window plus skipping unknown-date jobs limited volume.\nGoal: Widen what the scout sees and stop dropping short genuine founder posts, so more jobs reach the shortlist.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-18T05:08:23.970Z",
+      "before": "FRESH_DAYS = 2",
+      "after": "FRESH_DAYS = 3",
+      "reasoning": "What changed: screenPrompt: short/vague posts no longer fit=false; only non-dev, other field or spam. scoutPrompt: (b) real-work check allows short founder posts, reject for vagueness only when you can't tell what's being built; title searches 1-2 words (one preferred) and founder keywords rewritten as 1-2 word titles (MVP, cofounder, SaaS, startup, prototype); posting window 2->3 days (smart_search days_posted and paging); unknown posting date is judged, not skipped; per-session searches 3->5. FRESH_DAYS 2->3 for the classic pipeline.\nWhy: Screening saw only list snippets and dropped founders' two-line posts as vague; title search ANDs every word so the 2-5 word founder phrases like 'fix my SaaS app' returned almost nothing; 3 searches per session and a 2-day window plus skipping unknown-date jobs limited volume.\nGoal: Widen what the scout sees and stop dropping short genuine founder posts, so more jobs reach the shortlist.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

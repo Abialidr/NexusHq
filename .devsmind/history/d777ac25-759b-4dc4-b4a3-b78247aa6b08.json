@@ -1,0 +1,23 @@
+{
+  "id": "d777ac25-759b-4dc4-b4a3-b78247aa6b08",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.fit_score",
+  "node_metadata": {
+    "name": "fit_score",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts",
+    "signature": "fit_score: int"
+  },
+  "session_id": "838b715f-64b0-4c55-8491-d4bf0aa46cbe",
+  "created_at": "2026-12-16T09:29:55.416Z",
+  "updated_at": "2026-12-16T09:29:55.416Z",
+  "code_snapshot": "fit_score: int",
+  "reasoning": "What changed: Removed stash conflict markers from four worker files.\nWhy: The current branch already contains the relevant worker functionality and newer ranking and drafting behavior.\nGoal: Resolve the unmerged Git paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-16T09:29:55.416Z",
+      "before": "",
+      "after": "fit_score: int",
+      "reasoning": "What changed: Removed stash conflict markers from four worker files.\nWhy: The current branch already contains the relevant worker functionality and newer ranking and drafting behavior.\nGoal: Resolve the unmerged Git paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

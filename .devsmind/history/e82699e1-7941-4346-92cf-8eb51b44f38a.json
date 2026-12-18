@@ -1,0 +1,23 @@
+{
+  "id": "e82699e1-7941-4346-92cf-8eb51b44f38a",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#MIN_DRAFT_WIN_CHANCE",
+  "node_metadata": {
+    "name": "MIN_DRAFT_WIN_CHANCE",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts",
+    "signature": "MIN_DRAFT_WIN_CHANCE = 15"
+  },
+  "session_id": "6b784372-f03a-4c37-bb6d-37a86b8d3f7f",
+  "created_at": "2026-12-17T05:55:20.682Z",
+  "updated_at": "2026-12-17T05:55:20.682Z",
+  "code_snapshot": "MIN_DRAFT_WIN_CHANCE = 15",
+  "reasoning": "What changed: Auto-draft loop now skips jobs with no fetched description or win_chance under 15% (draftSkipReason, MIN_DRAFT_WIN_CHANCE) and records 'Not drafted: <reason>'. Writer prompt: firsthand-example questions get a '[Your real example: ...]' placeholder plus a before_sending to-do instead of a generic answer, and no 'open-source/public' claims unless in the profile; proof matched to client size (Harrir/DevsMind for $20k+ or company clients); hours always in the client's local time, never UTC/IST; fixed-price jobs say 'available for follow-up work' instead of 'continue hourly'; line 2 written fresh, banning the 'With/I bring 6+ years' shape.\nWhy: Review of the two Dec 16 drafts: a Replit job with 12% win chance and a delivery job with an empty description were drafted anyway; a screening answer asking for a real AI mistake got a generic method; a $331k client was pitched a small inventory app; hours were shown in UTC to a Chile client; 'continue hourly' on a fixed-price job; line 2 still followed one template; an answer called DevsMind open-source without proof.\nGoal: Drafts only for jobs worth bidding on, with honest answers, proof sized to the client and client-local hours.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-17T05:55:20.682Z",
+      "before": "",
+      "after": "MIN_DRAFT_WIN_CHANCE = 15",
+      "reasoning": "What changed: Auto-draft loop now skips jobs with no fetched description or win_chance under 15% (draftSkipReason, MIN_DRAFT_WIN_CHANCE) and records 'Not drafted: <reason>'. Writer prompt: firsthand-example questions get a '[Your real example: ...]' placeholder plus a before_sending to-do instead of a generic answer, and no 'open-source/public' claims unless in the profile; proof matched to client size (Harrir/DevsMind for $20k+ or company clients); hours always in the client's local time, never UTC/IST; fixed-price jobs say 'available for follow-up work' instead of 'continue hourly'; line 2 written fresh, banning the 'With/I bring 6+ years' shape.\nWhy: Review of the two Dec 16 drafts: a Replit job with 12% win chance and a delivery job with an empty description were drafted anyway; a screening answer asking for a real AI mistake got a generic method; a $331k client was pitched a small inventory app; hours were shown in UTC to a Chile client; 'continue hourly' on a fixed-price job; line 2 still followed one template; an answer called DevsMind open-source without proof.\nGoal: Drafts only for jobs worth bidding on, with honest answers, proof sized to the client and client-local hours.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

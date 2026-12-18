@@ -37,7 +37,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#DraftAlert",
       "name": "DraftAlert",
       "type": "interface",
-      "signature": "export interface DraftAlert {",
+      "signature": "export interface DraftAlert {\r",
       "description": "Fields of a draft-ready alert: job title, link, bid, go/skip verdict and whether it was triggered by an Upwork email (priority).",
       "deprecated": 0
     },
@@ -45,7 +45,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft",
       "name": "notifyDraft",
       "type": "function",
-      "signature": "export function notifyDraft(a: DraftAlert): Promise<void> {",
+      "signature": "export function notifyDraft(a: DraftAlert): Promise<void> {\r",
       "description": "Formats and sends the 'draft ready' Telegram notification (title, verdict, bid, job link, review link) whenever a proposal or invitation reply draft is created.",
       "deprecated": 0
     },

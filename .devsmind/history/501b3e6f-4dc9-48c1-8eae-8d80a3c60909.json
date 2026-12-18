@@ -1,0 +1,23 @@
+{
+  "id": "501b3e6f-4dc9-48c1-8eae-8d80a3c60909",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.action",
+  "node_metadata": {
+    "name": "action",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts",
+    "signature": "action: { type: \"string\", enum: Object.keys(PROFILE_ACTIONS) }"
+  },
+  "session_id": "838b715f-64b0-4c55-8491-d4bf0aa46cbe",
+  "created_at": "2026-12-16T09:29:58.562Z",
+  "updated_at": "2026-12-16T09:29:58.562Z",
+  "code_snapshot": "action: { type: \"string\", enum: Object.keys(PROFILE_ACTIONS) }",
+  "reasoning": "What changed: Removed stash conflict markers from four worker files.\nWhy: The current branch already contains the relevant worker functionality and newer ranking and drafting behavior.\nGoal: Resolve the unmerged Git paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-16T09:29:58.562Z",
+      "before": "",
+      "after": "action: { type: \"string\", enum: Object.keys(PROFILE_ACTIONS) }",
+      "reasoning": "What changed: Removed stash conflict markers from four worker files.\nWhy: The current branch already contains the relevant worker functionality and newer ranking and drafting behavior.\nGoal: Resolve the unmerged Git paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

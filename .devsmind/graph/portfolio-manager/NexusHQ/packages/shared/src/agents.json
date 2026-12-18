@@ -53,7 +53,7 @@
       "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#AgentConfig",
       "name": "AgentConfig",
       "type": "interface",
-      "signature": "export interface AgentConfig extends ProviderChoice {",
+      "signature": "export interface AgentConfig extends ProviderChoice {\r",
       "description": "Full runtime configuration of one pipeline agent as read from agent_settings: provider/model choice, options and optional fallback. Passed to every adapter call.",
       "deprecated": 0
     },

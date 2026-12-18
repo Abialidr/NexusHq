@@ -1,0 +1,23 @@
+{
+  "id": "3359b19a-4f85-4af4-ac73-5ec98a64a682",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.skills",
+  "node_metadata": {
+    "name": "skills",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts",
+    "signature": "skills: strs"
+  },
+  "session_id": "838b715f-64b0-4c55-8491-d4bf0aa46cbe",
+  "created_at": "2026-12-16T09:29:58.266Z",
+  "updated_at": "2026-12-16T09:29:58.266Z",
+  "code_snapshot": "skills: strs",
+  "reasoning": "What changed: Removed stash conflict markers from four worker files.\nWhy: The current branch already contains the relevant worker functionality and newer ranking and drafting behavior.\nGoal: Resolve the unmerged Git paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-16T09:29:58.266Z",
+      "before": "",
+      "after": "skills: strs",
+      "reasoning": "What changed: Removed stash conflict markers from four worker files.\nWhy: The current branch already contains the relevant worker functionality and newer ranking and drafting behavior.\nGoal: Resolve the unmerged Git paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

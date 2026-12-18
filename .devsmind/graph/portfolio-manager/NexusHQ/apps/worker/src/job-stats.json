@@ -157,7 +157,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#cfgWithUpwork",
       "name": "cfgWithUpwork",
       "type": "function",
-      "signature": "function cfgWithUpwork(configs: AgentConfig[]): AgentConfig {",
+      "signature": "function cfgWithUpwork(configs: AgentConfig[]): AgentConfig {\r",
       "description": "Builds the Search agent config with read-only Upwork tools for Compare competition, refusing Codex which cannot use MCP.",
       "deprecated": 0
     },

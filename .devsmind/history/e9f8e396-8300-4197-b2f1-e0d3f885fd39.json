@@ -1,0 +1,23 @@
+{
+  "id": "e9f8e396-8300-4197-b2f1-e0d3f885fd39",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#gateSummary",
+  "node_metadata": {
+    "name": "gateSummary",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts",
+    "signature": "export function gateSummary(_j: JobSummary, _g: Gates = GATES): string | null {\r"
+  },
+  "session_id": "838b715f-64b0-4c55-8491-d4bf0aa46cbe",
+  "created_at": "2026-12-16T09:29:57.648Z",
+  "updated_at": "2026-12-16T09:29:57.648Z",
+  "code_snapshot": "export function gateSummary(_j: JobSummary, _g: Gates = GATES): string | null {\r\n  return null;\r\n}",
+  "reasoning": "What changed: Removed stash conflict markers from four worker files.\nWhy: The current branch already contains the relevant worker functionality and newer ranking and drafting behavior.\nGoal: Resolve the unmerged Git paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-16T09:29:57.648Z",
+      "before": "export function gateSummary(_j: JobSummary, _g: Gates = GATES): string | null {\r\n=======\r\nexport function gateSummary(j: JobSummary, g: Gates = GATES): string | null {\r\n  if (g.requireVerifiedPayment && j.client_verified === false) return \"Client payment not verified\";\r\n  if (g.skipCrowded && j.proposals_tier && (g.maxProposalsTier.test(j.proposals_tier) || Number(j.proposals_tier.trim()) > MAX_PROPOSALS))\r\n    return `Too many proposals (${j.proposals_tier})`;\r\n  const nums = amounts(j.budget);\r\n  const max = nums.length ? Math.max(...nums) : null;\r\n  if (max != null && /hour/i.test(`${j.job_type} ${j.budget}`) && max < g.minHourlyMax) return `Hourly rate too low (up to $${max}/hr)`;\r\n  if (max != null && /fixed/i.test(j.job_type ?? \"\") && max < g.minFixed) return `Budget too low ($${max} fixed)`;\r\n>>>>>>> Stashed changes\r\n  return null;\r\n}",
+      "after": "export function gateSummary(_j: JobSummary, _g: Gates = GATES): string | null {\r\n  return null;\r\n}",
+      "reasoning": "What changed: Removed stash conflict markers from four worker files.\nWhy: The current branch already contains the relevant worker functionality and newer ranking and drafting behavior.\nGoal: Resolve the unmerged Git paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

@@ -248,6 +248,14 @@
       "signature": "export function ensureAgyAllowed(server: string, tools: readonly string[]) {",
       "description": "Adds mcp(<server>/<tool>) allow rules to Antigravity CLI settings.json so headless agy may call the read-only Upwork tools; all other MCP tools stay auto-denied.",
       "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#codexMcpArgs",
+      "name": "codexMcpArgs",
+      "type": "function",
+      "signature": "function codexMcpArgs(cfg: AgentConfig): string[] {",
+      "description": "Builds the Codex CLI -c flags for agent mode: re-adds only the MCP servers a call needs (Upwork, the scout's NexusHQ server) and restricts each to its read-only tool allowlist via enabled_tools, since --ignore-user-config drops all user-configured servers.",
+      "deprecated": 0
     }
   ],
   "connections": [
@@ -350,6 +358,10 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#codexCli.complete",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#backendOf"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#codexCli.complete",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#codexMcpArgs"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#codexCli.complete",

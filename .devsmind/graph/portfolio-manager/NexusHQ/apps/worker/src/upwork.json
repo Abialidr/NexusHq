@@ -613,7 +613,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#draftInvitation",
       "name": "draftInvitation",
       "type": "function",
-      "signature": "export async function draftInvitation(supabase: SupabaseClient, invitationId: string) {",
+      "signature": "export async function draftInvitation(supabase: SupabaseClient, invitationId: string) {\r",
       "description": "Reads an invited Upwork job and writes a cover letter, bid and screening answers from the freelancer profile, saving it as a draft invitation reply; read-only, sends nothing.",
       "deprecated": 0
     },
@@ -745,6 +745,14 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.room_id",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.room_id",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.room_id",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
     },
     {
@@ -777,6 +785,14 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.other_party",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.other_party",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.other_party",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
     },
     {
@@ -809,6 +825,14 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.context",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.context",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.context",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
     },
     {
@@ -838,6 +862,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.last_message_at",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.last_message_at",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.last_message_at",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.last_message_at",
@@ -870,6 +902,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.awaiting_reply_from",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.awaiting_reply_from",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.awaiting_reply_from",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.awaiting_reply_from",
@@ -902,6 +942,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.unread",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.unread",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.unread",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.unread",
@@ -934,6 +982,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from",
@@ -966,6 +1022,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from_self",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from_self",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from_self",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from_self",
@@ -998,6 +1062,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.at",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.at",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.at",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.at",
@@ -1030,6 +1102,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.text",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.text",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.text",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.text",
@@ -1062,6 +1142,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.summary",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.summary",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.summary",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.summary",
@@ -1094,6 +1182,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reply_draft",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reply_draft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reply_draft",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reply_draft",
@@ -1229,6 +1325,14 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.overview",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.overview",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.overview",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
     },
     {
@@ -1261,6 +1365,14 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.skills",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.skills",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.skills",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
     },
     {
@@ -1293,6 +1405,14 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.availability",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.availability",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.availability",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
     },
     {
@@ -1322,6 +1442,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.hourly_rate",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.hourly_rate",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.hourly_rate",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.hourly_rate",
@@ -1354,6 +1482,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.company",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.company",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.company",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.company",
@@ -1386,6 +1522,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.period",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.period",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.period",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.period",
@@ -1418,6 +1562,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.institution",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.institution",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.institution",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.institution",
@@ -1450,6 +1602,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.degree",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.degree",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.degree",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.degree",
@@ -1482,6 +1642,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.action",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.action",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.action",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.action",
@@ -1514,6 +1682,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.capacity",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.capacity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.capacity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.capacity",
@@ -1546,6 +1722,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.current",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.current",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.current",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.current",
@@ -1578,6 +1762,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reason",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reason",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reason",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.reason",
@@ -1610,6 +1802,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.manual",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.manual",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.manual",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.manual",
@@ -1721,6 +1921,14 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_id",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_id",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_id",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
     },
     {
@@ -1753,6 +1961,14 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.params_sent",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.params_sent",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.params_sent",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
     },
     {
@@ -1785,6 +2001,14 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_text",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_text",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.preview_text",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
     },
     {
@@ -1814,6 +2038,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.warnings",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.warnings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.warnings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.warnings",
@@ -1905,6 +2137,14 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.ok",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.ok",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.ok",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
     },
     {
@@ -1937,6 +2177,14 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.detail",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.detail",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.detail",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
     },
     {
@@ -1966,6 +2214,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.newest_own_message",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.newest_own_message",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.newest_own_message",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.newest_own_message",
@@ -2061,6 +2317,14 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.cover_letter",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.cover_letter",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.cover_letter",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
     },
     {
@@ -2093,6 +2357,14 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.notes",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.notes",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.notes",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
     },
     {
@@ -2125,6 +2397,14 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.question",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.question",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.question",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
     },
     {
@@ -2154,6 +2434,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.answer",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.answer",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.answer",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.answer",
@@ -2413,6 +2701,14 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_type",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_type",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_type",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
     },
     {
@@ -2445,6 +2741,14 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.estimated_duration",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.estimated_duration",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.estimated_duration",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
     },
     {
@@ -2477,6 +2781,14 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.payment_mode",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.payment_mode",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.payment_mode",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY"
     },
     {
@@ -2506,6 +2818,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_reference",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_reference",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_reference",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_reference",
@@ -2538,6 +2858,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.already_applied",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.already_applied",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.already_applied",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.already_applied",
@@ -2570,6 +2898,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.has_invitation",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.has_invitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.has_invitation",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PROPOSAL_VOICE"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.has_invitation",

@@ -1,0 +1,23 @@
+{
+  "id": "539670db-96ed-4031-a216-db185c8ddec7",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#cfgWithUpwork",
+  "node_metadata": {
+    "name": "cfgWithUpwork",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts",
+    "signature": "function cfgWithUpwork(configs: AgentConfig[]): AgentConfig {\r"
+  },
+  "session_id": "6b784372-f03a-4c37-bb6d-37a86b8d3f7f",
+  "created_at": "2026-12-17T06:53:09.800Z",
+  "updated_at": "2026-12-17T06:53:09.800Z",
+  "code_snapshot": "function cfgWithUpwork(configs: AgentConfig[]): AgentConfig {\r\n  const cfg = configs.find((c) => c.agent === \"search\");\r\n  if (!cfg) throw new Error(\"No settings for the Search agent. Pick a provider in AI agents.\");\r\n  return { ...cfg, fallback: null, mcp: { server: \"upwork\", allow: UPWORK_READ_TOOLS, deny: UPWORK_WRITE_TOOLS } };\r\n}",
+  "reasoning": "What changed: Codex can now be the Search agent/scout. Codex adapter keeps --ignore-user-config but re-adds only the MCP servers a call needs via -c mcp_servers.<name>.url and limits each with enabled_tools (Upwork tools get the server's 'upwork__' prefix); AgentConfig.mcp.extra gains optional url and the scout passes SCOUT_URL; ensureRegistered accepts codex_cli; removed the Codex refusals in admin saveAgentSettings and job-stats cfgWithUpwork. Search agent set to codex_cli gpt-6-luna, effort low.\nWhy: User wants the cheap long-running gpt-6-luna for the scout. Verified with codex 0.178.0: enabled_tools hides tools outside the list (get_messages/send_message unavailable), OAuth from codex mcp login upwork is reused, and the worker adapter run listed exactly the 5 read-only Upwork tools and ran a correct title search.\nGoal: Run the scout all week on a low-cost Codex model while keeping Upwork access read-only, like Claude and agy.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-17T06:53:09.800Z",
+      "before": "function cfgWithUpwork(configs: AgentConfig[]): AgentConfig {\r\n  const cfg = configs.find((c) => c.agent === \"search\");\r\n  if (!cfg) throw new Error(\"No settings for the Search agent. Pick a provider in AI agents.\");\r\n  if (cfg.provider === \"codex_cli\") throw new Error(\"Codex can't use Upwork tools. Set the Search agent to Claude Code or Antigravity.\");\r\n  return { ...cfg, fallback: null, mcp: { server: \"upwork\", allow: UPWORK_READ_TOOLS, deny: UPWORK_WRITE_TOOLS } };\r\n}",
+      "after": "function cfgWithUpwork(configs: AgentConfig[]): AgentConfig {\r\n  const cfg = configs.find((c) => c.agent === \"search\");\r\n  if (!cfg) throw new Error(\"No settings for the Search agent. Pick a provider in AI agents.\");\r\n  return { ...cfg, fallback: null, mcp: { server: \"upwork\", allow: UPWORK_READ_TOOLS, deny: UPWORK_WRITE_TOOLS } };\r\n}",
+      "reasoning": "What changed: Codex can now be the Search agent/scout. Codex adapter keeps --ignore-user-config but re-adds only the MCP servers a call needs via -c mcp_servers.<name>.url and limits each with enabled_tools (Upwork tools get the server's 'upwork__' prefix); AgentConfig.mcp.extra gains optional url and the scout passes SCOUT_URL; ensureRegistered accepts codex_cli; removed the Codex refusals in admin saveAgentSettings and job-stats cfgWithUpwork. Search agent set to codex_cli gpt-6-luna, effort low.\nWhy: User wants the cheap long-running gpt-6-luna for the scout. Verified with codex 0.178.0: enabled_tools hides tools outside the list (get_messages/send_message unavailable), OAuth from codex mcp login upwork is reused, and the worker adapter run listed exactly the 5 read-only Upwork tools and ran a correct title search.\nGoal: Run the scout all week on a low-cost Codex model while keeping Upwork access read-only, like Claude and agy.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

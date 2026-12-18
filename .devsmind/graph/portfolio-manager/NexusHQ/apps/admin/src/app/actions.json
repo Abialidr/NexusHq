@@ -245,7 +245,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveAgentSettings",
       "name": "saveAgentSettings",
       "type": "function",
-      "signature": "export async function saveAgentSettings(agent: string, values: Values): Promise<ActionResult> {",
+      "signature": "export async function saveAgentSettings(agent: string, values: Values): Promise<ActionResult> {\r",
       "description": "Admin server action saving one agent's provider, model, backend, options and fallback to agent_settings after validation.",
       "deprecated": 0
     },

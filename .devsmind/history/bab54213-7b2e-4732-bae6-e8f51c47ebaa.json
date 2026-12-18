@@ -1,0 +1,23 @@
+{
+  "id": "bab54213-7b2e-4732-bae6-e8f51c47ebaa",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#TOOLS_ONLY",
+  "node_metadata": {
+    "name": "TOOLS_ONLY",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts",
+    "signature": "TOOLS_ONLY = \"Call the Upwork MCP tools directly, one call at a time. Do not run shell commands, write scripts or \" +\r"
+  },
+  "session_id": "6b784372-f03a-4c37-bb6d-37a86b8d3f7f",
+  "created_at": "2026-12-17T07:51:54.173Z",
+  "updated_at": "2026-12-17T07:51:54.173Z",
+  "code_snapshot": "TOOLS_ONLY = \"Call the Upwork MCP tools directly, one call at a time. Do not run shell commands, write scripts or \" +\r\n  \"files, or browse the web: those are blocked and will make the run fail. Exception: on Codex, MCP tools are called \" +\n  \"through the exec tool; that is allowed, use it for the Upwork tools only.\"",
+  "reasoning": "What changed: Scout prompt and pipeline TOOLS_ONLY now allow Codex's exec tool for calling MCP tools (still no other shell/scripts); codexMcpArgs adds --disable apps so Codex's built-in connectors (GitHub etc.) are hidden.\nWhy: Codex 0.178 calls MCP tools only through its code-mode exec tool (disabling code_mode_host breaks tool calls entirely). The scout prompt's 'No shell commands, scripts or files' made gpt-6-luna refuse exec, so every session ended in seconds claiming tools were unavailable; in one test luna also called codex_apps github.get_profile instead of nexushq. With the exec exception and apps disabled, 2/2 runs called upwork list_accounts correctly.\nGoal: Codex scout sessions that call their Upwork and NexusHQ tools instead of quitting.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-17T07:51:54.173Z",
+      "before": "TOOLS_ONLY = \"Call the Upwork MCP tools directly, one call at a time. Do not run shell commands, write scripts or \" +\r\n  \"files, or browse the web: those are blocked and will make the run fail.\"",
+      "after": "TOOLS_ONLY = \"Call the Upwork MCP tools directly, one call at a time. Do not run shell commands, write scripts or \" +\r\n  \"files, or browse the web: those are blocked and will make the run fail. Exception: on Codex, MCP tools are called \" +\n  \"through the exec tool; that is allowed, use it for the Upwork tools only.\"",
+      "reasoning": "What changed: Scout prompt and pipeline TOOLS_ONLY now allow Codex's exec tool for calling MCP tools (still no other shell/scripts); codexMcpArgs adds --disable apps so Codex's built-in connectors (GitHub etc.) are hidden.\nWhy: Codex 0.178 calls MCP tools only through its code-mode exec tool (disabling code_mode_host breaks tool calls entirely). The scout prompt's 'No shell commands, scripts or files' made gpt-6-luna refuse exec, so every session ended in seconds claiming tools were unavailable; in one test luna also called codex_apps github.get_profile instead of nexushq. With the exec exception and apps disabled, 2/2 runs called upwork list_accounts correctly.\nGoal: Codex scout sessions that call their Upwork and NexusHQ tools instead of quitting.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}
