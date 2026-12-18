@@ -226,10 +226,7 @@ export async function saveAgentSettings(agent: string, values: Values): Promise<
   if (!AGENT_IDS.includes(agent as AgentId)) return { ok: false, error: "Unknown agent." };
   const main = providerChoice(values);
   if (typeof main === "string") return { ok: false, error: main };
-  // The Search agent calls Upwork tools; only CLIs with a verified read-only allowlist may do that (worker cli.ts).
-  if (AGENTS.find((a) => a.id === agent)?.usesUpwork && main.provider === "codex_cli") {
-    return { ok: false, error: "Codex can't be the Search agent (no read-only tool allowlist). Use Claude Code or Antigravity." };
-  }
+  // Agents that call Upwork tools run with a read-only tool allowlist in every CLI, Codex included (worker cli.ts).
   let fallback: ProviderChoice | null = null;
   const fb = values.fallback as Values | null | undefined;
   if (fb && fb.provider) {

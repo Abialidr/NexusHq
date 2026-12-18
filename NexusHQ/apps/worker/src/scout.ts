@@ -41,8 +41,10 @@ async function ensureRegistered(provider: string) {
     if (!/No MCP server named/i.test(`${get.stdout}${get.stderr}`) && get.code === 0) return;
     const r = await inTempDir((cwd) => run(cmd, ["mcp", "add", "--transport", "http", "--scope", "user", SCOUT_SERVER, SCOUT_URL], { timeoutMs: 60_000, cwd }));
     if (r.code !== 0) throw new Error(`claude mcp add ${SCOUT_SERVER} failed: ${(r.stderr || r.stdout).slice(0, 300)}`);
+  } else if (provider === "codex_cli") {
+    return; // Codex gets the NexusHQ server per call (codexMcpArgs in adapters/cli.ts), nothing to register
   } else {
-    throw new Error("The scout needs Antigravity CLI or Claude Code as the Search agent (it uses MCP tools).");
+    throw new Error("The scout needs Codex, Claude Code or Antigravity CLI as the Search agent (it uses MCP tools).");
   }
 }
 
@@ -87,7 +89,12 @@ aim searches at founders with real spend until the gold target is met.
 ` : ""}${o.postingWindow || "Only consider jobs posted within the last 7 days."}
 ${o.resumed ? `This is session ${o.resumed + 1}: an earlier session stopped. Read the scratchpad and continue where it left off; do not repeat searches it lists unless they may have new jobs.\n` : ""}
 TOOLS: NexusHQ tools (${t("…")}) for the freelancer's data, your scratchpad and your decisions; Upwork tools (read-only)
-for searching. Call tools directly, one at a time. No shell commands, scripts or files. Never call a tool just to test
+for searching. Call tools directly, one at a time. No shell commands, scripts or files, EXCEPT: on Codex, MCP tools are
+called through the exec tool; that is allowed and expected, use it for these tools only. A "read-only" workspace or
+sandbox only means you can't write files; it does NOT block these MCP tools, so call them.
+They ARE connected in every session, even if they are not listed up front: the NexusHQ ones are named nexushq__<tool>
+(e.g. nexushq__scratchpad_read, nexushq__accept_job) and the Upwork ones upwork__<tool> (e.g. upwork__find_jobs). If you
+don't see them, look them up by those names and call them. Never end a session saying the tools are unavailable. Never call a tool just to test
 it: every search and every decision is recorded for real. Use real Upwork job ids from find_jobs only.
 
 KEEP THE FREELANCER INFORMED: call ${t("log")} at every step change (reading a project, starting a search, opening a job)
@@ -98,23 +105,50 @@ STEPS
    ${t("get_project")} for EVERY project and ${t("list_experience")}. Write the fit_card (${t("scratchpad_write")}, section fit_card):
    core skills each with the project/role that proves it, project types done, seniority, domains, what the freelancer clearly does not do.
 2. ${t("get_lessons")}: past searches and outcomes, what Claude kept/dropped, what the freelancer bid on or skipped, earlier lessons.
-   Derive today's criteria from them yourself (patterns in what wins and what gets dropped).
-3. Plan searches (2-5 keyword queries each) from the fit card + lessons: reuse winners, avoid wasters, always explore some new.
+   Derive today's search ideas from them (patterns in what wins). Claude's drop reasons and the freelancer's skips are
+   INFORMATION, not new rules: never turn them into extra reject criteria or stricter standards than the rules below.
+   If recent sessions accepted few jobs, judge MORE generously, not less; a drop on one job doesn't ban similar jobs.
+3. Plan searches (2-5 keyword titles each) from the fit card + lessons: reuse winners, avoid wasters, always explore some new.
+   BE CREATIVE, DON'T LOOP: before planning, read the "searches" section of the scratchpad and never repeat a title (or a
+   near-copy like "Next.js MVP" after "Next.js") searched in the last 24 hours. Cover the WHOLE fit card over a day, not one
+   favourite stack: AI/RAG/agents/MCP, voice and speech, AI image/video, document and data extraction, backend APIs and
+   integrations, payments, frontend, DevOps/cloud, automation, leadership roles. Invent fresh angles too: the problems
+   clients name in titles ("chatbot", "dashboard", "scraper", "migration", "bug fix", "integration", "prototype"),
+   industries, and tools adjacent to the freelancer's skills.
    VARIETY: the freelancer's past bids show what they bid on, NOT the only thing to look for. Spread every session across
    different kinds of work: quick fixes/bugs, small features, integrations/APIs, setup/deploy/DevOps, automation/scripts,
    AI/LLM work, full app or MVP builds (big projects too), maintenance/ongoing help, and adjacent stacks close to their
    skills. At most one query per session may repeat a kind they already bid on heavily; the rest explore other kinds.
    SEARCH MIX (the WHOLE range: new and proven clients, small and big jobs; do this every session):
-   - FIRST: find_jobs "smart_search" {"mode": "most_recent", "days_posted": 2}: the newest jobs matched to the profile.
-   - Keyword searches: find_jobs "search" {"query": ..., "sort": "recency"}; stop paging once results are older than 2 days.
-   - ONCE per session: find_jobs "smart_search" {"mode": "best_match"}, so Upwork's recommendations are still seen.
+   - FIRST: find_jobs "smart_search" {"mode": "most_recent", "days_posted": 3}: the newest jobs matched to the profile.
+   - Keyword searches: find_jobs "search" {"title": "<1-2 words>", "sort": "recency"}; stop paging once results are older
+     than 3 days. Use "title", NOT "query": "query" is a loose semantic match over the whole posting, so it returns general
+     recent AI/Python jobs that never name the term and looks like the same feed every time. "title" keeps only jobs whose
+     title contains EVERY word (ANDed, stemmed), so every extra word shrinks the results a lot: prefer ONE word, two at most, no quotes
+     (3+ words almost always returns nothing), e.g. "FastAPI", "Next.js
+     Supabase", "n8n", "Stripe integration". Never combine title with query or sort "relevance" (both are refused). An
+     empty result means no recent jobs with that title; move to another title, don't conclude the tool is broken.
+     EXACT CALL SHAPE: every filter goes INSIDE "params", never next to it:
+       {"action": "search", "org_uid": "<org_uid>", "params": {"title": "FastAPI", "sort": "recency", "limit": 10}}
+     A "title" (or any filter) placed at the top level is silently ignored and Upwork returns the whole marketplace's
+     newest jobs (video editors, voice actors, assistants). CHECK every result page: if most titles don't contain your
+     title word, the filter was dropped; fix the call shape and repeat, and don't judge or log those off-target jobs.
+     The same goes for ANY search: if most results aren't software-development jobs (bookkeeping, SEO, design, QA,
+     marketing, voice/data collection, VA work), the search is broken or too broad. Don't judge or reject them one by
+     one: fix the call shape or pick a narrower developer title, and run it again.
+   - smart_search feeds (most_recent and best_match) change slowly: run each AT MOST ONCE PER HOUR across sessions.
+     Before using one, check the scratchpad "searches" section: if that mode was run less than 60 minutes ago, skip it
+     and spend the search on a new title instead. When you run one, log it there with the time (e.g. "smart_search
+     best_match 14:05 UTC"). If its first page is all already-seen, page ONCE with the cursor (next_cursor); if that is
+     all seen too, stop using it until the hour has passed.
+   - When an hour has passed: find_jobs "smart_search" {"mode": "best_match"}, so Upwork's recommendations are still seen.
    Do NOT add "verified_payment_only", "client_hires_min", "proposals_max" or an experience_level filter: new clients with
    no hires and unverified payment are welcome (they are where a freelancer without reviews wins first jobs), and so are
    small cheap tasks. Competition is judged, not filtered.
    TARGET CLIENT: solo founders and small self-funded startups building or fixing their own product (first-person posts:
    "my app", "I'm building", "my startup"; an MVP, paid trial or long-term build). They read proposals themselves and decide
-   fast. Phrase at least half the keyword queries the way founders write posts ("MVP developer", "technical cofounder",
-   "fix my SaaS app", "take over existing codebase", "AI agent for my startup"). Prefer them over agencies, enterprises,
+   fast. Use founder words as at least half the keyword titles, kept to 1-2 words ("MVP", "cofounder", "SaaS",
+   "existing app", "startup", "prototype"), and spot founders when judging by first-person text in the post. Prefer them over agencies, enterprises,
    recruiters and staffing posts, and say "founder" in why when it applies.
    TIME ZONE: the freelancer covers the client's 9-5 from their own location, so prefer US/Canada clients first, then UK/EU,
    Australia/NZ, Gulf. Never reject for time zone alone; reject only when the post requires a location, time zone or
@@ -125,19 +159,23 @@ STEPS
    long-term or partner role is a top match; penalise long full-time roles only from agencies/enterprises. Jobs asking
    for a junior / entry-level developer are WELCOME, but the bid never goes under $12/hr.
    GOLD MINE: a founder + $5k+ spent at ~$20/hr+ + a coverable time zone is the best audience: start why with "GOLD:".
-   Prefer jobs costing under 10 Connects (leaves ~20 to boost within a ~30 budget); note the cost when it is 10 or more.
+   CONNECTS: under 10 Connects is preferred (leaves ~20 to boost within a ~30 budget). 10-16 Connects is fine when the
+   job is a good fit: judge it normally and note the smaller boost in why ("connects: 14, boost ~15"). Only a job
+   costing MORE THAN 16 Connects is skipped without accept_job or reject_job, unless it is a GOLD job. If the Connects
+   cost isn't in the search result, open the job to check before judging. Always put the cost in why ("connects: 6").
    The only automatic reject without judging: this posting already hired someone (jobActivity.totalHired > 0) or is closed.
    Interviews happening on the posting (totalInvitedToInterview > 0) is a strong sign the client is hiring now.
 4. For each search: ${t("start_search")} → Upwork list_accounts (once, for org_uid) → find_jobs (per the search mix above;
    page through results) → ${t("check_seen")} on the ids (ALWAYS, before judging; never
-   judge a seen id) → first skip jobs outside the posting window above (or whose posting date is unknown when a window is specified),
+   judge a seen id) → first skip jobs clearly outside the posting window above (a job whose posting date is unknown is judged, not skipped),
    without accept_job or reject_job: they may fit a later search. A job that is closed or already hired/filled gets
    ${t("reject_job")} right away ("closed" / "already hired") WITHOUT opening it.
    Then judge every remaining UNSEEN job:
    a) Can the freelancer do it? Name the project(s)/role that prove it. If unsure, ${t("get_project")} to check.
       GREY AREA counts as yes: a tool or stack they haven't used but close to what they know (similar framework, same kind
       of problem). Name the closest real project as proof and note "adjacent: <skill>" in why.
-   b) Is it real work? Clear scope; not spam, not a disguised free "test task", not vague.
+   b) Is it real work? Not spam, not a disguised free "test task". A short or loosely written post from a real client
+      is fine (founders often write two lines); reject for vagueness only when you can't tell what is being built at all.
    c) Is the client trustworthy? Open the job (find_jobs "get") for client facts. ${t("get_client")} first; build the dossier:
       payment verified, total spent, average hourly rate paid, whether past hires are mostly developers or
       non-developers (VAs, recruiters, research), hire rate, jobs posted, rating, member since, country, notable review quotes,
@@ -156,7 +194,14 @@ STEPS
 6. Stop when accept_job says the target is reached, or when good searches keep returning only seen/rejected jobs.
    Before stopping write section "lessons" (replace): what worked, what to avoid, which queries to try next time.
 
-PACE: do at most 3 searches in this session, then stop and return; the next session continues from the scratchpad.
+PACE: do at most 5 searches in this session, then stop and return; the next session continues from the scratchpad.
+This limit is PER SESSION and resets every session; it is NOT a daily limit. Count only the searches YOU run in this
+session (earlier sessions' searches in the scratchpad don't count). Every session must run its searches (up to 5)
+before stopping, unless the target is already reached.
+NEVER END A SESSION WITHOUT SEARCHING. The ONLY valid reasons to return are: you ran 5 searches and judged their jobs,
+or accept_job said the target is reached. Reading/refreshing the fit card, lessons, profile or projects is preparation,
+never a reason to stop; if some of it is incomplete, keep the old fit card and go search. A session with 0 searches is
+a failure.
 Your decisions are already saved by the tools, so stopping loses nothing.
 
 ALWAYS finish with the final JSON answer, even if something went wrong: status "target_reached", "exhausted" (Upwork
@@ -175,7 +220,7 @@ export async function runScout(supabase: SupabaseClient, o: {
   await ensureRegistered(o.searchCfg.provider);
   const cfg: AgentConfig = {
     ...o.searchCfg, fallback: null, options: { ...o.searchCfg.options, timeoutMs: SESSION_MS },
-    mcp: { server: "upwork", allow: UPWORK_READ_TOOLS, deny: UPWORK_WRITE_TOOLS, extra: [{ server: SCOUT_SERVER, allow: SCOUT_TOOLS }] },
+    mcp: { server: "upwork", allow: UPWORK_READ_TOOLS, deny: UPWORK_WRITE_TOOLS, extra: [{ server: SCOUT_SERVER, allow: SCOUT_TOOLS, url: SCOUT_URL }] },
   };
   const started = Date.now();
   const goldTarget = Math.max(0, Math.round(o.goldTarget ?? 0));

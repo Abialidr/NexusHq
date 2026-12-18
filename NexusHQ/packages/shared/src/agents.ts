@@ -60,7 +60,8 @@ export interface AgentConfig extends ProviderChoice {
   // Set by the pipeline, never by the admin: lets this one call use an MCP server's listed tools ("agent mode").
   // Without it a CLI call runs with no MCP tools at all.
   // `extra` adds more servers whose listed tools are allowed too (the scout uses Upwork plus NexusHQ's own server).
-  mcp?: { server: string; allow: readonly string[]; deny: readonly string[]; extra?: { server: string; allow: readonly string[] }[] } | null;
+  // `url` on an extra server lets CLIs that take servers per call (Codex) reach it; Claude/agy use their registered entry.
+  mcp?: { server: string; allow: readonly string[]; deny: readonly string[]; extra?: { server: string; allow: readonly string[]; url?: string }[] } | null;
   // Built-in CLI tools allowed for this call (Claude Code only, e.g. WebSearch for client checks).
   builtinTools?: readonly string[];
 }

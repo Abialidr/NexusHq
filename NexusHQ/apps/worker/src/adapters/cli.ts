@@ -5,7 +5,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { PROVIDERS, type AgentConfig, type Backend, type ProviderChoice } from "@nexushq/shared";
+import { MCP_SERVERS, PROVIDERS, type AgentConfig, type Backend, type McpServerId, type ProviderChoice } from "@nexushq/shared";
 import { parseAndValidate, type Schema } from "../json.ts";
 import { childEnv, inTempDir, resolveCommand, run, type Resolved } from "../proc.ts";
 import { getSecret } from "../secrets.ts";
@@ -120,15 +120,39 @@ export const claudeCli: Adapter = {
 
 // --- Codex CLI --------------------------------------------------------------------------------------------
 
+// Codex agent mode: adds each MCP server this call needs with -c and limits it to the allowed tools via enabled_tools
+// (verified with codex 0.178.0: a tool outside the list is not offered to the model; the Upwork OAuth login from
+// `codex mcp login upwork` is reused). Servers name their tools "<server>__<tool>", so allow lists get that prefix.
+function codexMcpArgs(cfg: AgentConfig): string[] {
+  if (!cfg.mcp) return [];
+  const servers = [
+    { server: cfg.mcp.server, allow: cfg.mcp.allow, url: MCP_SERVERS[cfg.mcp.server as McpServerId]?.url },
+    ...(cfg.mcp.extra ?? []),
+  ];
+  // --disable apps drops Codex's built-in connectors (GitHub etc.), which a small model otherwise calls by mistake.
+  return ["--disable", "apps", ...servers.flatMap((s) => {
+    if (!s.url) throw new Error(`Codex: no URL known for MCP server "${s.server}"`);
+    // Both Upwork and NexusHQ's scout server name their tools "<server>__<tool>" (seen in codex's tool list).
+    const tools = s.allow.map((t) => `${s.server}__${t}`);
+    // codex exec can't ask for approval and cancels every tool not marked read-only (all of the scout's own tools),
+    // so pre-approve: the model only ever sees the allowlisted tools above, so this approves exactly that list.
+    return [
+      "-c", `mcp_servers.${s.server}.url=${JSON.stringify(s.url)}`,
+      "-c", `mcp_servers.${s.server}.enabled_tools=${JSON.stringify(tools)}`,
+      "-c", `mcp_servers.${s.server}.default_tools_approval_mode="approve"`,
+    ];
+  })];
+}
+
 export const codexCli: Adapter = {
   id: "codex_cli",
   check: () => versionCheck("codex", "Codex CLI"),
   listModels: async () => PROVIDERS.codex_cli.curatedModels.map((id) => ({ id })),
   keySet: (cfg) => (backendOf(cfg) === "api_key" ? !!getSecret("codex") : undefined),
   async complete<T>(prompt: string, schema: Schema, cfg: AgentConfig, opts: { signal?: AbortSignal } = {}): Promise<CallResult<T>> {
-    // Codex has no per-run tool allowlist we've verified, so it never gets MCP tools: --ignore-user-config drops every
-    // configured MCP server for this call (the ChatGPT login still works).
-    if (cfg.mcp) throw new Error("Codex can't be the Search agent (no verified tool allowlist). Pick Claude Code or Antigravity for Search.");
+    // --ignore-user-config drops every MCP server in ~/.codex/config.toml (the ChatGPT login still works); in agent mode
+    // only the servers this call needs are added back with -c, each limited to its allowed tools (codexMcpArgs).
+    const mcpArgs = codexMcpArgs(cfg);
     const env = backendOf(cfg) === "api_key"
       ? childEnv(["OPENAI_API_KEY"], { CODEX_API_KEY: getSecret("codex") })
       : childEnv(["CODEX_API_KEY", "OPENAI_API_KEY"]);
@@ -141,6 +165,7 @@ export const codexCli: Adapter = {
         ...(cfg.model ? ["-m", cfg.model] : []), // [TEST] model flag
         // --ignore-user-config skips ~/.codex/config.toml, so the reasoning effort has to be passed explicitly
         ...(cfg.options?.effort ? ["-c", `model_reasoning_effort="${String(cfg.options.effort)}"`] : []),
+        ...mcpArgs,
         "-", // prompt from stdin
       ];
       const r = await run(need("codex"), args, { input: prompt, timeoutMs: timeoutOf(cfg), env, cwd, signal: opts.signal });

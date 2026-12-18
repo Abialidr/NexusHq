@@ -46,7 +46,6 @@ ${jobs.map((j) => `- id ${j.upwork_id}: ${j.title}`).join("\n")}`;
 function cfgWithUpwork(configs: AgentConfig[]): AgentConfig {
   const cfg = configs.find((c) => c.agent === "search");
   if (!cfg) throw new Error("No settings for the Search agent. Pick a provider in AI agents.");
-  if (cfg.provider === "codex_cli") throw new Error("Codex can't use Upwork tools. Set the Search agent to Claude Code or Antigravity.");
   return { ...cfg, fallback: null, mcp: { server: "upwork", allow: UPWORK_READ_TOOLS, deny: UPWORK_WRITE_TOOLS } };
 }
 
