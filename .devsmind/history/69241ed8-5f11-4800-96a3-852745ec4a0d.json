@@ -1,0 +1,23 @@
+{
+  "id": "69241ed8-5f11-4800-96a3-852745ec4a0d",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#describeSpend",
+  "node_metadata": {
+    "name": "describeSpend",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts",
+    "signature": "export function describeSpend(s: SpendToday, daily = DAILY_CONNECTS): string {"
+  },
+  "session_id": "36530c72-1602-4dcc-832d-d490409be744",
+  "created_at": "2026-12-21T07:01:39.558Z",
+  "updated_at": "2026-12-21T07:01:39.558Z",
+  "code_snapshot": "export function describeSpend(s: SpendToday, daily = DAILY_CONNECTS): string {\n  if (s.confidence === \"unknown\") return `Connects today: unknown (no balance reading or logged bid yet) — boosts disabled`;\n  return `Connects today: ${s.spent}/${daily} spent, ${s.remaining} left (${s.confidence}, from ${s.source})` +\n    (s.confidence !== \"complete\" ? \" — boosts disabled\" : \"\");\n}",
+  "reasoning": "What changed: Migration 20261221120000_connects_ledger (table + atomic record_connects_balance function, RLS); worker connects.ts (recordBalance, spendToday, describeSpend); syncUpwork records the balance; synced proposals upgrade bid outcomes (viewed/interview/hired, submitted_on) with viewed_by_client on Proposal; drafting loop uses spendToday refreshed per draft, base cap / DIAMOND over-cap approval, GOLD+ only, boostFor recommendation; shared AgentOptions mission/trialStartedAt/caps + DEFAULT_MISSION, missionFrom, connectsCaps; setup probe checks connects_ledger.\nWhy: Proposals are submitted on upwork.com, so daily Connects spend must be estimated automatically from balance drops; reviews required no double counting, concurrency safety, IST days, refresh before drafting and no boosts when uncertain.\nGoal: Automatic, honest daily Connects budget feeding draft and boost decisions.\nRequirement: \nPrevious state: \nDecision: Ledger logic in a plpgsql function with row lock (concurrent Scout + sync safe); a balance rise marks the day incomplete; spend = max(ledger, manual).\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-21T07:01:39.558Z",
+      "before": "",
+      "after": "export function describeSpend(s: SpendToday, daily = DAILY_CONNECTS): string {\n  if (s.confidence === \"unknown\") return `Connects today: unknown (no balance reading or logged bid yet) — boosts disabled`;\n  return `Connects today: ${s.spent}/${daily} spent, ${s.remaining} left (${s.confidence}, from ${s.source})` +\n    (s.confidence !== \"complete\" ? \" — boosts disabled\" : \"\");\n}",
+      "reasoning": "What changed: Migration 20261221120000_connects_ledger (table + atomic record_connects_balance function, RLS); worker connects.ts (recordBalance, spendToday, describeSpend); syncUpwork records the balance; synced proposals upgrade bid outcomes (viewed/interview/hired, submitted_on) with viewed_by_client on Proposal; drafting loop uses spendToday refreshed per draft, base cap / DIAMOND over-cap approval, GOLD+ only, boostFor recommendation; shared AgentOptions mission/trialStartedAt/caps + DEFAULT_MISSION, missionFrom, connectsCaps; setup probe checks connects_ledger.\nWhy: Proposals are submitted on upwork.com, so daily Connects spend must be estimated automatically from balance drops; reviews required no double counting, concurrency safety, IST days, refresh before drafting and no boosts when uncertain.\nGoal: Automatic, honest daily Connects budget feeding draft and boost decisions.\nRequirement: \nPrevious state: \nDecision: Ledger logic in a plpgsql function with row lock (concurrent Scout + sync safe); a balance rise marks the day incomplete; spend = max(ledger, manual).\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

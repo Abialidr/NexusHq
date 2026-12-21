@@ -1,0 +1,23 @@
+{
+  "id": "18282d0f-ebd1-4a86-a160-c1ef62bc4c2b",
+  "node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#CONNECTS_DEFAULTS",
+  "node_metadata": {
+    "name": "CONNECTS_DEFAULTS",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts",
+    "signature": "CONNECTS_DEFAULTS = { maxBase: 10, diamondMax: 16, daily: 30 } as const"
+  },
+  "session_id": "36530c72-1602-4dcc-832d-d490409be744",
+  "created_at": "2026-12-21T06:58:07.401Z",
+  "updated_at": "2026-12-21T06:58:07.401Z",
+  "code_snapshot": "CONNECTS_DEFAULTS = { maxBase: 10, diamondMax: 16, daily: 30 } as const",
+  "reasoning": "What changed: Added packages/shared/src/opportunity.ts (pure niche scoring: 100-point components, DIAMOND gates with GOLD fallback, Connects cap decision, competition boost table clamped to today's remaining budget, ledger+manual spend combination, IST day) plus 10 node:test regression tests and an npm test script.\nWhy: 30-day pivot of the Job radar to the AI prototype-to-production founder niche; reviews required exact-100 scoring, intent-gated DIAMOND, budget-aware boosts and permanent tests.\nGoal: One tested source of truth for scoring that Scout, Filter, drafting and the admin can share.\nRequirement: \nPrevious state: \nDecision: Pure module in shared (no IO) so it is testable with Node 24 native TS; boost returns null whenever today's spend is not complete; spend takes max(ledger, manual) to avoid double counting.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-21T06:58:07.401Z",
+      "before": "",
+      "after": "CONNECTS_DEFAULTS = { maxBase: 10, diamondMax: 16, daily: 30 } as const",
+      "reasoning": "What changed: Added packages/shared/src/opportunity.ts (pure niche scoring: 100-point components, DIAMOND gates with GOLD fallback, Connects cap decision, competition boost table clamped to today's remaining budget, ledger+manual spend combination, IST day) plus 10 node:test regression tests and an npm test script.\nWhy: 30-day pivot of the Job radar to the AI prototype-to-production founder niche; reviews required exact-100 scoring, intent-gated DIAMOND, budget-aware boosts and permanent tests.\nGoal: One tested source of truth for scoring that Scout, Filter, drafting and the admin can share.\nRequirement: \nPrevious state: \nDecision: Pure module in shared (no IO) so it is testable with Node 24 native TS; boost returns null whenever today's spend is not complete; spend takes max(ledger, manual) to avoid double counting.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "0b633ad1-eea6-434d-9d73-d356af9e6ae1",
+  "node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#best.long_term",
+  "node_metadata": {
+    "name": "long_term",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts",
+    "signature": "long_term: 5"
+  },
+  "session_id": "36530c72-1602-4dcc-832d-d490409be744",
+  "created_at": "2026-12-21T06:58:08.027Z",
+  "updated_at": "2026-12-21T06:58:08.027Z",
+  "code_snapshot": "long_term: 5",
+  "reasoning": "What changed: Added packages/shared/src/opportunity.ts (pure niche scoring: 100-point components, DIAMOND gates with GOLD fallback, Connects cap decision, competition boost table clamped to today's remaining budget, ledger+manual spend combination, IST day) plus 10 node:test regression tests and an npm test script.\nWhy: 30-day pivot of the Job radar to the AI prototype-to-production founder niche; reviews required exact-100 scoring, intent-gated DIAMOND, budget-aware boosts and permanent tests.\nGoal: One tested source of truth for scoring that Scout, Filter, drafting and the admin can share.\nRequirement: \nPrevious state: \nDecision: Pure module in shared (no IO) so it is testable with Node 24 native TS; boost returns null whenever today's spend is not complete; spend takes max(ledger, manual) to avoid double counting.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-21T06:58:08.027Z",
+      "before": "",
+      "after": "long_term: 5",
+      "reasoning": "What changed: Added packages/shared/src/opportunity.ts (pure niche scoring: 100-point components, DIAMOND gates with GOLD fallback, Connects cap decision, competition boost table clamped to today's remaining budget, ledger+manual spend combination, IST day) plus 10 node:test regression tests and an npm test script.\nWhy: 30-day pivot of the Job radar to the AI prototype-to-production founder niche; reviews required exact-100 scoring, intent-gated DIAMOND, budget-aware boosts and permanent tests.\nGoal: One tested source of truth for scoring that Scout, Filter, drafting and the admin can share.\nRequirement: \nPrevious state: \nDecision: Pure module in shared (no IO) so it is testable with Node 24 native TS; boost returns null whenever today's spend is not complete; spend takes max(ledger, manual) to avoid double counting.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

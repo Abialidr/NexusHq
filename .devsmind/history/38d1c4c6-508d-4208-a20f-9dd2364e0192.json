@@ -1,0 +1,29 @@
+{
+  "id": "38d1c4c6-508d-4208-a20f-9dd2364e0192",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.why",
+  "node_metadata": {
+    "name": "why",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts",
+    "signature": "why: s"
+  },
+  "session_id": "98fec0eb-3264-4aaf-9b88-f48f8ffa368f",
+  "created_at": "2026-12-18T06:09:41.149Z",
+  "updated_at": "2026-12-18T06:09:41.576Z",
+  "code_snapshot": "why: s",
+  "reasoning": "What changed: Enforced search cooldowns through start_search, persisted six-hour temporary deferrals and added interview-focused Writer guidance; refined boost and review handling.\nWhy: Reduce repeated search calls and allow changing conditions to be reconsidered while improving proposal relevance.\nGoal: Find and convert more high-probability Upwork jobs.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: \n\n── Update @ 2026-12-18T06:09:41.576Z ──\nWhat changed: Enforced search cooldowns through start_search, persisted six-hour temporary deferrals and added interview-focused Writer guidance; refined boost and review handling.\nWhy: Reduce repeated search calls and allow changing conditions to be reconsidered while improving proposal relevance.\nGoal: Find and convert more high-probability Upwork jobs.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-18T06:09:41.149Z",
+      "before": "",
+      "after": "why: s",
+      "reasoning": "What changed: Enforced search cooldowns through start_search, persisted six-hour temporary deferrals and added interview-focused Writer guidance; refined boost and review handling.\nWhy: Reduce repeated search calls and allow changing conditions to be reconsidered while improving proposal relevance.\nGoal: Find and convert more high-probability Upwork jobs.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    },
+    {
+      "at": "2026-12-18T06:09:41.576Z",
+      "before": "",
+      "after": "why: s",
+      "reasoning": "What changed: Enforced search cooldowns through start_search, persisted six-hour temporary deferrals and added interview-focused Writer guidance; refined boost and review handling.\nWhy: Reduce repeated search calls and allow changing conditions to be reconsidered while improving proposal relevance.\nGoal: Find and convert more high-probability Upwork jobs.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

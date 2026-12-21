@@ -1,0 +1,315 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#NicheFit",
+      "name": "NicheFit",
+      "type": "type_alias",
+      "signature": "export type NicheFit = \"core\" | \"adjacent\" | \"off\";",
+      "description": "How well an Upwork job matches the AI prototype-to-production niche (Lovable/Bolt/Replit founder apps): core, adjacent or off-niche.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#BuyingIntent",
+      "name": "BuyingIntent",
+      "type": "type_alias",
+      "signature": "export type BuyingIntent = \"exceptional\" | \"excellent\" | \"good\" | \"low\";",
+      "description": "Client readiness to pay and hire soon (launch deadline, paying customers, live business): exceptional, excellent, good or low.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#Tier",
+      "name": "Tier",
+      "type": "type_alias",
+      "signature": "export type Tier = \"diamond\" | \"gold\" | \"silver\" | \"watchlist\" | \"low\";",
+      "description": "Opportunity tier for Job radar: diamond, gold, silver, watchlist (low kept for older rows).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#CompetitionBucket",
+      "name": "CompetitionBucket",
+      "type": "type_alias",
+      "signature": "export type CompetitionBucket = \"lt5\" | \"5-10\" | \"10-15\" | \"15-20\" | \"gt20\" | \"unknown\";",
+      "description": "Proposal-count band of an Upwork job (under 5, 5-10, 10-15, 15-20, over 20, unknown) used by the boost table.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#BudgetConfidence",
+      "name": "BudgetConfidence",
+      "type": "type_alias",
+      "signature": "export type BudgetConfidence = \"complete\" | \"estimated\" | \"unknown\";",
+      "description": "Whether today's Connects spend is complete, estimated or unknown; boosts are only recommended when complete.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#ConnectsDecision",
+      "name": "ConnectsDecision",
+      "type": "type_alias",
+      "signature": "export type ConnectsDecision = \"ok\" | \"over_cap\" | \"defer\" | \"hold\";",
+      "description": "Connects cap outcome for a job: ok, over_cap (DIAMOND 11-16 awaiting user approval), defer (Connects-only skip) or hold (cost unknown).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#PRODUCT_TYPES",
+      "name": "PRODUCT_TYPES",
+      "type": "variable",
+      "signature": "PRODUCT_TYPES = [\"saas\", \"internal_tool\", \"marketplace\", \"booking\", \"subscription\", \"dashboard\", \"automation\",",
+      "description": "Kinds of client product Scout can report (SaaS, internal tool, marketplace, booking, website, portfolio...) used for repeat-business potential.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#ProductType",
+      "name": "ProductType",
+      "type": "type_alias",
+      "signature": "export type ProductType = (typeof PRODUCT_TYPES)[number];",
+      "description": "Union of client product kinds from PRODUCT_TYPES.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#EVOLVING",
+      "name": "EVOLVING",
+      "type": "variable",
+      "signature": "EVOLVING = new Set<string>([\"saas\", \"internal_tool\", \"marketplace\", \"booking\", \"subscription\", \"dashboard\", \"automation\", \"ai_app\", \"mobile_app\"])",
+      "description": "Product types likely to need ongoing work (payments, features, maintenance), earning extra repeat-potential points.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#CONNECTS_DEFAULTS",
+      "name": "CONNECTS_DEFAULTS",
+      "type": "variable",
+      "signature": "CONNECTS_DEFAULTS = { maxBase: 10, diamondMax: 16, daily: 30 } as const",
+      "description": "Default Connects limits: 10 max base cost per bid, 16 for DIAMOND exceptions, 30 daily budget.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#OpportunityEvidence",
+      "name": "OpportunityEvidence",
+      "type": "interface",
+      "signature": "export interface OpportunityEvidence {",
+      "description": "Evidence Scout supplies when accepting a job: technical fit, client/founder type, credibility, Connects cost, engagement, niche fit, prototype evidence, buying intent, product type.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#ScoreContext",
+      "name": "ScoreContext",
+      "type": "interface",
+      "signature": "export interface ScoreContext {",
+      "description": "Inputs for scoring beyond the job: Connects caps, today's remaining budget and its confidence, and the clock.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#pick",
+      "name": "pick",
+      "type": "function",
+      "signature": "pick = (value: unknown, choices: number[], fallback: number) =>",
+      "description": "Returns a numeric value only if it is one of the allowed enum choices, else a fallback; guards agent-supplied scores.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#parseCompetition",
+      "name": "parseCompetition",
+      "type": "function",
+      "signature": "export function parseCompetition(tier: unknown): { count: number | null; bucket: CompetitionBucket; points: number } {",
+      "description": "Parses Upwork proposals tier text (Less than 5, 10 to 15, 50+, exact counts) into a count, boost band and competition points.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#scoreComponents",
+      "name": "scoreComponents",
+      "type": "function",
+      "signature": "export function scoreComponents(job: { published_date?: string | null; proposals_tier?: string | null }, e: OpportunityEvidence, now = Date.now()) {",
+      "description": "Computes the nine 100-point scoring components for a niche job: prototype/niche, buying intent, founder fit, competition, technical fit, Connects, credibility, freshness, repeat potential.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#Scored",
+      "name": "Scored",
+      "type": "type_alias",
+      "signature": "type Scored = ReturnType<typeof scoreComponents>;",
+      "description": "Result type of scoreComponents, reused by the DIAMOND gate check.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#diamondGaps",
+      "name": "diamondGaps",
+      "type": "function",
+      "signature": "export function diamondGaps(s: Scored, e: OpportunityEvidence, diamondMax: number): string[] {",
+      "description": "Lists every DIAMOND requirement a job misses (core niche, prototype, strong intent, technical fit, founder, flexible hours, credibility, Connects, competition, eligibility).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#tierFor",
+      "name": "tierFor",
+      "type": "function",
+      "signature": "export function tierFor(score: number, niche: NicheFit, gaps: string[]): Tier {",
+      "description": "Maps score and gates to a tier: off-niche watchlist, 85+ with no gaps DIAMOND, 85+ with gaps falls back to GOLD, 75 gold, 60 silver.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#connectsDecision",
+      "name": "connectsDecision",
+      "type": "function",
+      "signature": "export function connectsDecision(cost: number | null, tier: Tier, maxBase: number = CONNECTS_DEFAULTS.maxBase, diamondMax: number = CONNECTS_DEFAULTS.diamondMax): ConnectsDecision {",
+      "description": "Applies the Connects cap: base cost up to 10 ok, DIAMOND up to 16 over_cap needing approval, otherwise deferred; unknown cost held.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#boostFor",
+      "name": "boostFor",
+      "type": "function",
+      "signature": "export function boostFor(tier: Tier, bucket: CompetitionBucket, cost: number | null, remainingToday: number | null | undefined,",
+      "description": "Recommends a proposal boost from the competition table, clamped to zero and to today's remaining Connects minus base cost; none when budget is uncertain.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#evaluateOpportunity",
+      "name": "evaluateOpportunity",
+      "type": "function",
+      "signature": "export function evaluateOpportunity(job: { published_date?: string | null; proposals_tier?: string | null }, e: OpportunityEvidence, ctx: ScoreContext = {}) {",
+      "description": "Full opportunity evaluation for Scout's accept_job: score, tier, Connects decision, over-cap flag, boost recommendation and DIAMOND gaps.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#combineSpend",
+      "name": "combineSpend",
+      "type": "function",
+      "signature": "export function combineSpend(ledger: { spent: number; complete: boolean } | null, manualSum: number | null, daily: number = CONNECTS_DEFAULTS.daily) {",
+      "description": "Combines today's balance-ledger spend and manually recorded bid Connects (max, never sum) into spent, remaining budget, confidence and source.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#istDay",
+      "name": "istDay",
+      "type": "function",
+      "signature": "export function istDay(at: number | Date = Date.now()): string {",
+      "description": "Calendar date in India Standard Time used to reset the daily Connects budget.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#ProductType",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#PRODUCT_TYPES"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#ScoreContext",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#BudgetConfidence"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#parseCompetition",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#CompetitionBucket"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#scoreComponents",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#BuyingIntent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#scoreComponents",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#EVOLVING"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#scoreComponents",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#NicheFit"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#scoreComponents",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#OpportunityEvidence"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#scoreComponents",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#parseCompetition"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#scoreComponents",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#pick"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#Scored",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#scoreComponents"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#diamondGaps",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#OpportunityEvidence"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#diamondGaps",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#Scored"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#diamondGaps",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#pick"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#tierFor",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#NicheFit"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#tierFor",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#Tier"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#connectsDecision",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#CONNECTS_DEFAULTS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#connectsDecision",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#ConnectsDecision"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#connectsDecision",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#Tier"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#boostFor",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#BudgetConfidence"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#boostFor",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#CompetitionBucket"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#boostFor",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#Tier"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#evaluateOpportunity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#CONNECTS_DEFAULTS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#evaluateOpportunity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#OpportunityEvidence"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#evaluateOpportunity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#ScoreContext"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#evaluateOpportunity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#boostFor"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#evaluateOpportunity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#connectsDecision"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#evaluateOpportunity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#diamondGaps"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#evaluateOpportunity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#scoreComponents"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#evaluateOpportunity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#tierFor"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#combineSpend",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#BudgetConfidence"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#combineSpend",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#CONNECTS_DEFAULTS"
+    }
+  ]
+}

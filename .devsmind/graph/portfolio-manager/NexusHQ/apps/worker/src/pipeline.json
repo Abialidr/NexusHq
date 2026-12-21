@@ -397,7 +397,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#rankPrompt",
       "name": "rankPrompt",
       "type": "function",
-      "signature": "function rankPrompt(profile: string, jobs: unknown[]) {\r",
+      "signature": "function rankPrompt(profile: string, jobs: unknown[], mission = \"\") {\r",
       "description": "Filter & rank agent prompt: score jobs 0-100 against the profile, keep the best few, give reasons and real-data bid suggestions.",
       "deprecated": 0
     },
@@ -605,7 +605,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#Ranked",
       "name": "Ranked",
       "type": "type_alias",
-      "signature": "type Ranked = {",
+      "signature": "type Ranked = {\r",
       "description": "Final ranking result per job from the Filter agent: keep, fit, win chance, competition, why, skills, bid.",
       "deprecated": 0
     },
@@ -749,7 +749,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadSearchHistory",
       "name": "loadSearchHistory",
       "type": "function",
-      "signature": "export async function loadSearchHistory(supabase: SupabaseClient): Promise<string> {",
+      "signature": "export async function loadSearchHistory(supabase: SupabaseClient): Promise<string> {\r",
       "description": "Search learning / self-improvement: summarizes past Upwork search queries from job_searches (runs, listings, new, shortlisted, bid, skipped, filtered/gated out) with the Filter agent's latest drop reasons, so the Search agent reuses queries that work and drops ones that waste time.",
       "deprecated": 0
     },
@@ -966,7 +966,7 @@
       "name": "tier",
       "type": "variable",
       "signature": "tier: { type: \"integer\", enum: [1, 2, 3, 4] }",
-      "description": "Classifies the opportunity by client credibility and project size for ranking and alerts.",
+      "description": "RANK_SCHEMA field: Filter's client/project tier 1-4 (credible or new client, big or small project).",
       "deprecated": 0
     },
     {
@@ -974,7 +974,7 @@
       "name": "brief",
       "type": "variable",
       "signature": "brief: str",
-      "description": "Summarizes the job and concrete work for a quick opportunity review.",
+      "description": "RANK_SCHEMA field: 2-3 sentence brief of what the client wants and what the work is.",
       "deprecated": 0
     },
     {
@@ -982,7 +982,7 @@
       "name": "est_hours",
       "type": "variable",
       "signature": "est_hours: num",
-      "description": "Estimates the work effort to evaluate effective hourly pay.",
+      "description": "RANK_SCHEMA field: Filter's estimate of hours the work takes, used for effective hourly pay.",
       "deprecated": 0
     },
     {
@@ -1015,6 +1015,62 @@
       "type": "function",
       "signature": "async function draftSkipReason(supabase: SupabaseClient, jobId: string): Promise<string | null> {",
       "description": "Pre-draft gate for the job radar's auto-draft loop: returns a reason to skip writing a cover letter when the job has no fetched description (application instructions could be missed) or the Filter agent's win chance is under the minimum; null means draft it.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadBidFeedback",
+      "name": "loadBidFeedback",
+      "type": "function",
+      "signature": "export async function loadBidFeedback(supabase: SupabaseClient): Promise<string> {",
+      "description": "Summarizes confirmed proposal outcomes and actual submission openings by style for Scout and Writer learning; excludes unknown outcomes and unconfirmed opening styles.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#preRankSkip",
+      "name": "preRankSkip",
+      "type": "function",
+      "signature": "export function preRankSkip(j: JobSummary, d: JobDetail | null, caps: { maxBase: number; diamondMax: number }): string | null {\r",
+      "description": "Free pre-ranking filter for Scout-saved Upwork jobs: skips watchlist/silver, incompatible hours, scam credibility and over-cap Connects before the expensive Filter & rank model call.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.scope_risk",
+      "name": "scope_risk",
+      "type": "variable",
+      "signature": "scope_risk: { type: \"string\", enum: [\"small_fix\", \"cleanup\", \"launch_prep\", \"backend_work\", \"missing_architecture\"] }",
+      "description": "RANK_SCHEMA field: niche scope class (small fix, cleanup, launch prep, backend work, missing architecture) driving the package.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.existing_backend",
+      "name": "existing_backend",
+      "type": "variable",
+      "signature": "existing_backend: { type: \"string\", enum: [\"yes\", \"partial\", \"no\", \"unknown\"] }",
+      "description": "RANK_SCHEMA field: whether the AI-built prototype already has a backend (yes, partial, no, unknown).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.missing_components",
+      "name": "missing_components",
+      "type": "variable",
+      "signature": "missing_components: strs",
+      "description": "RANK_SCHEMA field: production pieces the prototype still lacks (auth, payments, deploy, tests...).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.recommended_package",
+      "name": "recommended_package",
+      "type": "variable",
+      "signature": "recommended_package: { type: \"string\", enum: [\"audit\", \"launch_ready\", \"production_plus\", \"custom\", \"hourly\"] }",
+      "description": "RANK_SCHEMA field: package the Writer should offer (audit, launch ready, production plus, custom, hourly).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.repeat_potential",
+      "name": "repeat_potential",
+      "type": "variable",
+      "signature": "repeat_potential: { type: \"string\", enum: [\"high\", \"medium\", \"low\"] }",
+      "description": "RANK_SCHEMA field: likelihood of follow-up work from this client (high, medium, low).",
       "deprecated": 0
     }
   ],
@@ -1748,6 +1804,10 @@
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#UNTRUSTED"
     },
     {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#draftPrompt",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.recommended_package"
+    },
+    {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#gateDetail",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.applied"
     },
@@ -1766,6 +1826,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#describeSpend"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#spendToday"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
@@ -1794,10 +1862,6 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#MAX_SEARCH_ROUNDS"
-    },
-    {
-      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
-      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#PreRanked"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
@@ -1925,6 +1989,10 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.existing_backend"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.fit"
     },
     {
@@ -1961,6 +2029,10 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.missing_components"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.missing_skills"
     },
     {
@@ -1978,6 +2050,22 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.query"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.recommended_package"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.repeat_potential"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.scope_risk"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.score"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
@@ -2013,7 +2101,7 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
-      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#preRankPrompt"
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#preRankSkip"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
@@ -2030,6 +2118,10 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#searchRoundPrompt"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#stages.detail"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
@@ -2050,6 +2142,10 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
       "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JOB_RETENTION_DAYS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#parseCompetition"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#draftOne",
@@ -2074,6 +2170,10 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#draftOne",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#draftPrompt"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#draftOne",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadBidFeedback"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#draftOne",
@@ -2528,6 +2628,10 @@
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.reason"
     },
     {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadSearchHistory",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.summary"
+    },
+    {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.fit",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
     },
@@ -2973,6 +3077,14 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.tier",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#describeSpend"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.tier",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#spendToday"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.tier",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
     },
     {
@@ -2993,6 +3105,14 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.brief",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#describeSpend"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.brief",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#spendToday"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.brief",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
     },
     {
@@ -3010,6 +3130,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.est_hours",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.est_hours",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#describeSpend"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.est_hours",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#spendToday"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.est_hours",
@@ -3070,6 +3198,166 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#draftSkipReason",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#stages.detail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadBidFeedback",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.summary"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadBidFeedback",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.title"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#preRankSkip",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.connects_cost"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#preRankSkip",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.score"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#preRankSkip",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.tier"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.scope_risk",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.scope_risk",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.scope_risk",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#describeSpend"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.scope_risk",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#spendToday"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.scope_risk",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.scope_risk",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.scope_risk",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.existing_backend",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.existing_backend",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.existing_backend",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#describeSpend"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.existing_backend",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#spendToday"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.existing_backend",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.existing_backend",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.existing_backend",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.missing_components",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.missing_components",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.missing_components",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#describeSpend"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.missing_components",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#spendToday"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.missing_components",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.missing_components",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.missing_components",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.recommended_package",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.recommended_package",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.recommended_package",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#describeSpend"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.recommended_package",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#spendToday"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.recommended_package",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.recommended_package",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.recommended_package",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.repeat_potential",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.repeat_potential",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.repeat_potential",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#describeSpend"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.repeat_potential",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#spendToday"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.repeat_potential",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/json.ts#Schema"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.repeat_potential",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notifyDraft"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.repeat_potential",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout"
     }
   ]
 }

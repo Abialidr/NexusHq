@@ -1,0 +1,23 @@
+{
+  "id": "1a060a9c-2f17-4c9c-8a62-e0d5a88f9275",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.prototype_evidence",
+  "node_metadata": {
+    "name": "prototype_evidence",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts",
+    "signature": "prototype_evidence: { ...s, description: \"What already exists, built with what, and what is stuck. Empty if no prototype.\" }"
+  },
+  "session_id": "36530c72-1602-4dcc-832d-d490409be744",
+  "created_at": "2026-12-21T07:05:43.968Z",
+  "updated_at": "2026-12-21T07:05:43.968Z",
+  "code_snapshot": "prototype_evidence: { ...s, description: \"What already exists, built with what, and what is stuck. Empty if no prototype.\" }",
+  "reasoning": "What changed: Scout follows the editable mission: scoutPrompt adds MISSION/JUDGING blocks (buying intent over keywords, niche_fit, prototype evidence, hire handling, Connects caps), 1-2 word title building from mission words with a 40/30/20/10 mix, balance reading per session; accept_job takes niche/intent/product evidence, scores via the shared evaluateOpportunity with today's budget, holds unknown Connects, defers over-cap non-DIAMOND with the parseable 'Deferred until <ISO>: Connects only' reason and connects_only counter, flags over-cap DIAMOND in alerts; new record_connects_balance tool; ScoutRun carries caps and a budget reader.\nWhy: Plan v3 step 4 plus Astra review: target founders ready to pay, no automatic reject for existing hires, keep deferral format, no boosts when spend uncertain.\nGoal: Scout searches and judges only the AI prototype-to-production niche and feeds the daily Connects ledger.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-21T07:05:43.968Z",
+      "before": "",
+      "after": "prototype_evidence: { ...s, description: \"What already exists, built with what, and what is stuck. Empty if no prototype.\" }",
+      "reasoning": "What changed: Scout follows the editable mission: scoutPrompt adds MISSION/JUDGING blocks (buying intent over keywords, niche_fit, prototype evidence, hire handling, Connects caps), 1-2 word title building from mission words with a 40/30/20/10 mix, balance reading per session; accept_job takes niche/intent/product evidence, scores via the shared evaluateOpportunity with today's budget, holds unknown Connects, defers over-cap non-DIAMOND with the parseable 'Deferred until <ISO>: Connects only' reason and connects_only counter, flags over-cap DIAMOND in alerts; new record_connects_balance tool; ScoutRun carries caps and a budget reader.\nWhy: Plan v3 step 4 plus Astra review: target founders ready to pay, no automatic reject for existing hires, keep deferral format, no boosts when spend uncertain.\nGoal: Scout searches and judges only the AI prototype-to-production niche and feeds the daily Connects ledger.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

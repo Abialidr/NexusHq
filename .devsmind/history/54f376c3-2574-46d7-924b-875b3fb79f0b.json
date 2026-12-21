@@ -1,0 +1,23 @@
+{
+  "id": "54f376c3-2574-46d7-924b-875b3fb79f0b",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.engagement",
+  "node_metadata": {
+    "name": "engagement",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts",
+    "signature": "engagement: { ...s, enum: [\"flexible\", \"unclear\", \"incompatible\"] }"
+  },
+  "session_id": "98fec0eb-3264-4aaf-9b88-f48f8ffa368f",
+  "created_at": "2026-12-18T09:44:01.162Z",
+  "updated_at": "2026-12-18T09:44:01.162Z",
+  "code_snapshot": "engagement: { ...s, enum: [\"flexible\", \"unclear\", \"incompatible\"] }",
+  "reasoning": "What changed: Aligned Scout, keyword planning, Filter, manual-link verdict and Writer with flexible part-time work for founders, startups and small firms. Added structured engagement evidence and Diamond eligibility.\nWhy: The freelancer has an existing day job, can attend brief mutually agreed meetings and wants high-quality independent delivery.\nGoal: Identify clients that value outcomes and can genuinely accommodate the freelancer’s working arrangement.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-18T09:44:01.162Z",
+      "before": "",
+      "after": "engagement: { ...s, enum: [\"flexible\", \"unclear\", \"incompatible\"] }",
+      "reasoning": "What changed: Aligned Scout, keyword planning, Filter, manual-link verdict and Writer with flexible part-time work for founders, startups and small firms. Added structured engagement evidence and Diamond eligibility.\nWhy: The freelancer has an existing day job, can attend brief mutually agreed meetings and wants high-quality independent delivery.\nGoal: Identify clients that value outcomes and can genuinely accommodate the freelancer’s working arrangement.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

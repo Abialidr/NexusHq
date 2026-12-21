@@ -45,7 +45,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#ScoutRun",
       "name": "ScoutRun",
       "type": "interface",
-      "signature": "export interface ScoutRun {",
+      "signature": "export interface ScoutRun {\r",
       "description": "State of the active Find jobs run bound to the scout MCP tools: Supabase client, run id, accepted-jobs target, hard gates, lessons loader, logger and live stats for progress reports.",
       "deprecated": 0
     },
@@ -277,7 +277,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.query",
       "name": "query",
       "type": "variable",
-      "signature": "query: { ...s, description: \"the keywords, or \\\"\\\" for Upwork's recommended jobs\" }",
+      "signature": "query: { ...s, description: \"Exact title keywords, or smart_search most_recent / smart_search best_match\" }",
       "description": "Upwork search keywords argument of start_search (empty for recommended jobs).",
       "deprecated": 0
     },
@@ -357,8 +357,8 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#seenIds",
       "name": "seenIds",
       "type": "function",
-      "signature": "async function seenIds(supabase: SupabaseClient, ids: string[]) {",
-      "description": "Returns which Upwork job ids already exist as jobs or job_rejects, so listings are never judged or saved twice (uniqueness across runs).",
+      "signature": "async function seenIds(supabase: SupabaseClient, ids: string[]) {\r",
+      "description": "Records whether a rejected opportunity should become eligible again after a six-hour deferral.",
       "deprecated": 0
     },
     {
@@ -421,8 +421,8 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
       "name": "TOOLS",
       "type": "variable",
-      "signature": "TOOLS: { name: string; description: string; inputSchema: unknown; run: (a: Record<string, any>, r: ScoutRun) => Promise<unknown> }[] = [",
-      "description": "Definitions of every scout MCP tool (portfolio reading, scratchpad, lessons, search tracking, dedupe, client dossiers, accept/reject decisions, log/progress) with their input schemas and handlers.",
+      "signature": "TOOLS: { name: string; description: string; inputSchema: unknown; run: (a: Record<string, any>, r: ScoutRun) => Promise<unknown> }[] = [\r",
+      "description": "Classifies search intent so the worker can enforce the appropriate refresh cooldown.",
       "deprecated": 0
     },
     {
@@ -431,6 +431,182 @@
       "type": "variable",
       "signature": "UPWORK_ID = /^~?\\d{6,}$/",
       "description": "Pattern of a real Upwork job id (long digits, optional leading ~), used to refuse made-up or test ids in accept_job and reject_job.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scoreOpportunity",
+      "name": "scoreOpportunity",
+      "type": "function",
+      "signature": "function scoreOpportunity(job: JobSummary, evidence: Record<string, any>, ctx: ScoreContext) {",
+      "description": "Scores a Scout-accepted Upwork job with the shared niche evaluation (100 points, DIAMOND gates, Connects decision, boost) and attaches Scout's prototype, buying-intent and interview evidence for the radar and Writer.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.technical_fit",
+      "name": "technical_fit",
+      "type": "variable",
+      "signature": "technical_fit: { type: \"number\", enum: [0, 10, 15, 20, 25] }",
+      "description": "accept_job opportunity field: Scout's technical fit rating 0/10/15/20/25 from portfolio proof.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.client_type",
+      "name": "client_type",
+      "type": "variable",
+      "signature": "client_type: { ...s, enum: [\"solo_founder\", \"likely_founder\", \"owner\", \"team\", \"unknown\", \"agency\"] }",
+      "description": "accept_job opportunity field: client kind (solo founder, likely founder, owner, team, agency, unknown).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.founder_evidence",
+      "name": "founder_evidence",
+      "type": "variable",
+      "signature": "founder_evidence: s",
+      "description": "accept_job opportunity field: quoted evidence the client is a founder; required for founder points.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.credibility",
+      "name": "credibility",
+      "type": "variable",
+      "signature": "credibility: { type: \"number\", enum: [0, 4, 6, 8, 10] }",
+      "description": "accept_job opportunity field: client credibility 0/4/6/8/10; below 6 blocks DIAMOND.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.long_term",
+      "name": "long_term",
+      "type": "variable",
+      "signature": "long_term: { type: \"number\", enum: [1, 3, 5] }",
+      "description": "accept_job opportunity field: long-term potential 1/3/5 used for repeat-business points.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.connects_cost",
+      "name": "connects_cost",
+      "type": "variable",
+      "signature": "connects_cost: { type: \"number\" }",
+      "description": "accept_job opportunity field: confirmed base Connects cost to apply; unknown makes the job held.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.can_apply",
+      "name": "can_apply",
+      "type": "variable",
+      "signature": "can_apply: { type: \"boolean\" }",
+      "description": "accept_job opportunity field: whether Upwork allows the freelancer to apply to this job.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.interview_angle",
+      "name": "interview_angle",
+      "type": "variable",
+      "signature": "interview_angle: s",
+      "description": "accept_job opportunity field: the angle most likely to earn an interview with this client.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.question",
+      "name": "question",
+      "type": "variable",
+      "signature": "question: s",
+      "description": "accept_job opportunity field: a specific question to ask the client in the proposal.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.first_milestone",
+      "name": "first_milestone",
+      "type": "variable",
+      "signature": "first_milestone: s",
+      "description": "accept_job opportunity field: a small safe first milestone to propose.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.temporary",
+      "name": "temporary",
+      "type": "variable",
+      "signature": "temporary: { type: \"boolean\", description: \"Defer for six hours if application cost, competition or missing information may change.\" }",
+      "description": "Marks a transient job exclusion for reconsideration after six hours instead of permanent rejection.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.category",
+      "name": "category",
+      "type": "variable",
+      "signature": "category: { ...s, enum: [\"fresh\", \"best_match\", \"productive\", \"standard\", \"low_yield\", \"exploratory\"] }",
+      "description": "Search intent category determining persisted per-query cooldown and refresh frequency.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.engagement",
+      "name": "engagement",
+      "type": "variable",
+      "signature": "engagement: { ...s, enum: [\"flexible\", \"unclear\", \"incompatible\"] }",
+      "description": "accept_job opportunity field: working arrangement fit with the IST evening window (flexible, unclear, incompatible).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.engagement_evidence",
+      "name": "engagement_evidence",
+      "type": "variable",
+      "signature": "engagement_evidence: s",
+      "description": "accept_job opportunity field: quoted evidence behind the engagement / hours judgement.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.niche_fit",
+      "name": "niche_fit",
+      "type": "variable",
+      "signature": "niche_fit: { ...s, enum: [\"core\", \"adjacent\", \"off\"] }",
+      "description": "accept_job opportunity field: AI prototype-to-production niche fit (core, adjacent, off); off goes to watchlist.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.prototype_evidence",
+      "name": "prototype_evidence",
+      "type": "variable",
+      "signature": "prototype_evidence: { ...s, description: \"What already exists, built with what, and what is stuck. Empty if no prototype.\" }",
+      "description": "accept_job opportunity field: what app already exists, which tool built it, and what is stuck.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.ai_tool",
+      "name": "ai_tool",
+      "type": "variable",
+      "signature": "ai_tool: s",
+      "description": "accept_job opportunity field: AI builder named in the post (Lovable, Bolt, Replit, Cursor, v0).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.buying_intent",
+      "name": "buying_intent",
+      "type": "variable",
+      "signature": "buying_intent: { ...s, enum: [\"exceptional\", \"excellent\", \"good\", \"low\"] }",
+      "description": "accept_job opportunity field: how ready the client is to pay now (exceptional, excellent, good, low).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.intent_signals",
+      "name": "intent_signals",
+      "type": "variable",
+      "signature": "intent_signals: { type: \"array\", items: { ...s, enum: [\"launch_deadline\", \"paying_customers\", \"live_business\", \"deployed_but_broken\", \"developer_abandoned\", \"ai_exhausted\", \"clear_remaining_work\"] } }",
+      "description": "accept_job opportunity field: buying signals seen (launch deadline, paying customers, live business, deployed but broken, developer abandoned, AI exhausted).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.product_type",
+      "name": "product_type",
+      "type": "variable",
+      "signature": "product_type: { ...s, enum: [...PRODUCT_TYPES] }",
+      "description": "accept_job opportunity field: kind of product (SaaS, marketplace, website...) for repeat-business potential.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.balance",
+      "name": "balance",
+      "type": "variable",
+      "signature": "balance: { type: \"number\" }",
+      "description": "record_connects_balance input: the Upwork Connects balance copied from a read-only Upwork call.",
       "deprecated": 0
     }
   ],
@@ -442,6 +618,10 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#Section",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#SECTIONS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#ScoutRun",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#BudgetConfidence"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#current",
@@ -462,6 +642,62 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#fail",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#text"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.title",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.title",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.query",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.query",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.why",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.why",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.search_id",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.search_id",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.proof",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.proof",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.client",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.client",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.job_id",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.job_id",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#SCOUT_TOOLS",
@@ -553,6 +789,18 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#SECTIONS"
     },
     {
@@ -593,11 +841,47 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.ai_tool"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.balance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.budget"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.can_apply"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.category"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.client"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.connects_cost"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.engagement"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.intent_signals"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.interview_angle"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
@@ -625,6 +909,14 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.proposals_tier"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.prototype_evidence"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.published_date"
     },
     {
@@ -645,6 +937,10 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.temporary"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.text"
     },
     {
@@ -661,6 +957,10 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scoreOpportunity"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#seenIds"
     },
     {
@@ -670,6 +970,306 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#today"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scoreOpportunity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.ai_tool"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scoreOpportunity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.can_apply"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scoreOpportunity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.engagement"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scoreOpportunity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.engagement_evidence"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scoreOpportunity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.first_milestone"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scoreOpportunity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.founder_evidence"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scoreOpportunity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.intent_signals"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scoreOpportunity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.interview_angle"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scoreOpportunity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.product_type"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scoreOpportunity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.proposals_tier"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scoreOpportunity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.prototype_evidence"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scoreOpportunity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.question"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scoreOpportunity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#OpportunityEvidence"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scoreOpportunity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#evaluateOpportunity"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.technical_fit",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.technical_fit",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.technical_fit",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.client_type",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.client_type",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.client_type",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.founder_evidence",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.founder_evidence",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.founder_evidence",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.credibility",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.credibility",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.credibility",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.long_term",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.long_term",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.long_term",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.connects_cost",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.connects_cost",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.connects_cost",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.can_apply",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.can_apply",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.can_apply",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.interview_angle",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.interview_angle",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.interview_angle",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.question",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.question",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.question",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.first_milestone",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.first_milestone",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.first_milestone",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.temporary",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.temporary",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.category",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.category",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.engagement",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.engagement",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.engagement",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.engagement_evidence",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.engagement_evidence",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.engagement_evidence",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.niche_fit",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.niche_fit",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.niche_fit",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.prototype_evidence",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.prototype_evidence",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.prototype_evidence",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.ai_tool",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.ai_tool",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.ai_tool",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.buying_intent",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.buying_intent",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.buying_intent",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.intent_signals",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.intent_signals",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.intent_signals",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.product_type",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.product_type",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.product_type",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.balance",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.balance",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.balance",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
     }
   ]
 }

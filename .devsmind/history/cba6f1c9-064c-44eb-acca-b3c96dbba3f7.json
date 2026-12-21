@@ -1,0 +1,23 @@
+{
+  "id": "cba6f1c9-064c-44eb-acca-b3c96dbba3f7",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.client_type",
+  "node_metadata": {
+    "name": "client_type",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts",
+    "signature": "client_type: { ...s, enum: [\"solo_founder\", \"likely_founder\", \"owner\", \"team\", \"unknown\", \"agency\"] }"
+  },
+  "session_id": "98fec0eb-3264-4aaf-9b88-f48f8ffa368f",
+  "created_at": "2026-12-18T06:07:41.492Z",
+  "updated_at": "2026-12-18T06:07:41.492Z",
+  "code_snapshot": "client_type: { ...s, enum: [\"solo_founder\", \"likely_founder\", \"owner\", \"team\", \"unknown\", \"agency\"] }",
+  "reasoning": "What changed: Updated Scout prompt and structured opportunity scoring, early Diamond alerts, priority routing, manual review tiers, Filter criteria, Job Radar filters and strategy documentation.\nWhy: Increase discovery speed and prioritize credible founders, proof of fit and Connects efficiency.\nGoal: Improve interview yield per Connect.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-18T06:07:41.492Z",
+      "before": "",
+      "after": "client_type: { ...s, enum: [\"solo_founder\", \"likely_founder\", \"owner\", \"team\", \"unknown\", \"agency\"] }",
+      "reasoning": "What changed: Updated Scout prompt and structured opportunity scoring, early Diamond alerts, priority routing, manual review tiers, Filter criteria, Job Radar filters and strategy documentation.\nWhy: Increase discovery speed and prioritize credible founders, proof of fit and Connects efficiency.\nGoal: Improve interview yield per Connect.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

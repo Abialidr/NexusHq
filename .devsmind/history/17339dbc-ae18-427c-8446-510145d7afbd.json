@@ -1,0 +1,23 @@
+{
+  "id": "17339dbc-ae18-427c-8446-510145d7afbd",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#Ranked",
+  "node_metadata": {
+    "name": "Ranked",
+    "type": "type_alias",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts",
+    "signature": "type Ranked = {\r"
+  },
+  "session_id": "36530c72-1602-4dcc-832d-d490409be744",
+  "created_at": "2026-12-21T07:08:02.894Z",
+  "updated_at": "2026-12-21T07:08:02.894Z",
+  "code_snapshot": "type Ranked = {\r\n  id: string; keep: boolean; fit_score: number; win_chance: number; competition: string; why: string;\r\n  matched_skills: string[]; missing_skills: string[]; bid_amount: number; bid_unit: \"hour\" | \"fixed\"; bid_reason: string;\r\n  trust_score: number; trust_reason: string;\r\n  tier?: 1 | 2 | 3 | 4; brief?: string; est_hours?: number;\r\n} & Pick<JobAssessment, \"scope_risk\" | \"existing_backend\" | \"missing_components\" | \"recommended_package\" | \"repeat_potential\">;",
+  "reasoning": "What changed: preRankSkip: deterministic pre-filter (watchlist/silver, incompatible hours, credibility 0, over-cap non-DIAMOND) before the ranking model; rankPrompt takes the mission with niche verification, job_hired-in-context and scope→package rules; RANK_SCHEMA/Ranked/JobAssessment gain scope_risk, existing_backend, missing_components, recommended_package, repeat_potential, saved on the job; JobSummary.opportunity typed with niche evidence fields; Writer draftPrompt NICHE block (one angle, matching package only, audit/milestone when scope unknown, preserve functionality, one question) fed by mission + assessment in draftOne (also covers user-triggered draft_job, which ignores caps); classic queriesPrompt falls back to the mission when no focus is given.\nWhy: Plan v3 steps 6-7 and Astra addendum: replace the dead preRankPrompt path with free deterministic filtering, and make Filter and Writer follow the editable niche mission.\nGoal: Only actionable niche jobs reach the costly ranker, and proposals offer the right package with one strong angle.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-21T07:08:02.894Z",
+      "before": "type Ranked = {\r\n  id: string; keep: boolean; fit_score: number; win_chance: number; competition: string; why: string;\r\n  matched_skills: string[]; missing_skills: string[]; bid_amount: number; bid_unit: \"hour\" | \"fixed\"; bid_reason: string;\r\n  trust_score: number; trust_reason: string;\r\n  tier?: 1 | 2 | 3 | 4; brief?: string; est_hours?: number;\r\n};",
+      "after": "type Ranked = {\r\n  id: string; keep: boolean; fit_score: number; win_chance: number; competition: string; why: string;\r\n  matched_skills: string[]; missing_skills: string[]; bid_amount: number; bid_unit: \"hour\" | \"fixed\"; bid_reason: string;\r\n  trust_score: number; trust_reason: string;\r\n  tier?: 1 | 2 | 3 | 4; brief?: string; est_hours?: number;\r\n} & Pick<JobAssessment, \"scope_risk\" | \"existing_backend\" | \"missing_components\" | \"recommended_package\" | \"repeat_potential\">;",
+      "reasoning": "What changed: preRankSkip: deterministic pre-filter (watchlist/silver, incompatible hours, credibility 0, over-cap non-DIAMOND) before the ranking model; rankPrompt takes the mission with niche verification, job_hired-in-context and scope→package rules; RANK_SCHEMA/Ranked/JobAssessment gain scope_risk, existing_backend, missing_components, recommended_package, repeat_potential, saved on the job; JobSummary.opportunity typed with niche evidence fields; Writer draftPrompt NICHE block (one angle, matching package only, audit/milestone when scope unknown, preserve functionality, one question) fed by mission + assessment in draftOne (also covers user-triggered draft_job, which ignores caps); classic queriesPrompt falls back to the mission when no focus is given.\nWhy: Plan v3 steps 6-7 and Astra addendum: replace the dead preRankPrompt path with free deterministic filtering, and make Filter and Writer follow the editable niche mission.\nGoal: Only actionable niche jobs reach the costly ranker, and proposals offer the right package with one strong angle.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

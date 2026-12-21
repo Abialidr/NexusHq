@@ -1,0 +1,23 @@
+{
+  "id": "f599b483-09c8-40e7-8828-035aa6bec15f",
+  "node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#BuyingIntent",
+  "node_metadata": {
+    "name": "BuyingIntent",
+    "type": "type_alias",
+    "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts",
+    "signature": "export type BuyingIntent = \"exceptional\" | \"excellent\" | \"good\" | \"low\";"
+  },
+  "session_id": "36530c72-1602-4dcc-832d-d490409be744",
+  "created_at": "2026-12-21T06:58:07.133Z",
+  "updated_at": "2026-12-21T06:58:07.133Z",
+  "code_snapshot": "export type BuyingIntent = \"exceptional\" | \"excellent\" | \"good\" | \"low\";",
+  "reasoning": "What changed: Added packages/shared/src/opportunity.ts (pure niche scoring: 100-point components, DIAMOND gates with GOLD fallback, Connects cap decision, competition boost table clamped to today's remaining budget, ledger+manual spend combination, IST day) plus 10 node:test regression tests and an npm test script.\nWhy: 30-day pivot of the Job radar to the AI prototype-to-production founder niche; reviews required exact-100 scoring, intent-gated DIAMOND, budget-aware boosts and permanent tests.\nGoal: One tested source of truth for scoring that Scout, Filter, drafting and the admin can share.\nRequirement: \nPrevious state: \nDecision: Pure module in shared (no IO) so it is testable with Node 24 native TS; boost returns null whenever today's spend is not complete; spend takes max(ledger, manual) to avoid double counting.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-21T06:58:07.133Z",
+      "before": "",
+      "after": "export type BuyingIntent = \"exceptional\" | \"excellent\" | \"good\" | \"low\";",
+      "reasoning": "What changed: Added packages/shared/src/opportunity.ts (pure niche scoring: 100-point components, DIAMOND gates with GOLD fallback, Connects cap decision, competition boost table clamped to today's remaining budget, ledger+manual spend combination, IST day) plus 10 node:test regression tests and an npm test script.\nWhy: 30-day pivot of the Job radar to the AI prototype-to-production founder niche; reviews required exact-100 scoring, intent-gated DIAMOND, budget-aware boosts and permanent tests.\nGoal: One tested source of truth for scoring that Scout, Filter, drafting and the admin can share.\nRequirement: \nPrevious state: \nDecision: Pure module in shared (no IO) so it is testable with Node 24 native TS; boost returns null whenever today's spend is not complete; spend takes max(ledger, manual) to avoid double counting.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

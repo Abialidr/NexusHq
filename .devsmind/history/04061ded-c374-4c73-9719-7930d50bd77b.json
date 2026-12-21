@@ -1,0 +1,23 @@
+{
+  "id": "04061ded-c374-4c73-9719-7930d50bd77b",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.job_id",
+  "node_metadata": {
+    "name": "job_id",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts",
+    "signature": "job_id: s"
+  },
+  "session_id": "98fec0eb-3264-4aaf-9b88-f48f8ffa368f",
+  "created_at": "2026-12-18T06:09:41.046Z",
+  "updated_at": "2026-12-18T06:09:41.046Z",
+  "code_snapshot": "job_id: s",
+  "reasoning": "What changed: Enforced search cooldowns through start_search, persisted six-hour temporary deferrals and added interview-focused Writer guidance; refined boost and review handling.\nWhy: Reduce repeated search calls and allow changing conditions to be reconsidered while improving proposal relevance.\nGoal: Find and convert more high-probability Upwork jobs.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-18T06:09:41.046Z",
+      "before": "",
+      "after": "job_id: s",
+      "reasoning": "What changed: Enforced search cooldowns through start_search, persisted six-hour temporary deferrals and added interview-focused Writer guidance; refined boost and review handling.\nWhy: Reduce repeated search calls and allow changing conditions to be reconsidered while improving proposal relevance.\nGoal: Find and convert more high-probability Upwork jobs.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

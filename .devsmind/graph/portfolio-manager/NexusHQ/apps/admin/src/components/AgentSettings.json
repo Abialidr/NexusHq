@@ -205,7 +205,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentCard",
       "name": "AgentCard",
       "type": "function",
-      "signature": "function AgentCard({ agent, row, status, hw, online, send, now }: {",
+      "signature": "function AgentCard({ agent, row, status, hw, online, send, now }: {\r",
       "description": "Settings card for one agent: mode (local/CLI/cloud), provider, model combobox, backend, server URL, recommended local models with Pull, options, fallback, test result and setup steps.",
       "deprecated": 0
     },

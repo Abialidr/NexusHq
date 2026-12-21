@@ -1,0 +1,23 @@
+{
+  "id": "fa9a9ac4-b869-40f6-a1e5-f4933c4551c9",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.query",
+  "node_metadata": {
+    "name": "query",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts",
+    "signature": "query: { ...s, description: \"Exact title keywords, or smart_search most_recent / smart_search best_match\" }"
+  },
+  "session_id": "98fec0eb-3264-4aaf-9b88-f48f8ffa368f",
+  "created_at": "2026-12-18T06:09:41.509Z",
+  "updated_at": "2026-12-18T06:09:41.509Z",
+  "code_snapshot": "query: { ...s, description: \"Exact title keywords, or smart_search most_recent / smart_search best_match\" }",
+  "reasoning": "What changed: Enforced search cooldowns through start_search, persisted six-hour temporary deferrals and added interview-focused Writer guidance; refined boost and review handling.\nWhy: Reduce repeated search calls and allow changing conditions to be reconsidered while improving proposal relevance.\nGoal: Find and convert more high-probability Upwork jobs.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-18T06:09:41.509Z",
+      "before": "",
+      "after": "query: { ...s, description: \"Exact title keywords, or smart_search most_recent / smart_search best_match\" }",
+      "reasoning": "What changed: Enforced search cooldowns through start_search, persisted six-hour temporary deferrals and added interview-focused Writer guidance; refined boost and review handling.\nWhy: Reduce repeated search calls and allow changing conditions to be reconsidered while improving proposal relevance.\nGoal: Find and convert more high-probability Upwork jobs.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

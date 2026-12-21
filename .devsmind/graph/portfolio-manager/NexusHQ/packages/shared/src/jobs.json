@@ -77,7 +77,7 @@
       "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JobSummary",
       "name": "JobSummary",
       "type": "interface",
-      "signature": "export interface JobSummary {",
+      "signature": "export interface JobSummary {\r",
       "description": "Upwork job fields kept from find_jobs search/smart_search results: title, url, snippet, skills, budget, type, level, proposals tier, client country/verified.",
       "deprecated": 0
     },
@@ -101,7 +101,7 @@
       "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JobDraft",
       "name": "JobDraft",
       "type": "interface",
-      "signature": "export interface JobDraft {",
+      "signature": "export interface JobDraft {\r",
       "description": "Writer agent output for a job: cover letter, tailored resume highlights, questions for the client.",
       "deprecated": 0
     },
@@ -165,7 +165,7 @@
       "id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JobAssessment",
       "name": "JobAssessment",
       "type": "interface",
-      "signature": "export interface JobAssessment {",
+      "signature": "export interface JobAssessment {\r",
       "description": "Filter & rank agent verdict stored per Upwork job: fit score for your skills, win chance, applicant competition, why kept or dropped, matched and missing skills, first-pass or final.",
       "deprecated": 0
     },

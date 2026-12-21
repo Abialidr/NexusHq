@@ -1,0 +1,23 @@
+{
+  "id": "006fe54c-9b11-40ac-b432-7715cb8978cf",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.credibility",
+  "node_metadata": {
+    "name": "credibility",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts",
+    "signature": "credibility: { type: \"number\", enum: [0, 4, 6, 8, 10] }"
+  },
+  "session_id": "98fec0eb-3264-4aaf-9b88-f48f8ffa368f",
+  "created_at": "2026-12-18T06:07:41.555Z",
+  "updated_at": "2026-12-18T06:07:41.555Z",
+  "code_snapshot": "credibility: { type: \"number\", enum: [0, 4, 6, 8, 10] }",
+  "reasoning": "What changed: Updated Scout prompt and structured opportunity scoring, early Diamond alerts, priority routing, manual review tiers, Filter criteria, Job Radar filters and strategy documentation.\nWhy: Increase discovery speed and prioritize credible founders, proof of fit and Connects efficiency.\nGoal: Improve interview yield per Connect.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-18T06:07:41.555Z",
+      "before": "",
+      "after": "credibility: { type: \"number\", enum: [0, 4, 6, 8, 10] }",
+      "reasoning": "What changed: Updated Scout prompt and structured opportunity scoring, early Diamond alerts, priority routing, manual review tiers, Filter criteria, Job Radar filters and strategy documentation.\nWhy: Increase discovery speed and prioritize credible founders, proof of fit and Connects efficiency.\nGoal: Improve interview yield per Connect.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

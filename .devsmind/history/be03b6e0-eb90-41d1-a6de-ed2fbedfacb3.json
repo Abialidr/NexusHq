@@ -1,0 +1,23 @@
+{
+  "id": "be03b6e0-eb90-41d1-a6de-ed2fbedfacb3",
+  "node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts#JobDraft",
+  "node_metadata": {
+    "name": "JobDraft",
+    "type": "interface",
+    "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/jobs.ts",
+    "signature": "export interface JobDraft {\r"
+  },
+  "session_id": "98fec0eb-3264-4aaf-9b88-f48f8ffa368f",
+  "created_at": "2026-12-18T10:25:57.198Z",
+  "updated_at": "2026-12-18T10:25:57.198Z",
+  "code_snapshot": "export interface JobDraft {\r\n  cover_letter: string;\r\n  generated_at?: string;\r\n  resume_highlights: string[];\r\n  portfolio_picks?: { name: string; why: string }[]; // 4 real projects to attach to the proposal\r\n  questions?: string[];\r\n  answers?: { question: string; answer: string }[]; // one answer per screening question of the job\r\n  bid?: { amount: number; unit: \"hour\" | \"fixed\"; reason: string }; // the Writer's final bid\r\n  resume?: TailoredResume; // roadmap H3: the resume tailored to this job (drafts written before H have none)\r\n  before_sending?: string[]; // things the freelancer must do before sending (e.g. record the Loom the client asked for)\r\n}",
+  "reasoning": "What changed: Normalized competition formats, removed founder historical-pay penalty, introduced per-day and per-proposal Connects-aware draft pool, added actual opener and submission date capture plus outcome learning, enabled Medium for Diamond drafts, switched classic queries to title, removed unreachable pre-ranking and shortened Scout prompt.\nWhy: Reduce wasted Connects and model quota, improve search precision and learn from real proposal views and interviews.\nGoal: Increase interview conversion per Connect while retaining fresh high-quality founder opportunities.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-18T10:25:57.198Z",
+      "before": "export interface JobDraft {\r\n  cover_letter: string;\r\n  resume_highlights: string[];\r\n  portfolio_picks?: { name: string; why: string }[]; // 4 real projects to attach to the proposal\r\n  questions?: string[];\r\n  answers?: { question: string; answer: string }[]; // one answer per screening question of the job\r\n  bid?: { amount: number; unit: \"hour\" | \"fixed\"; reason: string }; // the Writer's final bid\r\n  resume?: TailoredResume; // roadmap H3: the resume tailored to this job (drafts written before H have none)\r\n  before_sending?: string[]; // things the freelancer must do before sending (e.g. record the Loom the client asked for)\r\n}",
+      "after": "export interface JobDraft {\r\n  cover_letter: string;\r\n  generated_at?: string;\r\n  resume_highlights: string[];\r\n  portfolio_picks?: { name: string; why: string }[]; // 4 real projects to attach to the proposal\r\n  questions?: string[];\r\n  answers?: { question: string; answer: string }[]; // one answer per screening question of the job\r\n  bid?: { amount: number; unit: \"hour\" | \"fixed\"; reason: string }; // the Writer's final bid\r\n  resume?: TailoredResume; // roadmap H3: the resume tailored to this job (drafts written before H have none)\r\n  before_sending?: string[]; // things the freelancer must do before sending (e.g. record the Loom the client asked for)\r\n}",
+      "reasoning": "What changed: Normalized competition formats, removed founder historical-pay penalty, introduced per-day and per-proposal Connects-aware draft pool, added actual opener and submission date capture plus outcome learning, enabled Medium for Diamond drafts, switched classic queries to title, removed unreachable pre-ranking and shortened Scout prompt.\nWhy: Reduce wasted Connects and model quota, improve search precision and learn from real proposal views and interviews.\nGoal: Increase interview conversion per Connect while retaining fresh high-quality founder opportunities.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

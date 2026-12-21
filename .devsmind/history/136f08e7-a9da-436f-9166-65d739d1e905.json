@@ -1,0 +1,23 @@
+{
+  "id": "136f08e7-a9da-436f-9166-65d739d1e905",
+  "node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#OpportunityEvidence",
+  "node_metadata": {
+    "name": "OpportunityEvidence",
+    "type": "interface",
+    "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts",
+    "signature": "export interface OpportunityEvidence {"
+  },
+  "session_id": "36530c72-1602-4dcc-832d-d490409be744",
+  "created_at": "2026-12-21T06:58:07.427Z",
+  "updated_at": "2026-12-21T06:58:07.427Z",
+  "code_snapshot": "export interface OpportunityEvidence {\n  technical_fit?: number;          // 0/10/15/20/25 (Scout)\n  client_type?: string;            // solo_founder | likely_founder | owner | team | unknown | agency\n  founder_evidence?: string;\n  credibility?: number;            // 0/4/6/8/10\n  long_term?: number;              // 1/3/5\n  connects_cost?: number | null;\n  can_apply?: boolean;\n  engagement?: string;             // flexible | unclear | incompatible\n  niche_fit?: string;\n  prototype_evidence?: string;\n  buying_intent?: string;\n  product_type?: string;\n}",
+  "reasoning": "What changed: Added packages/shared/src/opportunity.ts (pure niche scoring: 100-point components, DIAMOND gates with GOLD fallback, Connects cap decision, competition boost table clamped to today's remaining budget, ledger+manual spend combination, IST day) plus 10 node:test regression tests and an npm test script.\nWhy: 30-day pivot of the Job radar to the AI prototype-to-production founder niche; reviews required exact-100 scoring, intent-gated DIAMOND, budget-aware boosts and permanent tests.\nGoal: One tested source of truth for scoring that Scout, Filter, drafting and the admin can share.\nRequirement: \nPrevious state: \nDecision: Pure module in shared (no IO) so it is testable with Node 24 native TS; boost returns null whenever today's spend is not complete; spend takes max(ledger, manual) to avoid double counting.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-21T06:58:07.427Z",
+      "before": "",
+      "after": "export interface OpportunityEvidence {\n  technical_fit?: number;          // 0/10/15/20/25 (Scout)\n  client_type?: string;            // solo_founder | likely_founder | owner | team | unknown | agency\n  founder_evidence?: string;\n  credibility?: number;            // 0/4/6/8/10\n  long_term?: number;              // 1/3/5\n  connects_cost?: number | null;\n  can_apply?: boolean;\n  engagement?: string;             // flexible | unclear | incompatible\n  niche_fit?: string;\n  prototype_evidence?: string;\n  buying_intent?: string;\n  product_type?: string;\n}",
+      "reasoning": "What changed: Added packages/shared/src/opportunity.ts (pure niche scoring: 100-point components, DIAMOND gates with GOLD fallback, Connects cap decision, competition boost table clamped to today's remaining budget, ledger+manual spend combination, IST day) plus 10 node:test regression tests and an npm test script.\nWhy: 30-day pivot of the Job radar to the AI prototype-to-production founder niche; reviews required exact-100 scoring, intent-gated DIAMOND, budget-aware boosts and permanent tests.\nGoal: One tested source of truth for scoring that Scout, Filter, drafting and the admin can share.\nRequirement: \nPrevious state: \nDecision: Pure module in shared (no IO) so it is testable with Node 24 native TS; boost returns null whenever today's spend is not complete; spend takes max(ledger, manual) to avoid double counting.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

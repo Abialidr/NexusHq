@@ -1,0 +1,23 @@
+{
+  "id": "d0bd60ff-86e0-464f-9593-b0fce1d9f1ef",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.temporary",
+  "node_metadata": {
+    "name": "temporary",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts",
+    "signature": "temporary: { type: \"boolean\", description: \"Defer for six hours if application cost, competition or missing information may change.\" }"
+  },
+  "session_id": "98fec0eb-3264-4aaf-9b88-f48f8ffa368f",
+  "created_at": "2026-12-18T06:09:41.227Z",
+  "updated_at": "2026-12-18T06:09:41.227Z",
+  "code_snapshot": "temporary: { type: \"boolean\", description: \"Defer for six hours if application cost, competition or missing information may change.\" }",
+  "reasoning": "What changed: Enforced search cooldowns through start_search, persisted six-hour temporary deferrals and added interview-focused Writer guidance; refined boost and review handling.\nWhy: Reduce repeated search calls and allow changing conditions to be reconsidered while improving proposal relevance.\nGoal: Find and convert more high-probability Upwork jobs.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-18T06:09:41.227Z",
+      "before": "",
+      "after": "temporary: { type: \"boolean\", description: \"Defer for six hours if application cost, competition or missing information may change.\" }",
+      "reasoning": "What changed: Enforced search cooldowns through start_search, persisted six-hour temporary deferrals and added interview-focused Writer guidance; refined boost and review handling.\nWhy: Reduce repeated search calls and allow changing conditions to be reconsidered while improving proposal relevance.\nGoal: Find and convert more high-probability Upwork jobs.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

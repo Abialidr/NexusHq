@@ -109,7 +109,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#JobRadar",
       "name": "JobRadar",
       "type": "function",
-      "signature": "export default function JobRadar({ jobs, runs, pending, online, needsMigration, loadError = false, manualRequests = [] }: {",
+      "signature": "export default function JobRadar({ jobs, runs, pending, online, needsMigration, loadError = false, manualRequests = [], trial = null }: {\r",
       "description": "Job radar UI: Find jobs button with optional focus, last run status and log, stage tabs with counts, expandable job cards with reason, score, suggested bid, client stats, description, draft and Bid/Skip/Draft actions.",
       "deprecated": 0
     },
@@ -176,6 +176,22 @@
       "signature": "toLines = (s: string) => s.split(\"\\n\").map((l) => l.trim()).filter(Boolean)",
       "description": "Splits a textarea into trimmed non-empty lines for draft resume highlights and questions.",
       "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#Trial",
+      "name": "Trial",
+      "type": "type_alias",
+      "signature": "type Trial = { startedAt: string; daily: number; ledger: { spent: number; complete: boolean; first_read_at: string } | null };",
+      "description": "Props for the Job radar niche-trial strip: trial start date, daily Connects budget and today's connects_ledger row.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#TrialStrip",
+      "name": "TrialStrip",
+      "type": "function",
+      "signature": "function TrialStrip({ trial, jobs }: { trial: Trial; jobs: JobRow[] }) {\r",
+      "description": "Niche-trial dashboard strip on Job radar: day N/30, today's Connects from balance drops, discovered to hired funnel, Connects-only deferrals, over-cap DIAMONDs waiting, boosted vs organic interview rate.",
+      "deprecated": 0
     }
   ],
   "connections": [
@@ -221,6 +237,14 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#JobRadar",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#Trial"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#JobRadar",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#TrialStrip"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#JobRadar",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#ago"
     },
     {
@@ -246,6 +270,14 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#AssessmentView",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#JobRow"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#TrialStrip",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#JobRow"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#TrialStrip",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#Trial"
     }
   ]
 }

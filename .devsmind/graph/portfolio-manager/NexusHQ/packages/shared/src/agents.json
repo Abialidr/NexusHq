@@ -37,7 +37,7 @@
       "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#AgentOptions",
       "name": "AgentOptions",
       "type": "interface",
-      "signature": "export interface AgentOptions {",
+      "signature": "export interface AgentOptions {\r",
       "description": "Per-agent tuning options saved in agent_settings.options: temperature, max output tokens, timeout in ms and a daily call cap.",
       "deprecated": 0
     },
@@ -352,6 +352,38 @@
       "signature": "INSTRUCTIONS_MAX = 2000",
       "description": "Maximum length of the user's extra instructions / custom prompt rules added to an agent's prompt from its admin card.",
       "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#MISSION_MAX",
+      "name": "MISSION_MAX",
+      "type": "variable",
+      "signature": "MISSION_MAX = 1500",
+      "description": "Maximum length of the editable niche mission text, kept small because it is added to Scout, Filter and Writer prompts.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#DEFAULT_MISSION",
+      "name": "DEFAULT_MISSION",
+      "type": "variable",
+      "signature": "DEFAULT_MISSION = `CLIENT: solo founder or small business that already built a working product or prototype (often with Lovable, Bolt, Replit, Cursor, v0, Windsurf) and is stuck before launch: auth, S",
+      "description": "Default niche mission for the AI prototype-to-production trial: target founder client, search words, buying-intent signals, preferred products, anti-targets and package pricing.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#missionFrom",
+      "name": "missionFrom",
+      "type": "function",
+      "signature": "export function missionFrom(o: AgentOptions | undefined): string {\r",
+      "description": "Returns the mission text saved in Search agent settings, or the default niche mission when empty.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#connectsCaps",
+      "name": "connectsCaps",
+      "type": "function",
+      "signature": "export function connectsCaps(o: AgentOptions | undefined): { maxBase: number; diamondMax: number } {\r",
+      "description": "Reads base and DIAMOND Connects caps from Search agent settings with defaults 10 and 16.",
+      "deprecated": 0
     }
   ],
   "connections": [
@@ -466,6 +498,30 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#isProviderEnabled",
       "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#isModeEnabled"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#missionFrom",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#AgentOptions"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#missionFrom",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#DEFAULT_MISSION"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#connectsCaps",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#AgentOptions"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#connectsCaps",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#COST_LIMITS.max"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#connectsCaps",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#LISTINGS_LIMITS.max"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#connectsCaps",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#SHORTLIST_LIMITS.max"
     }
   ]
 }

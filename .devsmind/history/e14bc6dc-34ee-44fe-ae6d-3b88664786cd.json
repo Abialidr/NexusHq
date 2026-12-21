@@ -1,0 +1,23 @@
+{
+  "id": "e14bc6dc-34ee-44fe-ae6d-3b88664786cd",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.intent_signals",
+  "node_metadata": {
+    "name": "intent_signals",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts",
+    "signature": "intent_signals: { type: \"array\", items: { ...s, enum: [\"launch_deadline\", \"paying_customers\", \"live_business\", \"deployed_but_broken\", \"developer_abandoned\", \"ai_exhausted\", \"clear_remaining_work\"] } }"
+  },
+  "session_id": "36530c72-1602-4dcc-832d-d490409be744",
+  "created_at": "2026-12-21T07:05:44.022Z",
+  "updated_at": "2026-12-21T07:05:44.022Z",
+  "code_snapshot": "intent_signals: { type: \"array\", items: { ...s, enum: [\"launch_deadline\", \"paying_customers\", \"live_business\", \"deployed_but_broken\", \"developer_abandoned\", \"ai_exhausted\", \"clear_remaining_work\"] } }",
+  "reasoning": "What changed: Scout follows the editable mission: scoutPrompt adds MISSION/JUDGING blocks (buying intent over keywords, niche_fit, prototype evidence, hire handling, Connects caps), 1-2 word title building from mission words with a 40/30/20/10 mix, balance reading per session; accept_job takes niche/intent/product evidence, scores via the shared evaluateOpportunity with today's budget, holds unknown Connects, defers over-cap non-DIAMOND with the parseable 'Deferred until <ISO>: Connects only' reason and connects_only counter, flags over-cap DIAMOND in alerts; new record_connects_balance tool; ScoutRun carries caps and a budget reader.\nWhy: Plan v3 step 4 plus Astra review: target founders ready to pay, no automatic reject for existing hires, keep deferral format, no boosts when spend uncertain.\nGoal: Scout searches and judges only the AI prototype-to-production niche and feeds the daily Connects ledger.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-21T07:05:44.022Z",
+      "before": "",
+      "after": "intent_signals: { type: \"array\", items: { ...s, enum: [\"launch_deadline\", \"paying_customers\", \"live_business\", \"deployed_but_broken\", \"developer_abandoned\", \"ai_exhausted\", \"clear_remaining_work\"] } }",
+      "reasoning": "What changed: Scout follows the editable mission: scoutPrompt adds MISSION/JUDGING blocks (buying intent over keywords, niche_fit, prototype evidence, hire handling, Connects caps), 1-2 word title building from mission words with a 40/30/20/10 mix, balance reading per session; accept_job takes niche/intent/product evidence, scores via the shared evaluateOpportunity with today's budget, holds unknown Connects, defers over-cap non-DIAMOND with the parseable 'Deferred until <ISO>: Connects only' reason and connects_only counter, flags over-cap DIAMOND in alerts; new record_connects_balance tool; ScoutRun carries caps and a budget reader.\nWhy: Plan v3 step 4 plus Astra review: target founders ready to pay, no automatic reject for existing hires, keep deferral format, no boosts when spend uncertain.\nGoal: Scout searches and judges only the AI prototype-to-production niche and feeds the daily Connects ledger.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

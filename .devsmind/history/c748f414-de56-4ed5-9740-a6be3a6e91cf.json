@@ -1,0 +1,29 @@
+{
+  "id": "c748f414-de56-4ed5-9740-a6be3a6e91cf",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#seenIds",
+  "node_metadata": {
+    "name": "seenIds",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts",
+    "signature": "async function seenIds(supabase: SupabaseClient, ids: string[]) {\r"
+  },
+  "session_id": "98fec0eb-3264-4aaf-9b88-f48f8ffa368f",
+  "created_at": "2026-12-18T06:09:40.910Z",
+  "updated_at": "2026-12-18T06:09:40.936Z",
+  "code_snapshot": "async function seenIds(supabase: SupabaseClient, ids: string[]) {\r\n  if (!ids.length) return new Set<string>();\r\n  const [a, b] = await Promise.all([\r\n    supabase.from(\"jobs\").select(\"upwork_id\").in(\"upwork_id\", ids),\r\n    supabase.from(\"job_rejects\").select(\"upwork_id, reason\").in(\"upwork_id\", ids),\r\n  ]);\r\n  if (a.error || b.error) throw new Error(a.error?.message ?? b.error?.message);\n  const activeRejects = (b.data ?? []).filter((row) => {\n    const until = /^Deferred until (\\S+):/.exec(row.reason ?? \"\")?.[1];\n    return !until || !Number.isFinite(Date.parse(until)) || Date.parse(until) > Date.now();\n  });\n  return new Set([...(a.data ?? []), ...activeRejects].map((x) => x.upwork_id as string));\r\n}",
+  "reasoning": "What changed: Enforced search cooldowns through start_search, persisted six-hour temporary deferrals and added interview-focused Writer guidance; refined boost and review handling.\nWhy: Reduce repeated search calls and allow changing conditions to be reconsidered while improving proposal relevance.\nGoal: Find and convert more high-probability Upwork jobs.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: \n\n── Update @ 2026-12-18T06:09:40.936Z ──\nWhat changed: Enforced search cooldowns through start_search, persisted six-hour temporary deferrals and added interview-focused Writer guidance; refined boost and review handling.\nWhy: Reduce repeated search calls and allow changing conditions to be reconsidered while improving proposal relevance.\nGoal: Find and convert more high-probability Upwork jobs.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-18T06:09:40.910Z",
+      "before": "async function seenIds(supabase: SupabaseClient, ids: string[]) {\r\n  if (!ids.length) return new Set<string>();\r\n  const [a, b] = await Promise.all([\r\n    supabase.from(\"jobs\").select(\"upwork_id\").in(\"upwork_id\", ids),\r\n    supabase.from(\"job_rejects\").select(\"upwork_id\").in(\"upwork_id\", ids),\r\n  ]);\r\n  return new Set([...(a.data ?? []), ...(b.data ?? [])].map((x) => x.upwork_id as string));\r\n}",
+      "after": "async function seenIds(supabase: SupabaseClient, ids: string[]) {\r\n  if (!ids.length) return new Set<string>();\r\n  const [a, b] = await Promise.all([\r\n    supabase.from(\"jobs\").select(\"upwork_id\").in(\"upwork_id\", ids),\r\n    supabase.from(\"job_rejects\").select(\"upwork_id, reason\").in(\"upwork_id\", ids),\r\n  ]);\r\n  return new Set([...(a.data ?? []), ...(b.data ?? [])].map((x) => x.upwork_id as string));\r\n}",
+      "reasoning": "What changed: Enforced search cooldowns through start_search, persisted six-hour temporary deferrals and added interview-focused Writer guidance; refined boost and review handling.\nWhy: Reduce repeated search calls and allow changing conditions to be reconsidered while improving proposal relevance.\nGoal: Find and convert more high-probability Upwork jobs.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    },
+    {
+      "at": "2026-12-18T06:09:40.936Z",
+      "before": "async function seenIds(supabase: SupabaseClient, ids: string[]) {\r\n  if (!ids.length) return new Set<string>();\r\n  const [a, b] = await Promise.all([\r\n    supabase.from(\"jobs\").select(\"upwork_id\").in(\"upwork_id\", ids),\r\n    supabase.from(\"job_rejects\").select(\"upwork_id, reason\").in(\"upwork_id\", ids),\r\n  ]);\r\n  return new Set([...(a.data ?? []), ...(b.data ?? [])].map((x) => x.upwork_id as string));\r\n}",
+      "after": "async function seenIds(supabase: SupabaseClient, ids: string[]) {\r\n  if (!ids.length) return new Set<string>();\r\n  const [a, b] = await Promise.all([\r\n    supabase.from(\"jobs\").select(\"upwork_id\").in(\"upwork_id\", ids),\r\n    supabase.from(\"job_rejects\").select(\"upwork_id, reason\").in(\"upwork_id\", ids),\r\n  ]);\r\n  if (a.error || b.error) throw new Error(a.error?.message ?? b.error?.message);\n  const activeRejects = (b.data ?? []).filter((row) => {\n    const until = /^Deferred until (\\S+):/.exec(row.reason ?? \"\")?.[1];\n    return !until || !Number.isFinite(Date.parse(until)) || Date.parse(until) > Date.now();\n  });\n  return new Set([...(a.data ?? []), ...activeRejects].map((x) => x.upwork_id as string));\r\n}",
+      "reasoning": "What changed: Enforced search cooldowns through start_search, persisted six-hour temporary deferrals and added interview-focused Writer guidance; refined boost and review handling.\nWhy: Reduce repeated search calls and allow changing conditions to be reconsidered while improving proposal relevance.\nGoal: Find and convert more high-probability Upwork jobs.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

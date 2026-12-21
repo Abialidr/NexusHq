@@ -285,7 +285,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
       "name": "syncUpwork",
       "type": "function",
-      "signature": "export async function syncUpwork(supabase: SupabaseClient) {",
+      "signature": "export async function syncUpwork(supabase: SupabaseClient) {\r",
       "description": "Check Upwork command: reads activity and message rooms via the Upwork inbox agent, stores snapshots and rooms, keeps edited reply drafts and deletes stale rooms.",
       "deprecated": 0
     },
@@ -703,6 +703,86 @@
       "type": "variable",
       "signature": "create: \"proposal\"",
       "description": "confirm_preview type used to submit a new job proposal (as opposed to accepting or declining an invitation).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#recordProposalsAsBids",
+      "name": "recordProposalsAsBids",
+      "type": "function",
+      "signature": "async function recordProposalsAsBids(supabase: SupabaseClient, proposals: Proposal[]) {\r",
+      "description": "Turns Upwork proposals from Check Upwork into bid-stage radar jobs (marking or adding them) and syncs their viewed/interview/hired outcome.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#OUTCOME_RANK.unknown",
+      "name": "unknown",
+      "type": "variable",
+      "signature": "unknown: 0",
+      "description": "Outcome order rank 0: proposal result unknown; synced statuses only upgrade outcomes.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#OUTCOME_RANK.unviewed",
+      "name": "unviewed",
+      "type": "variable",
+      "signature": "unviewed: 1",
+      "description": "Outcome order rank 1: proposal sent but not viewed by the client.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#OUTCOME_RANK.viewed",
+      "name": "viewed",
+      "type": "variable",
+      "signature": "viewed: 2",
+      "description": "Outcome order rank 2: client viewed the proposal on Upwork.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#OUTCOME_RANK.replied",
+      "name": "replied",
+      "type": "variable",
+      "signature": "replied: 3",
+      "description": "Outcome order rank 3: client replied to the proposal.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#OUTCOME_RANK.interview",
+      "name": "interview",
+      "type": "variable",
+      "signature": "interview: 4",
+      "description": "Outcome order rank 4: client is interviewing the freelancer.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#OUTCOME_RANK.hired",
+      "name": "hired",
+      "type": "variable",
+      "signature": "hired: 5",
+      "description": "Outcome order rank 5: proposal led to a hire, offer or contract.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncedOutcome",
+      "name": "syncedOutcome",
+      "type": "function",
+      "signature": "function syncedOutcome(p: Proposal): string {\r",
+      "description": "Maps a synced Upwork proposal status label and viewed_by_client flag to a bid outcome (unviewed, viewed, interview, hired).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncProposalOutcomes",
+      "name": "syncProposalOutcomes",
+      "type": "function",
+      "signature": "async function syncProposalOutcomes(supabase: SupabaseClient, ids: string[], byId: Map<string, Proposal>) {\r",
+      "description": "Copies synced Upwork proposal status and submission date into each matching bid job's outcome, only upgrading and never overwriting manual Connects entries.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#Proposal",
+      "name": "Proposal",
+      "type": "type_alias",
+      "signature": "type Proposal = { id: string; job_id: string; job_title: string; status_label: string; created: string; bid: string; viewed_by_client?: boolean };",
+      "description": "Upwork proposal fields kept from the Check Upwork sync: job id/title, status label, created date, bid and viewed_by_client.",
       "deprecated": 0
     }
   ],
@@ -1225,6 +1305,10 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadProfileBrief"
     },
     {
@@ -1234,6 +1318,10 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#Activity"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#Proposal"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
@@ -1298,6 +1386,10 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.unread"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#recordProposalsAsBids"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncUpwork",
@@ -3002,6 +3094,74 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#prepareProposal",
       "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/upwork.ts#isInviteDuration"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#recordProposalsAsBids",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#Proposal"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#recordProposalsAsBids",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.bid"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#recordProposalsAsBids",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#recordProposalsAsBids",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#recordProposalsAsBids",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.job_title"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#recordProposalsAsBids",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.status_label"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#recordProposalsAsBids",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncProposalOutcomes"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncedOutcome",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#Proposal"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncedOutcome",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.status_label"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncedOutcome",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.viewed_by_client"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncProposalOutcomes",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#Proposal"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncProposalOutcomes",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.created"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncProposalOutcomes",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.from"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncProposalOutcomes",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.id"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncProposalOutcomes",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.status"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncProposalOutcomes",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#obj.summary"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncProposalOutcomes",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/upwork.ts#syncedOutcome"
     }
   ]
 }

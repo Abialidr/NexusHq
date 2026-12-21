@@ -1,0 +1,23 @@
+{
+  "id": "6d4183d1-c39a-4fe5-a78a-960d4a5d5003",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx#Trial",
+  "node_metadata": {
+    "name": "Trial",
+    "type": "type_alias",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/JobRadar.tsx",
+    "signature": "type Trial = { startedAt: string; daily: number; ledger: { spent: number; complete: boolean; first_read_at: string } | null };"
+  },
+  "session_id": "36530c72-1602-4dcc-832d-d490409be744",
+  "created_at": "2026-12-21T07:10:14.504Z",
+  "updated_at": "2026-12-21T07:10:14.504Z",
+  "code_snapshot": "type Trial = { startedAt: string; daily: number; ledger: { spent: number; complete: boolean; first_read_at: string } | null };",
+  "reasoning": "What changed: Job radar: TrialStrip (day N/30, Connects today from connects_ledger with estimate flag and IST start, funnel discovered→core→GOLD+→bids→viewed→interviews→hires, unique Connects-only deferrals, over-cap DIAMONDs waiting, interviews per 100 Connects, boosted vs organic excluding unknown boosts); jobs page loads search trialStartedAt and today's ledger row; job cards show niche/tool/intent, scope/hours/package, 'Not DIAMOND' gaps, OVER CAP chip and 'Draft anyway · N Connects to apply'. loadSearchHistory adds per-query core matches, viewed and interviews and weights ranking by them.\nWhy: Plan v3 steps 8-9: the 30-day trial needs visible spend and funnel, user approval for over-cap DIAMONDs, and searches that learn from niche yield.\nGoal: The user can judge the niche trial daily and Scout prefers queries that produce interviews.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-21T07:10:14.504Z",
+      "before": "",
+      "after": "type Trial = { startedAt: string; daily: number; ledger: { spent: number; complete: boolean; first_read_at: string } | null };",
+      "reasoning": "What changed: Job radar: TrialStrip (day N/30, Connects today from connects_ledger with estimate flag and IST start, funnel discovered→core→GOLD+→bids→viewed→interviews→hires, unique Connects-only deferrals, over-cap DIAMONDs waiting, interviews per 100 Connects, boosted vs organic excluding unknown boosts); jobs page loads search trialStartedAt and today's ledger row; job cards show niche/tool/intent, scope/hours/package, 'Not DIAMOND' gaps, OVER CAP chip and 'Draft anyway · N Connects to apply'. loadSearchHistory adds per-query core matches, viewed and interviews and weights ranking by them.\nWhy: Plan v3 steps 8-9: the 30-day trial needs visible spend and funnel, user approval for over-cap DIAMONDs, and searches that learn from niche yield.\nGoal: The user can judge the niche trial daily and Scout prefers queries that produce interviews.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

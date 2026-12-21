@@ -1,0 +1,23 @@
+{
+  "id": "ad716344-acb2-43c4-87f3-fdbc3fee100b",
+  "node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#connectsCaps",
+  "node_metadata": {
+    "name": "connectsCaps",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts",
+    "signature": "export function connectsCaps(o: AgentOptions | undefined): { maxBase: number; diamondMax: number } {\r"
+  },
+  "session_id": "36530c72-1602-4dcc-832d-d490409be744",
+  "created_at": "2026-12-21T07:01:40.082Z",
+  "updated_at": "2026-12-21T07:01:40.082Z",
+  "code_snapshot": "export function connectsCaps(o: AgentOptions | undefined): { maxBase: number; diamondMax: number } {\r\n  const maxBase = Number.isInteger(o?.maxBaseConnects) && o!.maxBaseConnects! > 0 ? o!.maxBaseConnects! : 10;\r\n  const diamond = Number.isInteger(o?.diamondMaxConnects) && o!.diamondMaxConnects! > 0 ? o!.diamondMaxConnects! : 16;\r\n  return { maxBase, diamondMax: Math.max(maxBase, diamond) };\r\n}",
+  "reasoning": "What changed: Migration 20261221120000_connects_ledger (table + atomic record_connects_balance function, RLS); worker connects.ts (recordBalance, spendToday, describeSpend); syncUpwork records the balance; synced proposals upgrade bid outcomes (viewed/interview/hired, submitted_on) with viewed_by_client on Proposal; drafting loop uses spendToday refreshed per draft, base cap / DIAMOND over-cap approval, GOLD+ only, boostFor recommendation; shared AgentOptions mission/trialStartedAt/caps + DEFAULT_MISSION, missionFrom, connectsCaps; setup probe checks connects_ledger.\nWhy: Proposals are submitted on upwork.com, so daily Connects spend must be estimated automatically from balance drops; reviews required no double counting, concurrency safety, IST days, refresh before drafting and no boosts when uncertain.\nGoal: Automatic, honest daily Connects budget feeding draft and boost decisions.\nRequirement: \nPrevious state: \nDecision: Ledger logic in a plpgsql function with row lock (concurrent Scout + sync safe); a balance rise marks the day incomplete; spend = max(ledger, manual).\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-21T07:01:40.082Z",
+      "before": "",
+      "after": "export function connectsCaps(o: AgentOptions | undefined): { maxBase: number; diamondMax: number } {\r\n  const maxBase = Number.isInteger(o?.maxBaseConnects) && o!.maxBaseConnects! > 0 ? o!.maxBaseConnects! : 10;\r\n  const diamond = Number.isInteger(o?.diamondMaxConnects) && o!.diamondMaxConnects! > 0 ? o!.diamondMaxConnects! : 16;\r\n  return { maxBase, diamondMax: Math.max(maxBase, diamond) };\r\n}",
+      "reasoning": "What changed: Migration 20261221120000_connects_ledger (table + atomic record_connects_balance function, RLS); worker connects.ts (recordBalance, spendToday, describeSpend); syncUpwork records the balance; synced proposals upgrade bid outcomes (viewed/interview/hired, submitted_on) with viewed_by_client on Proposal; drafting loop uses spendToday refreshed per draft, base cap / DIAMOND over-cap approval, GOLD+ only, boostFor recommendation; shared AgentOptions mission/trialStartedAt/caps + DEFAULT_MISSION, missionFrom, connectsCaps; setup probe checks connects_ledger.\nWhy: Proposals are submitted on upwork.com, so daily Connects spend must be estimated automatically from balance drops; reviews required no double counting, concurrency safety, IST days, refresh before drafting and no boosts when uncertain.\nGoal: Automatic, honest daily Connects budget feeding draft and boost decisions.\nRequirement: \nPrevious state: \nDecision: Ledger logic in a plpgsql function with row lock (concurrent Scout + sync safe); a balance rise marks the day incomplete; spend = max(ledger, manual).\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

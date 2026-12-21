@@ -1,0 +1,23 @@
+{
+  "id": "b408ab13-7cbb-429c-b497-7bab2c7bd1ad",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.interview_angle",
+  "node_metadata": {
+    "name": "interview_angle",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts",
+    "signature": "interview_angle: s"
+  },
+  "session_id": "98fec0eb-3264-4aaf-9b88-f48f8ffa368f",
+  "created_at": "2026-12-18T06:07:41.676Z",
+  "updated_at": "2026-12-18T06:07:41.676Z",
+  "code_snapshot": "interview_angle: s",
+  "reasoning": "What changed: Updated Scout prompt and structured opportunity scoring, early Diamond alerts, priority routing, manual review tiers, Filter criteria, Job Radar filters and strategy documentation.\nWhy: Increase discovery speed and prioritize credible founders, proof of fit and Connects efficiency.\nGoal: Improve interview yield per Connect.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-18T06:07:41.676Z",
+      "before": "",
+      "after": "interview_angle: s",
+      "reasoning": "What changed: Updated Scout prompt and structured opportunity scoring, early Diamond alerts, priority routing, manual review tiers, Filter criteria, Job Radar filters and strategy documentation.\nWhy: Increase discovery speed and prioritize credible founders, proof of fit and Connects efficiency.\nGoal: Improve interview yield per Connect.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

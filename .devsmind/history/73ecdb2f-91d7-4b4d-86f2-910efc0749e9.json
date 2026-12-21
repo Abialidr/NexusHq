@@ -1,0 +1,23 @@
+{
+  "id": "73ecdb2f-91d7-4b4d-86f2-910efc0749e9",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.engagement",
+  "node_metadata": {
+    "name": "engagement",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts",
+    "signature": "engagement: { ...s, enum: [\"flexible\", \"unclear\", \"incompatible\"] }"
+  },
+  "session_id": "36530c72-1602-4dcc-832d-d490409be744",
+  "created_at": "2026-12-21T07:05:43.905Z",
+  "updated_at": "2026-12-21T07:05:43.905Z",
+  "code_snapshot": "engagement: { ...s, enum: [\"flexible\", \"unclear\", \"incompatible\"] }",
+  "reasoning": "What changed: Scout follows the editable mission: scoutPrompt adds MISSION/JUDGING blocks (buying intent over keywords, niche_fit, prototype evidence, hire handling, Connects caps), 1-2 word title building from mission words with a 40/30/20/10 mix, balance reading per session; accept_job takes niche/intent/product evidence, scores via the shared evaluateOpportunity with today's budget, holds unknown Connects, defers over-cap non-DIAMOND with the parseable 'Deferred until <ISO>: Connects only' reason and connects_only counter, flags over-cap DIAMOND in alerts; new record_connects_balance tool; ScoutRun carries caps and a budget reader.\nWhy: Plan v3 step 4 plus Astra review: target founders ready to pay, no automatic reject for existing hires, keep deferral format, no boosts when spend uncertain.\nGoal: Scout searches and judges only the AI prototype-to-production niche and feeds the daily Connects ledger.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-21T07:05:43.905Z",
+      "before": "",
+      "after": "engagement: { ...s, enum: [\"flexible\", \"unclear\", \"incompatible\"] }",
+      "reasoning": "What changed: Scout follows the editable mission: scoutPrompt adds MISSION/JUDGING blocks (buying intent over keywords, niche_fit, prototype evidence, hire handling, Connects caps), 1-2 word title building from mission words with a 40/30/20/10 mix, balance reading per session; accept_job takes niche/intent/product evidence, scores via the shared evaluateOpportunity with today's budget, holds unknown Connects, defers over-cap non-DIAMOND with the parseable 'Deferred until <ISO>: Connects only' reason and connects_only counter, flags over-cap DIAMOND in alerts; new record_connects_balance tool; ScoutRun carries caps and a budget reader.\nWhy: Plan v3 step 4 plus Astra review: target founders ready to pay, no automatic reject for existing hires, keep deferral format, no boosts when spend uncertain.\nGoal: Scout searches and judges only the AI prototype-to-production niche and feeds the daily Connects ledger.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

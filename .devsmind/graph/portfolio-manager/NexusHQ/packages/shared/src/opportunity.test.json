@@ -1,0 +1,167 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#now",
+      "name": "now",
+      "type": "variable",
+      "signature": "now = Date.parse(\"2026-12-21T10:00:00Z\")",
+      "description": "Fixed test clock for opportunity scoring regression tests.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#minsAgo",
+      "name": "minsAgo",
+      "type": "function",
+      "signature": "minsAgo = (m: number) => new Date(now - m * 60_000).toISOString()",
+      "description": "Test helper giving an ISO posting time N minutes before the fixed test clock.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#best.niche_fit",
+      "name": "niche_fit",
+      "type": "variable",
+      "signature": "niche_fit: \"core\"",
+      "description": "Test fixture field: perfect founder job is core niche.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#best.prototype_evidence",
+      "name": "prototype_evidence",
+      "type": "variable",
+      "signature": "prototype_evidence: \"Lovable app on Supabase, auth breaks in production\"",
+      "description": "Test fixture field: Lovable/Supabase prototype evidence.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#best.buying_intent",
+      "name": "buying_intent",
+      "type": "variable",
+      "signature": "buying_intent: \"exceptional\"",
+      "description": "Test fixture field: exceptional buying intent.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#best.client_type",
+      "name": "client_type",
+      "type": "variable",
+      "signature": "client_type: \"solo_founder\"",
+      "description": "Test fixture field: solo founder client.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#best.founder_evidence",
+      "name": "founder_evidence",
+      "type": "variable",
+      "signature": "founder_evidence: \"\\\"my app\\\", launching next week\"",
+      "description": "Test fixture field: founder evidence text required for founder scoring.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#best.engagement",
+      "name": "engagement",
+      "type": "variable",
+      "signature": "engagement: \"flexible\"",
+      "description": "Test fixture field: flexible engagement compatible with IST hours.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#best.technical_fit",
+      "name": "technical_fit",
+      "type": "variable",
+      "signature": "technical_fit: 25",
+      "description": "Test fixture field: maximum technical fit.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#best.credibility",
+      "name": "credibility",
+      "type": "variable",
+      "signature": "credibility: 8",
+      "description": "Test fixture field: credible client (8 of 10) passing the DIAMOND credibility gate.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#best.long_term",
+      "name": "long_term",
+      "type": "variable",
+      "signature": "long_term: 5",
+      "description": "Test fixture field: long-term potential.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#best.product_type",
+      "name": "product_type",
+      "type": "variable",
+      "signature": "product_type: \"saas\"",
+      "description": "Test fixture field: SaaS product (evolving, repeat business).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#best.connects_cost",
+      "name": "connects_cost",
+      "type": "variable",
+      "signature": "connects_cost: 8",
+      "description": "Test fixture field: 8 Connects base cost.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#best.can_apply",
+      "name": "can_apply",
+      "type": "variable",
+      "signature": "can_apply: true",
+      "description": "Test fixture field: application eligibility confirmed.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#ctx.now",
+      "name": "now",
+      "type": "variable",
+      "signature": "now",
+      "description": "Fixed clock passed in the scoring context so freshness points are deterministic in tests.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#ctx.remainingToday",
+      "name": "remainingToday",
+      "type": "variable",
+      "signature": "remainingToday: 30",
+      "description": "Test scoring context: full 30 Connects remaining today.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#ctx.budgetConfidence",
+      "name": "budgetConfidence",
+      "type": "variable",
+      "signature": "budgetConfidence: \"complete\" as const",
+      "description": "Test scoring context: complete budget knowledge so boosts are recommended.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#job",
+      "name": "job",
+      "type": "function",
+      "signature": "job = (proposals: string, minutes = 20) => ({ proposals_tier: proposals, published_date: minsAgo(minutes) })",
+      "description": "Test helper building a job with a proposals tier and posting age.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#minsAgo",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#ctx.now"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#minsAgo",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#now"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#ctx.now",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#now"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#job",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.test.ts#minsAgo"
+    }
+  ]
+}

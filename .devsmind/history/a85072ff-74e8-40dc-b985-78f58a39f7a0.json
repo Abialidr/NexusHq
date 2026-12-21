@@ -1,0 +1,23 @@
+{
+  "id": "a85072ff-74e8-40dc-b985-78f58a39f7a0",
+  "node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#diamondGaps",
+  "node_metadata": {
+    "name": "diamondGaps",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts",
+    "signature": "export function diamondGaps(s: Scored, e: OpportunityEvidence, diamondMax: number): string[] {"
+  },
+  "session_id": "36530c72-1602-4dcc-832d-d490409be744",
+  "created_at": "2026-12-21T06:58:07.596Z",
+  "updated_at": "2026-12-21T06:58:07.596Z",
+  "code_snapshot": "export function diamondGaps(s: Scored, e: OpportunityEvidence, diamondMax: number): string[] {\n  const gaps: string[] = [];\n  if (s.niche !== \"core\") gaps.push(\"not core niche\");\n  if (!s.hasPrototype) gaps.push(\"no prototype evidence\");\n  if (s.intent !== \"excellent\" && s.intent !== \"exceptional\") gaps.push(\"buying intent below excellent\");\n  if (s.components.technical_fit < 8) gaps.push(\"technical fit below strong\");\n  if (![\"solo_founder\", \"likely_founder\", \"owner\"].includes(s.clientType)) gaps.push(\"not a founder or small-business owner\");\n  if (e.engagement !== \"flexible\") gaps.push(\"working arrangement not confirmed flexible\");\n  if (pick(e.credibility, [0, 4, 6, 8, 10], 4) < 6) gaps.push(\"credibility below 6\");\n  if (s.cost === null) gaps.push(\"Connects cost unknown\");\n  else if (s.cost > diamondMax) gaps.push(`Connects ${s.cost} above ${diamondMax}`);\n  if (s.competition.count === null || s.competition.count >= 15) gaps.push(\"competition not under 15\");\n  if (e.can_apply !== true) gaps.push(\"application eligibility unconfirmed\");\n  return gaps;\n}",
+  "reasoning": "What changed: Added packages/shared/src/opportunity.ts (pure niche scoring: 100-point components, DIAMOND gates with GOLD fallback, Connects cap decision, competition boost table clamped to today's remaining budget, ledger+manual spend combination, IST day) plus 10 node:test regression tests and an npm test script.\nWhy: 30-day pivot of the Job radar to the AI prototype-to-production founder niche; reviews required exact-100 scoring, intent-gated DIAMOND, budget-aware boosts and permanent tests.\nGoal: One tested source of truth for scoring that Scout, Filter, drafting and the admin can share.\nRequirement: \nPrevious state: \nDecision: Pure module in shared (no IO) so it is testable with Node 24 native TS; boost returns null whenever today's spend is not complete; spend takes max(ledger, manual) to avoid double counting.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-21T06:58:07.596Z",
+      "before": "",
+      "after": "export function diamondGaps(s: Scored, e: OpportunityEvidence, diamondMax: number): string[] {\n  const gaps: string[] = [];\n  if (s.niche !== \"core\") gaps.push(\"not core niche\");\n  if (!s.hasPrototype) gaps.push(\"no prototype evidence\");\n  if (s.intent !== \"excellent\" && s.intent !== \"exceptional\") gaps.push(\"buying intent below excellent\");\n  if (s.components.technical_fit < 8) gaps.push(\"technical fit below strong\");\n  if (![\"solo_founder\", \"likely_founder\", \"owner\"].includes(s.clientType)) gaps.push(\"not a founder or small-business owner\");\n  if (e.engagement !== \"flexible\") gaps.push(\"working arrangement not confirmed flexible\");\n  if (pick(e.credibility, [0, 4, 6, 8, 10], 4) < 6) gaps.push(\"credibility below 6\");\n  if (s.cost === null) gaps.push(\"Connects cost unknown\");\n  else if (s.cost > diamondMax) gaps.push(`Connects ${s.cost} above ${diamondMax}`);\n  if (s.competition.count === null || s.competition.count >= 15) gaps.push(\"competition not under 15\");\n  if (e.can_apply !== true) gaps.push(\"application eligibility unconfirmed\");\n  return gaps;\n}",
+      "reasoning": "What changed: Added packages/shared/src/opportunity.ts (pure niche scoring: 100-point components, DIAMOND gates with GOLD fallback, Connects cap decision, competition boost table clamped to today's remaining budget, ledger+manual spend combination, IST day) plus 10 node:test regression tests and an npm test script.\nWhy: 30-day pivot of the Job radar to the AI prototype-to-production founder niche; reviews required exact-100 scoring, intent-gated DIAMOND, budget-aware boosts and permanent tests.\nGoal: One tested source of truth for scoring that Scout, Filter, drafting and the admin can share.\nRequirement: \nPrevious state: \nDecision: Pure module in shared (no IO) so it is testable with Node 24 native TS; boost returns null whenever today's spend is not complete; spend takes max(ledger, manual) to avoid double counting.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

@@ -384,6 +384,22 @@
       "signature": "LOCAL_ONLY_COMMANDS: CommandKind[] = [\"test_agent\", \"refresh_models\", \"pull_model\", \"mcp_check\", \"mcp_add\", \"mcp_login\", \"mcp_remove\"]",
       "description": "List of worker command kinds (agent tests, model refresh/pull, MCP check/add/login/remove) that stay blocked on the hosted admin because they change the home PC's own setup; all other commands can be queued from the hosted phone site.",
       "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveJobOutcome",
+      "name": "saveJobOutcome",
+      "type": "function",
+      "signature": "export async function saveJobOutcome(id: string, values: FormData): Promise<ActionResult> {\r",
+      "description": "Records the freelancer's manually confirmed proposal outcome, real Connects expenditure and submission conditions against a saved bid for conversion measurement.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#intOpt",
+      "name": "intOpt",
+      "type": "function",
+      "signature": "function intOpt(v: unknown, min: number, max: number): number | undefined {\r",
+      "description": "Parses an optional whole-number agent setting (such as Connects caps) from the admin form, clamped to a range; empty means use the default.",
+      "deprecated": 0
     }
   ],
   "connections": [
@@ -665,6 +681,10 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveAgentSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#intOpt"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveAgentSettings",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#numOpt"
     },
     {
@@ -934,6 +954,22 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#startDeclineInvitation",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#str"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveJobOutcome",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveJobOutcome",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#UUID_RE"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveJobOutcome",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#intOpt",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#numOpt"
     }
   ]
 }

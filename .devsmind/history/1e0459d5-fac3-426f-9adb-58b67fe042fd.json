@@ -1,0 +1,23 @@
+{
+  "id": "1e0459d5-fac3-426f-9adb-58b67fe042fd",
+  "node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#parseCompetition",
+  "node_metadata": {
+    "name": "parseCompetition",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts",
+    "signature": "export function parseCompetition(tier: unknown): { count: number | null; bucket: CompetitionBucket; points: number } {"
+  },
+  "session_id": "36530c72-1602-4dcc-832d-d490409be744",
+  "created_at": "2026-12-21T06:58:07.515Z",
+  "updated_at": "2026-12-21T06:58:07.515Z",
+  "code_snapshot": "export function parseCompetition(tier: unknown): { count: number | null; bucket: CompetitionBucket; points: number } {\n  const t = String(tier ?? \"\").trim().toLowerCase();\n  if (!t) return { count: null, bucket: \"unknown\", points: 6 };\n  if (/^(fewer than|less than|under)\\s*5\\b/.test(t)) return { count: 0, bucket: \"lt5\", points: 15 };\n  if (/^50\\s*\\+/.test(t)) return { count: 50, bucket: \"gt20\", points: 0 };\n  const range = /^(\\d+)\\s*(?:to|[-–])\\s*(\\d+)/.exec(t);\n  const exact = /^(\\d+)(?:\\s+proposals?)?$/.exec(t);\n  const count = range ? Number(range[1]) : exact ? Number(exact[1]) : null;\n  if (count === null) return { count: null, bucket: \"unknown\", points: 6 };\n  const bucket: CompetitionBucket = count < 5 ? \"lt5\" : count < 10 ? \"5-10\" : count < 15 ? \"10-15\" : count < 20 ? \"15-20\" : \"gt20\";\n  const points = count < 5 ? 15 : count < 10 ? 13 : count < 15 ? 10 : count < 20 ? 7 : count < 50 ? 3 : 0;\n  return { count, bucket, points };\n}",
+  "reasoning": "What changed: Added packages/shared/src/opportunity.ts (pure niche scoring: 100-point components, DIAMOND gates with GOLD fallback, Connects cap decision, competition boost table clamped to today's remaining budget, ledger+manual spend combination, IST day) plus 10 node:test regression tests and an npm test script.\nWhy: 30-day pivot of the Job radar to the AI prototype-to-production founder niche; reviews required exact-100 scoring, intent-gated DIAMOND, budget-aware boosts and permanent tests.\nGoal: One tested source of truth for scoring that Scout, Filter, drafting and the admin can share.\nRequirement: \nPrevious state: \nDecision: Pure module in shared (no IO) so it is testable with Node 24 native TS; boost returns null whenever today's spend is not complete; spend takes max(ledger, manual) to avoid double counting.\nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-21T06:58:07.515Z",
+      "before": "",
+      "after": "export function parseCompetition(tier: unknown): { count: number | null; bucket: CompetitionBucket; points: number } {\n  const t = String(tier ?? \"\").trim().toLowerCase();\n  if (!t) return { count: null, bucket: \"unknown\", points: 6 };\n  if (/^(fewer than|less than|under)\\s*5\\b/.test(t)) return { count: 0, bucket: \"lt5\", points: 15 };\n  if (/^50\\s*\\+/.test(t)) return { count: 50, bucket: \"gt20\", points: 0 };\n  const range = /^(\\d+)\\s*(?:to|[-–])\\s*(\\d+)/.exec(t);\n  const exact = /^(\\d+)(?:\\s+proposals?)?$/.exec(t);\n  const count = range ? Number(range[1]) : exact ? Number(exact[1]) : null;\n  if (count === null) return { count: null, bucket: \"unknown\", points: 6 };\n  const bucket: CompetitionBucket = count < 5 ? \"lt5\" : count < 10 ? \"5-10\" : count < 15 ? \"10-15\" : count < 20 ? \"15-20\" : \"gt20\";\n  const points = count < 5 ? 15 : count < 10 ? 13 : count < 15 ? 10 : count < 20 ? 7 : count < 50 ? 3 : 0;\n  return { count, bucket, points };\n}",
+      "reasoning": "What changed: Added packages/shared/src/opportunity.ts (pure niche scoring: 100-point components, DIAMOND gates with GOLD fallback, Connects cap decision, competition boost table clamped to today's remaining budget, ledger+manual spend combination, IST day) plus 10 node:test regression tests and an npm test script.\nWhy: 30-day pivot of the Job radar to the AI prototype-to-production founder niche; reviews required exact-100 scoring, intent-gated DIAMOND, budget-aware boosts and permanent tests.\nGoal: One tested source of truth for scoring that Scout, Filter, drafting and the admin can share.\nRequirement: \nPrevious state: \nDecision: Pure module in shared (no IO) so it is testable with Node 24 native TS; boost returns null whenever today's spend is not complete; spend takes max(ledger, manual) to avoid double counting.\nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

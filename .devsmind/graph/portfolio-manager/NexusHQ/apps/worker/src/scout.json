@@ -85,7 +85,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#loadLessons",
       "name": "loadLessons",
       "type": "function",
-      "signature": "export async function loadLessons(supabase: SupabaseClient): Promise<string> {",
+      "signature": "export async function loadLessons(supabase: SupabaseClient): Promise<string> {\r",
       "description": "Builds the scout's learning context: per-query search history, user bids/skips, Claude shortlist/drop reasons, synced Upwork proposals and earlier days' lessons.",
       "deprecated": 0
     },
@@ -93,8 +93,8 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#scoutPrompt",
       "name": "scoutPrompt",
       "type": "function",
-      "signature": "function scoutPrompt(o: { target: number; gold: number; goldFound: number; accepted: number; focus: string; resumed: number; postingWindow?: string }) {\r",
-      "description": "Instructions for the autonomous scout Search agent: build a fit card from the portfolio, plan searches from lessons, vet each job and client for fraud, accept or reject with reasons, log progress, write lessons.",
+      "signature": "function scoutPrompt(o: { target: number; gold: number; goldFound: number; accepted: number; focus: string; resumed: number; postingWindow?: string; mission: string; caps: { maxBase: number; diamondMa",
+      "description": "Classifies search intent so the worker can enforce the appropriate refresh cooldown.",
       "deprecated": 0
     },
     {
@@ -157,6 +157,10 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#loadLessons",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadBidFeedback"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#loadLessons",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadSearchHistory"
     },
     {
@@ -170,6 +174,10 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/index.ts#adapterFor"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#spendToday"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout",

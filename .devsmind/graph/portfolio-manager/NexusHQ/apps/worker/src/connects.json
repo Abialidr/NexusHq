@@ -1,0 +1,63 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#DAILY_CONNECTS",
+      "name": "DAILY_CONNECTS",
+      "type": "variable",
+      "signature": "DAILY_CONNECTS = Number(process.env.NEXUSHQ_DAILY_CONNECTS ?? 30)",
+      "description": "Daily Upwork Connects budget for bids and boosts (env NEXUSHQ_DAILY_CONNECTS, default 30).",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance",
+      "name": "recordBalance",
+      "type": "function",
+      "signature": "export async function recordBalance(supabase: SupabaseClient, balance: unknown, source: \"scout\" | \"sync\"): Promise<string> {",
+      "description": "Stores one Upwork Connects balance reading in connects_ledger via the atomic record_connects_balance RPC; used by Scout and Check Upwork sync to estimate daily spend.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#SpendToday",
+      "name": "SpendToday",
+      "type": "type_alias",
+      "signature": "export type SpendToday = ReturnType<typeof combineSpend> & { since: string | null };",
+      "description": "Today's Connects spend result: spent, remaining budget, confidence (complete/estimated/unknown), source and first reading time.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#spendToday",
+      "name": "spendToday",
+      "type": "function",
+      "signature": "export async function spendToday(supabase: SupabaseClient, daily = DAILY_CONNECTS): Promise<SpendToday> {",
+      "description": "Computes today's Connects spend in IST from the balance ledger and manually logged bid outcomes without double counting; drives draft budget and boost decisions.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#describeSpend",
+      "name": "describeSpend",
+      "type": "function",
+      "signature": "export function describeSpend(s: SpendToday, daily = DAILY_CONNECTS): string {",
+      "description": "One-line run-log text for today's Connects budget, noting when boosts are disabled because spend is uncertain.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#spendToday",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#DAILY_CONNECTS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#spendToday",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#SpendToday"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#describeSpend",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#DAILY_CONNECTS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#describeSpend",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#SpendToday"
+    }
+  ]
+}
