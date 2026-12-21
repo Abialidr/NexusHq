@@ -36,6 +36,8 @@ export interface JobSummary {
   manual_selected?: boolean;
   manual_status?: string;
   manual_error?: string;
+  outcome?: { status: string; base: number | null; boost: number | null; contractValue: number | null; age: number | null; proposals: string | null; submitted_on?: string | null; opener?: string | null; opener_style?: string; recorded_at: string };
+  opportunity?: { score: number; tier: "diamond" | "gold" | "silver" | "watchlist" | "low"; client_type: string; minutes: number | null; proposals?: string; connects_cost: number | null; boost: number | null; components: { technical_fit: number }; interview_angle: string; question: string; first_milestone: string; engagement?: "flexible" | "unclear" | "incompatible"; engagement_evidence?: string; discovered_at: string };
 }
 
 export function parseUpworkJobLink(value: unknown): { id: string; url: string } | null {
@@ -221,6 +223,7 @@ export interface SuggestedBid {
 
 export interface JobDraft {
   cover_letter: string;
+  generated_at?: string;
   resume_highlights: string[];
   portfolio_picks?: { name: string; why: string }[]; // 4 real projects to attach to the proposal
   questions?: string[];

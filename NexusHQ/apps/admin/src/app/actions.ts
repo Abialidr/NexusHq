@@ -346,6 +346,32 @@ export async function queueCommand(kind: string, payload: Values = {}): Promise<
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // Job radar: you mark what you did with a job. Bid jobs are kept past the 30-day cleanup.
+export async function saveJobOutcome(id: string, values: FormData): Promise<ActionResult> {
+  await requireAdmin();
+  if (!UUID_RE.test(id)) return { ok: false, error: "Invalid job." };
+  const status = String(values.get("outcome") ?? "");
+  if (!["unknown", "unviewed", "viewed", "replied", "interview", "hired"].includes(status)) return { ok: false, error: "Invalid outcome." };
+  const readNumber = (name: string) => {
+    const value = String(values.get(name) ?? "").trim();
+    return value ? Number(value) : null;
+  };
+  const base = readNumber("base"), boost = readNumber("boost"), contractValue = readNumber("contractValue"), age = readNumber("age");
+  const submittedOn = String(values.get("submitted_on") ?? "").trim();
+  const opener = String(values.get("opener") ?? "").trim().slice(0, 450);
+  const openerStyle = String(values.get("opener_style") ?? "unknown");
+  if (submittedOn && (!/^\d{4}-\d{2}-\d{2}$/.test(submittedOn) || !Number.isFinite(Date.parse(submittedOn)))) return { ok: false, error: "Invalid submission date." };
+  if (!["unknown", "technical_insight", "project_proof", "result", "question", "other"].includes(openerStyle)) return { ok: false, error: "Invalid opening style." };
+  const proposals = String(values.get("proposals") ?? "").trim().slice(0, 40);
+  if ([base, boost, contractValue, age].some((v) => v !== null && (!Number.isFinite(v) || v < 0)) || [base, boost].some((v) => v !== null && !Number.isInteger(v))) return { ok: false, error: "Enter valid non-negative amounts." };
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("jobs").select("summary").eq("id", id).eq("stage", "bid").single();
+  if (error) return fail(error);
+  const summary = (data.summary ?? {}) as Record<string, Json>;
+  const { error: updateError } = await supabase.from("jobs").update({ summary: { ...summary, outcome: { status, base, boost, contractValue, age, proposals: proposals || null, submitted_on: submittedOn || null, opener: opener || null, opener_style: openerStyle, recorded_at: new Date().toISOString() } } }).eq("id", id).eq("stage", "bid");
+  revalidatePath("/jobs");
+  return updateError ? fail(updateError) : { ok: true };
+}
+
 export async function setJobStage(id: string, stage: "bid" | "skipped" | "shortlisted"): Promise<ActionResult> {
   await requireAdmin();
   if (!UUID_RE.test(id) || !["bid", "skipped", "shortlisted"].includes(stage)) return { ok: false, error: "Invalid job or stage." };

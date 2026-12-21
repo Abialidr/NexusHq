@@ -12,7 +12,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import "./job-date-range.css";
 import Icon from "@/components/Icon";
 import { useToast } from "@/components/ui";
-import { queueCommand, saveDraft, setJobStage, stopRun } from "@/app/actions";
+import { queueCommand, saveDraft, saveJobOutcome, setJobStage, stopRun } from "@/app/actions";
 import { JOB_STAGE_LABEL, TIER_LABELS, type JobAssessment, type JobDetail, type JobDraft, type JobStage, type JobStats, type JobSummary, type SuggestedBid } from "@nexushq/shared";
 
 export interface JobRow {
@@ -127,17 +127,38 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
 
   const [sortBy, setSortBy] = useState<"default" | "competition" | "tier">("default");
   const [tierFilter, setTierFilter] = useState<"any" | "gold" | "34" | `${Tier}`>("any");
+  const [opportunityFilter, setOpportunityFilter] = useState("any");
+  const bidOutcomes = jobs.filter((j) => j.stage === "bid").map((j) => j.summary.outcome).filter((o) => o != null);
+  const measured = bidOutcomes.filter((o) => o.status !== "unknown" && o.base != null && o.boost != null);
+  const connectsSpent = measured.reduce((sum, o) => sum + (o.base ?? 0) + (o.boost ?? 0), 0);
+  const interviews = measured.filter((o) => o.status === "interview" || o.status === "hired").length;
+  const views = bidOutcomes.filter((o) => ["viewed", "replied", "interview", "hired"].includes(o.status)).length;
+  const known = bidOutcomes.filter((o) => o.status !== "unknown").length;
+  const hires = bidOutcomes.filter((o) => o.status === "hired").length;
   const list = useMemo(() => {
     let rows = tab === "all" ? timeJobs : timeJobs.filter((j) => j.stage === tab);
     if (tierFilter === "gold") rows = rows.filter(isGold);
     else if (tierFilter !== "any") rows = rows.filter((j) => { const t = tierOf(j); return t != null && tierFilter.includes(String(t)); });
+    rows = rows.filter((j) => {
+      const o = j.summary.opportunity;
+      switch (opportunityFilter) {
+        case "diamond": return o?.tier === "diamond";
+        case "founder": return o?.client_type === "solo_founder" || o?.client_type === "likely_founder";
+        case "cheap": return o?.connects_cost != null && o.connects_cost < 10;
+        case "competition": return /^(fewer than 5|5 to 10|10 to 15)$/i.test(o?.proposals ?? "");
+        case "fresh": return !!j.summary.published_date && Date.now() - Date.parse(j.summary.published_date) < 30 * 60_000;
+        case "proof": return (o?.components.technical_fit ?? 0) >= 20;
+        case "watchlist": return o?.tier === "watchlist";
+        default: return true;
+      }
+    });
     // Least competition first: re-sorts only, nothing is hidden. Jobs never compared go last, in their usual order.
     if (sortBy === "competition") return [...rows].sort((a, b) => (b.stats?.competition_score ?? -1) - (a.stats?.competition_score ?? -1));
     // New-client tiers first (4, 3, 2, 1), best fit first within a tier; jobs without a tier go last.
     if (sortBy === "tier") return [...rows].sort((a, b) => ((tierOf(b) ?? 0) - (tierOf(a) ?? 0)) || ((b.score ?? -1) - (a.score ?? -1)));
     // Shortlist best first; everything else newest first.
     return tab === "shortlisted" ? [...rows].sort((a, b) => (b.score ?? -1) - (a.score ?? -1)) : rows;
-  }, [timeJobs, tab, sortBy, tierFilter]);
+  }, [timeJobs, tab, sortBy, tierFilter, opportunityFilter]);
 
   // "Compare competition": the jobs on screen (this tab + date range) get fresh Upwork stats and are ranked against each other.
   const comparing = pending.some((p) => p.kind === "refresh_job_stats");
@@ -336,6 +357,19 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
             </select>
           </label>
           <label className="field">
+            <span>Opportunity</span>
+            <select className="input" value={opportunityFilter} onChange={(e) => setOpportunityFilter(e.target.value)}>
+              <option value="any">All opportunities</option>
+              <option value="diamond">Diamond</option>
+              <option value="founder">Founders</option>
+              <option value="cheap">Under 10 Connects</option>
+              <option value="competition">15 or fewer proposals</option>
+              <option value="fresh">Posted within 30 minutes</option>
+              <option value="proof">Strong portfolio match</option>
+              <option value="watchlist">Watchlist</option>
+            </select>
+          </label>
+          <label className="field">
             <span>Tier</span>
             <select className="input" value={tierFilter} onChange={(e) => setTierFilter(e.target.value as typeof tierFilter)}>
               <option value="any">All tiers</option>
@@ -348,6 +382,9 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
             </select>
           </label>
         </div>
+        {tab === "bid" && <p className="faint" style={{ fontSize: 13 }}>
+          Recorded outcomes {known}/{jobs.filter((j) => j.stage === "bid").length} · Views {views} · Hires {hires} · Measured Connects {connectsSpent} · Interviews per 100 Connects {connectsSpent > 0 ? (100 * interviews / connectsSpent).toFixed(1) : "—"}
+        </p>}
         {statsAge && <p className="faint" style={{ margin: "8px 0 0", fontSize: 13 }}>
           Competition stats last read {ago(statsAge)}. They change within hours, so press Compare competition again before you bid.
         </p>}
@@ -382,6 +419,7 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
                   {j.score != null && <span className="chip pub plain" style={{ minWidth: 42, justifyContent: "center" }} title="Fit score">{j.score}</span>}
                   <span className="job-main" style={{ flex: 1, minWidth: 0 }}>
                     <b style={{ display: "block" }}>{j.title || "(untitled job)"}</b>
+                    {j.summary.opportunity && <span className="faint">{j.summary.opportunity.tier.toUpperCase()} · {j.summary.opportunity.score}/100 · {j.summary.opportunity.connects_cost ?? "?"} Connects</span>}
                     <span className="faint" style={{ fontSize: 13 }}>
                       {[j.summary.budget, j.summary.job_type, j.summary.experience_level, j.summary.proposals_tier, j.summary.client_country].filter(Boolean).join(" · ")}
                     </span>
@@ -423,6 +461,33 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
                         {drafting ? "Writing…" : j.draft ? "Rewrite draft" : "Draft this anyway"}
                       </button>}
                     </div>
+
+                    {j.stage === "bid" && <form className="card card-pad" onSubmit={(e) => {
+                      e.preventDefault();
+                      const values = new FormData(e.currentTarget);
+                      start(async () => {
+                        const result = await saveJobOutcome(j.id, values);
+                        if (result.ok) { toast("Outcome saved"); router.refresh(); } else toast(result.error);
+                      });
+                    }}>
+                      <b>Proposal outcome</b>
+                      <label className="field"><span>Actual submission date (IST)</span><input className="input" name="submitted_on" type="date" defaultValue={j.summary.outcome?.submitted_on ?? ""}/></label>
+                      <label className="field"><span>Actual submitted opening (first two lines)</span><textarea className="input" name="opener" rows={2} maxLength={450} defaultValue={j.summary.outcome?.opener ?? ""} placeholder={j.draft?.cover_letter?.slice(0, 220) ?? "Paste the opening actually sent"}/></label>
+                      <label className="field"><span>Opening style</span><select className="input" name="opener_style" defaultValue={j.summary.outcome?.opener_style ?? "unknown"}>
+                        <option value="unknown">Unknown</option><option value="technical_insight">Technical insight</option><option value="project_proof">Project proof</option><option value="result">Result or outcome</option><option value="question">Question</option><option value="other">Other</option>
+                      </select></label>
+                      <label className="field"><span>Outcome</span><select className="input" name="outcome" defaultValue={j.summary.outcome?.status ?? "unknown"}>
+                        {["unknown", "unviewed", "viewed", "replied", "interview", "hired"].map((status) => <option key={status} value={status}>{status}</option>)}
+                      </select></label>
+                      <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+                        <label className="field"><span>Base Connects spent</span><input className="input" name="base" type="number" min="0" step="1" defaultValue={j.summary.outcome?.base ?? ""}/></label>
+                        <label className="field"><span>Boost Connects spent</span><input className="input" name="boost" type="number" min="0" step="1" defaultValue={j.summary.outcome?.boost ?? ""}/></label>
+                        <label className="field"><span>Age at submission (minutes)</span><input className="input" name="age" type="number" min="0" defaultValue={j.summary.outcome?.age ?? ""}/></label>
+                        <label className="field"><span>Proposals at submission</span><input className="input" name="proposals" defaultValue={j.summary.outcome?.proposals ?? ""}/></label>
+                        <label className="field"><span>Contract value (USD)</span><input className="input" name="contractValue" type="number" min="0" step="0.01" defaultValue={j.summary.outcome?.contractValue ?? ""}/></label>
+                      </div>
+                      <button className="btn sm primary" disabled={busy}>Save outcome</button>
+                    </form>}
 
                     {draftEditor === j.id && (
                       <div id={`draft-instructions-${j.id}`} className="card card-pad">
