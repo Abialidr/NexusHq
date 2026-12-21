@@ -1,2 +1,5 @@
 portfolio
 docs
+# Supabase CLI local cache (linked project, CLI version)
+supabase/.temp/
+**/supabase/.temp/
