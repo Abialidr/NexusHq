@@ -37,7 +37,9 @@ export interface JobSummary {
   manual_status?: string;
   manual_error?: string;
   outcome?: { status: string; base: number | null; boost: number | null; contractValue: number | null; age: number | null; proposals: string | null; submitted_on?: string | null; opener?: string | null; opener_style?: string; recorded_at: string };
-  opportunity?: { score: number; tier: "diamond" | "gold" | "silver" | "watchlist" | "low"; client_type: string; minutes: number | null; proposals?: string; connects_cost: number | null; boost: number | null; components: { technical_fit: number }; interview_angle: string; question: string; first_milestone: string; engagement?: "flexible" | "unclear" | "incompatible"; engagement_evidence?: string; discovered_at: string };
+  opportunity?: { score: number; tier: "diamond" | "gold" | "silver" | "watchlist" | "low"; client_type: string; minutes: number | null; proposals?: string; connects_cost: number | null; boost: number | null; components: { technical_fit: number }; interview_angle: string; question: string; first_milestone: string; engagement?: "flexible" | "unclear" | "incompatible"; engagement_evidence?: string; discovered_at: string;
+    niche_fit?: "core" | "adjacent" | "off"; buying_intent?: string; prototype_evidence?: string; ai_tool?: string; intent_signals?: string[];
+    product_type?: string; over_cap?: boolean; diamond_gaps?: string[]; boost_note?: string; connects_decision?: string };
 }
 
 export function parseUpworkJobLink(value: unknown): { id: string; url: string } | null {
@@ -63,6 +65,12 @@ export interface JobAssessment {
   tier?: 1 | 2 | 3 | 4;     // 1 credible+big, 2 credible+small, 3 uncredible(new)+big, 4 uncredible(new)+small
   brief?: string;           // 2-3 sentences: what the client wants and what the work is
   est_hours?: number;       // the Filter agent's estimate of the hours the work takes (for effective $/hr)
+  // Niche scope assessment (preliminary until the code is reviewed): drives the package the Writer offers.
+  scope_risk?: "small_fix" | "cleanup" | "launch_prep" | "backend_work" | "missing_architecture";
+  existing_backend?: "yes" | "partial" | "no" | "unknown";
+  missing_components?: string[];
+  recommended_package?: "audit" | "launch_ready" | "production_plus" | "custom" | "hourly";
+  repeat_potential?: "high" | "medium" | "low";
 }
 
 export const TIER_LABELS: Record<1 | 2 | 3 | 4, string> = {

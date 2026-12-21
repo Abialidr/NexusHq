@@ -6,8 +6,9 @@
 import http from "node:http";
 import { notify, esc } from "./notify.ts";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { matchesJobTime } from "@nexushq/shared";
-import type { Gates, JobSummary } from "@nexushq/shared";
+import { PRODUCT_TYPES, evaluateOpportunity, matchesJobTime } from "@nexushq/shared";
+import type { BudgetConfidence, Gates, JobSummary, OpportunityEvidence, ScoreContext } from "@nexushq/shared";
+import { recordBalance } from "./connects.ts";
 
 export const SCOUT_SERVER = "nexushq";
 export const SCOUT_PORT = Number(process.env.SCOUT_MCP_PORT) || 3299;
@@ -28,6 +29,8 @@ export interface ScoutRun {
   gate: (j: JobSummary, g: Gates) => string | null;
   lessons: () => Promise<string>;
   log: (line: string) => Promise<void>;
+  caps: { maxBase: number; diamondMax: number };   // Connects caps (Search agent settings)
+  budget: () => Promise<{ remaining: number | null; confidence: BudgetConfidence }>;  // today's Connects, refreshed per decision
   stats: { accepted: number; gold: number; rejected: number; judged: number; searches: number; query: string; reasons: Map<string, number>; lastAgentAt: number; lastAgentLine: string };
 }
 
@@ -51,38 +54,20 @@ const JOB = schema({
   experience_level: s, proposals_tier: s, client_country: s, client_verified: { type: "boolean" }, published_date: s,
 }, ["id", "title"]);
 
-function scoreOpportunity(job: JobSummary, evidence: Record<string, unknown>) {
-  const pick = (value: unknown, choices: number[], fallback: number) => typeof value === "number" && choices.includes(value) ? value : fallback;
-  const founderEvidence = typeof evidence.founder_evidence === "string" ? evidence.founder_evidence.trim() : "";
-  const clientScores: Record<string, number> = { solo_founder: 20, likely_founder: 18, owner: 15, team: 10, unknown: 8, agency: 4 };
-  const clientType = founderEvidence && typeof evidence.client_type === "string" && Object.hasOwn(clientScores, evidence.client_type) ? evidence.client_type : "unknown";
-  const age = job.published_date ? (Date.now() - Date.parse(job.published_date)) / 60000 : NaN;
-  const minutes = Number.isFinite(age) && age >= 0 ? age : null;
-  const proposals = String(job.proposals_tier ?? "").trim().toLowerCase();
-  const exact = /^(\d+)(?:\s+proposals?)?(?:\s*\([^)]*\))?$/.exec(proposals);
-  const range = /^(\d+)\s*(?:to|[-–])\s*(\d+)$/.exec(proposals);
-  const count = exact ? Number(exact[1]) : range ? Number(range[1]) : null;
-  const competition = /^(fewer than|less than|under)\s*5$/.test(proposals) ? 15
-    : /^50\+/.test(proposals) ? 0
-    : count === null ? 6 : count < 5 ? 15 : count < 10 ? 13 : count < 15 ? 10 : count < 20 ? 7 : count < 50 ? 3 : 0;
-  const cost = typeof evidence.connects_cost === "number" && Number.isInteger(evidence.connects_cost) && evidence.connects_cost >= 0 ? evidence.connects_cost : null;
-  const components = {
-    technical_fit: pick(evidence.technical_fit, [0, 10, 15, 20, 25], 0),
-    client_type: clientScores[clientType]!,
-    freshness: minutes === null ? 5 : minutes < 10 ? 15 : minutes < 30 ? 12 : minutes < 60 ? 9 : minutes < 120 ? 6 : minutes < 360 ? 4 : minutes < 1440 ? 2 : 0,
-    competition,
-    connects: cost === null ? 4 : cost < 10 ? 10 : cost <= 12 ? 8 : cost <= 16 ? 6 : cost <= 20 ? 3 : 1,
-    credibility: pick(evidence.credibility, [0, 4, 6, 8, 10], 4),
-    long_term: pick(evidence.long_term, [1, 3, 5], 1),
+// Thin wrapper over the shared, tested evaluateOpportunity (packages/shared/src/opportunity.ts): adds the Scout's
+// free-text evidence (angle, question, milestone, intent signals) that the radar and Writer show.
+function scoreOpportunity(job: JobSummary, evidence: Record<string, any>, ctx: ScoreContext) {
+  const r = evaluateOpportunity(job, evidence as OpportunityEvidence, ctx);
+  const text = (v: unknown) => String(v ?? "").trim();
+  return {
+    ...r, founder_evidence: text(evidence.founder_evidence), proposals: job.proposals_tier, can_apply: evidence.can_apply === true,
+    prototype_evidence: text(evidence.prototype_evidence), ai_tool: text(evidence.ai_tool) || undefined,
+    intent_signals: Array.isArray(evidence.intent_signals) ? evidence.intent_signals.map(String).slice(0, 8) : [],
+    product_type: text(evidence.product_type) || "other",
+    interview_angle: text(evidence.interview_angle), question: text(evidence.question), first_milestone: text(evidence.first_milestone),
+    engagement: evidence.engagement === "flexible" ? "flexible" : evidence.engagement === "incompatible" ? "incompatible" : "unclear",
+    engagement_evidence: text(evidence.engagement_evidence), discovered_at: new Date().toISOString(),
   };
-  const score = Object.values(components).reduce((sum, points) => sum + points, 0);
-  const founder = clientType === "solo_founder" || clientType === "likely_founder";
-  const eligible = evidence.engagement === "flexible" && components.technical_fit >= 20 && components.credibility >= 6 && evidence.can_apply === true && cost !== null;
-  const fastTrack = eligible && founder && minutes !== null && minutes < 10 && competition >= 13 && cost! <= 12;
-  const diamond = eligible && (fastTrack || (score >= 85 && (competition >= 10 || (minutes !== null && minutes < 10))));
-  const tier = diamond ? "diamond" : score >= 75 ? "gold" : score >= 60 ? "silver" : score >= 45 ? "watchlist" : "low";
-  const boost = cost === null || competition === 6 ? null : Math.max(0, Math.min(30 - cost, diamond ? (competition === 15 ? 5 : 18) : tier === "gold" ? 10 : 0));
-  return { score, tier, components, client_type: clientType, founder_evidence: founderEvidence, minutes, proposals: job.proposals_tier, connects_cost: cost, can_apply: evidence.can_apply === true, boost, interview_angle: String(evidence.interview_angle ?? ""), question: String(evidence.question ?? ""), first_milestone: String(evidence.first_milestone ?? ""), engagement: evidence.engagement === "flexible" ? "flexible" : evidence.engagement === "incompatible" ? "incompatible" : "unclear", engagement_evidence: String(evidence.engagement_evidence ?? ""), discovered_at: new Date().toISOString() };
 }
 
 // Tool names carry the server prefix, like Upwork's (upwork__find_jobs), so the adapters' naming rule fits both.
@@ -161,12 +146,17 @@ const TOOLS: { name: string; description: string; inputSchema: unknown; run: (a:
     inputSchema: schema({ key: s }, ["key"]), run: async (a, r) =>
       (await r.supabase.from("clients").select("*").eq("client_key", a.key).maybeSingle()).data ?? "No dossier for this client yet." },
   { name: "accept_job", description: "Save a job you are confident about. Needs why (one or two sentences), proof (project names or roles that prove the fit) and the client dossier. Refused if already seen, if it fails the hard gates, or when the target is reached.",
-    inputSchema: schema({ search_id: s, job: JOB, why: s, proof: { type: "array", items: s }, client: CLIENT, opportunity: schema({ technical_fit: { type: "number", enum: [0, 10, 15, 20, 25] }, client_type: { ...s, enum: ["solo_founder", "likely_founder", "owner", "team", "unknown", "agency"] }, founder_evidence: s, credibility: { type: "number", enum: [0, 4, 6, 8, 10] }, long_term: { type: "number", enum: [1, 3, 5] }, connects_cost: { type: "number" }, can_apply: { type: "boolean" }, interview_angle: s, question: s, first_milestone: s, engagement: { ...s, enum: ["flexible", "unclear", "incompatible"] }, engagement_evidence: s }, ["technical_fit", "client_type", "credibility", "long_term", "engagement", "engagement_evidence"]) }, ["search_id", "job", "why", "proof", "client", "opportunity"]),
+    inputSchema: schema({ search_id: s, job: JOB, why: s, proof: { type: "array", items: s }, client: CLIENT, opportunity: schema({ technical_fit: { type: "number", enum: [0, 10, 15, 20, 25] }, client_type: { ...s, enum: ["solo_founder", "likely_founder", "owner", "team", "unknown", "agency"] }, founder_evidence: s, credibility: { type: "number", enum: [0, 4, 6, 8, 10] }, long_term: { type: "number", enum: [1, 3, 5] }, connects_cost: { type: "number" }, can_apply: { type: "boolean" }, interview_angle: s, question: s, first_milestone: s, engagement: { ...s, enum: ["flexible", "unclear", "incompatible"] }, engagement_evidence: s,
+      niche_fit: { ...s, enum: ["core", "adjacent", "off"] }, prototype_evidence: { ...s, description: "What already exists, built with what, and what is stuck. Empty if no prototype." }, ai_tool: s,
+      buying_intent: { ...s, enum: ["exceptional", "excellent", "good", "low"] },
+      intent_signals: { type: "array", items: { ...s, enum: ["launch_deadline", "paying_customers", "live_business", "deployed_but_broken", "developer_abandoned", "ai_exhausted", "clear_remaining_work"] } },
+      product_type: { ...s, enum: [...PRODUCT_TYPES] } }, ["technical_fit", "client_type", "credibility", "long_term", "engagement", "engagement_evidence", "niche_fit", "buying_intent", "product_type"]) }, ["search_id", "job", "why", "proof", "client", "opportunity"]),
     run: async (a, r) => {
       const job = a.job as JobSummary;
       if (!job?.id || !UPWORK_ID.test(String(job.id))) return fail("job.id must be the real Upwork job id from find_jobs.");
       if (a.opportunity?.engagement === "incompatible") return fail("Explicit schedule or client-size mismatch. Record the actual disqualifying requirement with reject_job.");
-      const opportunity = scoreOpportunity(job, a.opportunity ?? {});
+      const budget = await r.budget();
+      const opportunity = scoreOpportunity(job, a.opportunity ?? {}, { maxBase: r.caps.maxBase, diamondMax: r.caps.diamondMax, remainingToday: budget.remaining, budgetConfidence: budget.confidence });
       const isGold = opportunity.tier === "diamond" || opportunity.tier === "gold";
       if (a.opportunity?.can_apply === false) return fail("Application unavailable; defer without permanent rejection.");
       if (r.stats.accepted >= r.target) {
@@ -179,6 +169,15 @@ const TOOLS: { name: string; description: string; inputSchema: unknown; run: (a:
       if (gate) {
         await reject(r, a.search_id, job.id, job.title, `Hard gate: ${gate}`, a.client?.key, "gates");
         return fail(`Rejected by a hard gate the freelancer set: ${gate}`);
+      }
+      // Connects cap: over-cap non-DIAMOND jobs are deferred (same "Deferred until <ISO>:" format the seen-check parses),
+      // counted per unique job as "connects_only". Unknown cost: Scout must open the job first.
+      if (opportunity.connects_decision === "hold") return fail("Connects cost unknown: open the job (find_jobs get) and pass connects_cost before accepting.");
+      if (opportunity.connects_decision === "defer") {
+        const until = new Date(Date.now() + 6 * 3600_000).toISOString();
+        await reject(r, a.search_id, job.id, job.title, `Deferred until ${until}: Connects only: ${opportunity.connects_cost} Connects (cap ${r.caps.maxBase})`, a.client?.key, "search");
+        await bumpSearch(r.supabase, a.search_id, "connects_only");
+        return `Deferred: ${opportunity.connects_cost} Connects is over the ${r.caps.maxBase} cap and this isn't a DIAMOND. Move on.`;
       }
       const clientKey = await saveClient(r.supabase, a.client);
       const { error } = await r.supabase.from("jobs").insert({
@@ -198,7 +197,11 @@ const TOOLS: { name: string; description: string; inputSchema: unknown; run: (a:
       r.stats.accepted++; r.stats.judged++; if (isGold) r.stats.gold++;
       if (opportunity.tier === "diamond") {
         const url = `https://www.upwork.com/jobs/${job.id.startsWith("~") ? job.id : `~02${job.id}`}/`;
-        void notify(`💎 <b>DIAMOND OPPORTUNITY — ${opportunity.score}/100</b>\n<b>${esc(job.title)}</b>\n${opportunity.minutes === null ? "Posting age unknown" : `Posted ${Math.floor(opportunity.minutes)} min ago`} · ${esc(job.proposals_tier ?? "Unknown competition")} · ${opportunity.connects_cost} Connects\n${esc(String(a.why ?? ""))}\n${esc(opportunity.interview_angle)}\n<a href="${esc(url)}">Open Upwork job</a>\nProposal evaluation in progress.`);
+        const head = opportunity.over_cap ? `💎 <b>DIAMOND — NEEDS YOUR OK (${opportunity.connects_cost} Connects to apply)</b>` : `💎 <b>DIAMOND OPPORTUNITY — ${opportunity.score}/100</b>`;
+        const niche = [opportunity.ai_tool, opportunity.intent_signals.join(", ").replace(/_/g, " ")].filter(Boolean).join(" · ");
+        void notify(`${head}\n<b>${esc(job.title)}</b>\n${opportunity.minutes === null ? "Posting age unknown" : `Posted ${Math.floor(opportunity.minutes)} min ago`} · ${esc(job.proposals_tier ?? "Unknown competition")} · ${opportunity.connects_cost} Connects\n` +
+          `${niche ? `${esc(niche)}\n` : ""}${opportunity.prototype_evidence ? `Prototype: ${esc(opportunity.prototype_evidence.slice(0, 200))}\n` : ""}${esc(String(a.why ?? ""))}\n${esc(opportunity.interview_angle)}\n<a href="${esc(url)}">Open Upwork job</a>\n` +
+          (opportunity.over_cap ? "Over your Connects cap: press \"Draft anyway\" in Job radar to approve." : "Proposal evaluation in progress."));
       }
       await bumpSearch(r.supabase, a.search_id, "accepted");
       await r.log(`✅ accepted ${r.stats.accepted}/${r.target}: "${job.title.slice(0, 70)}" — ${String(a.why).slice(0, 160)}`);
@@ -223,6 +226,12 @@ const TOOLS: { name: string; description: string; inputSchema: unknown; run: (a:
       if (!t) return fail("Pass the line to show as \"text\".");
       await r.log(`💬 ${String(t).slice(0, 300)}`);
       return "ok";
+    } },
+  { name: "record_connects_balance", description: "Record the freelancer's current Upwork Connects balance, copied exactly from a read-only Upwork call (get_profile or get_freelancer_financials action connects_balance). Call once per session; it drives the daily Connects budget.",
+    inputSchema: schema({ balance: { type: "number" } }, ["balance"]), run: async (a, r) => {
+      const msg = await recordBalance(r.supabase, a.balance, "scout");
+      await r.log(`🪙 ${msg}`);
+      return msg;
     } },
   { name: "progress", description: "A short plain-English status: what you've done, what you're doing next and why. Call it every few jobs.",
     inputSchema: schema({ summary: s }, ["summary"]), run: async (a, r) => {

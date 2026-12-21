@@ -30,6 +30,32 @@ export interface AgentOptions {
   gateMinFixed?: number;
   gateSkipCrowded?: boolean;     // drop jobs with 50+ proposals instead of letting the ranking weigh competition
   gateRequireVerified?: boolean; // drop clients whose payment isn't verified
+  // Search agent: the niche mission every job agent follows (DEFAULT_MISSION when empty), the trial start and Connects caps.
+  mission?: string;
+  trialStartedAt?: string;       // YYYY-MM-DD
+  maxBaseConnects?: number;      // base Connects a bid may cost (default 10)
+  diamondMaxConnects?: number;   // a DIAMOND may cost up to this, only after the freelancer approves (default 16)
+}
+
+export const MISSION_MAX = 1500;
+
+// The 30-day niche: founders with an AI-built prototype who need it production-ready. Kept short: it is added to the
+// Scout, Filter and Writer prompts.
+export const DEFAULT_MISSION = `CLIENT: solo founder or small business that already built a working product or prototype (often with Lovable, Bolt, Replit, Cursor, v0, Windsurf) and is stuck before launch: auth, Supabase/Firebase data and permissions, deployment, performance, payments, security, AI fixes breaking other parts.
+SEARCH WORDS: Lovable, Bolt, Replit, Cursor, v0, Supabase, Firebase, Vercel, Next.js; finish, fix, deploy, production, launch, existing app, prototype, MVP, auth, code review, audit, cleanup, refactor, bug, Stripe, security.
+BUYING INTENT: launch date, paying customers, live business, deployed but broken, previous developer left, AI can't fix it anymore, clear remaining work.
+PREFER products that keep evolving: B2B SaaS, internal tools, booking, subscriptions, dashboards, marketplaces, automation, AI business apps.
+AVOID: agencies, staffing, enterprise, full-time roles, whole startup for $300, "can Lovable build my idea".
+PACKAGES: Production Audit $100-150 (2-5 h); Launch Ready $500 (15-25 h); Production Plus $1,000-1,500 (25-40 h); 40 h+ custom quote. Fixed price via a funded first milestone.`;
+
+export function missionFrom(o: AgentOptions | undefined): string {
+  return o?.mission?.trim() || DEFAULT_MISSION;
+}
+
+export function connectsCaps(o: AgentOptions | undefined): { maxBase: number; diamondMax: number } {
+  const maxBase = Number.isInteger(o?.maxBaseConnects) && o!.maxBaseConnects! > 0 ? o!.maxBaseConnects! : 10;
+  const diamond = Number.isInteger(o?.diamondMaxConnects) && o!.diamondMaxConnects! > 0 ? o!.diamondMaxConnects! : 16;
+  return { maxBase, diamondMax: Math.max(maxBase, diamond) };
 }
 
 export const LISTINGS_LIMITS = { min: 10, max: 300, default: 40 };

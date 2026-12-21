@@ -3,7 +3,7 @@
 // Upwork cockpit → Job radar. "Find jobs" queues one pipeline run on the worker (search → gates → rank → drafts);
 // every job it saw is listed under the stage it reached, with the reason, score, suggested bid and draft. You decide
 // and bid on upwork.com yourself; Bid / Skip here only records what you did.
-import { matchesJobTime } from "@nexushq/shared";
+import { istDay, matchesJobTime } from "@nexushq/shared";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import DatePicker from "react-datepicker";
@@ -73,7 +73,52 @@ function TierBadge({ tier }: { tier: Tier }) {
 const money = (n: number | null | undefined) => (n == null ? "?" : `$${Math.round(n).toLocaleString("en-US")}`);
 const bidText = (b: SuggestedBid) => `${money(b.amount)}${b.unit === "hour" ? "/hr" : " fixed"}`;
 
-export default function JobRadar({ jobs, runs, pending, online, needsMigration, loadError = false, manualRequests = [] }: {
+type Trial = { startedAt: string; daily: number; ledger: { spent: number; complete: boolean; first_read_at: string } | null };
+
+// 30-day niche trial: day count, today's Connects (from balance drops) and the funnel from discovered to hired.
+function TrialStrip({ trial, jobs }: { trial: Trial; jobs: JobRow[] }) {
+  const start = new Date(`${trial.startedAt}T00:00:00+05:30`).getTime();
+  const end = start + 30 * 86_400_000;
+  const day = Math.floor((Date.now() - start) / 86_400_000) + 1;
+  // Compare instants, not strings (found_at is UTC); only the 30 trial days count.
+  const inTrial = jobs.filter((j) => { const t = new Date(j.found_at).getTime(); return t >= start && t < end; });
+  const opp = (j: JobRow) => j.summary.opportunity;
+  const core = inTrial.filter((j) => opp(j)?.niche_fit === "core").length;
+  const adjacent = inTrial.filter((j) => opp(j)?.niche_fit === "adjacent").length;
+  const goldPlus = inTrial.filter((j) => ["gold", "diamond"].includes(opp(j)?.tier ?? "")).length;
+  const overCap = inTrial.filter((j) => opp(j)?.over_cap && !j.draft && j.stage !== "bid" && j.stage !== "skipped").length;
+  const connectsOnly = new Set(inTrial.filter((j) => /Connects only/.test(j.reason ?? "")).map((j) => j.id)).size;
+  const bids = inTrial.filter((j) => j.stage === "bid");
+  const status = (s: string) => bids.filter((j) => j.summary.outcome?.status === s).length;
+  const interviews = status("interview") + status("hired");
+  const viewed = status("viewed") + interviews;
+  // Efficiency only over bids whose Connects are recorded, so unknown spend can't inflate it.
+  const costed = bids.filter((j) => j.summary.outcome?.base != null && j.summary.outcome?.boost != null);
+  const spent = costed.reduce((n, j) => n + (j.summary.outcome?.base ?? 0) + (j.summary.outcome?.boost ?? 0), 0);
+  const costedInterviews = costed.filter((j) => ["interview", "hired"].includes(j.summary.outcome?.status ?? "")).length;
+  // Today's spend = max(ledger, manual entries submitted today), same rule as the worker (never the sum).
+  const today0 = istDay();
+  const manualToday = jobs.filter((j) => j.summary.outcome?.submitted_on === today0)
+    .reduce((n, j) => n + (j.summary.outcome?.base ?? 0) + (j.summary.outcome?.boost ?? 0), 0);
+  // Boosted vs organic: bids with an unknown boost are left out of both groups.
+  const known = bids.filter((j) => j.summary.outcome?.boost != null);
+  const rate = (xs: JobRow[]) => xs.length ? `${xs.filter((j) => ["interview", "hired"].includes(j.summary.outcome?.status ?? "")).length}/${xs.length}` : "—";
+  const l = trial.ledger;
+  const since = l ? ` since ${new Date(l.first_read_at).toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" })} IST` : "";
+  const today = l && l.spent >= manualToday ? `${l.spent}/${trial.daily} Connects today (balance${l.complete ? "" : ", estimate"}${since})`
+    : manualToday > 0 ? `${manualToday}/${trial.daily} Connects today (manual entries${l ? `, above balance ${l.spent}` : ""})`
+    : l ? `0/${trial.daily} Connects today (balance${since})` : "Connects today: unknown (no balance read yet)";
+  return (
+    <div className="card card-pad" style={{ fontSize: 13, display: "flex", flexDirection: "column", gap: 4 }}>
+      <b>{day > 30 ? "Niche trial ended: review results" : `Niche trial · day ${Math.max(1, day)}/30`} · {today}</b>
+      <span>Discovered {inTrial.length} → core {core} (adjacent {adjacent}) → GOLD+ {goldPlus} → bids {bids.length} → viewed {viewed} → interviews {interviews} → hires {status("hired")}</span>
+      <span className="faint">Connects-only deferrals {connectsOnly} · over-cap DIAMONDs waiting {overCap} · interviews per 100 Connects {spent ? `${(100 * costedInterviews / spent).toFixed(1)} (${costed.length}/${bids.length} bids costed)` : "—"} · boosted {rate(known.filter((j) => (j.summary.outcome?.boost ?? 0) > 0))} vs organic {rate(known.filter((j) => j.summary.outcome?.boost === 0))}</span>
+    </div>
+  );
+}
+
+export default function JobRadar({ jobs, runs, pending, online, needsMigration, loadError = false, manualRequests = [], trial = null }: {
+  trial?: Trial | null;
   jobs: JobRow[]; runs: RunRow[]; pending: { kind: string; payload: Record<string, unknown>; status: string }[];
   manualRequests?: { id: string; payload: unknown; status: string; error: string | null; result: unknown }[];
   online: boolean; needsMigration: boolean; loadError?: boolean;
@@ -232,6 +277,7 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
           <p>Open a job below to copy its cover letter, bid and screening answers into Upwork.</p>
           <button className="btn sm ghost" onClick={() => router.refresh()}>Refresh drafts</button>
         </div>
+        {trial && <TrialStrip trial={trial} jobs={jobs} />}
         {<div className="actions">
           <input className="input" style={{ minWidth: 220 }} placeholder="Focus (optional), e.g. Next.js dashboards" value={focus}
             onChange={(e) => setFocus(e.target.value)} disabled={running} />
@@ -419,13 +465,17 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
                   {j.score != null && <span className="chip pub plain" style={{ minWidth: 42, justifyContent: "center" }} title="Fit score">{j.score}</span>}
                   <span className="job-main" style={{ flex: 1, minWidth: 0 }}>
                     <b style={{ display: "block" }}>{j.title || "(untitled job)"}</b>
-                    {j.summary.opportunity && <span className="faint">{j.summary.opportunity.tier.toUpperCase()} · {j.summary.opportunity.score}/100 · {j.summary.opportunity.connects_cost ?? "?"} Connects</span>}
+                    {j.summary.opportunity && <span className="faint">{j.summary.opportunity.tier.toUpperCase()} · {j.summary.opportunity.score}/100 · {j.summary.opportunity.connects_cost ?? "?"} Connects
+                      {j.summary.opportunity.niche_fit && ` · ${j.summary.opportunity.niche_fit} niche`}{j.summary.opportunity.ai_tool && ` · ${j.summary.opportunity.ai_tool}`}{j.summary.opportunity.buying_intent && ` · intent ${j.summary.opportunity.buying_intent}`}</span>}
+                    {j.assessment?.scope_risk && <span className="faint" style={{ display: "block", fontSize: 13 }}>Scope {j.assessment.scope_risk.replace("_", " ")}{j.assessment.est_hours ? ` · ~${j.assessment.est_hours} h` : ""}{j.assessment.recommended_package ? ` · ${j.assessment.recommended_package.replace("_", " ")}` : ""}</span>}
+                    {!!j.summary.opportunity?.diamond_gaps?.length && <span className="faint" style={{ display: "block", fontSize: 12 }}>Not DIAMOND: {j.summary.opportunity.diamond_gaps.join(", ")}</span>}
                     <span className="faint" style={{ fontSize: 13 }}>
                       {[j.summary.budget, j.summary.job_type, j.summary.experience_level, j.summary.proposals_tier, j.summary.client_country].filter(Boolean).join(" · ")}
                     </span>
                     {j.reason && <span style={{ display: "block", fontSize: 13, marginTop: 4 }}>{j.reason}</span>}
                   </span>
                   <span className="row-flex job-chips" style={{ gap: 6, flexWrap: "wrap", justifyContent: "flex-end" }}>
+                    {j.summary.opportunity?.over_cap && !j.draft && <span className="chip label plain" title="DIAMOND over the base Connects cap: drafted only when you press Draft">OVER CAP</span>}
                     {isGold(j) && <GoldBadge />}
                     {tierOf(j) && <TierBadge tier={tierOf(j)!} />}
                     {j.summary.manual_selected && <span className="chip label plain">Manually selected</span>}
@@ -458,7 +508,7 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
                         </button>
                       )}
                       {<button className="btn sm ghost" disabled={busy || drafting || !online} aria-expanded={draftEditor === j.id} aria-controls={`draft-instructions-${j.id}`} onClick={() => setDraftEditor(draftEditor === j.id ? null : j.id)}>
-                        {drafting ? "Writing…" : j.draft ? "Rewrite draft" : "Draft this anyway"}
+                        {drafting ? "Writing…" : j.draft ? "Rewrite draft" : j.summary.opportunity?.over_cap ? `Draft anyway · ${j.summary.opportunity.connects_cost ?? "?"} Connects to apply` : "Draft this anyway"}
                       </button>}
                     </div>
 

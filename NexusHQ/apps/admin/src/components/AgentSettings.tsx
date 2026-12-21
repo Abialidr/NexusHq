@@ -11,7 +11,7 @@ import McpConnections, { cliUsers } from "@/components/McpConnections";
 import { useToast } from "@/components/ui";
 import { queueCommand, saveAgentSettings, setAgentSecret } from "@/app/actions";
 import {
-  AGENTS, COMING_LATER, COST_LIMITS, GATES, INSTRUCTIONS_MAX, LISTINGS_LIMITS, EMAIL_GROUP, INTEGRATION_GROUPS, MODES, NOTIFY_GROUP, PROVIDERS, SECRETS, SHORTLIST_LIMITS, WORKER_ONLINE_MS, describeHardware, isModeEnabled,
+  AGENTS, COMING_LATER, COST_LIMITS, DEFAULT_MISSION, GATES, INSTRUCTIONS_MAX, MISSION_MAX, LISTINGS_LIMITS, EMAIL_GROUP, INTEGRATION_GROUPS, MODES, NOTIFY_GROUP, PROVIDERS, SECRETS, SHORTLIST_LIMITS, WORKER_ONLINE_MS, describeHardware, isModeEnabled,
   providersFor, recommendLocalModels,
   type AgentId, type AgentOptions, type AgentTest, type Backend, type Fit, type Hardware, type Mode, type ProviderChoice,
   type McpStatusMap, type ProviderId, type ProviderStatus,
@@ -330,6 +330,25 @@ function AgentCard({ agent, row, status, hw, online, send, now }: {
               1:00 (slot), then 3 h, and the next run starts at 4:00. Only while the worker is running.
             </span>
           </div>
+        )}
+        {agent.id === "search" && (
+          <fieldset className="fieldset"><legend>Niche trial</legend>
+            <div className="field full">
+              <label htmlFor={`mission-${agent.id}`}>Mission (what Scout, Filter and Writer hunt for)</label>
+              <textarea id={`mission-${agent.id}`} rows={8} maxLength={MISSION_MAX} value={draft.options.mission ?? DEFAULT_MISSION}
+                onChange={(e) => set({ options: { ...draft.options, mission: e.target.value === DEFAULT_MISSION ? undefined : e.target.value || undefined } })} />
+              <span className="hint">
+                {(draft.options.mission ?? DEFAULT_MISSION).length}/{MISSION_MAX} characters. Short is better: it is added to every job agent&rsquo;s prompt.{" "}
+                <button type="button" className="btn sm" onClick={() => set({ options: { ...draft.options, mission: undefined } })}>Reset to default</button>
+              </span>
+            </div>
+            <div className="fields opts">
+              <div className="field"><label>Trial started</label><input type="date" value={draft.options.trialStartedAt ?? ""}
+                onChange={(e) => set({ options: { ...draft.options, trialStartedAt: e.target.value || undefined } })} /></div>
+              <div className="field"><label>Max base Connects</label><input type="number" min={1} max={30} step={1} value={draft.options.maxBaseConnects ?? ""} placeholder="10" onChange={(e) => setOpt("maxBaseConnects", e.target.value)} /></div>
+              <div className="field"><label>DIAMOND max Connects (needs your OK)</label><input type="number" min={1} max={30} step={1} value={draft.options.diamondMaxConnects ?? ""} placeholder="16" onChange={(e) => setOpt("diamondMaxConnects", e.target.value)} /></div>
+            </div>
+          </fieldset>
         )}
         {agent.id === "filter" && (
           <div className="field">

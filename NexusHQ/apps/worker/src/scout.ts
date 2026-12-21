@@ -4,7 +4,8 @@
 // scratchpad until the target is reached, Upwork runs dry, or the time cap is hit. A heartbeat reports progress
 // every few minutes no matter what the agent is doing.
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { UPWORK_READ_TOOLS, UPWORK_WRITE_TOOLS, type AgentConfig, type Gates } from "@nexushq/shared";
+import { UPWORK_READ_TOOLS, UPWORK_WRITE_TOOLS, connectsCaps, missionFrom, type AgentConfig, type Gates } from "@nexushq/shared";
+import { spendToday } from "./connects.ts";
 import { adapterFor } from "./adapters/index.ts";
 import { agyCommand } from "./adapters/cli.ts";
 import type { Schema } from "./json.ts";
@@ -78,27 +79,32 @@ export async function loadLessons(supabase: SupabaseClient): Promise<string> {
   return parts.join("\n\n").slice(0, 20_000);
 }
 
-function scoutPrompt(o: { target: number; gold: number; goldFound: number; accepted: number; focus: string; resumed: number; postingWindow?: string }) {
+function scoutPrompt(o: { target: number; gold: number; goldFound: number; accepted: number; focus: string; resumed: number; postingWindow?: string; mission: string; caps: { maxBase: number; diamondMax: number } }) {
   const t = (n: string) => `${SCOUT_SERVER}__${n}`;
-  return `You are Scout, the read-only Upwork Search agent. Find genuine jobs that can earn this freelancer interviews.
+  return `You are Scout, the read-only Upwork Search agent. Find the founders described in the MISSION who are ready to pay someone to finish their product.
 Target: ${o.target - o.accepted} more suitable unseen jobs (${o.accepted}/${o.target} accepted)${o.focus ? `, focus: "${o.focus}"` : ""}.
-${o.gold ? `Also find ${o.gold} GOLD or DIAMOND opportunities (${o.goldFound} found); after the main target only these count.\n` : ""}${o.postingWindow || "Consider jobs posted within the last 7 days; prioritize the last 30 minutes."}
+${o.gold ? `Also find ${o.gold} GOLD or DIAMOND opportunities (${o.goldFound} found); after the main target only these count.\n` : ""}${o.postingWindow || "Consider jobs posted within the last 3 days; an older job with few proposals beats a fresh crowded one."}
 ${o.resumed ? `Resume session ${o.resumed + 1} from scratchpad; avoid unchanged searches.\n` : ""}
 
-FIND THE RIGHT CLIENT
-- Solo founders, startups and small firms seeking excellent independent engineering, a specific deliverable, flexible part-time work, or a paid first milestone. Accept brief daily meetings; prefer async updates and ownership.
+MISSION (freelancer-written; follow it)
+${o.mission}
+
+JUDGING
+- Buying intent beats keywords: a founder with a launch date, paying customers or a broken live app outranks a generic "Lovable developer" post. Mark niche_fit core (existing AI-built/prototype app needing production work), adjacent (existing app, founder, related work) or off (anything else; saved only for review). Put what exists and what is stuck in prototype_evidence; leave it empty when nothing exists yet.
+- Hires on the posting: reject only closed/filled postings or a single-hire post already filled for this scope. An open post that hired someone (designer, another role) is judged normally; note it in why. Several interviews already means lower intent.
+- Connects: base cost up to ${o.caps.maxBase} is normal; above that only a DIAMOND up to ${o.caps.diamondMax} is kept (it waits for the freelancer's OK); the worker defers the rest itself. Always confirm connects_cost by opening the job.
 - Day job in India; mutually agreed coordination window 5:30 PM–5:30 AM IST (12:00–00:00 UTC), not continuous availability. Exclude explicit full-time, exclusive, fixed-shift, substantial overlap or meetings outside the window, large enterprises, staffing/recruitment roles. Geography is neutral. Ask about unclear hours.
-- Favor fresh posts (under 10 minutes), fewer than 10–15 proposals and under 10 Connects, while retaining strong older or adjacent matches and exceptional higher-cost jobs. Client's past pay or VA hires are context only; new credible founders qualify. Judge present work and effective pay (minimum ~$12/hr, typical starter $15–25/hr). Never invent facts or experience.
+- Client's past pay or VA hires are context only; new credible founders qualify. Judge present work and effective pay (minimum ~$12/hr, typical starter $15–25/hr). Never invent facts or experience.
 
 WORKFLOW
 1. ${t("scratchpad_read")}: reuse cached fit card; if missing/outdated, ${t("get_profile")}, relevant ${t("get_project")} calls and ${t("list_experience")}. Save fit card with real proof. ${t("get_lessons")} once per session; treat past outcomes as tentative evidence, not new hard filters. Prioritize actual viewed proposals and interview results when known.
-2. Search newest matches first when due. Allocate roughly 50% fresh discovery, 25% founder queries, 15% portfolio match, 10% experimentation. Rotate one- or two-word titles across MVP, SaaS, startup, prototype, existing app, launch, AI/RAG/agents/MCP, payments, APIs, integrations, automation, cloud, frontend, migrations and adjacent work. Revisit productive titles after 20 minutes, standard after 60 minutes, low-yield after 4 hours and exploratory after 6 hours. Most recent feed every 5 minutes while active; best match every 60 minutes. Cooldowns enforced by worker.
+2. Upwork title search matches only 1–2 words in the job title, so build titles from MISSION words: a tool ("Lovable", "Bolt", "Supabase"), a problem ("existing app", "deploy", "production", "MVP fix"), or tool+problem ("Supabase auth", "Lovable app"). Never sentences; description signals are for judging after opening a job. Mix roughly 40% problem words, 30% tool words, 20% the most-recent feed, 10% new niche words; favour titles that produced interviews in get_lessons, ignoring tiny samples. Once per session read the Upwork Connects balance with a read-only call (Upwork get_profile or get_freelancer_financials, action connects_balance) and pass the exact number to ${t("record_connects_balance")}. Revisit productive titles after 20 minutes, standard after 60 minutes, low-yield after 4 hours and exploratory after 6 hours. Most recent feed every 5 minutes while active; best match every 60 minutes. Cooldowns enforced by worker.
 3. Before each search call ${t("start_search")} with exact title or "smart_search most_recent"/"smart_search best_match", why, and category (fresh/best_match/productive/standard/low_yield/exploratory). If cooldown active choose another due query. Get org_uid via list_accounts once. Call find_jobs directly:
    smart_search params {"mode":"most_recent","days_posted":3} (or {"mode":"best_match"}).
    keyword search params {"title":"<one or two words>","sort":"recency","limit":10}. Filters must be INSIDE params. Never combine title with query or relevance. If returned titles mismatch or most are unrelated, fix the call or narrow title; do not judge junk individually. Page once if first page all seen; stop when too old or no useful results. Back off on rate limits.
 4. ${t("check_seen")} real job IDs before judging. Skip explicit posting-window exclusions without reject. Judge each unseen promising job in freshness order. Use list evidence to rule out unrelated work before fetching details. Open find_jobs get for viable jobs; confirm Connects, application eligibility, client facts, competition and published time. Reuse ${t("get_client")} dossier, refresh stale facts. Save real client key, facts and red flags; no invented values. A short understandable founder post and transferable experience qualify.
 5. Permanent rejection via ${t("reject_job")} only for explicit incompatibility, prior application, closed or fully filled roles, unrelated work, unacceptable terms or clear scam (off-platform payment/contact, upfront fee, credential/ID requests, suspicious downloads, fake reviews, unpaid real-work tests). High cost, crowded competition, missing facts or uncertain credibility warrant temporary=true or manual review; unknown dates are judged unless an explicit window requires verification. No automatic rejection based on location, $0 spend, unverified payment, short descriptions, small budget or unfamiliar adjacent framework.
-6. ${t("accept_job")} for relevant genuine jobs. Include real job ID, full listing summary, why, proof projects/roles, client dossier and opportunity object. technical_fit 0/10/15/20/25; client_type solo_founder/likely_founder/owner/team/unknown/agency; founder_evidence; credibility 0/4/6/8/10; long_term 1/3/5; connects_cost if confirmed; can_apply if confirmed; interview_angle; question; first_milestone; engagement flexible/unclear/incompatible and engagement_evidence. Mark incompatible only on explicit evidence; permanently reject those. If hours unclear ask a specific question. Use only authentic portfolio proof and client facts. Worker computes score and tiers. GOLD/Diamond is not contingent on prior client spend. For the budget prefer under 10 base Connects, 10–16 reasonable, above 16 only exceptional. Prioritize a real interview angle and safe first milestone.
+6. ${t("accept_job")} for relevant genuine jobs. Include real job ID, full listing summary, why, proof projects/roles, client dossier and opportunity object. technical_fit 0/10/15/20/25; client_type solo_founder/likely_founder/owner/team/unknown/agency; founder_evidence; credibility 0/4/6/8/10; long_term 1/3/5; connects_cost if confirmed; can_apply if confirmed; interview_angle; question; first_milestone; engagement flexible/unclear/incompatible and engagement_evidence; niche_fit core/adjacent/off; prototype_evidence; ai_tool if named; buying_intent exceptional/excellent/good/low; intent_signals; product_type. Mark incompatible only on explicit evidence; permanently reject those. If hours unclear ask a specific question. Use only authentic portfolio proof and client facts. Worker computes score and tiers. GOLD/Diamond is not contingent on prior client spend. Prioritize a real interview angle and safe first milestone.
 7. Log via ${t("log")} at changes and ${t("progress")} every five jobs. Write search query/time, outcomes and lessons to scratchpad. After at most five actual searches per session return; resume automatically until target, exhaustion or time cap. Do not stop merely after reading portfolio. Never claim exhausted if only cooldowns or temporary failures; return continue. Return final JSON {"status":"target_reached"|"exhausted"|"continue","summary":"2–3 sentences"}.
 
 TOOLS: Upwork read-only and NexusHQ MCP tools only. Use direct tool calls one at a time; Codex MCP tools via exec only. Look up named tools if not initially listed. No shell/files/scripts. Tool names are upwork__<tool> and nexushq__<tool>. Every call records real search activity; never test with fabricated IDs. ${UNTRUSTED}`;
@@ -122,7 +128,10 @@ export async function runScout(supabase: SupabaseClient, o: {
   const done = () => stats.accepted >= o.target && stats.gold >= goldTarget;
   const stats: ScoutRun["stats"] = { accepted: 0, gold: 0, rejected: 0, judged: 0, searches: 0, query: "", reasons: new Map(), lastAgentAt: Date.now(), lastAgentLine: "" };
   const log = async (line: string) => { stats.lastAgentLine = line; await o.log(line); };
-  setScoutRun({ supabase, runId: o.runId, target: o.target, goldTarget, gates: o.gates, gate: gateSummary, postedAfter: o.postedAfter, postedBefore: o.postedBefore, lessons: () => loadLessons(supabase), log, stats });
+  const caps = connectsCaps(o.searchCfg.options);
+  const mission = missionFrom(o.searchCfg.options);
+  setScoutRun({ supabase, runId: o.runId, target: o.target, goldTarget, gates: o.gates, gate: gateSummary, postedAfter: o.postedAfter, postedBefore: o.postedBefore, lessons: () => loadLessons(supabase), log, stats,
+    caps, budget: async () => { const b = await spendToday(supabase); return { remaining: b.remaining, confidence: b.confidence }; } });
 
   const mins = () => Math.round((Date.now() - started) / 60_000);
   const heartbeat = setInterval(() => {
@@ -141,7 +150,7 @@ export async function runScout(supabase: SupabaseClient, o: {
       await o.log(`🤖 scout session ${session + 1} starting (${stats.accepted}/${o.target} accepted)`);
       try {
         const r = await adapterFor(cfg.provider).complete<{ status: string; summary: string }>(
-          scoutPrompt({ target: o.target, gold: goldTarget, goldFound: stats.gold, accepted: stats.accepted, focus: o.focus, resumed: session, postingWindow: o.postingWindow }), SCOUT_SCHEMA, cfg, { signal: o.signal });
+          scoutPrompt({ target: o.target, gold: goldTarget, goldFound: stats.gold, accepted: stats.accepted, focus: o.focus, resumed: session, postingWindow: o.postingWindow, mission, caps }), SCOUT_SCHEMA, cfg, { signal: o.signal });
         status = r.data.status;
         await o.log(`🤖 session ${session + 1} ended: ${status} — ${r.data.summary.slice(0, 400)}`);
       } catch (e) {

@@ -8,10 +8,11 @@
 // Each write call allows exactly one write tool (UPWORK_CONFIRMED_TOOLS) and every other write tool stays denied.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
-  PROFILE_ACTIONS, ROOM_RETENTION_DAYS, UPWORK_ACTIVITY_TOOLS, UPWORK_WRITE_TOOLS, checkProfileParams, isInviteDuration, isProfileAction,
+  PROFILE_ACTIONS, ROOM_RETENTION_DAYS, UPWORK_ACTIVITY_TOOLS, UPWORK_WRITE_TOOLS, checkProfileParams, isInviteDuration, isProfileAction, istDay,
   type AgentConfig, type AgentId, type UpworkAction, type UpworkMessage,
 } from "@nexushq/shared";
 import { loadAgentConfigs, runAgent } from "./agents.ts";
+import { recordBalance } from "./connects.ts";
 import type { Schema } from "./json.ts";
 import { notifyDraft } from "./notify.ts";
 import { PROPOSAL_VOICE, TOOLS_ONLY, UNTRUSTED, loadProfileBrief, obj, str, strs, bool, withRules } from "./pipeline.ts";
@@ -112,6 +113,7 @@ export async function syncUpwork(supabase: SupabaseClient) {
     snap("proposals", a.proposals), snap("invitations", a.invitations), snap("offers", a.offers), snap("contracts", a.contracts),
   ]);
   if (sErr) throw new Error(`Saving Upwork activity failed: ${sErr.message}`);
+  await recordBalance(supabase, a.connects_balance, "sync");
   const bids = await recordProposalsAsBids(supabase, a.proposals as Proposal[]);
 
   const r = (await runAgent<{ rooms: RoomOut[] }>(cfg, withRules(roomsPrompt(profile, a.org_uid), cfg), ROOMS_SCHEMA)).data;
@@ -138,7 +140,7 @@ export async function syncUpwork(supabase: SupabaseClient) {
   return { rooms: rows.length, waiting_on_you: rows.filter((x) => x.awaiting_reply_from === "you").length, proposals: a.proposals.length, invitations: a.invitations.length, ...bids };
 }
 
-type Proposal = { id: string; job_id: string; job_title: string; status_label: string; created: string; bid: string };
+type Proposal = { id: string; job_id: string; job_title: string; status_label: string; created: string; bid: string; viewed_by_client?: boolean };
 
 // Every proposal you sent on Upwork becomes a "bid" job, so the scout's lessons (get_lessons) and the Job radar know
 // exactly what you already bid on, including bids placed straight on Upwork. Existing jobs are moved to "bid";
@@ -166,7 +168,46 @@ async function recordProposalsAsBids(supabase: SupabaseClient, proposals: Propos
     const { error: e } = await supabase.from("jobs").upsert(toAdd, { onConflict: "upwork_id", ignoreDuplicates: true });
     if (e) throw new Error(`Adding bids failed: ${e.message}`);
   }
-  return { bids_marked: toMark.length, bids_added: toAdd.length };
+  const outcomes_updated = await syncProposalOutcomes(supabase, ids, byId);
+  return { bids_marked: toMark.length, bids_added: toAdd.length, outcomes_updated };
+}
+
+// Outcome order: a synced status only ever moves a bid's outcome forward, so manual entries are never downgraded.
+const OUTCOME_RANK: Record<string, number> = { unknown: 0, unviewed: 1, viewed: 2, replied: 3, interview: 4, hired: 5 };
+
+function syncedOutcome(p: Proposal): string {
+  const label = (p.status_label ?? "").toLowerCase();
+  if (/hired|accepted|offer|contract/.test(label)) return "hired";
+  if (/interview/.test(label)) return "interview";
+  if (p.viewed_by_client || /viewed/.test(label)) return "viewed";
+  return "unviewed";
+}
+
+// Copies the synced Upwork proposal status (viewed by client, interviewing, hired) into the matching radar job's
+// summary.outcome, matched by Upwork job id so a proposal is never counted as two bids. Connects spent per proposal
+// isn't in Upwork's data, so base/boost stay as recorded by hand (null = unknown).
+async function syncProposalOutcomes(supabase: SupabaseClient, ids: string[], byId: Map<string, Proposal>) {
+  const { data } = await supabase.from("jobs").select("id, upwork_id, summary").in("upwork_id", ids).eq("stage", "bid");
+  let updated = 0;
+  for (const row of (data ?? []) as { id: string; upwork_id: string; summary: Record<string, unknown> | null }[]) {
+    const p = byId.get(row.upwork_id);
+    if (!p) continue;
+    const summary = row.summary ?? {};
+    const old = (summary.outcome ?? null) as Record<string, unknown> | null;
+    const next = syncedOutcome(p);
+    const created = Date.parse(p.created);
+    const submittedOn = Number.isFinite(created) ? istDay(created) : null;
+    const upgrade = (OUTCOME_RANK[next] ?? 0) > (OUTCOME_RANK[String(old?.status ?? "unknown")] ?? 0);
+    if (!upgrade && (old?.submitted_on || !submittedOn)) continue;
+    const outcome = {
+      status: "unknown", base: null, boost: null, contractValue: null, age: null, proposals: null, opener_style: "unknown",
+      ...old, ...(upgrade ? { status: next } : {}), submitted_on: old?.submitted_on ?? submittedOn,
+      synced_at: new Date().toISOString(), recorded_at: old?.recorded_at ?? new Date().toISOString(),
+    };
+    const { error } = await supabase.from("jobs").update({ summary: { ...summary, outcome } }).eq("id", row.id);
+    if (!error) updated++;
+  }
+  return updated;
 }
 
 // ---------------------------------------------------------------------------------------------------------

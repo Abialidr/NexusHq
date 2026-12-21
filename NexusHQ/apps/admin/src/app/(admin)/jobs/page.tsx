@@ -1,7 +1,7 @@
 import JobRadar, { type JobRow, type RunRow } from "@/components/JobRadar";
 import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { WORKER_ONLINE_MS } from "@nexushq/shared";
+import { istDay, WORKER_ONLINE_MS } from "@nexushq/shared";
 
 export const metadata = { title: "Job radar" };
 
@@ -44,8 +44,19 @@ export default async function JobsPage() {
     ["42P01", "PGRST205"].includes(r.error.code)));
   if (loadError) console.error("Job Radar data load failed", failure);
   const lastSeen = status.data?.last_seen_at;
+  // Niche trial strip: optional; a missing ledger table (migration not applied) just hides the Connects figure.
+  const [{ data: search }, { data: ledger }] = await Promise.all([
+    supabase.from("agent_settings").select("options").eq("agent", "search").maybeSingle(),
+    supabase.from("connects_ledger" as never).select("spent, complete, last_read_at, first_read_at").eq("day", istDay()).maybeSingle(),
+  ]);
+  const opts = (search?.options ?? {}) as { trialStartedAt?: string; maxBaseConnects?: number };
+  const trial = opts.trialStartedAt ? {
+    startedAt: opts.trialStartedAt, daily: 30,
+    ledger: (ledger as { spent: number; complete: boolean; first_read_at: string } | null) ?? null,
+  } : null;
   return (
     <JobRadar
+      trial={trial}
       jobs={(jobs.data ?? []) as unknown as JobRow[]}
       runs={(runs.data ?? []) as unknown as RunRow[]}
       pending={(pending.data ?? []) as { kind: string; payload: Record<string, unknown>; status: string }[]}

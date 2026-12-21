@@ -12,7 +12,7 @@ import { createClient } from "@/lib/supabase/server";
 import { LIST_SECTIONS, allFields, slugify, type Field, type ListTable } from "@/lib/sections";
 import type { Database, Json } from "@/lib/database.types";
 import {
-  AGENTS, COMING_LATER, COST_LIMITS, INSTRUCTIONS_MAX, LISTINGS_LIMITS, MESSAGE_MAX, PROFILE_ACTIONS, SHORTLIST_LIMITS,
+  AGENTS, COMING_LATER, COST_LIMITS, INSTRUCTIONS_MAX, LISTINGS_LIMITS, MESSAGE_MAX, MISSION_MAX, PROFILE_ACTIONS, SHORTLIST_LIMITS,
   checkProfileParams, isInviteDuration, isProfileAction, isBackend, isMcpCli, isMcpServerId, isModeEnabled, isProviderEnabled, isProviderId, isSecretName, INTEGRATION_GROUPS, PROVIDERS, SECRETS, V1_COMMANDS,
   type AgentId, type CommandKind, type ProviderChoice,
 } from "@nexushq/shared";
@@ -202,6 +202,11 @@ function numOpt(v: unknown, min: number, max: number): number | undefined {
   return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : undefined;
 }
 
+function intOpt(v: unknown, min: number, max: number): number | undefined {
+  const n = numOpt(v, min, max);
+  return n === undefined ? undefined : Math.round(n);
+}
+
 // Validates one provider choice against the shared catalog. Base URLs only for local providers, and only
 // http(s), since the worker will fetch them.
 function providerChoice(v: Values): ProviderChoice | string {
@@ -252,7 +257,15 @@ export async function saveAgentSettings(agent: string, values: Values): Promise<
     gateSkipCrowded: agent === "filter" && typeof o.gateSkipCrowded === "boolean" ? o.gateSkipCrowded : undefined,
     gateRequireVerified: agent === "filter" && typeof o.gateRequireVerified === "boolean" ? o.gateRequireVerified : undefined,
     instructions: str(o.instructions).slice(0, INSTRUCTIONS_MAX) || undefined,
+    // Niche trial (Search agent): mission text read by Scout, Filter and Writer; trial start; Connects caps.
+    mission: agent === "search" ? str(o.mission).slice(0, MISSION_MAX) || undefined : undefined,
+    trialStartedAt: agent === "search" && /^\d{4}-\d{2}-\d{2}$/.test(str(o.trialStartedAt)) && Number.isFinite(Date.parse(str(o.trialStartedAt))) ? str(o.trialStartedAt) : undefined,
+    maxBaseConnects: agent === "search" ? intOpt(o.maxBaseConnects, 1, 30) : undefined,
+    diamondMaxConnects: agent === "search" ? intOpt(o.diamondMaxConnects, 1, 30) : undefined,
   };
+  if (options.maxBaseConnects !== undefined && options.diamondMaxConnects !== undefined && options.diamondMaxConnects < options.maxBaseConnects) {
+    return { ok: false, error: "DIAMOND max Connects must be at least the base cap." };
+  }
   const supabase = await createClient();
   const { error } = await supabase.from("agent_settings").upsert({
     agent: agent as AgentId, ...main, options: JSON.parse(JSON.stringify(options)) as Json, fallback: fallback as unknown as Json,
