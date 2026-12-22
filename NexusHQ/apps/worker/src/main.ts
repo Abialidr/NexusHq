@@ -197,14 +197,13 @@ async function runWorker() {
   log("provider and MCP status reported; waiting for commands");
 
   await resetOrphanedRuns(supabase);
-  if (findJobs !== null) await findJobsNow(supabase, status, findJobs);
   let lastBeat = Date.now();
   let stopping = false;
   const stop = () => { stopping = true; log("stopping after the current command…"); };
   process.on("SIGINT", stop);
   process.on("SIGTERM", stop);
 
-  const execute = async (cmd: CommandRow) => {
+  const executeCommand = async (cmd: CommandRow) => {
     log(`→ ${cmd.kind}`, JSON.stringify(cmd.payload));
     let update: Record<string, unknown>;
     // Long commands (a Find jobs run takes minutes) keep the heartbeat going so the admin shows us online.
@@ -224,6 +223,38 @@ async function runWorker() {
     await status.save();
     lastBeat = Date.now();
   };
+
+  // Serialize account setup dialogs across the main queue and the dedicated setup lane.
+  let setupTail: Promise<void> = Promise.resolve();
+  const execute = (cmd: CommandRow) => {
+    if (cmd.kind !== "cli_account") return executeCommand(cmd);
+    const task = setupTail.then(() => executeCommand(cmd));
+    setupTail = task.catch(() => {});
+    return task;
+  };
+
+  // Account setup must stay available even while the initial Scout search or quota wait is running.
+  void (async () => {
+    while (!stopping) {
+      try {
+        const { data: queued, error } = await supabase.from("commands").select("id")
+          .eq("kind", "cli_account").eq("status", "queued").order("created_at").limit(1).maybeSingle();
+        if (error) throw error;
+        if (queued) {
+          const { data: claimed, error: claimError } = await supabase.from("commands")
+            .update({ status: "running", claimed_at: new Date().toISOString() })
+            .eq("id", queued.id).eq("status", "queued")
+            .select("id, kind, payload").maybeSingle();
+          if (claimError) throw claimError;
+          if (claimed) { await execute(claimed as CommandRow); continue; }
+        }
+      } catch (e) {
+        log(`CLI account setup lane: ${(e as Error).message}`);
+      }
+      await new Promise((resolve) => setTimeout(resolve, FAST_POLL_MS));
+    }
+  })();
+  if (findJobs !== null) await findJobsNow(supabase, status, findJobs);
 
   // Fast lane: a pasted Upwork link is checked and drafted right away, even while a long Find jobs run is busy in the
   // main loop below (being among the first proposals is the whole point). It only ever claims link commands.

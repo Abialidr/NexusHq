@@ -5,8 +5,11 @@ import { adapterFor } from "./adapters/index.ts";
 import { inTerminalWindow, mcpAdd, mcpLogin, mcpRemove, mcpStatus } from "./mcp.ts";
 import { resolveCommand, run, StoppedError } from "./proc.ts";
 import { setTimeout as delay } from "node:timers/promises";
+import { spawn } from "node:child_process";
+import { createInterface } from "node:readline";
+import type { Resolved } from "./proc.ts";
 
-type Account = { id: string; provider: McpCli; enabled: boolean; name: string; is_default: boolean; status?: { authenticated?: boolean; checkedAt?: string; quota?: Quota; models?: { id: string }[]; mcp?: Record<string, McpEntryStatus> } };
+type Account = { id: string; provider: McpCli; enabled: boolean; name: string; is_default: boolean; status?: { authenticated?: boolean; accountEmail?: string | null; checkedAt?: string; quota?: Quota; models?: { id: string }[]; mcp?: Record<string, McpEntryStatus> } };
 type Bucket = { window: string; remaining_fraction: number; reset_time: string };
 type Quota = { groups?: { name: string; buckets: Bucket[] }[] };
 
@@ -14,15 +17,84 @@ function accountCommand(account: Account) {
   return account.provider === "agy_cli" ? agyCommand(account.id) : resolveCommand(account.provider === "claude_cli" ? "claude" : "codex");
 }
 
+function validateEmail(value: unknown): string | null {
+  return typeof value === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? value : null;
+}
+
+export function parseAccountAuth(provider: McpCli, result: { code: number | null; stdout: string; stderr: string }): { authenticated: boolean; accountEmail: string | null } {
+  if (result.code !== 0) return { authenticated: false, accountEmail: null };
+  if (provider === "claude_cli") {
+    try {
+      const parsed = JSON.parse(result.stdout);
+      return { authenticated: parsed.loggedIn === true, accountEmail: parsed.loggedIn === true ? validateEmail(parsed.email) : null };
+    } catch { return { authenticated: false, accountEmail: null }; }
+  }
+  const output = `${result.stdout}\n${result.stderr}`;
+  const email = /(?:Signed|Logged) in as\s+([^\s()]+@[^\s()]+)/i.exec(output)?.[1];
+  return { authenticated: true, accountEmail: validateEmail(email) };
+}
+
+// Codex login status does not expose the email. Its local app server supports a read-only account lookup.
+async function readCodexAccountEmail(cmd: Resolved): Promise<string | null> {
+  return new Promise((resolve) => {
+    const child = spawn(cmd.file, [...cmd.prefix, "app-server"], { shell: false, windowsHide: true, stdio: ["pipe", "pipe", "pipe"] });
+    const lines = createInterface({ input: child.stdout });
+    child.stderr.resume();
+    let done = false;
+    const finish = (email: string | null) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      lines.close();
+      child.stdin.end();
+      if (child.exitCode === null) child.kill();
+      resolve(email);
+    };
+    const send = (message: unknown) => child.stdin.write(JSON.stringify(message) + "\n");
+    const timer = setTimeout(() => finish(null), 12_000);
+    child.once("error", () => finish(null));
+    child.once("close", () => finish(null));
+    child.stdin.on("error", () => finish(null));
+    lines.on("line", (line) => {
+      try {
+        const response = JSON.parse(line);
+        if (response.id === 0) {
+          if (!response.result) return finish(null);
+          send({ method: "initialized" });
+          send({ id: 1, method: "account/read", params: { refreshToken: false } });
+        }
+        if (response.id === 1) finish(validateEmail(response.result?.account?.email));
+      } catch { /* Ignore non-protocol output. */ }
+    });
+    send({ id: 0, method: "initialize", params: { clientInfo: { name: "nexushq-account-status", version: "1.0" } } });
+  });
+}
+
+async function accountAuthentication(account: Account) {
+  const cmd = accountCommand(account);
+  if (!cmd) return { authenticated: false, accountEmail: null };
+  const args = account.provider === "agy_cli" ? ["login", "--status"] : account.provider === "claude_cli" ? ["auth", "status", "--json"] : ["login", "status"];
+  const auth = await run(cmd, args, { timeoutMs: 30_000 });
+  return parseAccountAuth(account.provider, auth);
+}
+
+async function accountAuthenticated(account: Account): Promise<boolean> {
+  return (await accountAuthentication(account)).authenticated;
+}
+
+async function authenticateAccount(account: Account): Promise<void> {
+  const cmd = accountCommand(account);
+  if (!cmd) throw new Error("CLI is not installed");
+  const args = account.provider === "claude_cli" ? ["auth", "login"] : ["login"];
+  const result = await inTerminalWindow(cmd, args, `NexusHQ: sign in to ${account.name}`);
+  if (result.timedOut || result.code !== 0 || !(await accountAuthenticated(account))) throw new Error("CLI sign-in was not verified.");
+}
+
 export async function checkCliAccount(db: SupabaseClient, account: Account) {
   const cmd = accountCommand(account);
   const version = cmd && await run(cmd, ["--version"], { timeoutMs: 20_000 });
-  const authArgs = account.provider === "agy_cli" ? ["login", "--status"] : account.provider === "claude_cli" ? ["auth", "status", "--json"] : ["login", "status"];
-  const auth = cmd && await run(cmd, authArgs, { timeoutMs: 30_000 });
-  let authenticated = auth?.code === 0;
-  if (authenticated && account.provider === "claude_cli") {
-    try { authenticated = JSON.parse(auth!.stdout).loggedIn === true; } catch { authenticated = false; }
-  }
+  const { authenticated, accountEmail: reportedEmail } = await accountAuthentication(account);
+  const accountEmail = reportedEmail ?? (authenticated && cmd && account.provider === "codex_cli" ? await readCodexAccountEmail(cmd).catch(() => null) : null);
   let quota: Quota | undefined;
   if (authenticated && cmd && account.provider === "agy_cli") {
     const result = await run(cmd, ["usage", "--json"], { timeoutMs: 30_000 });
@@ -36,7 +108,7 @@ export async function checkCliAccount(db: SupabaseClient, account: Account) {
   ])));
   const status = {
     installed: version?.code === 0, version: version?.stdout.trim().split("\n")[0]?.slice(0, 120),
-    authenticated, quota, models, mcp, activeAgent: active.get(account.id) ?? null, checkedAt: new Date().toISOString(),
+    authenticated, accountEmail, quota, models, mcp, activeAgent: active.get(account.id) ?? null, checkedAt: new Date().toISOString(),
   };
   const { error } = await db.from("cli_accounts").update({ status }).eq("id", account.id);
   if (error) throw new Error(error.message);
@@ -55,29 +127,32 @@ export async function manageCliAccount(db: SupabaseClient, payload: Record<strin
   if (error || !data || !isMcpCli(data.provider)) throw new Error(error?.message ?? "Unknown CLI account");
   const account = data as Account;
   const server = payload.server;
+  const changing = payload.action !== "check";
+  if (changing && active.has(account.id)) throw new Error("This account is currently running an agent. Wait for its current call to finish before changing authentication.");
+  if (changing) active.set(account.id, "account setup");
   let checked: Awaited<ReturnType<typeof checkCliAccount>> | undefined;
   try {
     if (payload.action === "login") {
-      const cmd = accountCommand(account);
-      if (!cmd) throw new Error("CLI is not installed");
-      const args = account.provider === "claude_cli" ? ["auth", "login"] : ["login"];
-      const result = await inTerminalWindow(cmd, args, "NexusHQ CLI authentication");
-      if (result.timedOut || result.code !== 0) throw new Error("Sign-in did not complete.");
+      await authenticateAccount(account);
     } else if (payload.action !== "check") {
       if (!isMcpServerId(server)) throw new Error("Unknown MCP server");
       if (payload.action === "mcp_add") await mcpAdd(account.provider, server, account.id);
       else if (payload.action === "mcp_login") {
+        if (!(await accountAuthenticated(account))) await authenticateAccount(account);
         if (account.provider === "agy_cli") {
           await mcpAdd(account.provider, server, account.id);
           const cmd = accountCommand(account);
           if (!cmd) throw new Error("AGY is not installed");
-          await inTerminalWindow(cmd, ["--prompt-interactive", "/mcp"], "NexusHQ: connect MCP then close AGY");
+          if ((await mcpStatus(account.provider, server, account.id)).auth !== "connected") {
+            await inTerminalWindow(cmd, ["--prompt-interactive", "/mcp"], `NexusHQ: authenticate ${server} in /mcp, then close AGY`);
+          }
         } else await mcpLogin(account.provider, server, account.id);
       }
       else if (payload.action === "mcp_remove") await mcpRemove(account.provider, server, account.id);
       else throw new Error("Unknown CLI action");
     }
   } finally {
+    if (changing) active.delete(account.id);
     checked = await checkCliAccount(db, account);
   }
   if (payload.action === "login" && !checked?.authenticated) throw new Error("The CLI sign-in was not verified.");

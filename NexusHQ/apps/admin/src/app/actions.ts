@@ -323,9 +323,12 @@ export async function saveCliAccount(name: string): Promise<ActionResult> {
   const label = name.trim();
   if (!label || label.length > 80) return { ok: false, error: "Enter an account name (up to 80 characters)." };
   const supabase = await createClient();
-  const { error } = await supabase.from("cli_accounts").insert({ provider: "agy_cli", name: label });
+  const { data, error } = await supabase.from("cli_accounts").insert({ provider: "agy_cli", name: label }).select("id").single();
   revalidatePath("/cli-accounts");
-  return fail(error);
+  if (error) return fail(error);
+  const login = await queueCommand("cli_account", { action: "login", account_id: data.id });
+  if (!login.ok) return { ok: false, error: `Account added, but sign-in could not be queued: ${login.error}. Use Sign in on the account card.` };
+  return { ok: true, id: data.id };
 }
 
 export async function removeCliAccount(id: string): Promise<ActionResult> {

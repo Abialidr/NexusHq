@@ -12,7 +12,7 @@ import SecretsCard, { type SecretStatus } from "@/components/SecretsCard";
 import type { SettingsRow, WorkerStatus, CommandItem } from "@/components/AgentSettings";
 
 type AccountRow = Database["public"]["Tables"]["cli_accounts"]["Row"];
-type AccountState = { installed?: boolean; version?: string; authenticated?: boolean; checkedAt?: string; activeAgent?: string | null; mcp?: Record<string, McpEntryStatus>; quota?: { groups?: { name: string; buckets: { window: string; remaining_fraction: number; reset_time: string }[] }[] } };
+type AccountState = { installed?: boolean; version?: string; authenticated?: boolean; accountEmail?: string | null; checkedAt?: string; activeAgent?: string | null; mcp?: Record<string, McpEntryStatus>; quota?: { groups?: { name: string; buckets: { window: string; remaining_fraction: number; reset_time: string }[] }[] } };
 
 export default function CliAccounts({ settings, status, commands, secrets, accounts }: {
   settings: SettingsRow[];
@@ -27,6 +27,9 @@ export default function CliAccounts({ settings, status, commands, secrets, accou
   const [name, setName] = useState("");
   const [adding, setAdding] = useState(false);
   const busy = commands.some((c) => c.status === "queued" || c.status === "running");
+  const accountBusy = (id?: string) => commands.some((c) =>
+    (c.status === "queued" || c.status === "running") && c.kind === "cli_account" &&
+    c.payload.account_id === id);
   useEffect(() => {
     const timer = setInterval(() => { setNow(Date.now()); router.refresh(); }, busy ? 2500 : 15000);
     return () => clearInterval(timer);
@@ -52,9 +55,10 @@ export default function CliAccounts({ settings, status, commands, secrets, accou
     </> : <div className="card agent-card">
       <div className="card-head">
         <b>CLI accounts</b>
-        <button className="btn sm" disabled={!online || busy} onClick={() => send("cli_account", { action: "check" }, "Checking accounts…")}>Check all</button>
+        <button className="btn sm" disabled={accountBusy()} onClick={() => send("cli_account", { action: "check" }, "Checking accounts…")}>Check all</button>
       </div>
       <div className="card-pad">
+        <p className="hint">Adding an account launches sign-in on your worker PC. Add &amp; authenticate configures each MCP and opens its authorization flow. {!online && "The worker is offline; setup requests will wait until it starts."}</p>
         <div className="row-flex" style={{ gap: 8, marginBottom: 16 }}>
           <input className="input" aria-label="New AGY account name" placeholder="Account name (optional)" value={name} onChange={(e) => setName(e.target.value)} />
           <button className="btn primary" disabled={adding} onClick={async () => {
@@ -63,14 +67,19 @@ export default function CliAccounts({ settings, status, commands, secrets, accou
             while (accounts.some((account) => account.name === `AGY Account ${next}`)) next++;
             const result = await saveCliAccount(name.trim() || `AGY Account ${next}`);
             setAdding(false);
-            if (result.ok) { setName(""); router.refresh(); toast("Account added. Select Sign in to authenticate."); }
+            router.refresh();
+            if (result.ok) { setName(""); toast(online ? "Account added. Complete Google sign-in in the browser on the worker PC." : "Account added. Authentication will start when the worker comes online."); }
             else toast(result.error);
-          }}>Add AGY account</button>
+          }}>Add &amp; sign in to AGY</button>
         </div>
         {accounts.map((account) => {
           const st = account.status as unknown as AccountState;
+          const sharedLogin = st.accountEmail ? accounts.find((other) => other.id !== account.id && other.provider === account.provider && (other.status as unknown as AccountState).accountEmail?.toLowerCase() === st.accountEmail?.toLowerCase()) : undefined;
           const users = settings.filter((row) => (row.account_id ?? row.provider) === account.id || row.backup_accounts?.some((b) => b.account_id === account.id)).map((row) => AGENTS.find((a) => a.id === row.agent)?.label ?? row.agent);
-          const action = (type: string, server?: string) => send("cli_account", { action: type, account_id: account.id, ...(server ? { server } : {}) }, "Command queued");
+          const accountPending = accountBusy(account.id);
+          const pendingCommand = commands.find((c) => c.kind === "cli_account" && c.payload.account_id === account.id && (c.status === "queued" || c.status === "running"));
+          const action = (type: string, server?: string) => send("cli_account", { action: type, account_id: account.id, ...(server ? { server } : {}) },
+            online ? "Command queued. Complete any sign-in prompt on the worker PC." : "Command queued for when the worker comes online.");
           return <fieldset className="fieldset" key={account.id} style={{ marginBottom: 12 }}>
             <legend>{account.name}</legend>
             <div className="row-flex" style={{ gap: 8, flexWrap: "wrap" }}>
@@ -78,19 +87,23 @@ export default function CliAccounts({ settings, status, commands, secrets, accou
               <span className={`chip ${st.authenticated ? "pub" : "draft"} plain`}>{!online ? "Worker offline" : st.checkedAt ? st.authenticated ? "Connected" : "Not connected" : "Not checked"}</span>
               {st.activeAgent && <span className="chip pub plain">Running {st.activeAgent}</span>}
               {users.length > 0 && <span className="chip label plain">Used by {users.join(", ")}</span>}
-              <button className="btn sm" disabled={!online || busy} onClick={() => action("check")}>Check</button>
-              <button className="btn sm" disabled={!online || busy} onClick={() => action("login")}>{st.authenticated ? "Reauthenticate" : "Sign in"}</button>
+              {pendingCommand && <span className="chip draft plain">{pendingCommand.status === "running" ? "Working…" : "Queued"}</span>}
+              <button className="btn sm" disabled={accountPending} onClick={() => action("check")}>Check</button>
+              <button className="btn sm" disabled={accountPending} onClick={() => action("login")}>{st.authenticated ? "Reauthenticate" : "Sign in"}</button>
               <button className="btn sm" onClick={async () => {
                 const result = await setCliAccountEnabled(account.id, !account.enabled);
                 if (!result.ok) toast(result.error); else router.refresh();
               }}>{account.enabled ? "Disable" : "Enable"}</button>
-              {!account.is_default && <button className="btn sm danger" disabled={users.length > 0 || busy} onClick={async () => {
+              {!account.is_default && <button className="btn sm danger" disabled={users.length > 0 || accountPending} onClick={async () => {
                 if (!confirm("Remove this account from the registry? Local authentication files will be retained.")) return;
                 const result = await removeCliAccount(account.id);
                 if (!result.ok) toast(result.error); else router.refresh();
               }}>Remove account</button>}
             </div>
             <p className="hint">{st.version ?? "Version not checked"}</p>
+            {st.authenticated && <p className="hint"><b>Signed in as</b> {st.accountEmail ?? "Email not reported by CLI"}
+              {sharedLogin && <span className="chip draft plain" style={{ marginLeft: 8 }}>Same login as {sharedLogin.name}</span>}
+            </p>}
             {(st.quota?.groups ?? []).map((group) => <div key={group.name}>
               <b>{group.name}</b>
               <div className="row-flex" style={{ gap: 10, flexWrap: "wrap" }}>
@@ -101,8 +114,10 @@ export default function CliAccounts({ settings, status, commands, secrets, accou
             {MCP_SERVER_IDS.map((server) => <div className="row-flex" style={{ gap: 8, marginTop: 10, flexWrap: "wrap" }} key={server}>
               <b>{MCP_SERVERS[server].label}</b>
               <span className={`chip ${st.mcp?.[server]?.auth === "connected" ? "pub" : "draft"} plain`}>{st.mcp?.[server]?.auth ?? "Not checked"}</span>
-              <button className="btn sm" disabled={!online || busy || !st.authenticated} onClick={() => action("mcp_login", server)}>Connect</button>
-              {st.mcp?.[server]?.added && <button className="btn sm ghost danger" disabled={!online || busy} onClick={() => { if (confirm("Remove MCP connection?")) action("mcp_remove", server); }}>Remove</button>}
+              <button className="btn sm" disabled={accountPending || st.mcp?.[server]?.auth === "connected"} onClick={() => action("mcp_login", server)}>
+                {st.mcp?.[server]?.auth === "connected" ? "Connected" : st.mcp?.[server]?.added ? "Authenticate" : "Add & authenticate"}
+              </button>
+              {st.mcp?.[server]?.added && <button className="btn sm ghost danger" disabled={accountPending} onClick={() => { if (confirm("Remove MCP connection?")) action("mcp_remove", server); }}>Remove</button>}
             </div>)}
           </fieldset>;
         })}
