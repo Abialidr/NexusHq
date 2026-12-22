@@ -1005,6 +1005,10 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#queueCommand"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveCliAccount",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/hosted.ts#HOSTED_ONLY_LOCAL"
     },
     {

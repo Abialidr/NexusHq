@@ -5,7 +5,7 @@
   "description": "Four-phase NexusHQ enhancement: local-only Admin segregation, individual CLI accounts with multiple AGY logins and MCP/quota status, per-agent primary and unlimited backups selected by remaining quota, and persistent daily Scout search with --fresh.",
   "archived": 0,
   "created_at": "2026-12-22T05:53:07.510Z",
-  "updated_at": "2026-12-22T06:22:55.694Z",
+  "updated_at": "2026-12-22T11:25:10.390Z",
   "steps": [
     {
       "id": "a367f359-b586-446f-a5c3-b6641a9a4164",
@@ -56,6 +56,76 @@
       "doc_paths": null,
       "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
       "created_at": "2026-12-22T06:22:55.694Z"
+    },
+    {
+      "id": "357610c5-2717-443c-907c-935f0924bbbe",
+      "step_index": 6,
+      "summary": "Made the new AGY account display name optional with an automatically assigned available numbered name.",
+      "reasoning": "Why: The previous Add button was disabled until the name field had text, preventing an obvious direct add flow.\nGoal: Allow one-click additional AGY account registration from Admin.",
+      "node_ids": "[\"{portfolio-manager}/NexusHQ/apps/admin/src/components/CliAccounts.tsx#CliAccounts\"]",
+      "doc_paths": null,
+      "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+      "created_at": "2026-12-22T10:25:01.418Z"
+    },
+    {
+      "id": "db9f3a64-70c5-4a85-a1c6-16471a51bd37",
+      "step_index": 7,
+      "summary": "Add AGY account queues CLI login; MCP buttons add and authenticate, first signing into CLI if necessary; busy state is per account; account setup requests are processed during active Scout work.",
+      "reasoning": "Why: A live queued global check disabled all buttons while Scout occupied the main queue.\nGoal: Make account and MCP authentication available without leaving Admin.",
+      "node_ids": "[\"{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveCliAccount\",\"{portfolio-manager}/NexusHQ/apps/admin/src/components/CliAccounts.tsx#CliAccounts\",\"{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountAuthenticated\",\"{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#authenticateAccount\",\"{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#checkCliAccount\",\"{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#manageCliAccount\",\"{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker\"]",
+      "doc_paths": null,
+      "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+      "created_at": "2026-12-22T10:32:03.514Z"
+    },
+    {
+      "id": "50d93376-2278-4e92-b1ec-29f20a149a46",
+      "step_index": 8,
+      "summary": "Reserve the individual CLI account while its authentication or MCP configuration is being modified.",
+      "reasoning": "Why: Prevents Scout from selecting a profile mid-sign-in while leaving other profiles available.\nGoal: Protect browser-based authorization against simultaneous agent use.",
+      "node_ids": "[\"{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#manageCliAccount\"]",
+      "doc_paths": null,
+      "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+      "created_at": "2026-12-22T10:32:42.127Z"
+    },
+    {
+      "id": "b1ba94fd-a923-42bc-96b0-8141eebc7171",
+      "step_index": 9,
+      "summary": "Persist provider-reported authenticated email in private CLI account status and display on each card, including same-provider duplicate login warnings. AGY login status and Claude auth JSON are parsed; Codex uses a bounded read-only local app-server account lookup.",
+      "reasoning": "Why: Make actual subscription identities visible and identify profiles that share the same Google account and quota.\nGoal: Show accurate account login identities and help the user distinguish independent subscriptions.",
+      "node_ids": "[\"{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#Account\",\"{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#parseAccountAuth\",\"{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountAuthentication\",\"{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountAuthenticated\",\"{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#checkCliAccount\",\"{portfolio-manager}/NexusHQ/apps/admin/src/components/CliAccounts.tsx#AccountState\",\"{portfolio-manager}/NexusHQ/apps/admin/src/components/CliAccounts.tsx#CliAccounts\",\"{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#validateEmail\",\"{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#readCodexAccountEmail\"]",
+      "doc_paths": null,
+      "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+      "created_at": "2026-12-22T11:01:16.191Z"
+    },
+    {
+      "id": "310d8402-83f4-4c65-bb58-0d4e4a5feb56",
+      "step_index": 10,
+      "summary": "Set AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1 for every additional AGY process profile while leaving the default AGY profile using its existing credential store. Added regression assertions for isolated homes, file storage selection and default identity behavior.",
+      "reasoning": "Why: AGY 1.6.2 uses a fixed Windows Credential Manager login shared across HOME overrides. Direct A/B CLI checks showed profiles previously returned the default identity; forcing file storage makes them independently signed out and does not alter the original login.\nGoal: Ensure each extra AGY profile uses an independent credential store, requiring its own Google authorization before selection.",
+      "node_ids": "[\"{portfolio-manager}/NexusHQ/apps/worker/src/agy-profile.ts#withAgyProfile\"]",
+      "doc_paths": null,
+      "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+      "created_at": "2026-12-22T11:04:17.242Z"
+    },
+    {
+      "id": "f321135c-92f5-438f-8c41-e70768257f2f",
+      "step_index": 11,
+      "summary": "Real AGY account separation and independent quota verified",
+      "reasoning": "Identified shared Windows Credential Manager target; AGY 1.6.2 recognizes AGY_CLI_FORCE_FILE_TOKEN_STORAGE. A/B verification shows additional profiles signed out under file mode and default keyring unchanged. After user authorized Account 3 in its isolated profile, direct CLI login status for Antigravity and Account 3 showed distinct Google identities. Default matched its prior saved identity; live AGY usage --json reported independent weekly quotas (about 99.9% default vs 54.9% Account 3) and different reset times. Account 2 remains signed out pending user authorization. The worker typecheck and all 18 tests passed.",
+      "node_ids": null,
+      "doc_paths": null,
+      "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+      "created_at": "2026-12-22T11:08:44.856Z"
+    },
+    {
+      "id": "53ca9395-69e9-4f8e-8c6f-d4a8dc1776a3",
+      "step_index": 12,
+      "summary": "Published AGY authentication fixes and account identity display to main",
+      "reasoning": "Committed six implementation files as 1f0b6e4 and pushed origin/main successfully, including earlier 89134c7. Workflow sync confirmed all implementation steps already belong to this workflow. Existing unrelated devsmind-feedback-report.md changes remain in the working tree. Running DevsMind Git sync to publish the shared graph and workflow records.",
+      "node_ids": null,
+      "doc_paths": null,
+      "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+      "created_at": "2026-12-22T11:25:10.390Z"
     }
   ],
   "artifact_index": [

@@ -1,0 +1,23 @@
+{
+  "id": "4f91bb10-1315-4be6-8348-bc862f9fe562",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#Account",
+  "node_metadata": {
+    "name": "Account",
+    "type": "type_alias",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts",
+    "signature": "type Account = { id: string; provider: McpCli; enabled: boolean; name: string; is_default: boolean; status?: { authenticated?: boolean; accountEmail?: string | null; checkedAt?: string; quota?: Quota;"
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T11:01:14.240Z",
+  "updated_at": "2026-12-22T11:01:14.240Z",
+  "code_snapshot": "type Account = { id: string; provider: McpCli; enabled: boolean; name: string; is_default: boolean; status?: { authenticated?: boolean; accountEmail?: string | null; checkedAt?: string; quota?: Quota; models?: { id: string }[]; mcp?: Record<string, McpEntryStatus> } };",
+  "reasoning": "What changed: Persist provider-reported authenticated email in private CLI account status and display on each card, including same-provider duplicate login warnings. AGY login status and Claude auth JSON are parsed; Codex uses a bounded read-only local app-server account lookup.\nWhy: Make actual subscription identities visible and identify profiles that share the same Google account and quota.\nGoal: Show accurate account login identities and help the user distinguish independent subscriptions.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T11:01:14.240Z",
+      "before": "type Account = { id: string; provider: McpCli; enabled: boolean; name: string; is_default: boolean; status?: { authenticated?: boolean; checkedAt?: string; quota?: Quota; models?: { id: string }[]; mcp?: Record<string, McpEntryStatus> } };",
+      "after": "type Account = { id: string; provider: McpCli; enabled: boolean; name: string; is_default: boolean; status?: { authenticated?: boolean; accountEmail?: string | null; checkedAt?: string; quota?: Quota; models?: { id: string }[]; mcp?: Record<string, McpEntryStatus> } };",
+      "reasoning": "What changed: Persist provider-reported authenticated email in private CLI account status and display on each card, including same-provider duplicate login warnings. AGY login status and Claude auth JSON are parsed; Codex uses a bounded read-only local app-server account lookup.\nWhy: Make actual subscription identities visible and identify profiles that share the same Google account and quota.\nGoal: Show accurate account login identities and help the user distinguish independent subscriptions.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

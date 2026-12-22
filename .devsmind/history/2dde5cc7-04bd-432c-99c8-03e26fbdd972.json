@@ -1,0 +1,23 @@
+{
+  "id": "2dde5cc7-04bd-432c-99c8-03e26fbdd972",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agy-profile.ts#withAgyProfile",
+  "node_metadata": {
+    "name": "withAgyProfile",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/agy-profile.ts",
+    "signature": "export function withAgyProfile(command: Resolved, accountId?: string): Resolved {"
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T11:04:16.934Z",
+  "updated_at": "2026-12-22T11:04:16.934Z",
+  "code_snapshot": "export function withAgyProfile(command: Resolved, accountId?: string): Resolved {\n  if (!accountId || accountId === \"agy_cli\") return command;\n  const home = agyProfileHome(accountId);\n  mkdirSync(home, { recursive: true });\n  return { ...command, prefix: [...command.prefix, \"--no-server\"], env: {\n    HOME: home, USERPROFILE: home, APPDATA: path.join(home, \"AppData\", \"Roaming\"),\n    LOCALAPPDATA: path.join(home, \"AppData\", \"Local\"),\n    AGY_CLI_FORCE_FILE_TOKEN_STORAGE: \"1\",\n  } };\n}",
+  "reasoning": "What changed: Set AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1 for every additional AGY process profile while leaving the default AGY profile using its existing credential store. Added regression assertions for isolated homes, file storage selection and default identity behavior.\nWhy: AGY 1.6.2 uses a fixed Windows Credential Manager login shared across HOME overrides. Direct A/B CLI checks showed profiles previously returned the default identity; forcing file storage makes them independently signed out and does not alter the original login.\nGoal: Ensure each extra AGY profile uses an independent credential store, requiring its own Google authorization before selection.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T11:04:16.934Z",
+      "before": "export function withAgyProfile(command: Resolved, accountId?: string): Resolved {\n  if (!accountId || accountId === \"agy_cli\") return command;\n  const home = agyProfileHome(accountId);\n  mkdirSync(home, { recursive: true });\n  return { ...command, prefix: [...command.prefix, \"--no-server\"], env: {\n    HOME: home, USERPROFILE: home, APPDATA: path.join(home, \"AppData\", \"Roaming\"),\n    LOCALAPPDATA: path.join(home, \"AppData\", \"Local\"),\n  } };\n}",
+      "after": "export function withAgyProfile(command: Resolved, accountId?: string): Resolved {\n  if (!accountId || accountId === \"agy_cli\") return command;\n  const home = agyProfileHome(accountId);\n  mkdirSync(home, { recursive: true });\n  return { ...command, prefix: [...command.prefix, \"--no-server\"], env: {\n    HOME: home, USERPROFILE: home, APPDATA: path.join(home, \"AppData\", \"Roaming\"),\n    LOCALAPPDATA: path.join(home, \"AppData\", \"Local\"),\n    AGY_CLI_FORCE_FILE_TOKEN_STORAGE: \"1\",\n  } };\n}",
+      "reasoning": "What changed: Set AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1 for every additional AGY process profile while leaving the default AGY profile using its existing credential store. Added regression assertions for isolated homes, file storage selection and default identity behavior.\nWhy: AGY 1.6.2 uses a fixed Windows Credential Manager login shared across HOME overrides. Direct A/B CLI checks showed profiles previously returned the default identity; forcing file storage makes them independently signed out and does not alter the original login.\nGoal: Ensure each extra AGY profile uses an independent credential store, requiring its own Google authorization before selection.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

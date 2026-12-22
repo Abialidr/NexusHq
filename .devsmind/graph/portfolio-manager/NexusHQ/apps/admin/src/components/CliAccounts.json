@@ -21,7 +21,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CliAccounts.tsx#AccountState",
       "name": "AccountState",
       "type": "type_alias",
-      "signature": "type AccountState = { installed?: boolean; version?: string; authenticated?: boolean; checkedAt?: string; activeAgent?: string | null; mcp?: Record<string, McpEntryStatus>; quota?: { groups?: { name: ",
+      "signature": "type AccountState = { installed?: boolean; version?: string; authenticated?: boolean; accountEmail?: string | null; checkedAt?: string; activeAgent?: string | null; mcp?: Record<string, McpEntryStatus",
       "description": "Represents worker-reported authentication, quota, connection and active-agent metadata for rendering.",
       "deprecated": 0
     }

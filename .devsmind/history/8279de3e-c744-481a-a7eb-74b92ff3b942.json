@@ -1,0 +1,23 @@
+{
+  "id": "8279de3e-c744-481a-a7eb-74b92ff3b942",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveCliAccount",
+  "node_metadata": {
+    "name": "saveCliAccount",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts",
+    "signature": "export async function saveCliAccount(name: string): Promise<ActionResult> {"
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T10:31:55.038Z",
+  "updated_at": "2026-12-22T10:31:55.038Z",
+  "code_snapshot": "export async function saveCliAccount(name: string): Promise<ActionResult> {\n  await requireAdmin();\n  if (HOSTED) return { ok: false, error: HOSTED_ONLY_LOCAL };\n  const label = name.trim();\n  if (!label || label.length > 80) return { ok: false, error: \"Enter an account name (up to 80 characters).\" };\n  const supabase = await createClient();\n  const { data, error } = await supabase.from(\"cli_accounts\").insert({ provider: \"agy_cli\", name: label }).select(\"id\").single();\n  revalidatePath(\"/cli-accounts\");\n  if (error) return fail(error);\n  const login = await queueCommand(\"cli_account\", { action: \"login\", account_id: data.id });\n  if (!login.ok) return { ok: false, error: `Account added, but sign-in could not be queued: ${login.error}. Use Sign in on the account card.` };\n  return { ok: true, id: data.id };\n}",
+  "reasoning": "What changed: Add AGY account queues CLI login; MCP buttons add and authenticate, first signing into CLI if necessary; busy state is per account; account setup requests are processed during active Scout work.\nWhy: A live queued global check disabled all buttons while Scout occupied the main queue.\nGoal: Make account and MCP authentication available without leaving Admin.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T10:31:55.038Z",
+      "before": "export async function saveCliAccount(name: string): Promise<ActionResult> {\n  await requireAdmin();\n  if (HOSTED) return { ok: false, error: HOSTED_ONLY_LOCAL };\n  const label = name.trim();\n  if (!label || label.length > 80) return { ok: false, error: \"Enter an account name (up to 80 characters).\" };\n  const supabase = await createClient();\n  const { error } = await supabase.from(\"cli_accounts\").insert({ provider: \"agy_cli\", name: label });\n  revalidatePath(\"/cli-accounts\");\n  return fail(error);\n}",
+      "after": "export async function saveCliAccount(name: string): Promise<ActionResult> {\n  await requireAdmin();\n  if (HOSTED) return { ok: false, error: HOSTED_ONLY_LOCAL };\n  const label = name.trim();\n  if (!label || label.length > 80) return { ok: false, error: \"Enter an account name (up to 80 characters).\" };\n  const supabase = await createClient();\n  const { data, error } = await supabase.from(\"cli_accounts\").insert({ provider: \"agy_cli\", name: label }).select(\"id\").single();\n  revalidatePath(\"/cli-accounts\");\n  if (error) return fail(error);\n  const login = await queueCommand(\"cli_account\", { action: \"login\", account_id: data.id });\n  if (!login.ok) return { ok: false, error: `Account added, but sign-in could not be queued: ${login.error}. Use Sign in on the account card.` };\n  return { ok: true, id: data.id };\n}",
+      "reasoning": "What changed: Add AGY account queues CLI login; MCP buttons add and authenticate, first signing into CLI if necessary; busy state is per account; account setup requests are processed during active Scout work.\nWhy: A live queued global check disabled all buttons while Scout occupied the main queue.\nGoal: Make account and MCP authentication available without leaving Admin.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

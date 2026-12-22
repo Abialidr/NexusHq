@@ -5,7 +5,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#Account",
       "name": "Account",
       "type": "type_alias",
-      "signature": "type Account = { id: string; provider: McpCli; enabled: boolean; name: string; is_default: boolean; status?: { authenticated?: boolean; checkedAt?: string; quota?: Quota; models?: { id: string }[]; mc",
+      "signature": "type Account = { id: string; provider: McpCli; enabled: boolean; name: string; is_default: boolean; status?: { authenticated?: boolean; accountEmail?: string | null; checkedAt?: string; quota?: Quota;",
       "description": "Registered CLI provider identity, display name, availability and worker-only connection status snapshot.",
       "deprecated": 0
     },
@@ -128,6 +128,54 @@
       "signature": "export function compareAccountPriority(a: { index: number; remaining: number }, b: { index: number; remaining: number }) {",
       "description": "Orders eligible choices by primary preference and then descending remaining five-hour quota, with stable tie-breaking.",
       "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountAuthenticated",
+      "name": "accountAuthenticated",
+      "type": "function",
+      "signature": "async function accountAuthenticated(account: Account): Promise<boolean> {",
+      "description": "Checks the selected CLI account's own subscription authentication using its scoped executable and provider-specific sign-in status command.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#authenticateAccount",
+      "name": "authenticateAccount",
+      "type": "function",
+      "signature": "async function authenticateAccount(account: Account): Promise<void> {",
+      "description": "Launches the selected account's interactive CLI login on the worker PC and verifies successful subscription authentication before continuing MCP setup.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#parseAccountAuth",
+      "name": "parseAccountAuth",
+      "type": "function",
+      "signature": "export function parseAccountAuth(provider: McpCli, result: { code: number | null; stdout: string; stderr: string }): { authenticated: boolean; accountEmail: string | null } {",
+      "description": "Extracts only the authenticated subscription status and email from AGY, Claude and Codex login status responses without storing raw command output.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountAuthentication",
+      "name": "accountAuthentication",
+      "type": "function",
+      "signature": "async function accountAuthentication(account: Account) {",
+      "description": "Runs the provider-specific authentication status command inside the registered account profile and parses the safe identity metadata.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#validateEmail",
+      "name": "validateEmail",
+      "type": "function",
+      "signature": "function validateEmail(value: unknown): string | null {",
+      "description": "Accepts a provider-reported address only if it resembles a valid email, keeping credentials and arbitrary output out of status records.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#readCodexAccountEmail",
+      "name": "readCodexAccountEmail",
+      "type": "function",
+      "signature": "async function readCodexAccountEmail(cmd: Resolved): Promise<string | null> {",
+      "description": "Reads the current ChatGPT subscription identity using the Codex local app-server account/read request with token refresh disabled and a bounded process lifetime.",
+      "deprecated": 0
     }
   ],
   "connections": [
@@ -165,11 +213,19 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#checkCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountAuthentication"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#checkCliAccount",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountCommand"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#checkCliAccount",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#active"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#checkCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#readCodexAccountEmail"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#checkCliAccount",
@@ -197,7 +253,19 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#manageCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountAuthenticated"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#manageCliAccount",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountCommand"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#manageCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#active"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#manageCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#authenticateAccount"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#manageCliAccount",
@@ -222,6 +290,10 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#manageCliAccount",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpRemove"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#manageCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpStatus"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#configureAccountRuntime",
@@ -278,6 +350,58 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#executeWithAccounts",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#run"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountAuthenticated",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#Account"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountAuthenticated",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountAuthentication"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#authenticateAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#Account"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#authenticateAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountAuthenticated"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#authenticateAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountCommand"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#authenticateAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#inTerminalWindow"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#parseAccountAuth",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#validateEmail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountAuthentication",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#Account"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountAuthentication",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountCommand"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountAuthentication",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#parseAccountAuth"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountAuthentication",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#run"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#readCodexAccountEmail",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#validateEmail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#readCodexAccountEmail",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#Resolved"
     }
   ]
 }

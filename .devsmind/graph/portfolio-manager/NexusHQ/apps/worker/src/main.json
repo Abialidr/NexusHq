@@ -45,7 +45,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
       "name": "runWorker",
       "type": "function",
-      "signature": "async function runWorker() {",
+      "signature": "async function runWorker() {\r",
       "description": "Worker main loop: sign in, report hardware and provider status, then claim commands via claim_next_command, run them, write results and send heartbeats until stopped.",
       "deprecated": 0
     },
@@ -266,6 +266,10 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#VERSION"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#autoRunIfDue"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#runWorker",
