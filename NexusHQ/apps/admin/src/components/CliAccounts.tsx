@@ -56,10 +56,12 @@ export default function CliAccounts({ settings, status, commands, secrets, accou
       </div>
       <div className="card-pad">
         <div className="row-flex" style={{ gap: 8, marginBottom: 16 }}>
-          <input className="input" aria-label="New AGY account name" placeholder="New AGY account name" value={name} onChange={(e) => setName(e.target.value)} />
-          <button className="btn primary" disabled={!name.trim() || adding} onClick={async () => {
+          <input className="input" aria-label="New AGY account name" placeholder="Account name (optional)" value={name} onChange={(e) => setName(e.target.value)} />
+          <button className="btn primary" disabled={adding} onClick={async () => {
             setAdding(true);
-            const result = await saveCliAccount(name);
+            let next = accounts.filter((account) => account.provider === "agy_cli").length + 1;
+            while (accounts.some((account) => account.name === `AGY Account ${next}`)) next++;
+            const result = await saveCliAccount(name.trim() || `AGY Account ${next}`);
             setAdding(false);
             if (result.ok) { setName(""); router.refresh(); toast("Account added. Select Sign in to authenticate."); }
             else toast(result.error);
