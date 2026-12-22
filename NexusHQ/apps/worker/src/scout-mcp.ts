@@ -195,13 +195,15 @@ const TOOLS: { name: string; description: string; inputSchema: unknown; run: (a:
         return `Saved for manual review (${opportunity.score}/100); does not count toward the accepted target.`;
       }
       r.stats.accepted++; r.stats.judged++; if (isGold) r.stats.gold++;
-      if (opportunity.tier === "diamond") {
+      // A normal DIAMOND gets no early alert: the draft alert (notifyDraft) carries the DIAMOND header with the cover letter.
+      // Only an over-cap DIAMOND, which is not drafted until approved, is announced here.
+      if (opportunity.tier === "diamond" && opportunity.over_cap) {
         const url = `https://www.upwork.com/jobs/${job.id.startsWith("~") ? job.id : `~02${job.id}`}/`;
-        const head = opportunity.over_cap ? `💎 <b>DIAMOND — NEEDS YOUR OK (${opportunity.connects_cost} Connects to apply)</b>` : `💎 <b>DIAMOND OPPORTUNITY — ${opportunity.score}/100</b>`;
+        const head = `💎 <b>DIAMOND — NEEDS YOUR OK (${opportunity.connects_cost} Connects to apply)</b>`;
         const niche = [opportunity.ai_tool, opportunity.intent_signals.join(", ").replace(/_/g, " ")].filter(Boolean).join(" · ");
         void notify(`${head}\n<b>${esc(job.title)}</b>\n${opportunity.minutes === null ? "Posting age unknown" : `Posted ${Math.floor(opportunity.minutes)} min ago`} · ${esc(job.proposals_tier ?? "Unknown competition")} · ${opportunity.connects_cost} Connects\n` +
           `${niche ? `${esc(niche)}\n` : ""}${opportunity.prototype_evidence ? `Prototype: ${esc(opportunity.prototype_evidence.slice(0, 200))}\n` : ""}${esc(String(a.why ?? ""))}\n${esc(opportunity.interview_angle)}\n<a href="${esc(url)}">Open Upwork job</a>\n` +
-          (opportunity.over_cap ? "Over your Connects cap: press \"Draft anyway\" in Job radar to approve." : "Proposal evaluation in progress."));
+          "Over your Connects cap: press \"Draft anyway\" in Job radar to approve.");
       }
       await bumpSearch(r.supabase, a.search_id, "accepted");
       await r.log(`✅ accepted ${r.stats.accepted}/${r.target}: "${job.title.slice(0, 70)}" — ${String(a.why).slice(0, 160)}`);

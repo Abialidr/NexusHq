@@ -1274,6 +1274,7 @@ export async function draftOne(
     bidReason: r.data.bid?.reason ?? job.suggested_bid?.reason, coverLetter: r.data.cover_letter, answers: r.data.answers, highlights: r.data.resume_highlights, jobId: job.id,
     tier: job.assessment?.tier, brief: job.assessment?.brief, estHours: job.assessment?.est_hours,
     verdict: job.assessment?.win_chance != null ? `Fit ${job.assessment.fit_score}, win chance ${job.assessment.win_chance}%` : undefined,
-    why: job.assessment?.why, picks: r.data.portfolio_picks });
+    why: job.assessment?.why, picks: r.data.portfolio_picks,
+    diamond: job.summary?.opportunity?.tier === "diamond" ? job.summary.opportunity.score : undefined });
   return r.data;
 }

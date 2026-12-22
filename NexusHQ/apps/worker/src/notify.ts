@@ -5,11 +5,11 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { getSecret } from "./secrets.ts";
 
 export type Button = [label: string, data: string];
-type Channel = (text: string, buttons?: Button[]) => Promise<void>;
+type Channel = (text: string, buttons?: Button[], silent?: boolean) => Promise<void>;
 
 // Messages are Telegram HTML (<b>, <a>, <pre>); callers escape their own text with esc(). If Telegram rejects the markup
 // the message is resent as plain text so an alert is never lost to a formatting problem.
-const telegram: Channel = async (text, buttons) => {
+const telegram: Channel = async (text, buttons, silent) => {
   const token = getSecret("telegram_bot_token");
   const chatId = getSecret("telegram_chat_id");
   if (!token || !chatId) return; // not configured: silently skip
@@ -17,7 +17,7 @@ const telegram: Channel = async (text, buttons) => {
   const send = (body: string, html: boolean) => fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ chat_id: chatId, text: body.slice(0, 4096), disable_web_page_preview: true, reply_markup, ...(html ? { parse_mode: "HTML" } : {}) }),
+    body: JSON.stringify({ chat_id: chatId, text: body.slice(0, 4096), disable_web_page_preview: true, disable_notification: silent === true, reply_markup, ...(html ? { parse_mode: "HTML" } : {}) }),
     signal: AbortSignal.timeout(10_000),
   });
   let res = await send(text, true);
@@ -30,15 +30,17 @@ const unesc = (s: string) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").repla
 
 const CHANNELS: { name: string; send: Channel }[] = [{ name: "telegram", send: telegram }];
 
-export async function notify(text: string, buttons?: Button[]): Promise<void> {
+// silent = deliver without a phone notification (used for the follow-up parts of one alert).
+export async function notify(text: string, buttons?: Button[], silent?: boolean): Promise<void> {
   for (const c of CHANNELS) {
-    try { await c.send(text, buttons); } catch (e) { console.log(`notify(${c.name}) failed: ${(e as Error).message}`); }
+    try { await c.send(text, buttons, silent); } catch (e) { console.log(`notify(${c.name}) failed: ${(e as Error).message}`); }
   }
 }
 
 export interface DraftAlert {
   title: string;
   url?: string;
+  diamond?: number;   // hire-chance score when the job is DIAMOND: replaces the GOLD header
   source?: string;    // where the job came from, e.g. "Upwork email", "Pasted link", "Job radar", "Upwork invitation"
   bid?: string;       // e.g. "$45/hr"
   bidReason?: string;
@@ -85,7 +87,7 @@ export function notifyDraft(a: DraftAlert): Promise<void> {
   // GOLD = founder + real spend + coverable time zone; the judge starts its reason with "GOLD:".
   const gold = /(^|\s)GOLD:/i.test(a.why ?? "");
   const head = [
-    gold ? "🥇🥇🥇 <b>GOLD JOB</b> 🥇🥇🥇\n🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨" : "",
+    a.diamond != null ? `💎💎💎 <b>DIAMOND — hire chance ${a.diamond}/100</b> 💎💎💎` : gold ? "🥇🥇🥇 <b>GOLD JOB</b> 🥇🥇🥇\n🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨" : "",
     `${a.priority ? "🔥 <b>PRIORITY</b>" : "✍️ <b>Draft ready</b>"}${a.source ? ` · ${esc(a.source)}` : ""}`,
     `<b>${esc(a.title || "Untitled job")}</b>`,
     a.tier && TIER_TEXT[a.tier] ? TIER_TEXT[a.tier]! : "",
@@ -117,14 +119,15 @@ export function notifyDraft(a: DraftAlert): Promise<void> {
   if (a.picks?.length) parts.push(`<b>Attach these 4 portfolio projects</b>\n${a.picks.slice(0, 4).map((p, i) => `${i + 1}. <b>${esc(p.name)}</b> — ${esc(p.why)}`).join("\n").slice(0, 3500)}`);
   if (a.highlights?.length) parts.push(`<b>Resume highlights</b>\n${a.highlights.map((h) => `• ${esc(h)}`).join("\n").slice(0, 3500)}`);
   const buttons: Button[] | undefined = a.jobId ? [["✅ I will bid", `bid:${a.jobId}`], ["⏭ Skip", `skip:${a.jobId}`]] : undefined;
-  // Pack the sections into as few messages as Telegram allows (normally ONE per job); each <pre> block stays tap-to-copy.
+  // Pack the sections into as few messages as Telegram's 4096-char limit allows; each <pre> block stays tap-to-copy.
+  // Only the first message pings the phone, so one job = one notification however many parts it needs.
   const msgs: string[] = [];
   for (const p of parts) {
     const last = msgs.length ? msgs[msgs.length - 1]! : null;
     if (last !== null && last.length + p.length + 2 <= 4000) msgs[msgs.length - 1] = `${last}\n\n${p}`;
     else msgs.push(p);
   }
-  return (async () => { for (let i = 0; i < msgs.length; i++) await notify(msgs[i]!, i === msgs.length - 1 ? buttons : undefined); })();
+  return (async () => { for (let i = 0; i < msgs.length; i++) await notify(msgs[i]!, i === msgs.length - 1 ? buttons : undefined, i > 0); })();
 }
 
 // ---- Button taps (Telegram long polling) -------------------------------------------------------------------------
