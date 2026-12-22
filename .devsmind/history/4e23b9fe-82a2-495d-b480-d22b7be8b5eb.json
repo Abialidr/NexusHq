@@ -1,0 +1,23 @@
+{
+  "id": "4e23b9fe-82a2-495d-b480-d22b7be8b5eb",
+  "node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#MCP_SERVERS.supabase",
+  "node_metadata": {
+    "name": "supabase",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts",
+    "signature": "supabase: {"
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:05:49.974Z",
+  "updated_at": "2026-12-22T06:05:49.974Z",
+  "code_snapshot": "supabase: {\n    id: \"supabase\",\n    label: \"Supabase MCP\",\n    short: \"Supabase\",\n    url: \"https://mcp.supabase.com/mcp\",\n    description: \"Read-only MCP access to the configured NexusHQ Supabase project.\",\n  }",
+  "reasoning": "What changed: Phase 1 Admin segregation and account-grouped MCP connections including project-scoped read-only Supabase setup; moved Gmail and Telegram credentials, adjusted navigation and callbacks.\nWhy: Separate worker connections from agent configuration and site integration settings, preserving current stored configurations.\nGoal: Complete the first implementation checkpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:05:49.974Z",
+      "before": "",
+      "after": "supabase: {\n    id: \"supabase\",\n    label: \"Supabase MCP\",\n    short: \"Supabase\",\n    url: \"https://mcp.supabase.com/mcp\",\n    description: \"Read-only MCP access to the configured NexusHQ Supabase project.\",\n  }",
+      "reasoning": "What changed: Phase 1 Admin segregation and account-grouped MCP connections including project-scoped read-only Supabase setup; moved Gmail and Telegram credentials, adjusted navigation and callbacks.\nWhy: Separate worker connections from agent configuration and site integration settings, preserving current stored configurations.\nGoal: Complete the first implementation checkpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

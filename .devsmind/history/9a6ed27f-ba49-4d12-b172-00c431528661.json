@@ -1,0 +1,23 @@
+{
+  "id": "9a6ed27f-ba49-4d12-b172-00c431528661",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#ConnectionSign",
+  "node_metadata": {
+    "name": "ConnectionSign",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx",
+    "signature": "function ConnectionSign({ ps, online, label }: { ps: ProviderStatus | undefined; online: boolean; label: string }) {\r"
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:05:49.744Z",
+  "updated_at": "2026-12-22T06:05:49.744Z",
+  "code_snapshot": "function ConnectionSign({ ps, online, label }: { ps: ProviderStatus | undefined; online: boolean; label: string }) {\r\n  const ok = online && !!ps?.available;\r\n  const why = !online ? \"Worker is offline\" : !ps ? \"Not checked yet\" : ps.detail;\r\n  return (\r\n    <span className={`chip ${ok ? \"pub\" : \"draft\"}`} title={why}>\r\n      {ok ? \"Connected\" : `Not connected: connect ${label} in CLI Account Management`}\r\n    </span>\r\n  );\r\n}",
+  "reasoning": "What changed: Phase 1 Admin segregation and account-grouped MCP connections including project-scoped read-only Supabase setup; moved Gmail and Telegram credentials, adjusted navigation and callbacks.\nWhy: Separate worker connections from agent configuration and site integration settings, preserving current stored configurations.\nGoal: Complete the first implementation checkpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:05:49.744Z",
+      "before": "function ConnectionSign({ ps, online, label }: { ps: ProviderStatus | undefined; online: boolean; label: string }) {\r\n  const ok = online && !!ps?.available;\r\n  const why = !online ? \"Worker is offline\" : !ps ? \"Not checked yet\" : ps.detail;\r\n  return (\r\n    <span className={`chip ${ok ? \"pub\" : \"draft\"}`} title={why}>\r\n      {ok ? \"Connected\" : `Not connected: connect ${label} in Connections above`}\r\n    </span>\r\n  );\r\n}",
+      "after": "function ConnectionSign({ ps, online, label }: { ps: ProviderStatus | undefined; online: boolean; label: string }) {\r\n  const ok = online && !!ps?.available;\r\n  const why = !online ? \"Worker is offline\" : !ps ? \"Not checked yet\" : ps.detail;\r\n  return (\r\n    <span className={`chip ${ok ? \"pub\" : \"draft\"}`} title={why}>\r\n      {ok ? \"Connected\" : `Not connected: connect ${label} in CLI Account Management`}\r\n    </span>\r\n  );\r\n}",
+      "reasoning": "What changed: Phase 1 Admin segregation and account-grouped MCP connections including project-scoped read-only Supabase setup; moved Gmail and Telegram credentials, adjusted navigation and callbacks.\nWhy: Separate worker connections from agent configuration and site integration settings, preserving current stored configurations.\nGoal: Complete the first implementation checkpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

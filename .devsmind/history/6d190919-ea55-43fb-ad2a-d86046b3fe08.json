@@ -1,0 +1,23 @@
+{
+  "id": "6d190919-ea55-43fb-ad2a-d86046b3fe08",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCli.listModels",
+  "node_metadata": {
+    "name": "listModels",
+    "type": "method",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts",
+    "signature": "async listModels(cfg) {"
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:20:51.995Z",
+  "updated_at": "2026-12-22T06:20:51.995Z",
+  "code_snapshot": "async listModels(cfg) {\n    const cmd = agyCommand(cfg.account_id);\n    if (!cmd) return PROVIDERS.agy_cli.curatedModels.map((id) => ({ id }));\n    const r = await run(cmd, [\"models\"], { timeoutMs: 60_000, env: agyEnv() });\n    const models = r.stdout.split(/\\r?\\n/).map((l) => l.split(\"\\t\")).filter((p) => p.length >= 2 && /^[\\w.:-]+$/.test(p[0].trim()))\n      .map(([id, label]) => ({ id: id.trim(), label: label.trim() }));\n    return models.length ? models : PROVIDERS.agy_cli.curatedModels.map((id) => ({ id }));\n  }",
+  "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:20:51.995Z",
+      "before": "async listModels() {\n    const cmd = agyCommand();\n    if (!cmd) return PROVIDERS.agy_cli.curatedModels.map((id) => ({ id }));\n    const r = await run(cmd, [\"models\"], { timeoutMs: 60_000, env: agyEnv() });\n    const models = r.stdout.split(/\\r?\\n/).map((l) => l.split(\"\\t\")).filter((p) => p.length >= 2 && /^[\\w.:-]+$/.test(p[0].trim()))\n      .map(([id, label]) => ({ id: id.trim(), label: label.trim() }));\n    return models.length ? models : PROVIDERS.agy_cli.curatedModels.map((id) => ({ id }));\n  }",
+      "after": "async listModels(cfg) {\n    const cmd = agyCommand(cfg.account_id);\n    if (!cmd) return PROVIDERS.agy_cli.curatedModels.map((id) => ({ id }));\n    const r = await run(cmd, [\"models\"], { timeoutMs: 60_000, env: agyEnv() });\n    const models = r.stdout.split(/\\r?\\n/).map((l) => l.split(\"\\t\")).filter((p) => p.length >= 2 && /^[\\w.:-]+$/.test(p[0].trim()))\n      .map(([id, label]) => ({ id: id.trim(), label: label.trim() }));\n    return models.length ? models : PROVIDERS.agy_cli.curatedModels.map((id) => ({ id }));\n  }",
+      "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "8266471a-2f71-4a4a-8df6-1f16db8072ba",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#ScoutRun",
+  "node_metadata": {
+    "name": "ScoutRun",
+    "type": "interface",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts",
+    "signature": "export interface ScoutRun {\r"
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:20:54.163Z",
+  "updated_at": "2026-12-22T06:20:54.163Z",
+  "code_snapshot": "export interface ScoutRun {\r\n  supabase: SupabaseClient;\r\n  runId: string;\n  sessionId?: string;\r\n  target: number;\r\n  goldTarget: number;   // keep searching past target until this many GOLD jobs (why starts with \"GOLD:\")\r\n  postedAfter?: string;\r\n  postedBefore?: string;\r\n  gates: Gates;\r\n  gate: (j: JobSummary, g: Gates) => string | null;\r\n  lessons: () => Promise<string>;\r\n  log: (line: string) => Promise<void>;\r\n  caps: { maxBase: number; diamondMax: number };   // Connects caps (Search agent settings)\r\n  budget: () => Promise<{ remaining: number | null; confidence: BudgetConfidence }>;  // today's Connects, refreshed per decision\r\n  stats: { accepted: number; gold: number; rejected: number; judged: number; searches: number; query: string; reasons: Map<string, number>; lastAgentAt: number; lastAgentLine: string };\r\n}",
+  "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:20:54.163Z",
+      "before": "export interface ScoutRun {\r\n  supabase: SupabaseClient;\r\n  runId: string;\r\n  target: number;\r\n  goldTarget: number;   // keep searching past target until this many GOLD jobs (why starts with \"GOLD:\")\r\n  postedAfter?: string;\r\n  postedBefore?: string;\r\n  gates: Gates;\r\n  gate: (j: JobSummary, g: Gates) => string | null;\r\n  lessons: () => Promise<string>;\r\n  log: (line: string) => Promise<void>;\r\n  caps: { maxBase: number; diamondMax: number };   // Connects caps (Search agent settings)\r\n  budget: () => Promise<{ remaining: number | null; confidence: BudgetConfidence }>;  // today's Connects, refreshed per decision\r\n  stats: { accepted: number; gold: number; rejected: number; judged: number; searches: number; query: string; reasons: Map<string, number>; lastAgentAt: number; lastAgentLine: string };\r\n}",
+      "after": "export interface ScoutRun {\r\n  supabase: SupabaseClient;\r\n  runId: string;\n  sessionId?: string;\r\n  target: number;\r\n  goldTarget: number;   // keep searching past target until this many GOLD jobs (why starts with \"GOLD:\")\r\n  postedAfter?: string;\r\n  postedBefore?: string;\r\n  gates: Gates;\r\n  gate: (j: JobSummary, g: Gates) => string | null;\r\n  lessons: () => Promise<string>;\r\n  log: (line: string) => Promise<void>;\r\n  caps: { maxBase: number; diamondMax: number };   // Connects caps (Search agent settings)\r\n  budget: () => Promise<{ remaining: number | null; confidence: BudgetConfidence }>;  // today's Connects, refreshed per decision\r\n  stats: { accepted: number; gold: number; rejected: number; judged: number; searches: number; query: string; reasons: Map<string, number>; lastAgentAt: number; lastAgentLine: string };\r\n}",
+      "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

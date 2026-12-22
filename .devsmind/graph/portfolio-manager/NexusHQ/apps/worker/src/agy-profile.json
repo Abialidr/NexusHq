@@ -1,0 +1,31 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/agy-profile.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/agy-profile.ts#agyProfileHome",
+      "name": "agyProfileHome",
+      "type": "function",
+      "signature": "export function agyProfileHome(accountId?: string): string {",
+      "description": "Resolves a validated account ID to an isolated AGY home directory while keeping the original login for the default account.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/agy-profile.ts#withAgyProfile",
+      "name": "withAgyProfile",
+      "type": "function",
+      "signature": "export function withAgyProfile(command: Resolved, accountId?: string): Resolved {",
+      "description": "Configures subprocess environment and disables shared daemon for individual Antigravity login and MCP profile separation.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agy-profile.ts#withAgyProfile",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agy-profile.ts#agyProfileHome"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agy-profile.ts#withAgyProfile",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#Resolved"
+    }
+  ]
+}

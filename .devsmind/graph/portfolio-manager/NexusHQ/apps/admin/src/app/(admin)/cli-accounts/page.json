@@ -1,0 +1,22 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/cli-accounts/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/cli-accounts/page.tsx#metadata.title",
+      "name": "title",
+      "type": "variable",
+      "signature": "title: \"CLI Account Management\"",
+      "description": "Sets browser metadata for the private worker CLI management page.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/cli-accounts/page.tsx#CliAccountsPage",
+      "name": "CliAccountsPage",
+      "type": "function",
+      "signature": "export default async function CliAccountsPage() {",
+      "description": "Authorizes local Admin access and loads CLI connection status, recent worker commands, allocation and credential metadata.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

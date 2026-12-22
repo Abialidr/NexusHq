@@ -1,0 +1,23 @@
+{
+  "id": "0ad17a11-5c35-4c70-b8d8-dc03328a3bd6",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#SettingsRow",
+  "node_metadata": {
+    "name": "SettingsRow",
+    "type": "interface",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx",
+    "signature": "export interface SettingsRow {\r"
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:20:53.228Z",
+  "updated_at": "2026-12-22T06:20:53.228Z",
+  "code_snapshot": "export interface SettingsRow {\r\n  agent: AgentId; provider: ProviderId; model: string; backend: Backend | null; base_url: string | null;\r\n  options: AgentOptions | null; fallback: ProviderChoice | null; updated_at: string;\n  account_id?: string | null; backup_accounts?: ProviderChoice[];\r\n}",
+  "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:20:53.228Z",
+      "before": "export interface SettingsRow {\r\n  agent: AgentId; provider: ProviderId; model: string; backend: Backend | null; base_url: string | null;\r\n  options: AgentOptions | null; fallback: ProviderChoice | null; updated_at: string;\r\n}",
+      "after": "export interface SettingsRow {\r\n  agent: AgentId; provider: ProviderId; model: string; backend: Backend | null; base_url: string | null;\r\n  options: AgentOptions | null; fallback: ProviderChoice | null; updated_at: string;\n  account_id?: string | null; backup_accounts?: ProviderChoice[];\r\n}",
+      "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

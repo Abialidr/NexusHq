@@ -5,7 +5,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#Channel",
       "name": "Channel",
       "type": "type_alias",
-      "signature": "type Channel = (text: string, buttons?: Button[]) => Promise<void>;",
+      "signature": "type Channel = (text: string, buttons?: Button[], silent?: boolean) => Promise<void>;",
       "description": "Type of a notification channel function that delivers an alert text, e.g. Telegram push message.",
       "deprecated": 0
     },
@@ -13,7 +13,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#telegram",
       "name": "telegram",
       "type": "function",
-      "signature": "telegram: Channel = async (text, buttons) => {",
+      "signature": "telegram: Channel = async (text, buttons, silent) => {\r",
       "description": "Sends an alert text to the configured Telegram bot chat using the bot token and chat id from the admin vault secrets; silently skips when Telegram is not set up.",
       "deprecated": 0
     },
@@ -29,7 +29,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify",
       "name": "notify",
       "type": "function",
-      "signature": "export async function notify(text: string, buttons?: Button[]): Promise<void> {",
+      "signature": "export async function notify(text: string, buttons?: Button[], silent?: boolean): Promise<void> {\r",
       "description": "Broadcasts a notification text to all channels and never throws, so a broken Telegram bot cannot fail a proposal draft.",
       "deprecated": 0
     },

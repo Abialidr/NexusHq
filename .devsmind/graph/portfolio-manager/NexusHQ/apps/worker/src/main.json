@@ -85,7 +85,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findJobsNow",
       "name": "findJobsNow",
       "type": "function",
-      "signature": "async function findJobsNow(supabase: SupabaseClient, status: Status, focus: string) {",
+      "signature": "async function findJobsNow(supabase: SupabaseClient, status: Status, focus: string) {\r",
       "description": "Runs one Upwork Find jobs pipeline run at worker startup when --find-jobs is passed, printing the run log to the terminal and keeping the heartbeat alive, so no admin click is needed.",
       "deprecated": 0
     },
@@ -101,7 +101,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#flag",
       "name": "flag",
       "type": "function",
-      "signature": "flag = (name: string) => {",
+      "signature": "flag = (name: string) => {\r",
       "description": "Reads a --name or --name=value command-line flag for the worker; null when absent.",
       "deprecated": 0
     },
@@ -117,7 +117,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findLimits.maxJobs",
       "name": "maxJobs",
       "type": "variable",
-      "signature": "maxJobs: numFlag(\"listings\")",
+      "signature": "maxJobs: numFlag(\"listing\") ?? numFlag(\"listings\")",
       "description": "Per-run max listings override from the --listings CLI flag, replacing the admin's Max listings per run setting.",
       "deprecated": 0
     },
@@ -183,6 +183,22 @@
       "type": "variable",
       "signature": "FAST_POLL_MS = 1_000",
       "description": "Poll interval in milliseconds for the worker's fast lane that picks up pasted Upwork link checks (add job by link) immediately, faster than the normal command poll.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findLimits.fresh",
+      "name": "fresh",
+      "type": "variable",
+      "signature": "fresh: flag(\"fresh\") !== null",
+      "description": "CLI fresh option creates a new logical search instead of continuing daily progress.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#autoRunIfDue",
+      "name": "autoRunIfDue",
+      "type": "function",
+      "signature": "async function autoRunIfDue(supabase: SupabaseClient, status: Status): Promise<boolean> {\r",
+      "description": "Starts a scheduled user-configured search when its interval is due while continuing existing compatible search progress.",
       "deprecated": 0
     }
   ],
@@ -434,6 +450,38 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#resetOrphanedRuns",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#log"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findLimits.fresh",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#flag"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#autoRunIfDue",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#autoRunIfDue",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#HEARTBEAT_MS"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#autoRunIfDue",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#findJobs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#autoRunIfDue",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#log"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#autoRunIfDue",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#autoRunIfDue",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/secrets.ts#syncSecrets"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/main.ts#autoRunIfDue",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.save"
     }
   ]
 }

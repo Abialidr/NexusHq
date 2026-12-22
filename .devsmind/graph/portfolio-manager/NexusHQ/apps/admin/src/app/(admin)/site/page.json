@@ -1,0 +1,22 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/site/page.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/site/page.tsx#metadata.title",
+      "name": "title",
+      "type": "variable",
+      "signature": "title: \"Site settings\"",
+      "description": "Sets browser metadata for the Site Settings route.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/site/page.tsx#SiteSettingsPage",
+      "name": "SiteSettingsPage",
+      "type": "function",
+      "signature": "export default async function SiteSettingsPage() {",
+      "description": "Renders local Admin Gmail and Telegram integration credential controls and existing future site settings placeholder.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

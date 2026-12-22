@@ -1,0 +1,23 @@
+{
+  "id": "ed85e144-b8dc-4d61-b49c-a467088c6ed8",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SecretsCard.tsx#CARD_TITLE.email",
+  "node_metadata": {
+    "name": "email",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SecretsCard.tsx",
+    "signature": "email: \"Email: Gmail watcher\""
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:05:49.534Z",
+  "updated_at": "2026-12-22T06:05:49.534Z",
+  "code_snapshot": "email: \"Email: Gmail watcher\"",
+  "reasoning": "What changed: Phase 1 Admin segregation and account-grouped MCP connections including project-scoped read-only Supabase setup; moved Gmail and Telegram credentials, adjusted navigation and callbacks.\nWhy: Separate worker connections from agent configuration and site integration settings, preserving current stored configurations.\nGoal: Complete the first implementation checkpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:05:49.534Z",
+      "before": "",
+      "after": "email: \"Email: Gmail watcher\"",
+      "reasoning": "What changed: Phase 1 Admin segregation and account-grouped MCP connections including project-scoped read-only Supabase setup; moved Gmail and Telegram credentials, adjusted navigation and callbacks.\nWhy: Separate worker connections from agent configuration and site integration settings, preserving current stored configurations.\nGoal: Complete the first implementation checkpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

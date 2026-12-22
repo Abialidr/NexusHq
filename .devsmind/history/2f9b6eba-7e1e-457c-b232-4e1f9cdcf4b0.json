@@ -1,0 +1,23 @@
+{
+  "id": "2f9b6eba-7e1e-457c-b232-4e1f9cdcf4b0",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scratchScope",
+  "node_metadata": {
+    "name": "scratchScope",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts",
+    "signature": "scratchScope = (r: ScoutRun) => r.sessionId ? { session_id: r.sessionId } : { day: today() }"
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:20:54.233Z",
+  "updated_at": "2026-12-22T06:20:54.233Z",
+  "code_snapshot": "scratchScope = (r: ScoutRun) => r.sessionId ? { session_id: r.sessionId } : { day: today() }",
+  "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:20:54.233Z",
+      "before": "",
+      "after": "scratchScope = (r: ScoutRun) => r.sessionId ? { session_id: r.sessionId } : { day: today() }",
+      "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

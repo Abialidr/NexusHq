@@ -1,0 +1,23 @@
+{
+  "id": "b86fd7bd-0e78-41c2-98ce-9b8b7bb450cb",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveCliAccount",
+  "node_metadata": {
+    "name": "saveCliAccount",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts",
+    "signature": "export async function saveCliAccount(name: string): Promise<ActionResult> {"
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:20:52.797Z",
+  "updated_at": "2026-12-22T06:20:52.797Z",
+  "code_snapshot": "export async function saveCliAccount(name: string): Promise<ActionResult> {\n  await requireAdmin();\n  if (HOSTED) return { ok: false, error: HOSTED_ONLY_LOCAL };\n  const label = name.trim();\n  if (!label || label.length > 80) return { ok: false, error: \"Enter an account name (up to 80 characters).\" };\n  const supabase = await createClient();\n  const { error } = await supabase.from(\"cli_accounts\").insert({ provider: \"agy_cli\", name: label });\n  revalidatePath(\"/cli-accounts\");\n  return fail(error);\n}",
+  "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:20:52.797Z",
+      "before": "",
+      "after": "export async function saveCliAccount(name: string): Promise<ActionResult> {\n  await requireAdmin();\n  if (HOSTED) return { ok: false, error: HOSTED_ONLY_LOCAL };\n  const label = name.trim();\n  if (!label || label.length > 80) return { ok: false, error: \"Enter an account name (up to 80 characters).\" };\n  const supabase = await createClient();\n  const { error } = await supabase.from(\"cli_accounts\").insert({ provider: \"agy_cli\", name: label });\n  revalidatePath(\"/cli-accounts\");\n  return fail(error);\n}",
+      "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

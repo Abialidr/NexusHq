@@ -1,0 +1,23 @@
+{
+  "id": "a956bc5e-7c8c-4d30-866c-d92dddb0929a",
+  "node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#MCP_CLI_CAPS.agy_cli",
+  "node_metadata": {
+    "name": "agy_cli",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts",
+    "signature": "agy_cli: {"
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:05:49.990Z",
+  "updated_at": "2026-12-22T06:05:49.990Z",
+  "code_snapshot": "agy_cli: {\n    label: \"Antigravity\",\n    canLogin: false,\n    reportsAuth: true, // read from agy's token file, see worker mcp.ts agySignedIn\n    loginHint: \"Not signed in yet: agy has no login command, so open agy in a terminal, type /mcp and sign in to the server.\",\n  }",
+  "reasoning": "What changed: Phase 1 Admin segregation and account-grouped MCP connections including project-scoped read-only Supabase setup; moved Gmail and Telegram credentials, adjusted navigation and callbacks.\nWhy: Separate worker connections from agent configuration and site integration settings, preserving current stored configurations.\nGoal: Complete the first implementation checkpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:05:49.990Z",
+      "before": "agy_cli: {\n    label: \"Antigravity\",\n    canLogin: false,\n    reportsAuth: true, // read from agy's token file, see worker mcp.ts agySignedIn\n    loginHint: \"Not signed in yet: agy has no login command, so open agy in a terminal, type /mcp and sign in to upwork.\",\n  }",
+      "after": "agy_cli: {\n    label: \"Antigravity\",\n    canLogin: false,\n    reportsAuth: true, // read from agy's token file, see worker mcp.ts agySignedIn\n    loginHint: \"Not signed in yet: agy has no login command, so open agy in a terminal, type /mcp and sign in to the server.\",\n  }",
+      "reasoning": "What changed: Phase 1 Admin segregation and account-grouped MCP connections including project-scoped read-only Supabase setup; moved Gmail and Telegram credentials, adjusted navigation and callbacks.\nWhy: Separate worker connections from agent configuration and site integration settings, preserving current stored configurations.\nGoal: Complete the first implementation checkpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

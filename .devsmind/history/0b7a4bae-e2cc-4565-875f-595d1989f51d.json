@@ -1,0 +1,23 @@
+{
+  "id": "0b7a4bae-e2cc-4565-875f-595d1989f51d",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.run_now",
+  "node_metadata": {
+    "name": "run_now",
+    "type": "method",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts",
+    "signature": "async run_now(p, { supabase }) {\r"
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:20:54.444Z",
+  "updated_at": "2026-12-22T06:20:54.444Z",
+  "code_snapshot": "async run_now(p, { supabase }) {\r\n    const after = p.posted_after, before = p.posted_before;\r\n    if ((after !== undefined && (typeof after !== \"string\" || !Number.isFinite(Date.parse(after)))) ||\r\n        (before !== undefined && (typeof before !== \"string\" || !Number.isFinite(Date.parse(before))))) {\r\n      throw new Error(\"Invalid posting date filter\");\r\n    }\r\n    if (after && before && Date.parse(after) >= Date.parse(before)) throw new Error(\"Posting date range must end after it starts\");\r\n    return runFindJobs(supabase, typeof p.focus === \"string\" ? p.focus.trim().slice(0, 200) : \"\", {\r\n      postedAfter: after, postedBefore: before, fresh: p.fresh === true,\r\n    });\r\n  }",
+  "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:20:54.444Z",
+      "before": "async run_now(p, { supabase }) {\r\n    const after = p.posted_after, before = p.posted_before;\r\n    if ((after !== undefined && (typeof after !== \"string\" || !Number.isFinite(Date.parse(after)))) ||\r\n        (before !== undefined && (typeof before !== \"string\" || !Number.isFinite(Date.parse(before))))) {\r\n      throw new Error(\"Invalid posting date filter\");\r\n    }\r\n    if (after && before && Date.parse(after) >= Date.parse(before)) throw new Error(\"Posting date range must end after it starts\");\r\n    return runFindJobs(supabase, typeof p.focus === \"string\" ? p.focus.trim().slice(0, 200) : \"\", {\r\n      postedAfter: after, postedBefore: before,\r\n    });\r\n  }",
+      "after": "async run_now(p, { supabase }) {\r\n    const after = p.posted_after, before = p.posted_before;\r\n    if ((after !== undefined && (typeof after !== \"string\" || !Number.isFinite(Date.parse(after)))) ||\r\n        (before !== undefined && (typeof before !== \"string\" || !Number.isFinite(Date.parse(before))))) {\r\n      throw new Error(\"Invalid posting date filter\");\r\n    }\r\n    if (after && before && Date.parse(after) >= Date.parse(before)) throw new Error(\"Posting date range must end after it starts\");\r\n    return runFindJobs(supabase, typeof p.focus === \"string\" ? p.focus.trim().slice(0, 200) : \"\", {\r\n      postedAfter: after, postedBefore: before, fresh: p.fresh === true,\r\n    });\r\n  }",
+      "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

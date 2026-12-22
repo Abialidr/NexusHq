@@ -69,7 +69,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#today",
       "name": "today",
       "type": "function",
-      "signature": "today = () => new Date().toISOString().slice(0, 10)",
+      "signature": "today = () => new Intl.DateTimeFormat(\"en-CA\", { timeZone: \"Asia/Kolkata\", year: \"numeric\", month: \"2-digit\", day: \"2-digit\" }).format(new Date())",
       "description": "Today's date (YYYY-MM-DD) used as the key of the daily scout scratchpad.",
       "deprecated": 0
     },
@@ -582,7 +582,7 @@
       "name": "buying_intent",
       "type": "variable",
       "signature": "buying_intent: { ...s, enum: [\"exceptional\", \"excellent\", \"good\", \"low\"] }",
-      "description": "accept_job opportunity field: how ready the client is to pay now (exceptional, excellent, good, low).",
+      "description": "accept_job opportunity field: how ready the client is to pay now (exceptional, excellent, good, low); 20 points of hire chance.",
       "deprecated": 0
     },
     {
@@ -607,6 +607,54 @@
       "type": "variable",
       "signature": "balance: { type: \"number\" }",
       "description": "record_connects_balance input: the Upwork Connects balance copied from a read-only Upwork call.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.interviewing",
+      "name": "interviewing",
+      "type": "variable",
+      "signature": "interviewing: { type: \"number\", description: \"Clients already interviewing on this post (job activity), 0 if none shown.\" }",
+      "description": "accept_job opportunity field: number of freelancers the client is already interviewing; lowers hire-chance competition points.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.client_hire_rate",
+      "name": "client_hire_rate",
+      "type": "variable",
+      "signature": "client_hire_rate: { type: \"number\", description: \"Client hire rate percent; omit for a brand-new client.\" }",
+      "description": "accept_job opportunity field: client's Upwork hire rate percent, omitted for new clients; part of the client-hires score.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.payment_verified",
+      "name": "payment_verified",
+      "type": "variable",
+      "signature": "payment_verified: { type: \"boolean\" }",
+      "description": "accept_job opportunity field: whether the client's payment method is verified on Upwork; part of the client-hires score.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.scope_clarity",
+      "name": "scope_clarity",
+      "type": "variable",
+      "signature": "scope_clarity: { ...s, enum: [\"clear\", \"vague\", \"unrealistic\"], description: \"clear = concrete ask and realistic budget; unrealistic = whole product for a tiny budget.\" }",
+      "description": "accept_job opportunity field: clear, vague or unrealistic (whole product for tiny budget) scope; 10 points of hire chance.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scratchpad",
+      "name": "scratchpad",
+      "type": "function",
+      "signature": "scratchpad = (r: ScoutRun) => r.sessionId ? r.supabase.from(\"scout_session_scratchpad\") : r.supabase.from(\"search_scratchpad\")",
+      "description": "Selects session-specific or legacy daily scratchpad storage for Scout MCP tools.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scratchScope",
+      "name": "scratchScope",
+      "type": "function",
+      "signature": "scratchScope = (r: ScoutRun) => r.sessionId ? { session_id: r.sessionId } : { day: today() }",
+      "description": "Identifies the persisted work context for reading or writing Scout scratchpad notes.",
       "deprecated": 0
     }
   ],
@@ -793,14 +841,6 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
-      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
-    },
-    {
-      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
-      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
-    },
-    {
-      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#SECTIONS"
     },
     {
@@ -841,10 +881,6 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
-      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.ai_tool"
-    },
-    {
-      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.balance"
     },
     {
@@ -877,14 +913,6 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
-      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.intent_signals"
-    },
-    {
-      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
-      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.interview_angle"
-    },
-    {
-      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.job"
     },
     {
@@ -906,14 +934,6 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.proof"
-    },
-    {
-      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
-      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.proposals_tier"
-    },
-    {
-      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
-      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.prototype_evidence"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
@@ -961,15 +981,19 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scratchScope"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scratchpad"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#seenIds"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#text"
-    },
-    {
-      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#TOOLS",
-      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#today"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scoreOpportunity",
@@ -1002,6 +1026,10 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scoreOpportunity",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.interview_angle"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scoreOpportunity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.payment_verified"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scoreOpportunity",
@@ -1270,6 +1298,66 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.balance",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.interviewing",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.interviewing",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.interviewing",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.client_hire_rate",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.client_hire_rate",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.client_hire_rate",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.payment_verified",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.payment_verified",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.payment_verified",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.scope_clarity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/connects.ts#recordBalance"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.scope_clarity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#esc"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.scope_clarity",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#notify"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scratchpad",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#ScoutRun"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scratchScope",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#ScoutRun"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#scratchScope",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#today"
     }
   ]
 }

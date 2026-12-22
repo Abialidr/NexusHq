@@ -1,0 +1,23 @@
+{
+  "id": "5966a3d0-65b6-4955-b477-6f9e2e74614c",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#compareAccountPriority",
+  "node_metadata": {
+    "name": "compareAccountPriority",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts",
+    "signature": "export function compareAccountPriority(a: { index: number; remaining: number }, b: { index: number; remaining: number }) {"
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:20:55.195Z",
+  "updated_at": "2026-12-22T06:20:55.195Z",
+  "code_snapshot": "export function compareAccountPriority(a: { index: number; remaining: number }, b: { index: number; remaining: number }) {\n  return a.index === 0 ? -1 : b.index === 0 ? 1 : b.remaining - a.remaining || a.index - b.index;\n}",
+  "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:20:55.195Z",
+      "before": "",
+      "after": "export function compareAccountPriority(a: { index: number; remaining: number }, b: { index: number; remaining: number }) {\n  return a.index === 0 ? -1 : b.index === 0 ? 1 : b.remaining - a.remaining || a.index - b.index;\n}",
+      "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

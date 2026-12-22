@@ -1,0 +1,23 @@
+{
+  "id": "3d2e9510-575f-4581-979f-8cf7ea775ff7",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SecretsCard.tsx#CARD_TITLE.notify",
+  "node_metadata": {
+    "name": "notify",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SecretsCard.tsx",
+    "signature": "notify: \"Notifications: Telegram\""
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:05:49.551Z",
+  "updated_at": "2026-12-22T06:05:49.551Z",
+  "code_snapshot": "notify: \"Notifications: Telegram\"",
+  "reasoning": "What changed: Phase 1 Admin segregation and account-grouped MCP connections including project-scoped read-only Supabase setup; moved Gmail and Telegram credentials, adjusted navigation and callbacks.\nWhy: Separate worker connections from agent configuration and site integration settings, preserving current stored configurations.\nGoal: Complete the first implementation checkpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:05:49.551Z",
+      "before": "",
+      "after": "notify: \"Notifications: Telegram\"",
+      "reasoning": "What changed: Phase 1 Admin segregation and account-grouped MCP connections including project-scoped read-only Supabase setup; moved Gmail and Telegram credentials, adjusted navigation and callbacks.\nWhy: Separate worker connections from agent configuration and site integration settings, preserving current stored configurations.\nGoal: Complete the first implementation checkpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

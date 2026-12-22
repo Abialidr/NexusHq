@@ -1,0 +1,35 @@
+{
+  "id": "09ccadbf-3c78-43dc-9476-54f078c56cec",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#Account",
+  "node_metadata": {
+    "name": "Account",
+    "type": "type_alias",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts",
+    "signature": "type Account = { id: string; provider: McpCli; enabled: boolean; name: string; is_default: boolean; status?: { authenticated?: boolean; checkedAt?: string; quota?: Quota; models?: { id: string }[]; mc"
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:20:52.549Z",
+  "updated_at": "2026-12-22T06:22:52.692Z",
+  "code_snapshot": "type Account = { id: string; provider: McpCli; enabled: boolean; name: string; is_default: boolean; status?: { authenticated?: boolean; checkedAt?: string; quota?: Quota; models?: { id: string }[]; mcp?: Record<string, McpEntryStatus> } };",
+  "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: \n\n── Update @ 2026-12-22T06:20:53.499Z ──\nWhat changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: \n\n── Update @ 2026-12-22T06:22:52.692Z ──\nWhat changed: Improved agent cards to show selected account-specific authentication and models, and guarded background account status refresh.\nWhy: Avoid showing default CLI status when a different AGY account is selected; synchronize model choices and prevent unhandled background errors.\nGoal: Finish the account management verification refinements.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:20:52.549Z",
+      "before": "",
+      "after": "type Account = { id: string; provider: McpCli; enabled: boolean; name: string; is_default: boolean };",
+      "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    },
+    {
+      "at": "2026-12-22T06:20:53.499Z",
+      "before": "type Account = { id: string; provider: McpCli; enabled: boolean; name: string; is_default: boolean };",
+      "after": "type Account = { id: string; provider: McpCli; enabled: boolean; name: string; is_default: boolean; status?: { authenticated?: boolean; checkedAt?: string; quota?: Quota; mcp?: Record<string, McpEntryStatus> } };",
+      "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    },
+    {
+      "at": "2026-12-22T06:22:52.692Z",
+      "before": "type Account = { id: string; provider: McpCli; enabled: boolean; name: string; is_default: boolean; status?: { authenticated?: boolean; checkedAt?: string; quota?: Quota; mcp?: Record<string, McpEntryStatus> } };",
+      "after": "type Account = { id: string; provider: McpCli; enabled: boolean; name: string; is_default: boolean; status?: { authenticated?: boolean; checkedAt?: string; quota?: Quota; models?: { id: string }[]; mcp?: Record<string, McpEntryStatus> } };",
+      "reasoning": "What changed: Improved agent cards to show selected account-specific authentication and models, and guarded background account status refresh.\nWhy: Avoid showing default CLI status when a different AGY account is selected; synchronize model choices and prevent unhandled background errors.\nGoal: Finish the account management verification refinements.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

@@ -5,7 +5,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#SettingsRow",
       "name": "SettingsRow",
       "type": "interface",
-      "signature": "export interface SettingsRow {",
+      "signature": "export interface SettingsRow {\r",
       "description": "agent_settings row shape used by the admin AI agents UI.",
       "deprecated": 0
     },
@@ -37,7 +37,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#Draft",
       "name": "Draft",
       "type": "type_alias",
-      "signature": "type Draft = { provider: ProviderId; model: string; backend: Backend | null; base_url: string | null; options: AgentOptions; fallback: ProviderChoice | null };",
+      "signature": "type Draft = { account_id?: string; backup_accounts: ProviderChoice[]; provider: ProviderId; model: string; backend: Backend | null; base_url: string | null; options: AgentOptions; fallback: ProviderC",
       "description": "Unsaved edit state of one agent card: provider, model, backend, base URL, options and fallback.",
       "deprecated": 0
     },
@@ -173,7 +173,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#fromRow",
       "name": "fromRow",
       "type": "function",
-      "signature": "function fromRow(r: SettingsRow): Draft {",
+      "signature": "function fromRow(r: SettingsRow): Draft {\r",
       "description": "Converts a saved agent_settings row into the card's editable draft, also used for dirty checking.",
       "deprecated": 0
     },
@@ -197,7 +197,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentSettings",
       "name": "AgentSettings",
       "type": "function",
-      "signature": "export default function AgentSettings({ settings, status, commands, secrets }: {",
+      "signature": "export default function AgentSettings({ settings, status, commands, accounts }: {\r",
       "description": "Admin AI agents settings screen: worker online status and hardware, one settings card per pipeline agent, re-check providers and recent worker commands, with polling.",
       "deprecated": 0
     },
@@ -205,7 +205,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentCard",
       "name": "AgentCard",
       "type": "function",
-      "signature": "function AgentCard({ agent, row, status, hw, online, send, now }: {\r",
+      "signature": "function AgentCard({ agent, row, accounts, status, hw, online, send, now }: {\r",
       "description": "Settings card for one agent: mode (local/CLI/cloud), provider, model combobox, backend, server URL, recommended local models with Pull, options, fallback, test result and setup steps.",
       "deprecated": 0
     },
@@ -293,7 +293,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#ConnectionSign",
       "name": "ConnectionSign",
       "type": "function",
-      "signature": "function ConnectionSign({ ps, online, label }: { ps: ProviderStatus | undefined; online: boolean; label: string }) {",
+      "signature": "function ConnectionSign({ ps, online, label }: { ps: ProviderStatus | undefined; online: boolean; label: string }) {\r",
       "description": "Green Connected / red Not connected chip on the Filter, Judge and Writer agent cards, based on whether the worker reports the selected CLI provider ready; points the user to the Connections section to fix it.",
       "deprecated": 0
     },
@@ -440,6 +440,14 @@
       "signature": "cloud: \"Stored encrypted in Supabase Vault. Only the worker can read them back; this page only shows whether each is set.\"",
       "description": "Explanatory subtitle of the cloud API keys card: stored encrypted in Supabase Vault, write-only.",
       "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AccountChoice",
+      "name": "AccountChoice",
+      "type": "type_alias",
+      "signature": "type AccountChoice = { id: string; provider: string; name: string; enabled: boolean; status?: unknown };",
+      "description": "Represents an enabled or disabled registered CLI account option for agent configuration.",
+      "deprecated": 0
     }
   ],
   "connections": [
@@ -465,6 +473,10 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentSettings",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AccountChoice"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentSettings",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentCard"
     },
     {
@@ -481,11 +493,7 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentSettings",
-      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#SecretStatus"
-    },
-    {
-      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentSettings",
-      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#SecretsCard"
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#INSTRUCTION_HINT.filter"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentSettings",
@@ -517,6 +525,10 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentCard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AccountChoice"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentCard",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#ConnectionSign"
     },
     {
@@ -530,6 +542,10 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentCard",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#FIT_LABEL.ok"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentCard",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#INSTRUCTION_HINT.filter"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/AgentSettings.tsx#AgentCard",

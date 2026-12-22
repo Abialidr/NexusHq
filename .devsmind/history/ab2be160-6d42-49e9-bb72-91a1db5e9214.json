@@ -1,0 +1,23 @@
+{
+  "id": "ab2be160-6d42-49e9-bb72-91a1db5e9214",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SecretsCard.tsx#CARD_BLURB.notify",
+  "node_metadata": {
+    "name": "notify",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SecretsCard.tsx",
+    "signature": "notify: \"Sends a Telegram message whenever a draft is made. Stored encrypted in Supabase Vault.\""
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:05:49.603Z",
+  "updated_at": "2026-12-22T06:05:49.603Z",
+  "code_snapshot": "notify: \"Sends a Telegram message whenever a draft is made. Stored encrypted in Supabase Vault.\"",
+  "reasoning": "What changed: Phase 1 Admin segregation and account-grouped MCP connections including project-scoped read-only Supabase setup; moved Gmail and Telegram credentials, adjusted navigation and callbacks.\nWhy: Separate worker connections from agent configuration and site integration settings, preserving current stored configurations.\nGoal: Complete the first implementation checkpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:05:49.603Z",
+      "before": "",
+      "after": "notify: \"Sends a Telegram message whenever a draft is made. Stored encrypted in Supabase Vault.\"",
+      "reasoning": "What changed: Phase 1 Admin segregation and account-grouped MCP connections including project-scoped read-only Supabase setup; moved Gmail and Telegram credentials, adjusted navigation and callbacks.\nWhy: Separate worker connections from agent configuration and site integration settings, preserving current stored configurations.\nGoal: Complete the first implementation checkpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

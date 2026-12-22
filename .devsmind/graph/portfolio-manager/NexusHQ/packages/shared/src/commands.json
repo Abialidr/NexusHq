@@ -5,7 +5,7 @@
       "id": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts#CommandKind",
       "name": "CommandKind",
       "type": "type_alias",
-      "signature": "export type CommandKind =",
+      "signature": "export type CommandKind =\r",
       "description": "Kinds of admin-to-worker commands in the commands queue: test_agent, refresh_models, pull_model plus pipeline commands (run_now, pause, resume, drafts).",
       "deprecated": 0
     },
@@ -13,7 +13,7 @@
       "id": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts#CommandPayloads",
       "name": "CommandPayloads",
       "type": "interface",
-      "signature": "export interface CommandPayloads {",
+      "signature": "export interface CommandPayloads {\r",
       "description": "Payload shape for each command kind sent from the admin to the worker.",
       "deprecated": 0
     },
@@ -21,7 +21,7 @@
       "id": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts#V1_COMMANDS",
       "name": "V1_COMMANDS",
       "type": "variable",
-      "signature": "V1_COMMANDS: CommandKind[] = [",
+      "signature": "V1_COMMANDS: CommandKind[] = [\r",
       "description": "Worker command kinds handled today, including MCP actions and run_now (Find jobs) / draft_job.",
       "deprecated": 0
     },

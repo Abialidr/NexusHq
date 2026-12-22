@@ -205,10 +205,6 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#scoreComponents",
-      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#EVOLVING"
-    },
-    {
-      "source_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#scoreComponents",
       "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#NicheFit"
     },
     {

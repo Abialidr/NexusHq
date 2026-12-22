@@ -1,0 +1,23 @@
+{
+  "id": "40aad419-b0a7-4a60-a734-a6c54bb6d711",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SecretsCard.tsx#CardKind",
+  "node_metadata": {
+    "name": "CardKind",
+    "type": "type_alias",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SecretsCard.tsx",
+    "signature": "type CardKind = \"email\" | \"notify\" | \"cloud\";"
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:05:49.516Z",
+  "updated_at": "2026-12-22T06:05:49.516Z",
+  "code_snapshot": "type CardKind = \"email\" | \"notify\" | \"cloud\";",
+  "reasoning": "What changed: Phase 1 Admin segregation and account-grouped MCP connections including project-scoped read-only Supabase setup; moved Gmail and Telegram credentials, adjusted navigation and callbacks.\nWhy: Separate worker connections from agent configuration and site integration settings, preserving current stored configurations.\nGoal: Complete the first implementation checkpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:05:49.516Z",
+      "before": "",
+      "after": "type CardKind = \"email\" | \"notify\" | \"cloud\";",
+      "reasoning": "What changed: Phase 1 Admin segregation and account-grouped MCP connections including project-scoped read-only Supabase setup; moved Gmail and Telegram credentials, adjusted navigation and callbacks.\nWhy: Separate worker connections from agent configuration and site integration settings, preserving current stored configurations.\nGoal: Complete the first implementation checkpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

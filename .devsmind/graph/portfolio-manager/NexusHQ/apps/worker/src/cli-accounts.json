@@ -1,0 +1,283 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#Account",
+      "name": "Account",
+      "type": "type_alias",
+      "signature": "type Account = { id: string; provider: McpCli; enabled: boolean; name: string; is_default: boolean; status?: { authenticated?: boolean; checkedAt?: string; quota?: Quota; models?: { id: string }[]; mc",
+      "description": "Registered CLI provider identity, display name, availability and worker-only connection status snapshot.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#Bucket",
+      "name": "Bucket",
+      "type": "type_alias",
+      "signature": "type Bucket = { window: string; remaining_fraction: number; reset_time: string };",
+      "description": "Represents one provider quota window including available fraction and reset timestamp.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#Quota",
+      "name": "Quota",
+      "type": "type_alias",
+      "signature": "type Quota = { groups?: { name: string; buckets: Bucket[] }[] };",
+      "description": "Groups provider quota windows for model families.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountCommand",
+      "name": "accountCommand",
+      "type": "function",
+      "signature": "function accountCommand(account: Account) {",
+      "description": "Resolves the installed provider executable using the registered account profile.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#checkCliAccount",
+      "name": "checkCliAccount",
+      "type": "function",
+      "signature": "export async function checkCliAccount(db: SupabaseClient, account: Account) {",
+      "description": "Checks installation, authentication, quota and MCP status using CLI commands and publishes the account observation.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#refreshCliAccounts",
+      "name": "refreshCliAccounts",
+      "type": "function",
+      "signature": "export async function refreshCliAccounts(db: SupabaseClient) {",
+      "description": "Refreshes connection and usage observations for registered CLI accounts outside active work.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#manageCliAccount",
+      "name": "manageCliAccount",
+      "type": "function",
+      "signature": "export async function manageCliAccount(db: SupabaseClient, payload: Record<string, unknown>) {",
+      "description": "Executes validated account authentication or MCP connection actions and refreshes their outcome.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountDb",
+      "name": "accountDb",
+      "type": "variable",
+      "signature": "accountDb: SupabaseClient | undefined",
+      "description": "Stores the worker-role database client used by per-agent account selection.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#blockedUntil",
+      "name": "blockedUntil",
+      "type": "variable",
+      "signature": "blockedUntil = new Map<string, number>()",
+      "description": "Tracks transient quota cooldowns shared by agent calls within the worker process.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#active",
+      "name": "active",
+      "type": "variable",
+      "signature": "active = new Map<string, string>()",
+      "description": "Reserves individual CLI accounts against concurrent agent execution and records which agent owns each reservation.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#quotaError",
+      "name": "quotaError",
+      "type": "variable",
+      "signature": "quotaError = /quota|rate.?limit|resource.?exhausted|429|too many requests|usage limit|capacity/i",
+      "description": "Classifies provider responses indicating exhausted limits or temporary rate restrictions.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#authError",
+      "name": "authError",
+      "type": "variable",
+      "signature": "authError = /unauthenticated|not (signed|logged) in|sign in again|login required/i",
+      "description": "Classifies expired or missing CLI authentication responses.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#configureAccountRuntime",
+      "name": "configureAccountRuntime",
+      "type": "function",
+      "signature": "export function configureAccountRuntime(db: SupabaseClient) {",
+      "description": "Connects account-selection execution to the current worker's Supabase client.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#quotaState",
+      "name": "quotaState",
+      "type": "function",
+      "signature": "export function quotaState(account: Account) {",
+      "description": "Normalizes current account quota fractions and determines earliest recovery across exhaustion windows.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#executeWithAccounts",
+      "name": "executeWithAccounts",
+      "type": "function",
+      "signature": "export async function executeWithAccounts<T>(",
+      "description": "Selects assigned primary or eligible backups, rotates through quota failures and waits for availability while honoring cancellation.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#compareAccountPriority",
+      "name": "compareAccountPriority",
+      "type": "function",
+      "signature": "export function compareAccountPriority(a: { index: number; remaining: number }, b: { index: number; remaining: number }) {",
+      "description": "Orders eligible choices by primary preference and then descending remaining five-hour quota, with stable tie-breaking.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#Account",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#Quota"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#Quota",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#Bucket"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountCommand",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCommand"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountCommand",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#Account"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountCommand",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#resolveCommand"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#checkCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/index.ts#adapterFor"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#checkCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#Account"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#checkCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#Quota"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#checkCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountCommand"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#checkCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#active"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#checkCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpStatus"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#checkCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#run"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#refreshCliAccounts",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#Account"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#refreshCliAccounts",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#active"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#refreshCliAccounts",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#checkCliAccount"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#manageCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#Account"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#manageCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountCommand"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#manageCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#checkCliAccount"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#manageCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#refreshCliAccounts"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#manageCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#inTerminalWindow"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#manageCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpAdd"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#manageCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpLogin"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#manageCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpRemove"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#configureAccountRuntime",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountDb"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#quotaState",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#Account"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#quotaState",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#blockedUntil"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#executeWithAccounts",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#Account"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#executeWithAccounts",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountCommand"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#executeWithAccounts",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#accountDb"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#executeWithAccounts",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#active"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#executeWithAccounts",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#authError"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#executeWithAccounts",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#blockedUntil"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#executeWithAccounts",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#checkCliAccount"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#executeWithAccounts",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#compareAccountPriority"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#executeWithAccounts",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#quotaError"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#executeWithAccounts",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#quotaState"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#executeWithAccounts",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#run"
+    }
+  ]
+}

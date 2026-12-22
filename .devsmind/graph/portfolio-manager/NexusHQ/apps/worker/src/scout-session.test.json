@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-session.test.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-session.test.ts#mockDb",
+      "name": "mockDb",
+      "type": "function",
+      "signature": "function mockDb() {",
+      "description": "Mocks stored runs and judged listings for deterministic daily Scout persistence regression tests.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}

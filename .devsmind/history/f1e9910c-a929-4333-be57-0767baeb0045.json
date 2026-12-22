@@ -1,0 +1,23 @@
+{
+  "id": "f1e9910c-a929-4333-be57-0767baeb0045",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts#schema.client_hire_rate",
+  "node_metadata": {
+    "name": "client_hire_rate",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-mcp.ts",
+    "signature": "client_hire_rate: { type: \"number\", description: \"Client hire rate percent; omit for a brand-new client.\" }"
+  },
+  "session_id": "36530c72-1602-4dcc-832d-d490409be744",
+  "created_at": "2026-12-21T11:38:18.244Z",
+  "updated_at": "2026-12-21T11:38:18.244Z",
+  "code_snapshot": "client_hire_rate: { type: \"number\", description: \"Client hire rate percent; omit for a brand-new client.\" }",
+  "reasoning": "What changed: Opportunity score rebuilt as HIRE CHANCE (competition+interviewing 25, freshness 15, buying intent 20, client hires 25 from credibility/hire rate/payment verified/client type, scope clarity 10, Connects 5); skills no longer scored, niche 'off' = impossible work gate. Tiers DIAMOND 80+ (hiring-fact gates only), GOLD 65+, SILVER 50+. Connects: 10 for all, 16 for 65+. Scout schema gains interviewing, client_hire_rate, payment_verified, scope_clarity; prompt explains hire chance. Pipeline: no daily draft-count cap (Connects budget only), 50+ always shortlisted unless Filter says Scam, win-chance gate skipped for scored Scout jobs, DIAMOND alert simplified (no approval). Tests rewritten (11 pass).\nWhy: User: tiers must reflect whether the client will interview/hire them, not skill fit; 50+ must be drafted and notified; no hard limit, Connects budget only, 16 Connects for 65+.\nGoal: Every job a client is likely to hire from gets a cover letter and a notification, bounded only by daily Connects.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-21T11:38:18.244Z",
+      "before": "",
+      "after": "client_hire_rate: { type: \"number\", description: \"Client hire rate percent; omit for a brand-new client.\" }",
+      "reasoning": "What changed: Opportunity score rebuilt as HIRE CHANCE (competition+interviewing 25, freshness 15, buying intent 20, client hires 25 from credibility/hire rate/payment verified/client type, scope clarity 10, Connects 5); skills no longer scored, niche 'off' = impossible work gate. Tiers DIAMOND 80+ (hiring-fact gates only), GOLD 65+, SILVER 50+. Connects: 10 for all, 16 for 65+. Scout schema gains interviewing, client_hire_rate, payment_verified, scope_clarity; prompt explains hire chance. Pipeline: no daily draft-count cap (Connects budget only), 50+ always shortlisted unless Filter says Scam, win-chance gate skipped for scored Scout jobs, DIAMOND alert simplified (no approval). Tests rewritten (11 pass).\nWhy: User: tiers must reflect whether the client will interview/hire them, not skill fit; 50+ must be drafted and notified; no hard limit, Connects budget only, 16 Connects for 65+.\nGoal: Every job a client is likely to hire from gets a cover letter and a notification, bounded only by daily Connects.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

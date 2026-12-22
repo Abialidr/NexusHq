@@ -1,0 +1,23 @@
+{
+  "id": "87c3e8a9-4abc-432a-ab6f-0532fd36d978",
+  "node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#MCP_SERVER_IDS",
+  "node_metadata": {
+    "name": "MCP_SERVER_IDS",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts",
+    "signature": "MCP_SERVER_IDS = [\"upwork\", \"supabase\"] as const"
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:05:49.964Z",
+  "updated_at": "2026-12-22T06:05:49.964Z",
+  "code_snapshot": "MCP_SERVER_IDS = [\"upwork\", \"supabase\"] as const",
+  "reasoning": "What changed: Phase 1 Admin segregation and account-grouped MCP connections including project-scoped read-only Supabase setup; moved Gmail and Telegram credentials, adjusted navigation and callbacks.\nWhy: Separate worker connections from agent configuration and site integration settings, preserving current stored configurations.\nGoal: Complete the first implementation checkpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:05:49.964Z",
+      "before": "MCP_SERVER_IDS = [\"upwork\"] as const",
+      "after": "MCP_SERVER_IDS = [\"upwork\", \"supabase\"] as const",
+      "reasoning": "What changed: Phase 1 Admin segregation and account-grouped MCP connections including project-scoped read-only Supabase setup; moved Gmail and Telegram credentials, adjusted navigation and callbacks.\nWhy: Separate worker connections from agent configuration and site integration settings, preserving current stored configurations.\nGoal: Complete the first implementation checkpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

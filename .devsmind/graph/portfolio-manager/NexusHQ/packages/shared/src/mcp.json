@@ -5,7 +5,7 @@
       "id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#MCP_SERVER_IDS",
       "name": "MCP_SERVER_IDS",
       "type": "variable",
-      "signature": "MCP_SERVER_IDS = [\"upwork\"] as const",
+      "signature": "MCP_SERVER_IDS = [\"upwork\", \"supabase\"] as const",
       "description": "IDs of MCP servers the agents can connect to (currently the official Upwork MCP).",
       "deprecated": 0
     },
@@ -151,6 +151,14 @@
       "type": "variable",
       "signature": "UPWORK_CONFIRMED_TOOLS = [\"update_profile\", \"confirm_preview\", \"send_message\", \"manage_proposals\"] as const",
       "description": "The only Upwork write tools the worker ever allows (update_profile preview, confirm_preview, send_message), each alone in a call made after the user's Confirm/Send click.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/packages/shared/src/mcp.ts#MCP_SERVERS.supabase",
+      "name": "supabase",
+      "type": "variable",
+      "signature": "supabase: {",
+      "description": "Identifies the official Supabase MCP server; worker addition scopes the connection to its configured project with read-only access.",
       "deprecated": 0
     }
   ],

@@ -1,0 +1,23 @@
+{
+  "id": "7a3494aa-0c44-417a-a2c6-e278d53b8262",
+  "node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#tierFor",
+  "node_metadata": {
+    "name": "tierFor",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts",
+    "signature": "export function tierFor(score: number, niche: NicheFit, gaps: string[]): Tier {"
+  },
+  "session_id": "36530c72-1602-4dcc-832d-d490409be744",
+  "created_at": "2026-12-21T11:38:18.174Z",
+  "updated_at": "2026-12-21T11:38:18.174Z",
+  "code_snapshot": "export function tierFor(score: number, niche: NicheFit, gaps: string[]): Tier {\n  if (niche === \"off\") return \"watchlist\";\n  if (score >= 80 && gaps.length === 0) return \"diamond\";\n  if (score >= 65) return \"gold\";\n  if (score >= 50) return \"silver\";\n  return \"watchlist\";\n}",
+  "reasoning": "What changed: Opportunity score rebuilt as HIRE CHANCE (competition+interviewing 25, freshness 15, buying intent 20, client hires 25 from credibility/hire rate/payment verified/client type, scope clarity 10, Connects 5); skills no longer scored, niche 'off' = impossible work gate. Tiers DIAMOND 80+ (hiring-fact gates only), GOLD 65+, SILVER 50+. Connects: 10 for all, 16 for 65+. Scout schema gains interviewing, client_hire_rate, payment_verified, scope_clarity; prompt explains hire chance. Pipeline: no daily draft-count cap (Connects budget only), 50+ always shortlisted unless Filter says Scam, win-chance gate skipped for scored Scout jobs, DIAMOND alert simplified (no approval). Tests rewritten (11 pass).\nWhy: User: tiers must reflect whether the client will interview/hire them, not skill fit; 50+ must be drafted and notified; no hard limit, Connects budget only, 16 Connects for 65+.\nGoal: Every job a client is likely to hire from gets a cover letter and a notification, bounded only by daily Connects.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-21T11:38:18.174Z",
+      "before": "export function tierFor(score: number, niche: NicheFit, gaps: string[]): Tier {\n  if (niche === \"off\") return \"watchlist\";\n  if (score >= 85 && gaps.length === 0) return \"diamond\";\n  if (score >= 75) return \"gold\";\n  if (score >= 60) return \"silver\";\n  return \"watchlist\";\n}",
+      "after": "export function tierFor(score: number, niche: NicheFit, gaps: string[]): Tier {\n  if (niche === \"off\") return \"watchlist\";\n  if (score >= 80 && gaps.length === 0) return \"diamond\";\n  if (score >= 65) return \"gold\";\n  if (score >= 50) return \"silver\";\n  return \"watchlist\";\n}",
+      "reasoning": "What changed: Opportunity score rebuilt as HIRE CHANCE (competition+interviewing 25, freshness 15, buying intent 20, client hires 25 from credibility/hire rate/payment verified/client type, scope clarity 10, Connects 5); skills no longer scored, niche 'off' = impossible work gate. Tiers DIAMOND 80+ (hiring-fact gates only), GOLD 65+, SILVER 50+. Connects: 10 for all, 16 for 65+. Scout schema gains interviewing, client_hire_rate, payment_verified, scope_clarity; prompt explains hire chance. Pipeline: no daily draft-count cap (Connects budget only), 50+ always shortlisted unless Filter says Scam, win-chance gate skipped for scored Scout jobs, DIAMOND alert simplified (no approval). Tests rewritten (11 pass).\nWhy: User: tiers must reflect whether the client will interview/hire them, not skill fit; 50+ must be drafted and notified; no hard limit, Connects budget only, 16 Connects for 65+.\nGoal: Every job a client is likely to hire from gets a cover letter and a notification, bounded only by daily Connects.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

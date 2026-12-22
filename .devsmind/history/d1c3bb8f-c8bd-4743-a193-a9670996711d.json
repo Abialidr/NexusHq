@@ -1,0 +1,23 @@
+{
+  "id": "d1c3bb8f-c8bd-4743-a193-a9670996711d",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#Resolved",
+  "node_metadata": {
+    "name": "Resolved",
+    "type": "interface",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts",
+    "signature": "export interface Resolved {"
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:20:51.672Z",
+  "updated_at": "2026-12-22T06:20:51.672Z",
+  "code_snapshot": "export interface Resolved {\n  file: string;\n  env?: NodeJS.ProcessEnv; // account-specific overrides, applied after the caller environment\n  prefix: string[]; // args placed before the caller's args (e.g. the JS entry of an npm .cmd shim)\n}",
+  "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:20:51.672Z",
+      "before": "export interface Resolved {\n  file: string;\n  prefix: string[]; // args placed before the caller's args (e.g. the JS entry of an npm .cmd shim)\n}",
+      "after": "export interface Resolved {\n  file: string;\n  env?: NodeJS.ProcessEnv; // account-specific overrides, applied after the caller environment\n  prefix: string[]; // args placed before the caller's args (e.g. the JS entry of an npm .cmd shim)\n}",
+      "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

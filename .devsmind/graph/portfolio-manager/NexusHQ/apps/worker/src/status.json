@@ -96,6 +96,22 @@
       "signature": "async refreshMcp(cli?: McpCli, server?: McpServerId) {",
       "description": "Re-checks MCP server connections in the enabled CLIs (all or one CLI/server) and stores the result in worker_status.mcp for the admin.",
       "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.lastAccountRefresh",
+      "name": "lastAccountRefresh",
+      "type": "variable",
+      "signature": "private lastAccountRefresh = 0;",
+      "description": "Records the last scheduled registry status refresh timestamp to avoid repeated checks.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.refreshingAccounts",
+      "name": "refreshingAccounts",
+      "type": "variable",
+      "signature": "private refreshingAccounts = false;",
+      "description": "Prevents overlapping background account status refresh operations.",
+      "deprecated": 0
     }
   ],
   "connections": [
@@ -125,7 +141,19 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.save",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#refreshCliAccounts"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.save",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.hasMcpColumn"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.save",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.lastAccountRefresh"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.save",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.refreshingAccounts"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.save",
@@ -145,7 +173,15 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.refreshAll",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#refreshCliAccounts"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.refreshAll",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.refreshProvider"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.refreshAll",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.supabase"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.refreshAll",

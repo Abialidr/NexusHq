@@ -1,0 +1,23 @@
+{
+  "id": "9671e21d-eb5c-4b34-bc1d-068ecb86c9f6",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts#Channel",
+  "node_metadata": {
+    "name": "Channel",
+    "type": "type_alias",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/notify.ts",
+    "signature": "type Channel = (text: string, buttons?: Button[], silent?: boolean) => Promise<void>;"
+  },
+  "session_id": "6c8aabbe-25aa-43ec-b481-addffaf0f62c",
+  "created_at": "2026-12-22T06:27:37.200Z",
+  "updated_at": "2026-12-22T06:27:37.200Z",
+  "code_snapshot": "type Channel = (text: string, buttons?: Button[], silent?: boolean) => Promise<void>;",
+  "reasoning": "What changed: notify()/Channel/telegram accept a silent flag mapped to Telegram disable_notification; notifyDraft sends parts 2+ of a draft alert silently.\nWhy: Telegram caps a message at 4096 chars, so a full draft needs 2-3 messages; each pinged the phone, so 25 listings showed as ~75 notifications.\nGoal: One phone notification per job listing while keeping the full draft in Telegram.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:27:37.200Z",
+      "before": "type Channel = (text: string, buttons?: Button[]) => Promise<void>;",
+      "after": "type Channel = (text: string, buttons?: Button[], silent?: boolean) => Promise<void>;",
+      "reasoning": "What changed: notify()/Channel/telegram accept a silent flag mapped to Telegram disable_notification; notifyDraft sends parts 2+ of a draft alert silently.\nWhy: Telegram caps a message at 4096 chars, so a full draft needs 2-3 messages; each pinged the phone, so 25 listings showed as ~75 notifications.\nGoal: One phone notification per job listing while keeping the full draft in Telegram.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

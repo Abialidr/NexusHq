@@ -1,0 +1,29 @@
+{
+  "id": "e675ce6c-4638-44a9-92d6-92ba118cb87f",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CliAccounts.tsx#AccountState",
+  "node_metadata": {
+    "name": "AccountState",
+    "type": "type_alias",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CliAccounts.tsx",
+    "signature": "type AccountState = { installed?: boolean; version?: string; authenticated?: boolean; checkedAt?: string; activeAgent?: string | null; mcp?: Record<string, McpEntryStatus>; quota?: { groups?: { name: "
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:20:52.915Z",
+  "updated_at": "2026-12-22T06:20:54.966Z",
+  "code_snapshot": "type AccountState = { installed?: boolean; version?: string; authenticated?: boolean; checkedAt?: string; activeAgent?: string | null; mcp?: Record<string, McpEntryStatus>; quota?: { groups?: { name: string; buckets: { window: string; remaining_fraction: number; reset_time: string }[] }[] } };",
+  "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: \n\n── Update @ 2026-12-22T06:20:54.966Z ──\nWhat changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:20:52.915Z",
+      "before": "",
+      "after": "type AccountState = { installed?: boolean; version?: string; authenticated?: boolean; checkedAt?: string; mcp?: Record<string, McpEntryStatus>; quota?: { groups?: { name: string; buckets: { window: string; remaining_fraction: number; reset_time: string }[] }[] } };",
+      "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    },
+    {
+      "at": "2026-12-22T06:20:54.966Z",
+      "before": "type AccountState = { installed?: boolean; version?: string; authenticated?: boolean; checkedAt?: string; mcp?: Record<string, McpEntryStatus>; quota?: { groups?: { name: string; buckets: { window: string; remaining_fraction: number; reset_time: string }[] }[] } };",
+      "after": "type AccountState = { installed?: boolean; version?: string; authenticated?: boolean; checkedAt?: string; activeAgent?: string | null; mcp?: Record<string, McpEntryStatus>; quota?: { groups?: { name: string; buckets: { window: string; remaining_fraction: number; reset_time: string }[] }[] } };",
+      "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

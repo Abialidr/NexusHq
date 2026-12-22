@@ -181,7 +181,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCommand",
       "name": "agyCommand",
       "type": "function",
-      "signature": "export function agyCommand(): Resolved | null {",
+      "signature": "export function agyCommand(accountId?: string): Resolved | null {",
       "description": "Locates the Antigravity agy executable on PATH, falling back to %LOCALAPPDATA%\\agy\\bin when the worker started before the installer updated PATH.",
       "deprecated": 0
     },
@@ -205,7 +205,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCli.check",
       "name": "check",
       "type": "variable",
-      "signature": "check: () => versionCheck(\"agy\", \"Antigravity CLI\", agyCommand())",
+      "signature": "check: (cfg) => versionCheck(\"agy\", \"Antigravity CLI\", agyCommand(cfg.account_id))",
       "description": "Checks Antigravity CLI is installed on the worker by running agy --version.",
       "deprecated": 0
     },
@@ -213,7 +213,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCli.listModels",
       "name": "listModels",
       "type": "method",
-      "signature": "async listModels() {",
+      "signature": "async listModels(cfg) {",
       "description": "Lists models available to the signed-in Google account by parsing `agy models` output, falling back to the curated list.",
       "deprecated": 0
     },
@@ -245,7 +245,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#ensureAgyAllowed",
       "name": "ensureAgyAllowed",
       "type": "function",
-      "signature": "export function ensureAgyAllowed(server: string, tools: readonly string[]) {",
+      "signature": "export function ensureAgyAllowed(server: string, tools: readonly string[], accountId?: string) {",
       "description": "Adds mcp(<server>/<tool>) allow rules to Antigravity CLI settings.json so headless agy may call the read-only Upwork tools; all other MCP tools stay auto-denied.",
       "deprecated": 0
     },
@@ -405,6 +405,10 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCommand",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agy-profile.ts#withAgyProfile"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#agyCommand",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/proc.ts#Resolved"
     },
     {
@@ -486,6 +490,10 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#ensureAgyAllowed",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#serverTool"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/cli.ts#ensureAgyAllowed",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agy-profile.ts#agyProfileHome"
     }
   ]
 }

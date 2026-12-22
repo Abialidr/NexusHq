@@ -56,12 +56,20 @@
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#toConfig"
     },
     {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#loadAgentConfigs",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#configureAccountRuntime"
+    },
+    {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/adapters/index.ts#adapterFor"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#AgentRun"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#executeWithAccounts"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#runAgent",

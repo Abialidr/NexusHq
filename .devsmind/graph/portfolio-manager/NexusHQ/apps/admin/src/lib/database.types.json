@@ -72,14 +72,6 @@
       "signature": "export type Database = {",
       "description": "Hand-written Supabase schema typings for the admin app: row/insert shapes of every portfolio table (profile, experiences with company logo, hobbies with long details, projects, articles, gallery, testimonials, café panels, agent settings, worker commands). Used by the typed Supabase client and Row<> helpers.",
       "deprecated": 0
-    },
-    {
-      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/database.types.ts#Database",
-      "name": "Database",
-      "type": "type_alias",
-      "signature": "export type Database = {",
-      "description": "Hand-maintained Supabase DB types for the admin: tables (portfolio, agents, worker, commands, jobs, job_runs), enums and functions.",
-      "deprecated": 0
     }
   ],
   "connections": [

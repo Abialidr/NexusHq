@@ -45,7 +45,7 @@
       "id": "{portfolio-manager}/NexusHQ/packages/shared/src/agents.ts#ProviderChoice",
       "name": "ProviderChoice",
       "type": "interface",
-      "signature": "export interface ProviderChoice {",
+      "signature": "export interface ProviderChoice {\r",
       "description": "A provider + model (+ optional CLI backend and local server base URL) selection; used for an agent's main model and its fallback model.",
       "deprecated": 0
     },

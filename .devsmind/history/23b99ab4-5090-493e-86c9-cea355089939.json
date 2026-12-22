@@ -1,0 +1,29 @@
+{
+  "id": "23b99ab4-5090-493e-86c9-cea355089939",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#quotaState",
+  "node_metadata": {
+    "name": "quotaState",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts",
+    "signature": "export function quotaState(account: Account) {"
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:20:53.646Z",
+  "updated_at": "2026-12-22T06:20:55.049Z",
+  "code_snapshot": "export function quotaState(account: Account) {\n  const buckets = account.status?.quota?.groups?.flatMap((g) => g.buckets) ?? [];\n  const now = Date.now();\n  const exhausted = buckets.filter((b) => b.remaining_fraction <= 0 && Date.parse(b.reset_time) > now);\n  const wake = Math.max(blockedUntil.get(account.id) ?? 0, ...exhausted.map((b) => Date.parse(b.reset_time)));\n  const remaining = buckets.filter((b) => b.window === \"5h\" && Date.parse(b.reset_time) > now);\n  return { wake, remaining: remaining.length ? Math.min(...remaining.map((b) => b.remaining_fraction)) : -1 };\n}",
+  "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: \n\n── Update @ 2026-12-22T06:20:55.049Z ──\nWhat changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:20:53.646Z",
+      "before": "",
+      "after": "function quotaState(account: Account) {\n  const buckets = account.status?.quota?.groups?.flatMap((g) => g.buckets) ?? [];\n  const now = Date.now();\n  const exhausted = buckets.filter((b) => b.remaining_fraction <= 0 && Date.parse(b.reset_time) > now);\n  const wake = Math.max(blockedUntil.get(account.id) ?? 0, ...exhausted.map((b) => Date.parse(b.reset_time)));\n  const remaining = buckets.filter((b) => b.window === \"5h\" && Date.parse(b.reset_time) > now);\n  return { wake, remaining: remaining.length ? Math.min(...remaining.map((b) => b.remaining_fraction)) : -1 };\n}",
+      "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    },
+    {
+      "at": "2026-12-22T06:20:55.049Z",
+      "before": "function quotaState(account: Account) {\n  const buckets = account.status?.quota?.groups?.flatMap((g) => g.buckets) ?? [];\n  const now = Date.now();\n  const exhausted = buckets.filter((b) => b.remaining_fraction <= 0 && Date.parse(b.reset_time) > now);\n  const wake = Math.max(blockedUntil.get(account.id) ?? 0, ...exhausted.map((b) => Date.parse(b.reset_time)));\n  const remaining = buckets.filter((b) => b.window === \"5h\" && Date.parse(b.reset_time) > now);\n  return { wake, remaining: remaining.length ? Math.min(...remaining.map((b) => b.remaining_fraction)) : -1 };\n}",
+      "after": "export function quotaState(account: Account) {\n  const buckets = account.status?.quota?.groups?.flatMap((g) => g.buckets) ?? [];\n  const now = Date.now();\n  const exhausted = buckets.filter((b) => b.remaining_fraction <= 0 && Date.parse(b.reset_time) > now);\n  const wake = Math.max(blockedUntil.get(account.id) ?? 0, ...exhausted.map((b) => Date.parse(b.reset_time)));\n  const remaining = buckets.filter((b) => b.window === \"5h\" && Date.parse(b.reset_time) > now);\n  return { wake, remaining: remaining.length ? Math.min(...remaining.map((b) => b.remaining_fraction)) : -1 };\n}",
+      "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

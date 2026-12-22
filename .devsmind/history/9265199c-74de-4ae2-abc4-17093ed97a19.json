@@ -1,0 +1,23 @@
+{
+  "id": "9265199c-74de-4ae2-abc4-17093ed97a19",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SecretsCard.tsx#CARD_BLURB.cloud",
+  "node_metadata": {
+    "name": "cloud",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/SecretsCard.tsx",
+    "signature": "cloud: \"Stored encrypted in Supabase Vault. Only the worker can read them back; this page only shows whether each is set.\""
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:05:49.620Z",
+  "updated_at": "2026-12-22T06:05:49.620Z",
+  "code_snapshot": "cloud: \"Stored encrypted in Supabase Vault. Only the worker can read them back; this page only shows whether each is set.\"",
+  "reasoning": "What changed: Phase 1 Admin segregation and account-grouped MCP connections including project-scoped read-only Supabase setup; moved Gmail and Telegram credentials, adjusted navigation and callbacks.\nWhy: Separate worker connections from agent configuration and site integration settings, preserving current stored configurations.\nGoal: Complete the first implementation checkpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:05:49.620Z",
+      "before": "",
+      "after": "cloud: \"Stored encrypted in Supabase Vault. Only the worker can read them back; this page only shows whether each is set.\"",
+      "reasoning": "What changed: Phase 1 Admin segregation and account-grouped MCP connections including project-scoped read-only Supabase setup; moved Gmail and Telegram credentials, adjusted navigation and callbacks.\nWhy: Separate worker connections from agent configuration and site integration settings, preserving current stored configurations.\nGoal: Complete the first implementation checkpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

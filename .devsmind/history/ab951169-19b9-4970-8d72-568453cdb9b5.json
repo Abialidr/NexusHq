@@ -1,0 +1,23 @@
+{
+  "id": "ab951169-19b9-4970-8d72-568453cdb9b5",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agy-profile.ts#agyProfileHome",
+  "node_metadata": {
+    "name": "agyProfileHome",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/agy-profile.ts",
+    "signature": "export function agyProfileHome(accountId?: string): string {"
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:20:51.710Z",
+  "updated_at": "2026-12-22T06:20:51.710Z",
+  "code_snapshot": "export function agyProfileHome(accountId?: string): string {\n  if (!accountId || accountId === \"agy_cli\") return os.homedir();\n  if (!/^[0-9a-f-]{36}$/.test(accountId)) throw new Error(\"Invalid AGY account ID\");\n  return path.join(os.homedir(), \".nexushq\", \"agy-profiles\", accountId);\n}",
+  "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:20:51.710Z",
+      "before": "",
+      "after": "export function agyProfileHome(accountId?: string): string {\n  if (!accountId || accountId === \"agy_cli\") return os.homedir();\n  if (!/^[0-9a-f-]{36}$/.test(accountId)) throw new Error(\"Invalid AGY account ID\");\n  return path.join(os.homedir(), \".nexushq\", \"agy-profiles\", accountId);\n}",
+      "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

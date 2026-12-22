@@ -1,0 +1,23 @@
+{
+  "id": "ab56d3e4-815a-4781-be21-329f05d5b2c1",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts#toConfig",
+  "node_metadata": {
+    "name": "toConfig",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/agents.ts",
+    "signature": "function toConfig(r: SettingsRow): AgentConfig {"
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:20:53.102Z",
+  "updated_at": "2026-12-22T06:20:53.102Z",
+  "code_snapshot": "function toConfig(r: SettingsRow): AgentConfig {\n  if (!isProviderId(r.provider)) throw new Error(`agent_settings.${r.agent}: unknown provider \"${r.provider}\"`);\n  const fb = r.fallback && isProviderId(r.fallback.provider) ? r.fallback : null;\n  return {\n    agent: r.agent,\n    provider: r.provider,\n    model: r.model ?? \"\",\n    backend: isBackend(r.provider, r.backend) ? r.backend : null,\n    base_url: r.base_url,\n    options: r.options ?? {},\n    fallback: fb,\n    account_id: r.account_id ?? undefined,\n    backup_accounts: r.backup_accounts ?? [],\n  };\n}",
+  "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:20:53.102Z",
+      "before": "function toConfig(r: SettingsRow): AgentConfig {\n  if (!isProviderId(r.provider)) throw new Error(`agent_settings.${r.agent}: unknown provider \"${r.provider}\"`);\n  const fb = r.fallback && isProviderId(r.fallback.provider) ? r.fallback : null;\n  return {\n    agent: r.agent,\n    provider: r.provider,\n    model: r.model ?? \"\",\n    backend: isBackend(r.provider, r.backend) ? r.backend : null,\n    base_url: r.base_url,\n    options: r.options ?? {},\n    fallback: fb,\n  };\n}",
+      "after": "function toConfig(r: SettingsRow): AgentConfig {\n  if (!isProviderId(r.provider)) throw new Error(`agent_settings.${r.agent}: unknown provider \"${r.provider}\"`);\n  const fb = r.fallback && isProviderId(r.fallback.provider) ? r.fallback : null;\n  return {\n    agent: r.agent,\n    provider: r.provider,\n    model: r.model ?? \"\",\n    backend: isBackend(r.provider, r.backend) ? r.backend : null,\n    base_url: r.base_url,\n    options: r.options ?? {},\n    fallback: fb,\n    account_id: r.account_id ?? undefined,\n    backup_accounts: r.backup_accounts ?? [],\n  };\n}",
+      "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

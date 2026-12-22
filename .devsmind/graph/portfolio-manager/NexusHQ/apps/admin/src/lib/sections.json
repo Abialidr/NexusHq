@@ -117,7 +117,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#NAV",
       "name": "NAV",
       "type": "variable",
-      "signature": "NAV = [",
+      "signature": "NAV = [\r",
       "description": "Admin sidebar navigation structure: Dashboard plus collapsible Portfolio, Inbox, Upwork cockpit and Settings groups with route segments and labels.",
       "deprecated": 0
     },

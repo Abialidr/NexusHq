@@ -106,10 +106,6 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx#McpConnections",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx#ago"
-    },
-    {
-      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/McpConnections.tsx#McpConnections",
-      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts#MCP_LOGIN_TIMEOUT_MS"
     }
   ]
 }

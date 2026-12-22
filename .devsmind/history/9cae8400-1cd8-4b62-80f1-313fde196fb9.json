@@ -1,0 +1,23 @@
+{
+  "id": "9cae8400-1cd8-4b62-80f1-313fde196fb9",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/cli-accounts/page.tsx#metadata.title",
+  "node_metadata": {
+    "name": "title",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/cli-accounts/page.tsx",
+    "signature": "title: \"CLI Account Management\""
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:05:49.649Z",
+  "updated_at": "2026-12-22T06:05:49.649Z",
+  "code_snapshot": "title: \"CLI Account Management\"",
+  "reasoning": "What changed: Phase 1 Admin segregation and account-grouped MCP connections including project-scoped read-only Supabase setup; moved Gmail and Telegram credentials, adjusted navigation and callbacks.\nWhy: Separate worker connections from agent configuration and site integration settings, preserving current stored configurations.\nGoal: Complete the first implementation checkpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:05:49.649Z",
+      "before": "",
+      "after": "title: \"CLI Account Management\"",
+      "reasoning": "What changed: Phase 1 Admin segregation and account-grouped MCP connections including project-scoped read-only Supabase setup; moved Gmail and Telegram credentials, adjusted navigation and callbacks.\nWhy: Separate worker connections from agent configuration and site integration settings, preserving current stored configurations.\nGoal: Complete the first implementation checkpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

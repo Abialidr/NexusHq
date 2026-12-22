@@ -1,0 +1,23 @@
+{
+  "id": "22366272-c5f8-44fb-95d8-cc808f0761e8",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/site/page.tsx#SiteSettingsPage",
+  "node_metadata": {
+    "name": "SiteSettingsPage",
+    "type": "function",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/(admin)/site/page.tsx",
+    "signature": "export default async function SiteSettingsPage() {"
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:05:49.681Z",
+  "updated_at": "2026-12-22T06:05:49.681Z",
+  "code_snapshot": "export default async function SiteSettingsPage() {\n  await requireAdmin();\n  const { data } = HOSTED ? { data: [] } : await (await createClient()).rpc(\"agent_secret_status\");\n  const now = Date.now();\n  return <>\n    <div className=\"page-head\"><div><div className=\"kicker\">Settings</div><h1>Site settings</h1></div></div>\n    {!HOSTED && <>\n      <SecretsCard secrets={data ?? []} now={now} kind=\"email\" />\n      <SecretsCard secrets={data ?? []} now={now} kind=\"notify\" />\n    </>}\n    <div className=\"card empty\"><h2 style={{ fontSize: 18 }}>Coming later</h2><p>SEO defaults and the entry modal.</p></div>\n  </>;\n}",
+  "reasoning": "What changed: Phase 1 Admin segregation and account-grouped MCP connections including project-scoped read-only Supabase setup; moved Gmail and Telegram credentials, adjusted navigation and callbacks.\nWhy: Separate worker connections from agent configuration and site integration settings, preserving current stored configurations.\nGoal: Complete the first implementation checkpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:05:49.681Z",
+      "before": "",
+      "after": "export default async function SiteSettingsPage() {\n  await requireAdmin();\n  const { data } = HOSTED ? { data: [] } : await (await createClient()).rpc(\"agent_secret_status\");\n  const now = Date.now();\n  return <>\n    <div className=\"page-head\"><div><div className=\"kicker\">Settings</div><h1>Site settings</h1></div></div>\n    {!HOSTED && <>\n      <SecretsCard secrets={data ?? []} now={now} kind=\"email\" />\n      <SecretsCard secrets={data ?? []} now={now} kind=\"notify\" />\n    </>}\n    <div className=\"card empty\"><h2 style={{ fontSize: 18 }}>Coming later</h2><p>SEO defaults and the entry modal.</p></div>\n  </>;\n}",
+      "reasoning": "What changed: Phase 1 Admin segregation and account-grouped MCP connections including project-scoped read-only Supabase setup; moved Gmail and Telegram credentials, adjusted navigation and callbacks.\nWhy: Separate worker connections from agent configuration and site integration settings, preserving current stored configurations.\nGoal: Complete the first implementation checkpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

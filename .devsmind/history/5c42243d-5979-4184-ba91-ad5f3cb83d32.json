@@ -1,0 +1,23 @@
+{
+  "id": "5c42243d-5979-4184-ba91-ad5f3cb83d32",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts#NAV",
+  "node_metadata": {
+    "name": "NAV",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/sections.ts",
+    "signature": "NAV = [\r"
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:05:49.803Z",
+  "updated_at": "2026-12-22T06:05:49.803Z",
+  "code_snapshot": "NAV = [\r\n  { single: \"\", label: \"Dashboard\", icon: \"home\" },\r\n  {\r\n    group: \"Portfolio\", icon: \"folder\", open: true,\r\n    items: [\r\n      [\"profile\", \"Profile & About\"], [\"experience\", \"Experience\"], [\"education\", \"Education\"], [\"projects\", \"Projects\"],\r\n      [\"skills\", \"Skills\"], [\"opensource\", \"Open source\"], [\"articles\", \"Articles\"], [\"gallery\", \"Gallery\"],\r\n      [\"hobbies\", \"Hobbies\"], [\"testimonials\", \"Testimonials\"], [\"cafe\", \"3D café\"],\r\n    ],\r\n  },\r\n  { group: \"Inbox\", icon: \"mail\", open: false, items: [[\"messages\", \"Contact messages\"]] },\r\n  { group: \"Upwork cockpit\", icon: \"bolt\", open: false, items: [[\"jobs\", \"Job radar\"], [\"upwork\", \"Upwork inbox\"], [\"resume\", \"Resume\"], [\"agents\", \"AI agents\"], [\"cli-accounts\", \"CLI Account Management\"]] },\r\n  { group: \"Settings\", icon: \"gear\", open: false, items: [[\"users\", \"Users & roles\"], [\"site\", \"Site settings\"]] },\r\n] as const",
+  "reasoning": "What changed: Phase 1 Admin segregation and account-grouped MCP connections including project-scoped read-only Supabase setup; moved Gmail and Telegram credentials, adjusted navigation and callbacks.\nWhy: Separate worker connections from agent configuration and site integration settings, preserving current stored configurations.\nGoal: Complete the first implementation checkpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:05:49.803Z",
+      "before": "NAV = [\r\n  { single: \"\", label: \"Dashboard\", icon: \"home\" },\r\n  {\r\n    group: \"Portfolio\", icon: \"folder\", open: true,\r\n    items: [\r\n      [\"profile\", \"Profile & About\"], [\"experience\", \"Experience\"], [\"education\", \"Education\"], [\"projects\", \"Projects\"],\r\n      [\"skills\", \"Skills\"], [\"opensource\", \"Open source\"], [\"articles\", \"Articles\"], [\"gallery\", \"Gallery\"],\r\n      [\"hobbies\", \"Hobbies\"], [\"testimonials\", \"Testimonials\"], [\"cafe\", \"3D café\"],\r\n    ],\r\n  },\r\n  { group: \"Inbox\", icon: \"mail\", open: false, items: [[\"messages\", \"Contact messages\"]] },\r\n  { group: \"Upwork cockpit\", icon: \"bolt\", open: false, items: [[\"jobs\", \"Job radar\"], [\"upwork\", \"Upwork inbox\"], [\"resume\", \"Resume\"], [\"agents\", \"AI agents\"]] },\r\n  { group: \"Settings\", icon: \"gear\", open: false, items: [[\"users\", \"Users & roles\"], [\"site\", \"Site settings\"]] },\r\n] as const",
+      "after": "NAV = [\r\n  { single: \"\", label: \"Dashboard\", icon: \"home\" },\r\n  {\r\n    group: \"Portfolio\", icon: \"folder\", open: true,\r\n    items: [\r\n      [\"profile\", \"Profile & About\"], [\"experience\", \"Experience\"], [\"education\", \"Education\"], [\"projects\", \"Projects\"],\r\n      [\"skills\", \"Skills\"], [\"opensource\", \"Open source\"], [\"articles\", \"Articles\"], [\"gallery\", \"Gallery\"],\r\n      [\"hobbies\", \"Hobbies\"], [\"testimonials\", \"Testimonials\"], [\"cafe\", \"3D café\"],\r\n    ],\r\n  },\r\n  { group: \"Inbox\", icon: \"mail\", open: false, items: [[\"messages\", \"Contact messages\"]] },\r\n  { group: \"Upwork cockpit\", icon: \"bolt\", open: false, items: [[\"jobs\", \"Job radar\"], [\"upwork\", \"Upwork inbox\"], [\"resume\", \"Resume\"], [\"agents\", \"AI agents\"], [\"cli-accounts\", \"CLI Account Management\"]] },\r\n  { group: \"Settings\", icon: \"gear\", open: false, items: [[\"users\", \"Users & roles\"], [\"site\", \"Site settings\"]] },\r\n] as const",
+      "reasoning": "What changed: Phase 1 Admin segregation and account-grouped MCP connections including project-scoped read-only Supabase setup; moved Gmail and Telegram credentials, adjusted navigation and callbacks.\nWhy: Separate worker connections from agent configuration and site integration settings, preserving current stored configurations.\nGoal: Complete the first implementation checkpoint.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

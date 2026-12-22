@@ -160,6 +160,14 @@
       "signature": "async refresh_job_stats(p, { supabase }) {",
       "description": "Worker command behind the Job radar Compare competition button: validates job ids and runs refreshJobStats.",
       "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.cli_account",
+      "name": "cli_account",
+      "type": "method",
+      "signature": "async cli_account(p, { supabase }) { return manageCliAccount(supabase, p); }",
+      "description": "Dispatches queued account management and authentication requests from Admin to the local worker.",
+      "deprecated": 0
     }
   ],
   "connections": [
@@ -258,6 +266,10 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.refresh_job_stats",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/job-stats.ts#refreshJobStats"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/commands.ts#handlers.cli_account",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/cli-accounts.ts#manageCliAccount"
     }
   ]
 }

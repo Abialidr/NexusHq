@@ -1,0 +1,51 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CliAccounts.tsx",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CliAccounts.tsx#CliAccounts",
+      "name": "CliAccounts",
+      "type": "function",
+      "signature": "export default function CliAccounts({ settings, status, commands, secrets, accounts }: {",
+      "description": "Local Admin CLI account screen with polling of worker status, MCP connection commands, provider usage and future API credentials.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CliAccounts.tsx#AccountRow",
+      "name": "AccountRow",
+      "type": "type_alias",
+      "signature": "type AccountRow = Database[\"public\"][\"Tables\"][\"cli_accounts\"][\"Row\"];",
+      "description": "Represents a database record in the centralized subscription CLI registry.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CliAccounts.tsx#AccountState",
+      "name": "AccountState",
+      "type": "type_alias",
+      "signature": "type AccountState = { installed?: boolean; version?: string; authenticated?: boolean; checkedAt?: string; activeAgent?: string | null; mcp?: Record<string, McpEntryStatus>; quota?: { groups?: { name: ",
+      "description": "Represents worker-reported authentication, quota, connection and active-agent metadata for rendering.",
+      "deprecated": 0
+    }
+  ],
+  "connections": [
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CliAccounts.tsx#CliAccounts",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#removeCliAccount"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CliAccounts.tsx#CliAccounts",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setCliAccountEnabled"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CliAccounts.tsx#CliAccounts",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CliAccounts.tsx#AccountRow"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CliAccounts.tsx#CliAccounts",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CliAccounts.tsx#AccountState"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/components/CliAccounts.tsx#CliAccounts",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/commands.ts#WORKER_ONLINE_MS"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "8530ebac-9b6c-4364-9910-93a07d82f8ef",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#LOCAL_ONLY_COMMANDS",
+  "node_metadata": {
+    "name": "LOCAL_ONLY_COMMANDS",
+    "type": "variable",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts",
+    "signature": "LOCAL_ONLY_COMMANDS: CommandKind[] = [\"cli_account\", \"test_agent\", \"refresh_models\", \"pull_model\", \"mcp_check\", \"mcp_add\", \"mcp_login\", \"mcp_remove\"]"
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:20:52.758Z",
+  "updated_at": "2026-12-22T06:20:52.758Z",
+  "code_snapshot": "LOCAL_ONLY_COMMANDS: CommandKind[] = [\"cli_account\", \"test_agent\", \"refresh_models\", \"pull_model\", \"mcp_check\", \"mcp_add\", \"mcp_login\", \"mcp_remove\"]",
+  "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:20:52.758Z",
+      "before": "LOCAL_ONLY_COMMANDS: CommandKind[] = [\"test_agent\", \"refresh_models\", \"pull_model\", \"mcp_check\", \"mcp_add\", \"mcp_login\", \"mcp_remove\"]",
+      "after": "LOCAL_ONLY_COMMANDS: CommandKind[] = [\"cli_account\", \"test_agent\", \"refresh_models\", \"pull_model\", \"mcp_check\", \"mcp_add\", \"mcp_login\", \"mcp_remove\"]",
+      "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

@@ -445,7 +445,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#agentCfg",
       "name": "agentCfg",
       "type": "function",
-      "signature": "function agentCfg(configs: AgentConfig[], agent: AgentConfig[\"agent\"], withUpwork = false): AgentConfig {",
+      "signature": "function agentCfg(configs: AgentConfig[], agent: AgentConfig[\"agent\"], withUpwork = false): AgentConfig {\r",
       "description": "Picks an agent's saved settings for one pipeline call, dropping fallback and enabling the read-only Upwork tools only for Search.",
       "deprecated": 0
     },
@@ -453,7 +453,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#RunCounts",
       "name": "RunCounts",
       "type": "interface",
-      "signature": "export interface RunCounts {",
+      "signature": "export interface RunCounts {\r",
       "description": "Per-run counters of the Find jobs pipeline: found, new, gated out, filtered out, shortlisted, drafted.",
       "deprecated": 0
     },
@@ -749,7 +749,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadSearchHistory",
       "name": "loadSearchHistory",
       "type": "function",
-      "signature": "export async function loadSearchHistory(supabase: SupabaseClient): Promise<string> {\r",
+      "signature": "export async function loadSearchHistory(supabase: SupabaseClient, sessionId?: string): Promise<string> {\r",
       "description": "Search learning / self-improvement: summarizes past Upwork search queries from job_searches (runs, listings, new, shortlisted, bid, skipped, filtered/gated out) with the Filter agent's latest drop reasons, so the Search agent reuses queries that work and drops ones that waste time.",
       "deprecated": 0
     },
@@ -2137,6 +2137,10 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-session.ts#prepareScoutSession"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#runFindJobs",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout.ts#runScout"
     },
     {
@@ -2206,6 +2210,10 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#draftOne",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.resume_highlights"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#draftOne",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.score"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#draftOne",
@@ -3185,7 +3193,23 @@
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#draftSkipReason",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.client_spend_total"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#draftSkipReason",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.description"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#draftSkipReason",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.job_interviewing"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#draftSkipReason",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.proposals_tier"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#draftSkipReason",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#obj.published_date"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#draftSkipReason",
@@ -3198,6 +3222,10 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#draftSkipReason",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#stages.detail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#draftSkipReason",
+      "target_node_id": "{portfolio-manager}/NexusHQ/packages/shared/src/opportunity.ts#parseCompetition"
     },
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/pipeline.ts#loadBidFeedback",

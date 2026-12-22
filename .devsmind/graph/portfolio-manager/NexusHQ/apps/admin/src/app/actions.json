@@ -253,7 +253,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#queueCommand",
       "name": "queueCommand",
       "type": "function",
-      "signature": "export async function queueCommand(kind: string, payload: Values = {}): Promise<ActionResult> {",
+      "signature": "export async function queueCommand(kind: string, payload: Values = {}): Promise<ActionResult> {\r",
       "description": "Admin server action inserting a validated worker command (test connection, refresh models, pull Ollama model) into the commands queue.",
       "deprecated": 0
     },
@@ -261,7 +261,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setAgentSecret",
       "name": "setAgentSecret",
       "type": "function",
-      "signature": "export async function setAgentSecret(name: string, value: string): Promise<ActionResult> {",
+      "signature": "export async function setAgentSecret(name: string, value: string): Promise<ActionResult> {\r",
       "description": "Admin server action that sets, replaces or clears one provider API key/credential in Supabase Vault via set_agent_secret(); write-only, never reads values back.",
       "deprecated": 0
     },
@@ -381,7 +381,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#LOCAL_ONLY_COMMANDS",
       "name": "LOCAL_ONLY_COMMANDS",
       "type": "variable",
-      "signature": "LOCAL_ONLY_COMMANDS: CommandKind[] = [\"test_agent\", \"refresh_models\", \"pull_model\", \"mcp_check\", \"mcp_add\", \"mcp_login\", \"mcp_remove\"]",
+      "signature": "LOCAL_ONLY_COMMANDS: CommandKind[] = [\"cli_account\", \"test_agent\", \"refresh_models\", \"pull_model\", \"mcp_check\", \"mcp_add\", \"mcp_login\", \"mcp_remove\"]",
       "description": "List of worker command kinds (agent tests, model refresh/pull, MCP check/add/login/remove) that stay blocked on the hosted admin because they change the home PC's own setup; all other commands can be queued from the hosted phone site.",
       "deprecated": 0
     },
@@ -399,6 +399,30 @@
       "type": "function",
       "signature": "function intOpt(v: unknown, min: number, max: number): number | undefined {\r",
       "description": "Parses an optional whole-number agent setting (such as Connects caps) from the admin form, clamped to a range; empty means use the default.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveCliAccount",
+      "name": "saveCliAccount",
+      "type": "function",
+      "signature": "export async function saveCliAccount(name: string): Promise<ActionResult> {",
+      "description": "Registers a named additional Antigravity profile in the centralized account registry.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setCliAccountEnabled",
+      "name": "setCliAccountEnabled",
+      "type": "function",
+      "signature": "export async function setCliAccountEnabled(id: string, enabled: boolean): Promise<ActionResult> {",
+      "description": "Changes whether a registered account is eligible for agent selection.",
+      "deprecated": 0
+    },
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#removeCliAccount",
+      "name": "removeCliAccount",
+      "type": "function",
+      "signature": "export async function removeCliAccount(id: string): Promise<ActionResult> {",
+      "description": "Removes an unassigned nondefault account from the Admin registry, preserving local authentication files.",
       "deprecated": 0
     }
   ],
@@ -970,6 +994,42 @@
     {
       "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#intOpt",
       "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#numOpt"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#saveCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/hosted.ts#HOSTED_ONLY_LOCAL"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setCliAccountEnabled",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setCliAccountEnabled",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#setCliAccountEnabled",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/hosted.ts#HOSTED_ONLY_LOCAL"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#removeCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#ActionResult"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#removeCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#fail"
+    },
+    {
+      "source_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/actions.ts#removeCliAccount",
+      "target_node_id": "{portfolio-manager}/NexusHQ/apps/admin/src/lib/hosted.ts#HOSTED_ONLY_LOCAL"
     }
   ]
 }

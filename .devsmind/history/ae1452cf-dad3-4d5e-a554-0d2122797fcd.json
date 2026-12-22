@@ -1,0 +1,23 @@
+{
+  "id": "ae1452cf-dad3-4d5e-a554-0d2122797fcd",
+  "node_id": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts#Status.refreshAll",
+  "node_metadata": {
+    "name": "refreshAll",
+    "type": "method",
+    "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/status.ts",
+    "signature": "async refreshAll(configs: AgentConfig[]) {"
+  },
+  "session_id": "28e52dba-369b-43d2-a938-a1ea4fd5ef05",
+  "created_at": "2026-12-22T06:20:52.729Z",
+  "updated_at": "2026-12-22T06:20:52.729Z",
+  "code_snapshot": "async refreshAll(configs: AgentConfig[]) {\n    // Only providers this version enables (the CLIs); the rest are switched off in the admin.\n    const ids = PROVIDER_IDS.filter(isProviderEnabled);\n    await Promise.all(ids.map((id) => this.refreshProvider(id, configs.find((c) => c.provider === id))));\n    await refreshCliAccounts(this.supabase);\n  }",
+  "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: ",
+  "edits": [
+    {
+      "at": "2026-12-22T06:20:52.729Z",
+      "before": "async refreshAll(configs: AgentConfig[]) {\n    // Only providers this version enables (the CLIs); the rest are switched off in the admin.\n    const ids = PROVIDER_IDS.filter(isProviderEnabled);\n    await Promise.all(ids.map((id) => this.refreshProvider(id, configs.find((c) => c.provider === id))));\n  }",
+      "after": "async refreshAll(configs: AgentConfig[]) {\n    // Only providers this version enables (the CLIs); the rest are switched off in the admin.\n    const ids = PROVIDER_IDS.filter(isProviderEnabled);\n    await Promise.all(ids.map((id) => this.refreshProvider(id, configs.find((c) => c.provider === id))));\n    await refreshCliAccounts(this.supabase);\n  }",
+      "reasoning": "What changed: Implemented registry schema and Admin account controls, profile-isolated AGY commands, shared quota/account selection, per-agent account assignment, session-scoped Scout progress and fresh flags, with targeted regression checks and two approved migrations.\nWhy: Enable independently managed CLI accounts, account-level failover and daily search continuity while maintaining account authentication locally and existing search safety.\nGoal: Complete implementation of phases 2–4 and validate local and database paths.\nRequirement: \nPrevious state: \nDecision: \nDeveloper: AbialiDr\nModel: "
+    }
+  ]
+}

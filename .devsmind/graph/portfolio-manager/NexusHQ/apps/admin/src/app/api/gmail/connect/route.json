@@ -13,7 +13,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/admin/src/app/api/gmail/connect/route.ts#GET",
       "name": "GET",
       "type": "function",
-      "signature": "export async function GET(req: NextRequest) {",
+      "signature": "export async function GET(req: NextRequest) {\r",
       "description": "Connect Gmail endpoint: admin-only redirect to Google OAuth consent with read-only Gmail scope, offline access and a CSRF state cookie.",
       "deprecated": 0
     }

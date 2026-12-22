@@ -21,7 +21,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#command",
       "name": "command",
       "type": "function",
-      "signature": "function command(cli: McpCli): Resolved | null {",
+      "signature": "function command(cli: McpCli, accountId?: string): Resolved | null {",
       "description": "Resolves the executable for a CLI (claude, codex, agy) to run its mcp subcommands.",
       "deprecated": 0
     },
@@ -85,7 +85,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpStatus",
       "name": "mcpStatus",
       "type": "function",
-      "signature": "export async function mcpStatus(cli: McpCli, server: McpServerId): Promise<McpEntryStatus> {",
+      "signature": "export async function mcpStatus(cli: McpCli, server: McpServerId, accountId?: string): Promise<McpEntryStatus> {",
       "description": "Checks one MCP server's connection status in one CLI, handling CLIs that are not installed.",
       "deprecated": 0
     },
@@ -93,7 +93,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#need",
       "name": "need",
       "type": "function",
-      "signature": "function need(cli: McpCli): Resolved {",
+      "signature": "function need(cli: McpCli, accountId?: string): Resolved {",
       "description": "Returns a CLI executable or throws that it is not installed.",
       "deprecated": 0
     },
@@ -101,7 +101,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpAdd",
       "name": "mcpAdd",
       "type": "function",
-      "signature": "export async function mcpAdd(cli: McpCli, server: McpServerId) {",
+      "signature": "export async function mcpAdd(cli: McpCli, server: McpServerId, accountId?: string) {",
       "description": "Adds an MCP server (e.g. Upwork) to a CLI's config via its mcp add command (Claude Code at user scope); no-op if already added.",
       "deprecated": 0
     },
@@ -109,7 +109,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpLogin",
       "name": "mcpLogin",
       "type": "function",
-      "signature": "export async function mcpLogin(cli: McpCli, server: McpServerId) {",
+      "signature": "export async function mcpLogin(cli: McpCli, server: McpServerId, accountId?: string) {",
       "description": "Runs the CLI's `mcp login` OAuth flow, opening the browser on the worker machine and waiting for the sign-in to finish; adds the server first if needed.",
       "deprecated": 0
     },
@@ -117,7 +117,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#mcpRemove",
       "name": "mcpRemove",
       "type": "function",
-      "signature": "export async function mcpRemove(cli: McpCli, server: McpServerId) {",
+      "signature": "export async function mcpRemove(cli: McpCli, server: McpServerId, accountId?: string) {",
       "description": "Removes an MCP server from a CLI's config; tolerates it already being gone.",
       "deprecated": 0
     },
@@ -133,7 +133,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#inTerminalWindow",
       "name": "inTerminalWindow",
       "type": "function",
-      "signature": "async function inTerminalWindow(cmd: Resolved, args: string[], title: string): Promise<RunResult> {",
+      "signature": "export async function inTerminalWindow(cmd: Resolved, args: string[], title: string): Promise<RunResult> {",
       "description": "Runs a CLI command in its own visible console window on Windows (PowerShell Start-Process) and waits for it, because `claude mcp login` refuses to run without a real terminal; used for the Upwork MCP OAuth sign-in from the admin.",
       "deprecated": 0
     },
@@ -141,7 +141,7 @@
       "id": "{portfolio-manager}/NexusHQ/apps/worker/src/mcp.ts#agySignedIn",
       "name": "agySignedIn",
       "type": "function",
-      "signature": "function agySignedIn(url: string): boolean {",
+      "signature": "function agySignedIn(url: string, home = os.homedir()): boolean {",
       "description": "Detects whether Antigravity (agy) is signed in to an MCP server via OAuth by checking for a token entry for the server URL in ~/.gemini/antigravity-cli/mcp_oauth_tokens.json, without reading out the token value.",
       "deprecated": 0
     }

@@ -1,0 +1,14 @@
+{
+  "file_path": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-session.ts",
+  "nodes": [
+    {
+      "id": "{portfolio-manager}/NexusHQ/apps/worker/src/scout-session.ts#prepareScoutSession",
+      "name": "prepareScoutSession",
+      "type": "function",
+      "signature": "export async function prepareScoutSession(db: SupabaseClient, focus: string, options: { fresh?: boolean; postedAfter?: string; postedBefore?: string }) {",
+      "description": "Finds or creates a compatible daily logical Scout session and recovers qualifying listing progress from saved job rows.",
+      "deprecated": 0
+    }
+  ],
+  "connections": []
+}
