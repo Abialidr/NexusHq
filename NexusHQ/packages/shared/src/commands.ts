@@ -5,11 +5,13 @@ import type { McpCli, McpServerId } from "./mcp.ts";
 
 export type CommandKind =
   | "test_agent" | "refresh_models" | "pull_model"
+  | "cli_account"
   | "mcp_check" | "mcp_add" | "mcp_login" | "mcp_remove"
   | "run_now" | "pause" | "resume" | "regenerate_draft" | "draft_job"
   | "upwork_sync" | "profile_sync" | "upwork_preview" | "upwork_confirm" | "invitation_draft" | "proposal_prepare" | "refresh_job_stats";
 
 export interface CommandPayloads {
+  cli_account: { account_id?: string; action: "check" | "login" | "mcp_add" | "mcp_login" | "mcp_remove"; server?: McpServerId };
   test_agent: { agent: AgentId };
   refresh_models: { provider?: ProviderId };
   pull_model: { model: string; base_url?: string };
@@ -17,7 +19,7 @@ export interface CommandPayloads {
   mcp_add: { cli: McpCli; server: McpServerId };
   mcp_login: { cli: McpCli; server: McpServerId };  // opens the browser on the worker's machine
   mcp_remove: { cli: McpCli; server: McpServerId };
-  run_now: { focus?: string; posted_after?: string; posted_before?: string }; // "Find jobs": one user-started pipeline run, optional focus text
+  run_now: { focus?: string; posted_after?: string; posted_before?: string; fresh?: boolean }; // "Find jobs": one user-started pipeline run, optional focus text
   pause: Record<string, never>;
   resume: Record<string, never>;
   regenerate_draft: { job_id: string };
@@ -35,7 +37,7 @@ export interface CommandPayloads {
 // Kinds the v1 worker actually handles. The rest exist in the schema for the job pipeline and fail with a clear
 // "not in v1" error until it's built.
 export const V1_COMMANDS: CommandKind[] = [
-  "test_agent", "refresh_models", "pull_model", "mcp_check", "mcp_add", "mcp_login", "mcp_remove", "run_now", "draft_job",
+  "cli_account", "test_agent", "refresh_models", "pull_model", "mcp_check", "mcp_add", "mcp_login", "mcp_remove", "run_now", "draft_job",
   "upwork_sync", "profile_sync", "upwork_preview", "upwork_confirm", "invitation_draft", "proposal_prepare", "refresh_job_stats",
 ];
 

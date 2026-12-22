@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 export async function GET(req: NextRequest) {
   await requireAdmin();
   const back = (flag: string) => {
-    const res = NextResponse.redirect(new URL(`/agents?gmail=${flag}`, req.url));
+    const res = NextResponse.redirect(new URL(`/site?gmail=${flag}`, req.url));
     res.cookies.delete({ name: "gmail_oauth_state", path: "/api/gmail" });
     return res;
   };

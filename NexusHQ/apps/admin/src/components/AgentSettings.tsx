@@ -7,11 +7,10 @@
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Icon from "@/components/Icon";
-import McpConnections, { cliUsers } from "@/components/McpConnections";
 import { useToast } from "@/components/ui";
-import { queueCommand, saveAgentSettings, setAgentSecret } from "@/app/actions";
+import { queueCommand, saveAgentSettings } from "@/app/actions";
 import {
-  AGENTS, COMING_LATER, COST_LIMITS, DEFAULT_MISSION, GATES, INSTRUCTIONS_MAX, MISSION_MAX, LISTINGS_LIMITS, EMAIL_GROUP, INTEGRATION_GROUPS, MODES, NOTIFY_GROUP, PROVIDERS, SECRETS, SHORTLIST_LIMITS, WORKER_ONLINE_MS, describeHardware, isModeEnabled,
+  AGENTS, COMING_LATER, COST_LIMITS, DEFAULT_MISSION, GATES, INSTRUCTIONS_MAX, MISSION_MAX, LISTINGS_LIMITS, MODES, PROVIDERS, SHORTLIST_LIMITS, WORKER_ONLINE_MS, describeHardware, isModeEnabled,
   providersFor, recommendLocalModels,
   type AgentId, type AgentOptions, type AgentTest, type Backend, type Fit, type Hardware, type Mode, type ProviderChoice,
   type McpStatusMap, type ProviderId, type ProviderStatus,
@@ -20,6 +19,7 @@ import {
 export interface SettingsRow {
   agent: AgentId; provider: ProviderId; model: string; backend: Backend | null; base_url: string | null;
   options: AgentOptions | null; fallback: ProviderChoice | null; updated_at: string;
+  account_id?: string | null; backup_accounts?: ProviderChoice[];
 }
 export interface WorkerStatus {
   worker_name: string; version: string; hardware: Hardware | Record<string, never>;
@@ -31,10 +31,9 @@ export interface CommandItem {
   result: unknown; error: string | null; created_at: string; finished_at: string | null;
 }
 
-export interface SecretStatus { name: string; is_set: boolean; updated_at: string | null }
-
 type Send = (kind: string, payload: Record<string, unknown>, done: string) => Promise<void>;
-type Draft = { provider: ProviderId; model: string; backend: Backend | null; base_url: string | null; options: AgentOptions; fallback: ProviderChoice | null };
+type AccountChoice = { id: string; provider: string; name: string; enabled: boolean; status?: unknown };
+type Draft = { account_id?: string; backup_accounts: ProviderChoice[]; provider: ProviderId; model: string; backend: Backend | null; base_url: string | null; options: AgentOptions; fallback: ProviderChoice | null };
 
 const BACKEND_LABEL: Record<Backend, string> = { login: "Subscription login", api_key: "API key", bedrock: "AWS Bedrock", vertex: "Google Vertex" };
 const FIT_CHIP: Record<Fit, string> = { recommended: "pub", ok: "plain", slow: "draft", too_big: "hidden" };
@@ -65,7 +64,7 @@ function ago(iso: string | null | undefined, now: number) {
 
 // Fallbacks are no longer offered, so any old one is dropped here and cleared on the next save.
 function fromRow(r: SettingsRow): Draft {
-  return { provider: r.provider, model: r.model ?? "", backend: r.backend, base_url: r.base_url, options: r.options ?? {}, fallback: null };
+  return { provider: r.provider, model: r.model ?? "", backend: r.backend, base_url: r.base_url, options: r.options ?? {}, fallback: r.fallback, account_id: r.account_id ?? undefined, backup_accounts: r.backup_accounts ?? [] };
 }
 
 // Defaults when switching provider: the local model recommended for this PC, the login backend for CLIs, the
@@ -81,8 +80,8 @@ function modelIds(provider: ProviderId, status: WorkerStatus | null) {
   return [...new Set([...live.map((m) => m.id), ...PROVIDERS[provider].curatedModels])];
 }
 
-export default function AgentSettings({ settings, status, commands, secrets }: {
-  settings: SettingsRow[]; status: WorkerStatus | null; commands: CommandItem[]; secrets: SecretStatus[];
+export default function AgentSettings({ settings, status, commands, accounts }: {
+  settings: SettingsRow[]; status: WorkerStatus | null; commands: CommandItem[]; accounts: AccountChoice[];
 }) {
   const router = useRouter();
   const toast = useToast();
@@ -129,29 +128,22 @@ export default function AgentSettings({ settings, status, commands, secrets }: {
         {!online && (
           <div className="notice" style={{ margin: "14px 0 0" }}>
             <Icon name="info" />
-            <div>Settings and API keys save without the worker, but testing, model lists and pulls need it running. On the worker machine:
+            <div>Settings save without the worker, but testing, model lists and pulls need it running. On the worker machine:
               <code className="mono"> yarn dev</code> or <code className="mono">npm run worker</code> (first-time setup: <span className="mono">apps/worker/README.md</span>).</div>
           </div>
         )}
       </div>
 
-      {/* status.mcp is missing (not just empty) only while the mcp migration isn't applied */}
-      <McpConnections mcp={status ? status.mcp : {}} cliStatus={status?.providers ?? {}} online={online} usedBy={cliUsers(settings)} commands={commands} send={send} now={now} />
-
-      <SecretsCard secrets={secrets} now={now} kind="email" />
-      <SecretsCard secrets={secrets} now={now} kind="notify" />
-      <SecretsCard secrets={secrets} now={now} kind="cloud" />
-
       {AGENTS.map((a) => {
         const row = settings.find((s) => s.agent === a.id);
-        return row ? <AgentCard key={a.id} agent={a} row={row} status={status} hw={hw} online={online} send={send} now={now} /> : null;
+        return row ? <AgentCard key={a.id} agent={a} row={row} accounts={accounts} status={status} hw={hw} online={online} send={send} now={now} /> : null;
       })}
 
       <div className="card" style={{ marginTop: 16 }}>
         <div className="card-head"><b>Recent worker commands</b></div>
-        {commands.length === 0 ? <p className="card-pad muted" style={{ margin: 0 }}>Nothing sent yet.</p> : (
+        {commands.filter((c) => !c.kind.startsWith("mcp_") && c.kind !== "cli_account").length === 0 ? <p className="card-pad muted" style={{ margin: 0 }}>Nothing sent yet.</p> : (
           <ul className="cmd-list">
-            {commands.map((c) => (
+            {commands.filter((c) => !c.kind.startsWith("mcp_") && c.kind !== "cli_account").map((c) => (
               <li key={c.id}>
                 <span className={`chip ${c.status === "done" ? "pub" : c.status === "error" ? "hidden" : "pending"}`}>{c.status}</span>
                 <b>{CMD_LABEL[c.kind] ?? c.kind}</b>
@@ -167,8 +159,8 @@ export default function AgentSettings({ settings, status, commands, secrets }: {
   );
 }
 
-function AgentCard({ agent, row, status, hw, online, send, now }: {
-  agent: (typeof AGENTS)[number]; row: SettingsRow; status: WorkerStatus | null; hw: Hardware | undefined;
+function AgentCard({ agent, row, accounts, status, hw, online, send, now }: {
+  agent: (typeof AGENTS)[number]; row: SettingsRow; accounts: AccountChoice[]; status: WorkerStatus | null; hw: Hardware | undefined;
   online: boolean; send: Send; now: number;
 }) {
   const toast = useToast();
@@ -180,7 +172,9 @@ function AgentCard({ agent, row, status, hw, online, send, now }: {
   const def = PROVIDERS[draft.provider];
   const mode = def.mode;
   const dirty = JSON.stringify(draft) !== JSON.stringify(fromRow(row));
-  const ps = status?.providers?.[draft.provider];
+  const account = accounts.find((a) => a.id === draft.account_id);
+  const observation = account?.status as { authenticated?: boolean; version?: string; checkedAt?: string; models?: ProviderStatus["models"] } | undefined;
+  const ps: ProviderStatus | undefined = account ? { available: account.enabled && !!observation?.authenticated, detail: observation?.version ?? "Check account in CLI Account Management.", checkedAt: observation?.checkedAt ?? "", models: observation?.models ?? [] } : status?.providers?.[draft.provider];
   const set = (patch: Partial<Draft>) => setDraft((d) => ({ ...d, ...patch }));
   const setOpt = (k: keyof AgentOptions, v: string, scale = 1) =>
     set({ options: { ...draft.options, [k]: v === "" ? undefined : Number(v) * scale } });
@@ -191,7 +185,7 @@ function AgentCard({ agent, row, status, hw, online, send, now }: {
     if (r.ok) { toast(`${agent.label} agent saved`); router.refresh(); } else setError(r.error);
   });
 
-  const ids = modelIds(draft.provider, status);
+  const ids = observation?.models?.length ? observation.models.map((model) => model.id) : modelIds(draft.provider, status);
   const installed = new Set((status?.providers?.ollama?.models ?? []).map((m) => m.id));
 
   return (
@@ -200,7 +194,7 @@ function AgentCard({ agent, row, status, hw, online, send, now }: {
         <div style={{ minWidth: 0 }}>
           <b style={{ fontSize: 16 }}>{agent.label}</b>
           <div className="faint" style={{ fontSize: 13 }}>{agent.job}</div>
-          {agent.usesUpwork && <span className="chip label plain" style={{ marginTop: 6 }}>Upwork: read-only tools · needs Upwork connected in Connections</span>}
+          {agent.usesUpwork && <span className="chip label plain" style={{ marginTop: 6 }}>Upwork: read-only tools · needs Upwork connected in CLI Account Management</span>}
         </div>
         <div className="row-flex" style={{ marginLeft: "auto", gap: 8 }}>
           {error && <span className="err">{error}</span>}
@@ -226,16 +220,28 @@ function AgentCard({ agent, row, status, hw, online, send, now }: {
         <p className="faint" style={{ margin: "-6px 0 0", fontSize: 13 }}>{MODES.find((m) => m.id === mode)?.blurb}</p>
 
         <div className="fields">
-          <div className="field">
+          {accounts.length === 0 && <div className="field">
             <label htmlFor={`prov-${agent.id}`}>Provider</label>
-            <select id={`prov-${agent.id}`} value={draft.provider} onChange={(e) => set(defaultsFor(e.target.value as ProviderId, hw))}>
+            <select id={`prov-${agent.id}`} value={draft.provider} onChange={(e) => set({ ...defaultsFor(e.target.value as ProviderId, hw), account_id: accounts.find((a) => a.enabled && a.provider === e.target.value)?.id })}>
               {providersFor(mode).map((p) => {
                 const noTools = agent.usesUpwork && p.id === "codex_cli"; // no verified read-only tool allowlist
                 return <option key={p.id} value={p.id} disabled={noTools}>{p.label}{noTools ? " (can't use Upwork tools)" : ""}</option>;
               })}
             </select>
-          </div>
+          </div>}
 
+          {accounts.length > 0 && <div className="field">
+            <label htmlFor={`account-${agent.id}`}>Primary account</label>
+            <select id={`account-${agent.id}`} value={draft.account_id ?? draft.provider} onChange={(e) => {
+              const account = accounts.find((a) => a.id === e.target.value);
+              if (!account) return;
+              set({ ...defaultsFor(account.provider as ProviderId, hw), account_id: account.id, fallback: null,
+                backup_accounts: draft.backup_accounts.filter((b) => b.account_id !== account.id) });
+            }}>
+              <option value="">Choose an account</option>
+              {accounts.filter((a) => a.enabled || a.id === draft.account_id).map((a) => <option key={a.id} value={a.id} disabled={!a.enabled}>{a.name}{!a.enabled ? " (disabled)" : ""}</option>)}
+            </select>
+          </div>}
           <div className="field">
             <label htmlFor={`model-${agent.id}`}>Model</label>
             <input id={`model-${agent.id}`} list={`models-${agent.id}`} value={draft.model}
@@ -248,6 +254,22 @@ function AgentCard({ agent, row, status, hw, online, send, now }: {
             </span>
           </div>
 
+          {accounts.length > 0 && <div className="field full">
+            <label>Secondary accounts</label>
+            {draft.backup_accounts.map((b, index) => <div className="row-flex" key={b.account_id} style={{ gap: 8, marginBottom: 8 }}>
+              <span>{accounts.find((a) => a.id === b.account_id)?.name ?? b.account_id}</span>
+              <input className="input" aria-label="Backup model" placeholder="Provider default" value={b.model} onChange={(e) =>
+                set({ backup_accounts: draft.backup_accounts.map((item, i) => i === index ? { ...item, model: e.target.value } : item) })} />
+              <button className="btn sm danger" onClick={() => set({ backup_accounts: draft.backup_accounts.filter((_, i) => i !== index) })}>Remove</button>
+            </div>)}
+            <select aria-label="Add backup account" value="" onChange={(e) => {
+              const a = accounts.find((item) => item.id === e.target.value);
+              if (a) set({ backup_accounts: [...draft.backup_accounts, { account_id: a.id, provider: a.provider as ProviderId, model: "", backend: "login" }] });
+            }}>
+              <option value="">+ Add backup</option>
+              {accounts.filter((a) => a.enabled && a.id !== draft.account_id && !draft.backup_accounts.some((b) => b.account_id === a.id)).map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+            </select>
+          </div>}
           {/* CLIs normally run on the subscription login, which needs no key. API key / Bedrock / Vertex billing is
               an advanced choice, so it stays hidden unless asked for or already selected. */}
           {def.backends && (draft.backend ?? "login") === "login" && !advanced && (
@@ -414,110 +436,14 @@ function AgentCard({ agent, row, status, hw, online, send, now }: {
 }
 
 // Green when the worker reports this provider ready (installed + logged in), red otherwise. Connecting happens in the
-// Connections section above, never on the agent card.
+// CLI Account Management page.
 function ConnectionSign({ ps, online, label }: { ps: ProviderStatus | undefined; online: boolean; label: string }) {
   const ok = online && !!ps?.available;
   const why = !online ? "Worker is offline" : !ps ? "Not checked yet" : ps.detail;
   return (
     <span className={`chip ${ok ? "pub" : "draft"}`} title={why}>
-      {ok ? "Connected" : `Not connected: connect ${label} in Connections above`}
+      {ok ? "Connected" : `Not connected: connect ${label} in CLI Account Management`}
     </span>
-  );
-}
-
-// Provider API keys and cloud credentials, stored encrypted in Supabase Vault. Write-only: the page only knows
-// whether each is set; saving replaces, Clear removes. The worker fetches the values itself.
-// Three separate cards share this component: "email" (Gmail watcher for Upwork emails), "notify" (Telegram draft alerts)
-// and "cloud" (provider API keys). The first two are always on; cloud is greyed while only the CLI mode is enabled.
-type CardKind = "email" | "notify" | "cloud";
-const CARD_TITLE: Record<CardKind, string> = { email: "Email: Gmail watcher", notify: "Notifications: Telegram", cloud: "API keys & credentials" };
-const CARD_BLURB: Record<CardKind, string> = {
-  email: "Reads your Gmail (read-only) for Upwork invitation and job emails, then checks and drafts those jobs first. Stored encrypted in Supabase Vault.",
-  notify: "Sends a Telegram message whenever a draft is made. Stored encrypted in Supabase Vault.",
-  cloud: "Stored encrypted in Supabase Vault. Only the worker can read them back; this page only shows whether each is set.",
-};
-function SecretsCard({ secrets, now, kind }: { secrets: SecretStatus[]; now: number; kind: CardKind }) {
-  const toast = useToast();
-  const router = useRouter();
-  const [values, setValues] = useState<Record<string, string>>({});
-  const [busy, setBusy] = useState("");
-  const isSet = (n: string) => secrets.find((s) => s.name === n);
-  const inCard = (g: string) => kind === "email" ? g === EMAIL_GROUP : kind === "notify" ? g === NOTIFY_GROUP : !INTEGRATION_GROUPS.includes(g);
-  const visible = SECRETS.filter((s) => !s.hidden && inCard(s.group));
-  const groups = [...new Set(visible.map((s) => s.group))];
-  const enabled = kind !== "cloud" || isModeEnabled("cloud"); // cloud keys only matter for cloud APIs / API-key billing, both switched off for now
-  const gmailOn = !!isSet("gmail_refresh_token")?.is_set;
-  const clientReady = !!isSet("gmail_client_id")?.is_set && !!isSet("gmail_client_secret")?.is_set;
-
-  const save = async (name: string, value: string, label: string) => {
-    setBusy(name);
-    const r = await setAgentSecret(name, value);
-    setBusy("");
-    if (!r.ok) return toast(r.error);
-    setValues((v) => ({ ...v, [name]: "" }));
-    toast(value ? `${label} saved` : `${label} cleared`);
-    router.refresh();
-  };
-
-  return (
-    <div className="card agent-card" data-disabled={!enabled || undefined}>
-      <div className="card-head" style={{ flexWrap: "wrap" }}>
-        <div>
-          <b style={{ fontSize: 16 }}>{CARD_TITLE[kind]} {!enabled && <span className="chip draft plain">Coming later</span>}</b>
-          <div className="faint" style={{ fontSize: 13 }}>{CARD_BLURB[kind]}</div>
-        </div>
-      </div>
-      {!enabled && (
-        <div className="card-pad" style={{ paddingBottom: 0 }}>
-          <div className="notice" style={{ margin: 0 }}><Icon name="info" /><div>{COMING_LATER} The CLI tools use the logins on the worker machine, so no keys are needed.</div></div>
-        </div>
-      )}
-      <fieldset disabled={!enabled} className="bare" onClick={enabled ? undefined : () => toast(COMING_LATER)}>
-      <div className="card-pad" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-        {groups.map((g) => (
-          <fieldset className="fieldset" key={g}><legend>{g}</legend>
-            <ul className="secret-list">
-              {visible.filter((s) => s.group === g).map((s) => {
-                const st = isSet(s.name);
-                const v = values[s.name] ?? "";
-                return (
-                  <li key={s.name}>
-                    <label htmlFor={`sec-${s.name}`}>
-                      <b>{s.label}</b>
-                      {st?.is_set ? <span className="chip pub plain">Set{st.updated_at ? ` · ${ago(st.updated_at, now)}` : ""}</span> : <span className="chip hidden plain">Not set</span>}
-                      {s.hint && <span className="hint">{s.hint}</span>}
-                    </label>
-                    <div className="row-flex" style={{ gap: 8 }}>
-                      <input id={`sec-${s.name}`} className="input" type={s.secret ? "password" : "text"} autoComplete="off" spellCheck={false}
-                        value={v} placeholder={st?.is_set ? (s.secret ? "•••••••• (enter a new value to replace)" : "Set — enter a new value to replace") : s.placeholder ?? ""}
-                        onChange={(e) => setValues((x) => ({ ...x, [s.name]: e.target.value }))}
-                        onKeyDown={(e) => { if (e.key === "Enter" && v.trim()) save(s.name, v, s.label); }} />
-                      <button className="btn sm primary" disabled={!v.trim() || busy === s.name} onClick={() => save(s.name, v, s.label)}>Save</button>
-                      {st?.is_set && <button className="btn sm ghost danger" disabled={busy === s.name} onClick={() => save(s.name, "", s.label)}>Clear</button>}
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </fieldset>
-        ))}
-        {kind === "email" && (
-          <div className="row-flex" style={{ gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-            {gmailOn ? <span className="chip pub plain">Connected</span> : <span className="chip hidden plain">Not connected</span>}
-            {clientReady
-              ? <a className="btn sm primary" href="/api/gmail/connect">{gmailOn ? "Reconnect Gmail" : "Connect Gmail"}</a>
-              : <button className="btn sm primary" disabled>Save client ID and secret first</button>}
-            {gmailOn && <button className="btn sm ghost danger" disabled={busy === "gmail_refresh_token"} onClick={() => save("gmail_refresh_token", "", "Gmail connection")}>Disconnect</button>}
-            <span className="hint">On the Google OAuth client, add &lt;this admin&apos;s URL&gt;/api/gmail/callback as an authorized redirect URI.</span>
-          </div>
-        )}
-        <p className="faint" style={{ margin: 0, fontSize: 13 }}>
-          The worker picks up changes on its next command or heartbeat (within ~30 s).
-          {kind === "cloud" && " Subscription CLIs (Claude Code, Codex, Antigravity CLI on the login backend) need no key here: they use the login stored on the worker machine."}
-        </p>
-      </div>
-      </fieldset>
-    </div>
   );
 }
 

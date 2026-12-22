@@ -56,7 +56,7 @@ export default function Shell({ email, badges, children }: { email: string; badg
                     <Icon name={g.icon} />{g.group}<Icon name="chev" className="i chev" />
                   </button>
                   <div className="nav-items"><div>
-                    {g.items.filter(([k]) => !(HOSTED && k === "agents")).map(([k, l]) => (
+                    {g.items.filter(([k]) => !(HOSTED && (k === "agents" || k === "cli-accounts"))).map(([k, l]) => (
                       <Link key={k} className="nav-link" href={`/${k}`} aria-current={seg === k ? "page" : undefined} tabIndex={isOpen ? 0 : -1}>
                         {l}{badges[k] ? <span className="dot">{badges[k]}</span> : null}
                       </Link>

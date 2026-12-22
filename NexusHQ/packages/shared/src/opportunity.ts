@@ -30,6 +30,10 @@ export interface OpportunityEvidence {
   prototype_evidence?: string;
   buying_intent?: string;
   product_type?: string;
+  interviewing?: number | null;    // clients already interviewing on this post
+  client_hire_rate?: number | null; // percent; null = new client
+  payment_verified?: boolean | null;
+  scope_clarity?: string;          // clear | vague | unrealistic
 }
 
 export interface ScoreContext {
@@ -58,63 +62,64 @@ export function parseCompetition(tier: unknown): { count: number | null; bucket:
   return { count, bucket, points };
 }
 
+// HIRE-CHANCE score (100): how likely THIS client invites the freelancer to interview or hires them. Skills are not
+// points; "can't do it at all" is a gate (niche_fit "off" → watchlist). Competition 25 · freshness 15 · buying intent 20 ·
+// client hires 25 · clear realistic scope 10 · Connects 5.
 export function scoreComponents(job: { published_date?: string | null; proposals_tier?: string | null }, e: OpportunityEvidence, now = Date.now()) {
-  const niche = (["core", "adjacent", "off"].includes(String(e.niche_fit)) ? e.niche_fit : "off") as NicheFit;
+  const niche = (["core", "adjacent", "off"].includes(String(e.niche_fit)) ? e.niche_fit : "adjacent") as NicheFit;
   const hasPrototype = Boolean(String(e.prototype_evidence ?? "").trim());
-  const intent = (["exceptional", "excellent", "good", "low"].includes(String(e.buying_intent)) ? e.buying_intent : "low") as BuyingIntent;
-  const founderScores: Record<string, number> = { solo_founder: 15, likely_founder: 13, owner: 11, team: 7, unknown: 5, agency: 2 };
-  const clientType = String(e.founder_evidence ?? "").trim() && Object.hasOwn(founderScores, String(e.client_type)) ? String(e.client_type) : "unknown";
-  const engagement = e.engagement === "flexible" ? 1 : e.engagement === "incompatible" ? 0 : 0.6;
+  const intent = (["exceptional", "excellent", "good", "low"].includes(String(e.buying_intent)) ? e.buying_intent : "good") as BuyingIntent;
+  const typePts: Record<string, number> = { solo_founder: 5, likely_founder: 5, owner: 5, team: 3, unknown: 2, agency: 0 };
+  const clientType = Object.hasOwn(typePts, String(e.client_type)) ? String(e.client_type) : "unknown";
   const age = job.published_date ? (now - Date.parse(job.published_date)) / 60000 : NaN;
   const minutes = Number.isFinite(age) && age >= 0 ? age : null;
   const cost = typeof e.connects_cost === "number" && Number.isInteger(e.connects_cost) && e.connects_cost >= 0 ? e.connects_cost : null;
   const competition = parseCompetition(job.proposals_tier);
-  const longTerm = pick(e.long_term, [1, 3, 5], 1);
+  const interviewing = typeof e.interviewing === "number" && e.interviewing >= 0 ? e.interviewing : 0;
+  const compBase = competition.count === null ? 10 : competition.count < 5 ? 25 : competition.count < 10 ? 21 : competition.count < 15 ? 16
+    : competition.count < 20 ? 11 : competition.count < 50 ? 5 : 0;
+  const hireRate = typeof e.client_hire_rate === "number" ? e.client_hire_rate : null;
   const components = {
-    niche: Math.max(0, ({ core: 20, adjacent: 10, off: 0 } as const)[niche] - (hasPrototype ? 0 : 5)),
-    buying_intent: ({ exceptional: 15, excellent: 11, good: 7, low: 2 } as const)[intent],
-    founder: Math.round(founderScores[clientType]! * engagement),
-    competition: competition.points,
-    technical_fit: ({ 0: 0, 10: 4, 15: 6, 20: 8, 25: 10 } as Record<number, number>)[pick(e.technical_fit, [0, 10, 15, 20, 25], 0)]!,
-    connects: cost === null ? 2 : cost <= 6 ? 10 : cost <= 10 ? 8 : cost <= 16 ? 3 : 0,
-    credibility: ({ 0: 0, 4: 2, 6: 3, 8: 4, 10: 5 } as Record<number, number>)[pick(e.credibility, [0, 4, 6, 8, 10], 4)]!,
-    freshness: minutes === null ? 2 : minutes < 30 ? 5 : minutes < 120 ? 4 : minutes < 360 ? 3 : minutes < 1440 ? 2 : 1,
-    repeat: Math.min(5, ({ 1: 1, 3: 2, 5: 3 } as Record<number, number>)[longTerm]! + (EVOLVING.has(String(e.product_type)) ? 2 : 0)),
+    competition: Math.max(0, compBase - (interviewing >= 5 ? 8 : interviewing >= 2 ? 4 : 0)),
+    freshness: minutes === null ? 5 : minutes < 30 ? 15 : minutes < 120 ? 12 : minutes < 360 ? 9 : minutes < 1440 ? 6 : 3,
+    buying_intent: ({ exceptional: 20, excellent: 15, good: 10, low: 4 } as const)[intent],
+    client: pick(e.credibility, [0, 4, 6, 8, 10], 4)
+      + (hireRate === null ? 3 : hireRate >= 60 ? 6 : hireRate >= 30 ? 4 : 1)
+      + (e.payment_verified === true ? 4 : e.payment_verified === false ? 1 : 2)
+      + typePts[clientType]!,
+    scope: e.scope_clarity === "clear" ? 10 : e.scope_clarity === "unrealistic" ? 0 : 5,
+    connects: cost === null ? 1 : cost <= 6 ? 5 : cost <= 10 ? 4 : cost <= 16 ? 2 : 0,
   };
   return { components, niche, hasPrototype, intent, clientType, minutes, cost, competition };
 }
 
 type Scored = ReturnType<typeof scoreComponents>;
 
-// Every DIAMOND requirement the job misses (empty = all gates pass).
+// What stops an 80+ job from being DIAMOND (empty = DIAMOND). Hiring facts only, never skills.
 export function diamondGaps(s: Scored, e: OpportunityEvidence, diamondMax: number): string[] {
   const gaps: string[] = [];
-  if (s.niche !== "core") gaps.push("not core niche");
-  if (!s.hasPrototype) gaps.push("no prototype evidence");
-  if (s.intent !== "excellent" && s.intent !== "exceptional") gaps.push("buying intent below excellent");
-  if (s.components.technical_fit < 8) gaps.push("technical fit below strong");
-  if (!["solo_founder", "likely_founder", "owner"].includes(s.clientType)) gaps.push("not a founder or small-business owner");
-  if (e.engagement !== "flexible") gaps.push("working arrangement not confirmed flexible");
-  if (pick(e.credibility, [0, 4, 6, 8, 10], 4) < 6) gaps.push("credibility below 6");
+  if (e.engagement === "incompatible") gaps.push("working arrangement incompatible");
+  if (pick(e.credibility, [0, 4, 6, 8, 10], 4) < 6) gaps.push("client credibility below 6");
   if (s.cost === null) gaps.push("Connects cost unknown");
   else if (s.cost > diamondMax) gaps.push(`Connects ${s.cost} above ${diamondMax}`);
-  if (s.competition.count === null || s.competition.count >= 15) gaps.push("competition not under 15");
   if (e.can_apply !== true) gaps.push("application eligibility unconfirmed");
   return gaps;
 }
 
+// DIAMOND 80+ · GOLD 65+ · SILVER 50+ (all drafted and notified) · watchlist below 50 or impossible work.
 export function tierFor(score: number, niche: NicheFit, gaps: string[]): Tier {
   if (niche === "off") return "watchlist";
-  if (score >= 85 && gaps.length === 0) return "diamond";
-  if (score >= 75) return "gold";
-  if (score >= 60) return "silver";
+  if (score >= 80 && gaps.length === 0) return "diamond";
+  if (score >= 65) return "gold";
+  if (score >= 50) return "silver";
   return "watchlist";
 }
 
+// Base cap for everything; GOLD/DIAMOND (65+) may cost up to diamondMax. Above that: defer.
 export function connectsDecision(cost: number | null, tier: Tier, maxBase: number = CONNECTS_DEFAULTS.maxBase, diamondMax: number = CONNECTS_DEFAULTS.diamondMax): ConnectsDecision {
   if (cost === null) return "hold";
   if (cost <= maxBase) return "ok";
-  if (tier === "diamond" && cost <= diamondMax) return "over_cap";
+  if ((tier === "diamond" || tier === "gold") && cost <= diamondMax) return "ok";
   return "defer";
 }
 
@@ -147,7 +152,7 @@ export function evaluateOpportunity(job: { published_date?: string | null; propo
     score, tier, components: s.components, niche_fit: s.niche, buying_intent: s.intent, client_type: s.clientType,
     minutes: s.minutes, connects_cost: s.cost, competition_bucket: s.competition.bucket, connects_decision: decision,
     over_cap: decision === "over_cap", boost: decision === "ok" || decision === "over_cap" ? boost : null, boost_note: note,
-    diamond_gaps: score >= 85 && tier !== "diamond" ? gaps : [],
+    diamond_gaps: score >= 80 && tier !== "diamond" ? gaps : [],
   };
 }
 

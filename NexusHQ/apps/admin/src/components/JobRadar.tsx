@@ -223,9 +223,9 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
     return at.length ? at[at.length - 1] : null;
   }, [list]);
 
-  const findJobs = () => start(async () => {
+  const findJobs = (fresh = false) => start(async () => {
     if (invalidRange) { toast("The end date must be on or after the start date"); return; }
-    const r = await queueCommand("run_now", { focus,
+    const r = await queueCommand("run_now", { focus, fresh,
       ...(timeField === "posted" ? { posted_after: window.after, posted_before: window.before } : {}),
     });
     if (r.ok) { toast("Finding jobs… this takes a few minutes"); router.refresh(); } else toast(r.error);
@@ -281,10 +281,11 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
         {<div className="actions">
           <input className="input" style={{ minWidth: 220 }} placeholder="Focus (optional), e.g. Next.js dashboards" value={focus}
             onChange={(e) => setFocus(e.target.value)} disabled={running} />
-          <button className="btn primary" onClick={findJobs} disabled={!online || running || busy || needsMigration || invalidRange}
+          <button className="btn primary" onClick={() => findJobs()} disabled={!online || running || busy || needsMigration || invalidRange}
             title={!online ? "The worker is offline" : running ? "A run is in progress" : ""}>
             <Icon name="search" /> {running ? "Finding jobs…" : "Find jobs"}
           </button>
+          <button className="btn" onClick={() => findJobs(true)} disabled={!online || running || busy || needsMigration || invalidRange}>Fresh search</button>
         </div>}
       </div>
 
@@ -345,6 +346,7 @@ export default function JobRadar({ jobs, runs, pending, online, needsMigration, 
               </button>
             )}
             <span className="faint">{ago(run.started_at)}{run.focus ? ` · focus "${run.focus}"` : ""}</span>
+            {run.counts?.sessionTarget != null && <span className="chip pub plain">Scout {run.counts.sessionAccepted ?? 0}/{run.counts.sessionTarget}</span>}
             {["found", "new", "gated_out", "filtered_out", "shortlisted", "drafted"].map((k) => run.counts?.[k] != null && (
               <span key={k} className="chip plain">{k.replace("_", " ")} {run.counts[k]}</span>
             ))}

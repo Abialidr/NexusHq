@@ -9,6 +9,7 @@ import { MCP_SERVERS, PROVIDERS, type AgentConfig, type Backend, type McpServerI
 import { parseAndValidate, type Schema } from "../json.ts";
 import { childEnv, inTempDir, resolveCommand, run, type Resolved } from "../proc.ts";
 import { getSecret } from "../secrets.ts";
+import { agyProfileHome, withAgyProfile } from "../agy-profile.ts";
 import { timeoutOf, type Adapter, type CallResult } from "./types.ts";
 
 const ALL_CLAUDE_AUTH = [
@@ -194,17 +195,17 @@ const AGY_MAX_PROMPT = 24_000;
 
 // The installer adds %LOCALAPPDATA%\agy\bin to the *user* PATH, which a worker started before the install
 // doesn't see yet, so fall back to that location.
-export function agyCommand(): Resolved | null {
+export function agyCommand(accountId?: string): Resolved | null {
   const found = resolveCommand("agy");
-  if (found) return found;
+  if (found) return withAgyProfile(found, accountId);
   const local = process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, "agy", "bin", "agy.exe");
-  return local && existsSync(local) ? { file: local, prefix: [] } : null;
+  return local && existsSync(local) ? withAgyProfile({ file: local, prefix: [] }, accountId) : null;
 }
 
 // Adds "mcp(<server>/<tool>)" allow rules to agy's CLI settings (~/.gemini/antigravity-cli/settings.json,
 // permissions.allow) so headless runs may call these tools. Only ever called with read-only tools; existing rules kept.
-export function ensureAgyAllowed(server: string, tools: readonly string[]) {
-  const file = path.join(os.homedir(), ".gemini", "antigravity-cli", "settings.json");
+export function ensureAgyAllowed(server: string, tools: readonly string[], accountId?: string) {
+  const file = path.join(agyProfileHome(accountId), ".gemini", "antigravity-cli", "settings.json");
   let settings: { permissions?: { allow?: string[] } } & Record<string, unknown> = {};
   try { settings = JSON.parse(readFileSync(file, "utf8") || "{}"); } catch { /* missing or empty: start fresh */ }
   const allow = new Set(settings.permissions?.allow ?? []);
@@ -221,10 +222,10 @@ const agyEnv = () => childEnv(["GEMINI_API_KEY", "GOOGLE_API_KEY", "ANTIGRAVITY_
 
 export const agyCli: Adapter = {
   id: "agy_cli",
-  check: () => versionCheck("agy", "Antigravity CLI", agyCommand()),
+  check: (cfg) => versionCheck("agy", "Antigravity CLI", agyCommand(cfg.account_id)),
   // `agy models` prints "<id>\t<label>" per line for the signed-in account.
-  async listModels() {
-    const cmd = agyCommand();
+  async listModels(cfg) {
+    const cmd = agyCommand(cfg.account_id);
     if (!cmd) return PROVIDERS.agy_cli.curatedModels.map((id) => ({ id }));
     const r = await run(cmd, ["models"], { timeoutMs: 60_000, env: agyEnv() });
     const models = r.stdout.split(/\r?\n/).map((l) => l.split("\t")).filter((p) => p.length >= 2 && /^[\w.:-]+$/.test(p[0].trim()))
@@ -233,11 +234,11 @@ export const agyCli: Adapter = {
   },
   async complete<T>(prompt: string, schema: Schema, cfg: AgentConfig, opts: { signal?: AbortSignal } = {}): Promise<CallResult<T>> {
     if (prompt.length > AGY_MAX_PROMPT) throw new Error(`Prompt too long for Antigravity CLI (${prompt.length} > ${AGY_MAX_PROMPT} chars)`);
-    const cmd = agyCommand();
+    const cmd = agyCommand(cfg.account_id);
     if (!cmd) throw new Error("`agy` not found. See the setup steps for Antigravity CLI.");
     // Headless agy auto-denies every MCP tool without an allow rule (verified 1.4.6), so agent mode = allow rules for
     // exactly the listed tools; writes have none and stay denied.
-    if (cfg.mcp) for (const s of [cfg.mcp, ...(cfg.mcp.extra ?? [])]) ensureAgyAllowed(s.server, s.allow);
+    if (cfg.mcp) for (const s of [cfg.mcp, ...(cfg.mcp.extra ?? [])]) ensureAgyAllowed(s.server, s.allow, cfg.account_id);
     const args = [
       "-p", prompt, "--output-format", "json", "--json-schema", JSON.stringify(schema),
       "--disable-slash-commands", "--sandbox",

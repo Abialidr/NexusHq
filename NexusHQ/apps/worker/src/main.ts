@@ -93,8 +93,11 @@ async function waitForLogin() {
 // concurrently's {@} passthrough shell-escapes the value (`--find-jobs\=react`), hence the backslash unescaping.
 const ARGS = process.argv.slice(2).map((a) => a.replace(/\\(.)/g, "$1"));
 const flag = (name: string) => {
-  const a = ARGS.find((x) => x === `--${name}` || x.startsWith(`--${name}=`));
-  return a === undefined ? null : a.slice(name.length + 3).trim();
+  const matches = ARGS.flatMap((x, index) => x === `--${name}` || x.startsWith(`--${name}=`) ? [index] : []);
+  const index = matches.at(-1);
+  if (index === undefined) return null;
+  const a = ARGS[index];
+  return a === `--${name}` ? (ARGS[index + 1] && !ARGS[index + 1].startsWith("--") ? ARGS[index + 1] : "") : a.slice(name.length + 3).trim();
 };
 const numFlag = (name: string) => {
   const v = flag(name);
@@ -107,7 +110,7 @@ const findJobs = flag("find-jobs")?.slice(0, 200) ?? null;
 // --hours=H caps the scout's search time (default 10), --progress=M sets the progress-report interval in minutes
 // (default 2), --gold=N keeps the scout searching past --listings until N GOLD jobs are saved (or the time cap), --classic-search uses the old one-shot search rounds instead of the scout.
 const findLimits = {
-  maxJobs: numFlag("listings"), shortlistPercent: numFlag("shortlist"), hours: numFlag("hours"), progressMin: numFlag("progress"), gold: numFlag("gold"),
+  maxJobs: numFlag("listing") ?? numFlag("listings"), fresh: flag("fresh") !== null, shortlistPercent: numFlag("shortlist"), hours: numFlag("hours"), progressMin: numFlag("progress"), gold: numFlag("gold"),
   classicSearch: flag("classic-search") !== null,
 };
 // --estimate=H and --repeat=H override the Search agent's "Run time estimate" and "Repeat every" from the admin.
@@ -150,8 +153,10 @@ async function findJobsNow(supabase: SupabaseClient, status: Status, focus: stri
   const sizes = [findLimits.maxJobs && `${findLimits.maxJobs} listings`, findLimits.shortlistPercent && `shortlist ${findLimits.shortlistPercent}%`];
   log(`→ find jobs (--find-jobs)${focus ? ` focus "${focus}"` : ""}${sizes.some(Boolean) ? ` · ${sizes.filter(Boolean).join(", ")}` : ""}`);
   log("checking CLIs and the Upwork MCP first…");
-  if (!(await checkConnections(supabase, status))) {
-    log("✗ find jobs skipped: fix the connections above (admin → AI agents → Connections), then restart");
+  const connected = await checkConnections(supabase, status);
+  const { data: accounts } = await supabase.from("cli_accounts").select("id").limit(1);
+  if (!connected && !accounts?.length) {
+    log("✗ find jobs skipped: fix the connections above (admin → CLI Account Management), then restart");
     return;
   }
   const beat = setInterval(() => { status.save().catch(() => {}); }, HEARTBEAT_MS);
@@ -318,7 +323,7 @@ async function autoRunIfDue(supabase: SupabaseClient, status: Status): Promise<b
   const beat = setInterval(() => { status.save().catch(() => {}); }, HEARTBEAT_MS);
   try {
     await syncSecrets(supabase);
-    const r = await runFindJobs(supabase, findJobs ?? "", { ...findLimits, onLog: (line) => console.log(`  ${line}`) });
+    const r = await runFindJobs(supabase, findJobs ?? "", { ...findLimits, fresh: false, onLog: (line) => console.log(`  ${line}`) });
     log(`✓ auto-repeat run ${r.run_id}: ${r.new} saved, ${r.shortlisted} shortlisted, ${r.drafted} drafted`);
   } catch (e) {
     log(`✗ auto-repeat run: ${(e as Error).message}`); // the failed run's finish time starts the next slot + gap

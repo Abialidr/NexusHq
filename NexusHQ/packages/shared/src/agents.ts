@@ -73,6 +73,7 @@ export const COST_LIMITS = { min: 0.1, max: 50 };
 export const INSTRUCTIONS_MAX = 2000;
 
 export interface ProviderChoice {
+  account_id?: string;
   provider: ProviderId;
   model: string;          // "" = the provider's own default
   backend?: Backend | null;
@@ -83,6 +84,7 @@ export interface AgentConfig extends ProviderChoice {
   agent: AgentId;
   options: AgentOptions;
   fallback?: ProviderChoice | null;
+  backup_accounts?: ProviderChoice[];
   // Set by the pipeline, never by the admin: lets this one call use an MCP server's listed tools ("agent mode").
   // Without it a CLI call runs with no MCP tools at all.
   // `extra` adds more servers whose listed tools are allowed too (the scout uses Upwork plus NexusHQ's own server).

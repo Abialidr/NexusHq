@@ -4,7 +4,7 @@
 // Verified with claude 2.1.308, codex 0.163.0 and agy 1.4.4 (`<cli> mcp --help`).
 import type { ProviderId } from "./agents.ts";
 
-export const MCP_SERVER_IDS = ["upwork"] as const;
+export const MCP_SERVER_IDS = ["upwork", "supabase"] as const;
 export type McpServerId = (typeof MCP_SERVER_IDS)[number];
 
 export interface McpServerDef {
@@ -17,6 +17,13 @@ export interface McpServerDef {
 }
 
 export const MCP_SERVERS: Record<McpServerId, McpServerDef> = {
+  supabase: {
+    id: "supabase",
+    label: "Supabase MCP",
+    short: "Supabase",
+    url: "https://mcp.supabase.com/mcp",
+    description: "Read-only MCP access to the configured NexusHQ Supabase project.",
+  },
   upwork: {
     id: "upwork",
     label: "Upwork (official)",
@@ -63,7 +70,7 @@ export const MCP_CLI_CAPS: Record<McpCli, McpCliCaps> = {
     label: "Antigravity",
     canLogin: false,
     reportsAuth: true, // read from agy's token file, see worker mcp.ts agySignedIn
-    loginHint: "Not signed in yet: agy has no login command, so open agy in a terminal, type /mcp and sign in to upwork.",
+    loginHint: "Not signed in yet: agy has no login command, so open agy in a terminal, type /mcp and sign in to the server.",
   },
 };
 

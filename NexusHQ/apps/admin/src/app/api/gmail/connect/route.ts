@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
   const client = (data ?? {}) as { gmail_client_id?: string; gmail_client_secret?: string };
   const clientId = client.gmail_client_id;
   if (!clientId || !client.gmail_client_secret) {
-    return NextResponse.redirect(new URL("/agents?gmail=missing-client", req.url));
+    return NextResponse.redirect(new URL("/site?gmail=missing-client", req.url));
   }
   const state = randomBytes(24).toString("base64url");
   const url = new URL("https://accounts.google.com/o/oauth2/v2/auth");

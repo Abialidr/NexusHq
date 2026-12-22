@@ -240,6 +240,29 @@ export async function saveAgentSettings(agent: string, values: Values): Promise<
     if (c.provider === main.provider && c.model === main.model) return { ok: false, error: "Fallback is the same as the main choice." };
     fallback = c;
   }
+  const accountId = str(values.account_id);
+  const rawBackups = Array.isArray(values.backup_accounts) ? values.backup_accounts : [];
+  const backups: ProviderChoice[] = [];
+  const ids = new Set<string>();
+  const accountDb = await createClient();
+  if (accountId || rawBackups.length > 0) {
+    if (!accountId) return { ok: false, error: "Choose a primary account." };
+    const { data, error } = await accountDb.from("cli_accounts").select("id,provider,enabled");
+    if (error) return fail(error);
+    const primary = data.find((a) => a.id === accountId);
+    if (!primary || primary.provider !== main.provider) return { ok: false, error: "Invalid primary account." };
+    ids.add(accountId);
+    for (const raw of rawBackups) {
+      const b = raw as Values;
+      const id = str(b.account_id);
+      const row = data.find((a) => a.id === id);
+      if (!row || ids.has(id)) return { ok: false, error: "Invalid or duplicate backup account." };
+      const choice = providerChoice({ ...b, provider: row.provider, backend: "login" });
+      if (typeof choice === "string") return { ok: false, error: choice };
+      backups.push({ ...choice, account_id: id });
+      ids.add(id);
+    }
+  }
   const o = (values.options ?? {}) as Values;
   const options = {
     temperature: numOpt(o.temperature, 0, 2),
@@ -268,9 +291,11 @@ export async function saveAgentSettings(agent: string, values: Values): Promise<
   }
   const supabase = await createClient();
   const { error } = await supabase.from("agent_settings").upsert({
-    agent: agent as AgentId, ...main, options: JSON.parse(JSON.stringify(options)) as Json, fallback: fallback as unknown as Json,
+    agent: agent as AgentId, ...main, ...(accountId ? { account_id: accountId, backup_accounts: backups as unknown as Json } : {}), options: JSON.parse(JSON.stringify(options)) as Json, fallback: fallback as unknown as Json,
   });
   revalidatePath("/agents");
+  revalidatePath("/cli-accounts");
+  revalidatePath("/site");
   return fail(error);
 }
 
@@ -287,10 +312,44 @@ export async function setAgentSecret(name: string, value: string): Promise<Actio
   const supabase = await createClient();
   const { error } = await supabase.rpc("set_agent_secret", { p_name: name, p_value: v });
   revalidatePath("/agents");
+  revalidatePath("/cli-accounts");
+  revalidatePath("/site");
   return fail(error);
 }
 
-const LOCAL_ONLY_COMMANDS: CommandKind[] = ["test_agent", "refresh_models", "pull_model", "mcp_check", "mcp_add", "mcp_login", "mcp_remove"];
+export async function saveCliAccount(name: string): Promise<ActionResult> {
+  await requireAdmin();
+  if (HOSTED) return { ok: false, error: HOSTED_ONLY_LOCAL };
+  const label = name.trim();
+  if (!label || label.length > 80) return { ok: false, error: "Enter an account name (up to 80 characters)." };
+  const supabase = await createClient();
+  const { error } = await supabase.from("cli_accounts").insert({ provider: "agy_cli", name: label });
+  revalidatePath("/cli-accounts");
+  return fail(error);
+}
+
+export async function removeCliAccount(id: string): Promise<ActionResult> {
+  await requireAdmin();
+  if (HOSTED) return { ok: false, error: HOSTED_ONLY_LOCAL };
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("agent_settings").select("account_id,backup_accounts");
+  if (error) return fail(error);
+  if (data.some((r) => r.account_id === id || (Array.isArray(r.backup_accounts) && r.backup_accounts.some((b) => b && typeof b === "object" && !Array.isArray(b) && b.account_id === id)))) return { ok: false, error: "Reassign agents before removing this account." };
+  const result = await supabase.from("cli_accounts").delete().eq("id", id).eq("is_default", false);
+  revalidatePath("/cli-accounts");
+  return fail(result.error);
+}
+
+export async function setCliAccountEnabled(id: string, enabled: boolean): Promise<ActionResult> {
+  await requireAdmin();
+  if (HOSTED) return { ok: false, error: HOSTED_ONLY_LOCAL };
+  const supabase = await createClient();
+  const { error } = await supabase.from("cli_accounts").update({ enabled }).eq("id", id);
+  revalidatePath("/cli-accounts");
+  return fail(error);
+}
+
+const LOCAL_ONLY_COMMANDS: CommandKind[] = ["cli_account", "test_agent", "refresh_models", "pull_model", "mcp_check", "mcp_add", "mcp_login", "mcp_remove"];
 
 // Admin -> worker request. Only the kinds the v1 worker handles can be queued from the UI.
 export async function queueCommand(kind: string, payload: Values = {}): Promise<ActionResult> {
@@ -300,7 +359,15 @@ export async function queueCommand(kind: string, payload: Values = {}): Promise<
   if (HOSTED && LOCAL_ONLY_COMMANDS.includes(kind as CommandKind)) return { ok: false, error: HOSTED_ONLY_LOCAL };
   if (!V1_COMMANDS.includes(kind as CommandKind)) return { ok: false, error: "Unknown command." };
   let clean: Values = {};
-  if (kind === "test_agent") {
+  if (kind === "cli_account") {
+    const action = str(payload.action);
+    const accountId = str(payload.account_id);
+    if (!["check", "login", "mcp_add", "mcp_login", "mcp_remove"].includes(action)) return { ok: false, error: "Unknown CLI action." };
+    if (accountId && !/^(agy_cli|claude_cli|codex_cli|[0-9a-f-]{36})$/.test(accountId)) return { ok: false, error: "Invalid account." };
+    if (!accountId && action !== "check") return { ok: false, error: "Choose an account." };
+    if (action.startsWith("mcp_") && !isMcpServerId(payload.server)) return { ok: false, error: "Unknown MCP server." };
+    clean = { action, ...(accountId ? { account_id: accountId } : {}), ...(isMcpServerId(payload.server) ? { server: payload.server } : {}) };
+  } else if (kind === "test_agent") {
     if (!AGENT_IDS.includes(payload.agent as AgentId)) return { ok: false, error: "Unknown agent." };
     clean = { agent: payload.agent };
   } else if (kind === "refresh_models") {
@@ -323,7 +390,7 @@ export async function queueCommand(kind: string, payload: Values = {}): Promise<
     if (after && before && Date.parse(String(after)) >= Date.parse(String(before))) {
       return { ok: false, error: "The end date must be after the start date." };
     }
-    clean = { focus: str(payload.focus).slice(0, 200),
+    clean = { focus: str(payload.focus).slice(0, 200), ...(payload.fresh === true ? { fresh: true } : {}),
       ...(after ? { posted_after: new Date(String(after)).toISOString() } : {}),
       ...(before ? { posted_before: new Date(String(before)).toISOString() } : {}),
     };
@@ -352,6 +419,8 @@ export async function queueCommand(kind: string, payload: Values = {}): Promise<
   const supabase = await createClient();
   const { data, error } = await supabase.from("commands").insert({ kind, payload: clean as Json }).select("id").single();
   revalidatePath("/agents");
+  revalidatePath("/cli-accounts");
+  revalidatePath("/site");
   revalidatePath("/jobs");
   return error ? fail(error) : { ok: true, id: data.id };
 }

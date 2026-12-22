@@ -7,6 +7,7 @@ import {
 } from "@nexushq/shared";
 import { adapterFor } from "./adapters/index.ts";
 import { mcpStatus } from "./mcp.ts";
+import { refreshCliAccounts } from "./cli-accounts.ts";
 
 export interface StatusRow {
   worker_name: string;
@@ -31,6 +32,8 @@ export class Status {
 
   // Until migration 20261023120000 is applied there is no worker_status.mcp column; keep working without it.
   private hasMcpColumn = true;
+  private lastAccountRefresh = 0;
+  private refreshingAccounts = false;
 
   async load() {
     let { data, error } = await this.supabase.from("worker_status").select("providers, tests, mcp").eq("id", 1).maybeSingle();
@@ -43,6 +46,11 @@ export class Status {
 
   async save() {
     this.row.last_seen_at = new Date().toISOString();
+    if (!this.refreshingAccounts && Date.now() - this.lastAccountRefresh > 300_000) {
+      this.refreshingAccounts = true;
+      this.lastAccountRefresh = Date.now();
+      void refreshCliAccounts(this.supabase).catch(() => undefined).finally(() => { this.refreshingAccounts = false; });
+    }
     const { mcp, ...rest } = this.row;
     let { error } = await this.supabase.from("worker_status").upsert({ id: 1, ...rest, ...(this.hasMcpColumn ? { mcp } : {}) });
     if (error && this.hasMcpColumn && /mcp/.test(error.message)) {
@@ -89,6 +97,7 @@ export class Status {
     // Only providers this version enables (the CLIs); the rest are switched off in the admin.
     const ids = PROVIDER_IDS.filter(isProviderEnabled);
     await Promise.all(ids.map((id) => this.refreshProvider(id, configs.find((c) => c.provider === id))));
+    await refreshCliAccounts(this.supabase);
   }
 
   setTest(agent: AgentId, test: AgentTest) {

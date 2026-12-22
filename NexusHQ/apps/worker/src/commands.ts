@@ -6,6 +6,7 @@ import {
   type CommandKind, type McpCli, type McpServerId,
 } from "@nexushq/shared";
 import { adapterFor } from "./adapters/index.ts";
+import { manageCliAccount } from "./cli-accounts.ts";
 import { ollamaPull } from "./adapters/local.ts";
 import { loadAgentConfigs } from "./agents.ts";
 import { discussJob } from "./job-chat.ts";
@@ -71,6 +72,7 @@ const handlers: Partial<Record<CommandKind, (p: Record<string, unknown>, ctx: Ct
 
   // MCP connections (admin → Connections). Each action ends by re-checking that CLI × server, so the admin always
   // shows what the CLI itself reports.
+  async cli_account(p, { supabase }) { return manageCliAccount(supabase, p); },
   async mcp_check(p, { status }) {
     return status.refreshMcp(isMcpCli(p.cli) ? p.cli : undefined, isMcpServerId(p.server) ? p.server : undefined);
   },
@@ -106,7 +108,7 @@ const handlers: Partial<Record<CommandKind, (p: Record<string, unknown>, ctx: Ct
     }
     if (after && before && Date.parse(after) >= Date.parse(before)) throw new Error("Posting date range must end after it starts");
     return runFindJobs(supabase, typeof p.focus === "string" ? p.focus.trim().slice(0, 200) : "", {
-      postedAfter: after, postedBefore: before,
+      postedAfter: after, postedBefore: before, fresh: p.fresh === true,
     });
   },
 

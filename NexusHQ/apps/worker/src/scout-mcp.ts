@@ -4,7 +4,6 @@
 // The agent reads the portfolio piece by piece, keeps a daily scratchpad, and records every decision here:
 // accept_job saves a job, reject_job remembers a reject (never shown as a job). Upwork stays a separate, read-only server.
 import http from "node:http";
-import { notify, esc } from "./notify.ts";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { PRODUCT_TYPES, evaluateOpportunity, matchesJobTime } from "@nexushq/shared";
 import type { BudgetConfidence, Gates, JobSummary, OpportunityEvidence, ScoreContext } from "@nexushq/shared";
@@ -21,6 +20,7 @@ type Section = (typeof SECTIONS)[number];
 export interface ScoutRun {
   supabase: SupabaseClient;
   runId: string;
+  sessionId?: string;
   target: number;
   goldTarget: number;   // keep searching past target until this many GOLD jobs (why starts with "GOLD:")
   postedAfter?: string;
@@ -37,7 +37,9 @@ export interface ScoutRun {
 let current: ScoutRun | null = null;
 export const setScoutRun = (run: ScoutRun | null) => { current = run; };
 
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+const scratchpad = (r: ScoutRun) => r.sessionId ? r.supabase.from("scout_session_scratchpad") : r.supabase.from("search_scratchpad");
+const scratchScope = (r: ScoutRun) => r.sessionId ? { session_id: r.sessionId } : { day: today() };
 const text = (v: unknown) => ({ content: [{ type: "text", text: typeof v === "string" ? v : JSON.stringify(v) }] });
 const fail = (msg: string) => ({ ...text(msg), isError: true });
 const s = { type: "string" } as const;
@@ -64,6 +66,7 @@ function scoreOpportunity(job: JobSummary, evidence: Record<string, any>, ctx: S
     prototype_evidence: text(evidence.prototype_evidence), ai_tool: text(evidence.ai_tool) || undefined,
     intent_signals: Array.isArray(evidence.intent_signals) ? evidence.intent_signals.map(String).slice(0, 8) : [],
     product_type: text(evidence.product_type) || "other",
+    payment_verified: typeof evidence.payment_verified === "boolean" ? evidence.payment_verified : null,
     interview_angle: text(evidence.interview_angle), question: text(evidence.question), first_milestone: text(evidence.first_milestone),
     engagement: evidence.engagement === "flexible" ? "flexible" : evidence.engagement === "incompatible" ? "incompatible" : "unclear",
     engagement_evidence: text(evidence.engagement_evidence), discovered_at: new Date().toISOString(),
@@ -94,10 +97,10 @@ const TOOLS: { name: string; description: string; inputSchema: unknown; run: (a:
       .select("role, company, place, employment_type, start_label, end_label, summary, highlights, skills").eq("status", "published").order("sort_order")).data },
   { name: "scratchpad_read", description: "Today's scratchpad (your working memory): fit_card, searches, notes, lessons. If today has no fit_card, the latest earlier one is returned with its date.",
     inputSchema: schema({ section: { ...s, enum: [...SECTIONS] } }), run: async (a, r) => {
-      let q = r.supabase.from("search_scratchpad").select("day, section, body, updated_at").eq("day", today());
+      let q = scratchpad(r).select("section, body, updated_at").match(scratchScope(r));
       if (a.section) q = q.eq("section", a.section);
       const rows = (await q).data ?? [];
-      if ((!a.section || a.section === "fit_card") && !rows.some((x) => x.section === "fit_card")) {
+      if (!r.sessionId && (!a.section || a.section === "fit_card") && !rows.some((x) => x.section === "fit_card")) {
         const { data: old } = await r.supabase.from("search_scratchpad").select("day, section, body, updated_at")
           .eq("section", "fit_card").order("day", { ascending: false }).limit(1);
         if (old?.length) rows.push({ ...old[0], section: `fit_card (from ${old[0].day}; refresh it if your portfolio may have changed)` });
@@ -112,10 +115,10 @@ const TOOLS: { name: string; description: string; inputSchema: unknown; run: (a:
       const mode = a.mode ?? (section === "fit_card" || section === "lessons" ? "replace" : "append");
       let body = String(a.text ?? "");
       if (mode === "append") {
-        const { data } = await r.supabase.from("search_scratchpad").select("body").eq("day", today()).eq("section", section).maybeSingle();
+        const { data } = await scratchpad(r).select("body").match(scratchScope(r)).eq("section", section).maybeSingle();
         body = [data?.body, `${new Date().toISOString().slice(11, 16)} ${body}`].filter(Boolean).join("\n").slice(-40_000);
       }
-      const { error } = await r.supabase.from("search_scratchpad").upsert({ day: today(), section, body, updated_at: new Date().toISOString() });
+      const { error } = await scratchpad(r).upsert({ ...scratchScope(r), section, body, updated_at: new Date().toISOString() });
       return error ? fail(error.message) : `saved (${section}, ${body.length} chars)`;
     } },
   { name: "get_lessons", description: "What past runs taught: every past search with how its jobs ended up (accepted, Claude shortlisted, you bid, you skipped, rejected), the latest reasons, what the freelancer actually proposed on Upwork, and earlier days' lessons. Read before planning searches.",
@@ -127,7 +130,13 @@ const TOOLS: { name: string; description: string; inputSchema: unknown; run: (a:
       const query = String(a.query ?? "").trim().toLowerCase();
       const category = query === "smart_search most_recent" ? "fresh" : query === "smart_search best_match" ? "best_match" : ["productive", "standard", "low_yield", "exploratory"].includes(a.category) ? a.category : "standard";
       const cooldown = category === "fresh" ? 5 : category === "productive" ? 20 : category === "low_yield" ? 240 : category === "exploratory" ? 360 : 60;
-      const { data: recent, error: recentError } = await r.supabase.from("job_searches").select("created_at").eq("query", query).gte("created_at", new Date(Date.now() - cooldown * 60_000).toISOString()).limit(1);
+      let recentQuery = r.supabase.from("job_searches").select("created_at").eq("query", query).gte("created_at", new Date(Date.now() - cooldown * 60_000).toISOString());
+      if (r.sessionId) {
+        const { data: runs, error } = await r.supabase.from("job_runs").select("id").eq("scout_session_id", r.sessionId);
+        if (error) return fail(error.message);
+        recentQuery = recentQuery.in("run_id", (runs ?? []).map((run) => run.id));
+      }
+      const { data: recent, error: recentError } = await recentQuery.limit(1);
       if (recentError) return fail(recentError.message);
       if (recent?.length) return fail(`Search cooldown of ${cooldown} minutes is active for "${query}". Choose another due search.`);
       const { data, error } = await r.supabase.from("job_searches").insert({ run_id: r.runId, query, why: a.why ?? "" }).select("id").single();
@@ -149,6 +158,10 @@ const TOOLS: { name: string; description: string; inputSchema: unknown; run: (a:
     inputSchema: schema({ search_id: s, job: JOB, why: s, proof: { type: "array", items: s }, client: CLIENT, opportunity: schema({ technical_fit: { type: "number", enum: [0, 10, 15, 20, 25] }, client_type: { ...s, enum: ["solo_founder", "likely_founder", "owner", "team", "unknown", "agency"] }, founder_evidence: s, credibility: { type: "number", enum: [0, 4, 6, 8, 10] }, long_term: { type: "number", enum: [1, 3, 5] }, connects_cost: { type: "number" }, can_apply: { type: "boolean" }, interview_angle: s, question: s, first_milestone: s, engagement: { ...s, enum: ["flexible", "unclear", "incompatible"] }, engagement_evidence: s,
       niche_fit: { ...s, enum: ["core", "adjacent", "off"] }, prototype_evidence: { ...s, description: "What already exists, built with what, and what is stuck. Empty if no prototype." }, ai_tool: s,
       buying_intent: { ...s, enum: ["exceptional", "excellent", "good", "low"] },
+      interviewing: { type: "number", description: "Clients already interviewing on this post (job activity), 0 if none shown." },
+      client_hire_rate: { type: "number", description: "Client hire rate percent; omit for a brand-new client." },
+      payment_verified: { type: "boolean" },
+      scope_clarity: { ...s, enum: ["clear", "vague", "unrealistic"], description: "clear = concrete ask and realistic budget; unrealistic = whole product for a tiny budget." },
       intent_signals: { type: "array", items: { ...s, enum: ["launch_deadline", "paying_customers", "live_business", "deployed_but_broken", "developer_abandoned", "ai_exhausted", "clear_remaining_work"] } },
       product_type: { ...s, enum: [...PRODUCT_TYPES] } }, ["technical_fit", "client_type", "credibility", "long_term", "engagement", "engagement_evidence", "niche_fit", "buying_intent", "product_type"]) }, ["search_id", "job", "why", "proof", "client", "opportunity"]),
     run: async (a, r) => {
@@ -175,16 +188,16 @@ const TOOLS: { name: string; description: string; inputSchema: unknown; run: (a:
       if (opportunity.connects_decision === "hold") return fail("Connects cost unknown: open the job (find_jobs get) and pass connects_cost before accepting.");
       if (opportunity.connects_decision === "defer") {
         const until = new Date(Date.now() + 6 * 3600_000).toISOString();
-        await reject(r, a.search_id, job.id, job.title, `Deferred until ${until}: Connects only: ${opportunity.connects_cost} Connects (cap ${r.caps.maxBase})`, a.client?.key, "search");
+        await reject(r, a.search_id, job.id, job.title, `Deferred until ${until}: Connects only: ${opportunity.connects_cost} Connects (cap ${r.caps.maxBase}, ${r.caps.diamondMax} for 65+)`, a.client?.key, "search");
         await bumpSearch(r.supabase, a.search_id, "connects_only");
-        return `Deferred: ${opportunity.connects_cost} Connects is over the ${r.caps.maxBase} cap and this isn't a DIAMOND. Move on.`;
+        return `Deferred: ${opportunity.connects_cost} Connects needs hire-chance 65+ (scored ${opportunity.score}) or is above ${r.caps.diamondMax}. Move on.`;
       }
       const clientKey = await saveClient(r.supabase, a.client);
       const { error } = await r.supabase.from("jobs").insert({
         upwork_id: job.id, run_id: r.runId, search_id: a.search_id || null, title: job.title, url: job.url ?? "",
         summary: { ...job, found_by: r.stats.query, opportunity },
         stage: opportunity.tier === "watchlist" || opportunity.tier === "low" ? "filtered_out" : "found",
-        reason: opportunity.tier === "watchlist" || opportunity.tier === "low" ? `Scout opportunity ${opportunity.score}/100 — manual review` : null,
+        reason: opportunity.tier === "watchlist" || opportunity.tier === "low" ? `Scout opportunity ${opportunity.score}/100 — manual review` : "",
         client_key: clientKey,
         proof: { why: `${isGold ? "GOLD: " : ""}${String(a.why ?? "").replace(/^\s*GOLD:\s*/i, "")}`, projects: a.proof ?? [], opportunity },
       });
@@ -195,16 +208,7 @@ const TOOLS: { name: string; description: string; inputSchema: unknown; run: (a:
         return `Saved for manual review (${opportunity.score}/100); does not count toward the accepted target.`;
       }
       r.stats.accepted++; r.stats.judged++; if (isGold) r.stats.gold++;
-      // A normal DIAMOND gets no early alert: the draft alert (notifyDraft) carries the DIAMOND header with the cover letter.
-      // Only an over-cap DIAMOND, which is not drafted until approved, is announced here.
-      if (opportunity.tier === "diamond" && opportunity.over_cap) {
-        const url = `https://www.upwork.com/jobs/${job.id.startsWith("~") ? job.id : `~02${job.id}`}/`;
-        const head = `💎 <b>DIAMOND — NEEDS YOUR OK (${opportunity.connects_cost} Connects to apply)</b>`;
-        const niche = [opportunity.ai_tool, opportunity.intent_signals.join(", ").replace(/_/g, " ")].filter(Boolean).join(" · ");
-        void notify(`${head}\n<b>${esc(job.title)}</b>\n${opportunity.minutes === null ? "Posting age unknown" : `Posted ${Math.floor(opportunity.minutes)} min ago`} · ${esc(job.proposals_tier ?? "Unknown competition")} · ${opportunity.connects_cost} Connects\n` +
-          `${niche ? `${esc(niche)}\n` : ""}${opportunity.prototype_evidence ? `Prototype: ${esc(opportunity.prototype_evidence.slice(0, 200))}\n` : ""}${esc(String(a.why ?? ""))}\n${esc(opportunity.interview_angle)}\n<a href="${esc(url)}">Open Upwork job</a>\n` +
-          "Over your Connects cap: press \"Draft anyway\" in Job radar to approve.");
-      }
+      // DIAMOND gets no separate early alert: the draft alert (notifyDraft) carries the DIAMOND header with the cover letter.
       await bumpSearch(r.supabase, a.search_id, "accepted");
       await r.log(`✅ accepted ${r.stats.accepted}/${r.target}: "${job.title.slice(0, 70)}" — ${String(a.why).slice(0, 160)}`);
       return `Saved. ${r.stats.accepted}/${r.target} accepted, ${r.stats.gold}/${r.goldTarget} gold.`;
@@ -240,8 +244,8 @@ const TOOLS: { name: string; description: string; inputSchema: unknown; run: (a:
       a.summary ??= a.text ?? a.message ?? Object.values(a).find((v) => typeof v === "string");
       if (!a.summary) return fail("Pass the status as \"summary\".");
       await r.log(`📋 ${String(a.summary).slice(0, 600)}`);
-      const { data } = await r.supabase.from("search_scratchpad").select("body").eq("day", today()).eq("section", "notes").maybeSingle();
-      await r.supabase.from("search_scratchpad").upsert({ day: today(), section: "notes", updated_at: new Date().toISOString(),
+      const { data } = await scratchpad(r).select("body").match(scratchScope(r)).eq("section", "notes").maybeSingle();
+      await scratchpad(r).upsert({ ...scratchScope(r), section: "notes", updated_at: new Date().toISOString(),
         body: [data?.body, `${new Date().toISOString().slice(11, 16)} ${a.summary}`].filter(Boolean).join("\n").slice(-40_000) });
       return "ok";
     } },

@@ -237,7 +237,7 @@ export const NAV = [
     ],
   },
   { group: "Inbox", icon: "mail", open: false, items: [["messages", "Contact messages"]] },
-  { group: "Upwork cockpit", icon: "bolt", open: false, items: [["jobs", "Job radar"], ["upwork", "Upwork inbox"], ["resume", "Resume"], ["agents", "AI agents"]] },
+  { group: "Upwork cockpit", icon: "bolt", open: false, items: [["jobs", "Job radar"], ["upwork", "Upwork inbox"], ["resume", "Resume"], ["agents", "AI agents"], ["cli-accounts", "CLI Account Management"]] },
   { group: "Settings", icon: "gear", open: false, items: [["users", "Users & roles"], ["site", "Site settings"]] },
 ] as const;
 

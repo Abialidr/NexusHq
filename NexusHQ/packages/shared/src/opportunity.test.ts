@@ -1,4 +1,4 @@
-// Regression tests for niche opportunity scoring. Run: npm test (node --test, Node 24 strips types natively).
+// Regression tests for hire-chance opportunity scoring. Run: npm test (node --test, Node 24 strips types natively).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { boostFor, combineSpend, connectsDecision, evaluateOpportunity, istDay, parseCompetition, type OpportunityEvidence } from "./opportunity.ts";
@@ -6,50 +6,59 @@ import { boostFor, combineSpend, connectsDecision, evaluateOpportunity, istDay, 
 const now = Date.parse("2026-12-21T10:00:00Z");
 const minsAgo = (m: number) => new Date(now - m * 60_000).toISOString();
 
-// A perfect founder job: core niche, real prototype, launch deadline, strong fit, cheap, few proposals.
+// A client very likely to hire: few proposals, nobody interviewing, urgent, hires often, verified, clear scope, cheap.
 const best: OpportunityEvidence = {
-  niche_fit: "core", prototype_evidence: "Lovable app on Supabase, auth breaks in production", buying_intent: "exceptional",
-  client_type: "solo_founder", founder_evidence: "\"my app\", launching next week", engagement: "flexible", technical_fit: 25,
-  credibility: 8, long_term: 5, product_type: "saas", connects_cost: 8, can_apply: true,
+  niche_fit: "core", buying_intent: "exceptional", client_type: "solo_founder", engagement: "flexible",
+  credibility: 10, client_hire_rate: 80, payment_verified: true, scope_clarity: "clear", interviewing: 0,
+  connects_cost: 6, can_apply: true,
 };
 const ctx = { now, remainingToday: 30, budgetConfidence: "complete" as const };
 const job = (proposals: string, minutes = 20) => ({ proposals_tier: proposals, published_date: minsAgo(minutes) });
 
 test("score is exactly 100 at most", () => {
-  const r = evaluateOpportunity(job("Less than 5", 5), { ...best, connects_cost: 4, credibility: 10 }, ctx);
+  const r = evaluateOpportunity(job("Less than 5", 5), best, ctx);
   assert.equal(r.score, 100);
   assert.equal(r.tier, "diamond");
 });
 
-test("DIAMOND needs strong buying intent; 85+ falls back to GOLD with gaps", () => {
-  const r = evaluateOpportunity(job("Less than 5", 5), { ...best, connects_cost: 4, buying_intent: "good" }, ctx);
-  assert.ok(r.score >= 85, `score ${r.score}`);
-  assert.equal(r.tier, "gold");
-  assert.deepEqual(r.diamond_gaps, ["buying intent below excellent"]);
+test("skills are not scored: technical_fit does not change the score", () => {
+  const a = evaluateOpportunity(job("5 to 10"), { ...best, technical_fit: 0 }, ctx);
+  const b = evaluateOpportunity(job("5 to 10"), { ...best, technical_fit: 25 }, ctx);
+  assert.equal(a.score, b.score);
 });
 
-test("Lovable + founder + few applicants without prototype or intent is not DIAMOND", () => {
-  const r = evaluateOpportunity(job("Less than 5", 5), { ...best, prototype_evidence: "", buying_intent: "low" }, ctx);
-  assert.notEqual(r.tier, "diamond");
+test("tiers: DIAMOND 80+, GOLD 65+, SILVER 50+, else watchlist", () => {
+  assert.equal(evaluateOpportunity(job("Less than 5", 5), best, ctx).tier, "diamond");
+  const gold = evaluateOpportunity(job("10 to 15", 600), { ...best, buying_intent: "good" }, ctx);
+  assert.ok(gold.score >= 65 && gold.score < 80, `gold ${gold.score}`);
+  assert.equal(gold.tier, "gold");
+  const silver = evaluateOpportunity(job("20 to 50", 2000), { ...best, buying_intent: "good", interviewing: 3 }, ctx);
+  assert.ok(silver.score >= 50 && silver.score < 65, `silver ${silver.score}`);
+  assert.equal(silver.tier, "silver");
+  const low = evaluateOpportunity(job("50+", 3000), { ...best, buying_intent: "low", scope_clarity: "unrealistic", credibility: 4 }, ctx);
+  assert.equal(low.tier, "watchlist");
 });
 
-test("each DIAMOND gate is enforced", () => {
+test("crowded posts with many interviews lose hire chance", () => {
+  const open = evaluateOpportunity(job("5 to 10"), best, ctx).score;
+  const busy = evaluateOpportunity(job("5 to 10"), { ...best, interviewing: 6 }, ctx).score;
+  assert.equal(open - busy, 8);
+});
+
+test("DIAMOND gates are hiring facts only", () => {
   const gates: [Partial<OpportunityEvidence>, string][] = [
-    [{ technical_fit: 15 }, "technical fit below strong"],
-    [{ client_type: "team" }, "not a founder or small-business owner"],
-    [{ engagement: "unclear" }, "working arrangement not confirmed flexible"],
-    [{ credibility: 4 }, "credibility below 6"],
+    [{ credibility: 4 }, "client credibility below 6"],
     [{ connects_cost: null }, "Connects cost unknown"],
     [{ can_apply: undefined }, "application eligibility unconfirmed"],
+    [{ engagement: "incompatible" }, "working arrangement incompatible"],
   ];
   for (const [change, gap] of gates) {
     const r = evaluateOpportunity(job("Less than 5", 5), { ...best, ...change }, ctx);
     assert.notEqual(r.tier, "diamond", gap);
   }
-  assert.notEqual(evaluateOpportunity(job("15 to 20", 5), best, ctx).tier, "diamond", "competition 15+");
 });
 
-test("off-niche is always watchlist", () => {
+test("impossible work (niche off) is always watchlist", () => {
   assert.equal(evaluateOpportunity(job("Less than 5", 5), { ...best, niche_fit: "off" }, ctx).tier, "watchlist");
 });
 
@@ -80,16 +89,13 @@ test("boost table, clamp and budget certainty", () => {
   assert.equal(boostFor("silver", "10-15", 8, 30, "complete").boost, 0);
 });
 
-test("Connects decisions", () => {
-  assert.equal(connectsDecision(8, "gold"), "ok");
-  assert.equal(connectsDecision(10, "gold"), "ok");
-  assert.equal(connectsDecision(14, "gold"), "defer");
-  assert.equal(connectsDecision(14, "diamond"), "over_cap");
+test("Connects: 10 for all, 16 for 65+ (GOLD/DIAMOND)", () => {
+  assert.equal(connectsDecision(10, "silver"), "ok");
+  assert.equal(connectsDecision(14, "silver"), "defer");
+  assert.equal(connectsDecision(14, "gold"), "ok");
+  assert.equal(connectsDecision(16, "diamond"), "ok");
   assert.equal(connectsDecision(18, "diamond"), "defer");
   assert.equal(connectsDecision(null, "diamond"), "hold");
-  const r = evaluateOpportunity(job("Less than 5", 5), { ...best, connects_cost: 14 }, ctx);
-  assert.equal(r.tier, "diamond");
-  assert.equal(r.over_cap, true);
 });
 
 test("spend: ledger and manual never add up, confidence carried", () => {

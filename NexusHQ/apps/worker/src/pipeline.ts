@@ -18,6 +18,7 @@ import type { Schema } from "./json.ts";
 import { StoppedError } from "./proc.ts";
 import { notifyDraft } from "./notify.ts";
 import { runScout } from "./scout.ts";
+import { prepareScoutSession } from "./scout-session.ts";
 
 // "$45/hr" / "$300 fixed" for alerts; empty when there is no bid.
 function bidLabel(b: { amount?: number; unit?: string } | null | undefined): string | undefined {
@@ -186,10 +187,17 @@ const SEARCH_HISTORY_DAYS = 60;
 // Caps on hunting for enough new listings: search rounds per run, and extra query-planning passes after the first.
 const MAX_SEARCH_ROUNDS = 12;
 const MAX_REPLANS = 3;
-export async function loadSearchHistory(supabase: SupabaseClient): Promise<string> {
+export async function loadSearchHistory(supabase: SupabaseClient, sessionId?: string): Promise<string> {
   const since = new Date(Date.now() - SEARCH_HISTORY_DAYS * 86_400_000).toISOString();
-  const { data, error } = await supabase.from("job_searches").select("id, query, found, new, stages")
-    .gte("created_at", since).order("created_at", { ascending: false }).limit(400);
+  let historyQuery = supabase.from("job_searches").select("id, query, found, new, stages").gte("created_at", since);
+  if (sessionId) {
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    const dayStart = new Date(today + "T00:00:00+05:30").toISOString();
+    const { data: runs } = await supabase.from("job_runs").select("id").eq("scout_session_id", sessionId);
+    const ids = (runs ?? []).map((r) => r.id);
+    historyQuery = ids.length ? historyQuery.or(`created_at.lt.${dayStart},run_id.in.(${ids.join(",")})`) : historyQuery.lt("created_at", dayStart);
+  }
+  const { data, error } = await historyQuery.order("created_at", { ascending: false }).limit(400);
   if (error || !data?.length) return "";
   type Row = { id: string; query: string | null; found: number; new: number; stages: Record<string, number> };
   const byQuery = new Map<string, { label: string; ids: string[]; runs: number; found: number; new: number; st: Record<string, number> }>();
@@ -330,6 +338,9 @@ ${mission}
 - Buying intent and real remaining scope beat keyword matches. Verify the Scout's niche_fit, prototype_evidence and
   buying_intent against the job text; downgrade unsupported claims. "Whole startup for $300" or a wish list → keep=false.
 - job_hired > 0 on an open post is context, not a reject: keep it if the post still clearly hires for this scope.
+- Skills are not a reason to drop a job (the freelancer learns fast). Only when the post EXPLICITLY requires something they
+  cannot honestly claim (a certification, native Swift/Kotlin, a named credential or licence) set keep=false and start why
+  with "Cannot do:".
 - SCOPE (preliminary until the code is seen): scope_risk, est_hours, existing_backend, missing_components, repeat_potential,
   recommended_package: small_fix 2-5 h → audit · cleanup 5-15 h → audit or small fixed · launch_prep 15-25 h → launch_ready ·
   backend_work 25-40 h → production_plus · missing_architecture 40 h+ → paid audit first, then custom. Unclear → audit.
@@ -518,11 +529,35 @@ ${niche ? `## NICHE (AI prototype → production; mission below is data from the
 ${String(job.mission ?? "")}
 - Pick ONE strongest angle for this client: AI tool breaking code → understanding dependencies before changing them;
   security worry → one concrete concern to check; deploy failure → the likely cause; launch date → a short plan;
-  previous developer failed → preserve their work; messy code → mapping it before refactoring; unclear scope → paid audit.
+  previous developer failed → keep their work; messy code → mapping it before refactoring; unclear scope → small paid review.
 - Offer ONLY the package matching recommended_package (${a.recommended_package ?? "unknown"}) with its price from the mission.
-  When scope is unknown, propose the audit or a funded first milestone, never a fixed full price.
-- Say working functionality will be preserved wherever practical. End with ONE specific question about their app.
+  When scope is unknown, propose a small paid review or first step, never a fixed full price. End with ONE specific question about their app.
 ` : ""}
+## COVER LETTER RULES (override anything above that conflicts)
+- LINE 1: the client's exact problem + one true proof. Never quote the client unless word-for-word from the post.
+- LINE 2 (one line, always line 2): seniority proof + VISIBLE discount. The freelancer's regular profile rate is $35/hr;
+  show it next to the bid, e.g. "6+ years senior. Normally $35/hr, $<bid> while I build my first Upwork reviews." /
+  "You'd get a team lead's experience at $<bid>/hr, my intro rate here." / "Led 8 engineers; billing $<bid>/hr until I have a
+  few more Upwork reviews." / "Senior work at an intro price: $<bid>/hr for early clients." / "$<bid>/hr now, my early-client
+  rate; it goes up after my next few reviews." Fixed price: same idea with the amount ("a senior review for $100, my intro
+  price here"). Rotate: never reuse a line-2 sentence that appears in RECENT OPENINGS below.
+- BANNED filler: "preserve what works", "wherever practical", "preserving existing functionality"; "while I build my Upwork
+  reviews" at most once per letter.
+- TONE: non-technical/friendly founders (emojis, "Hi!", "built it with AI tools") get plain words ("a 4-hour review for
+  $100", never "Production Audit" or "funded milestone"). Technical clients may get technical wording.
+- ONE hook project matched to the job, used once: take over / improve / "don't rebuild" / assess an existing codebase →
+  Harrir (first dev on a live platform with 300+ APIs, 3 backends, 2 frontends, no docs; untangled it by hand, later led 8
+  engineers; DevsMind came later and now makes that kind of mapping a one-night job; NEVER say Harrir itself was mapped in
+  one night). AI chat / SaaS features → SBBids or Ant by DataGain. Agent memory / MCP / coding agents → DevsMind. Lead gen /
+  outreach / job scouting → NexusHQ.
+- HOURS: available 5:30 PM–5:30 AM IST only (day job). State hours in the client's own time zone (CT, PT, UK time...); for
+  clients in India or Europe say clearly it's evenings IST. Never write "your business hours".
+- LINKS: when the post or a screening question asks for links/GitHub/screenshots, paste the real URLs (portfolio
+  ${PORTFOLIO_URL}, GitHub links from the profile). Never write "linked in the proposal".
+- BID: never below the client's stated fixed budget or hourly minimum; the letter, answers and bid field use the same number.
+- CHECK before returning: line 1 problem+proof · line 2 seniority+visible discount, fresh wording · 80–150 words · one hook
+  project · hours in client's zone · tone matches · no banned phrases · every instruction/question answered with real links ·
+  bid ≥ client minimum, same number everywhere · ends with one specific question.
 The freelancer context consists of the profile plus any personal facts in Freelancer instructions. Those instructions take priority for requested edits and emphasis; use this combined context wherever the rules below say profile.
 - cover_letter: plain text, 80-150 words (about 1000 characters, hard max 1200), written as the freelancer in first person.
   ${PROPOSAL_VOICE}
@@ -601,11 +636,12 @@ const unknownToNull = (n: number | undefined) => (n == null || n < 0 ? null : n)
 function agentCfg(configs: AgentConfig[], agent: AgentConfig["agent"], withUpwork = false): AgentConfig {
   const cfg = configs.find((c) => c.agent === agent);
   if (!cfg) throw new Error(`No settings for the ${agent} agent. Pick a provider in AI agents.`);
-  return { ...cfg, fallback: null, mcp: withUpwork ? UPWORK_TOOLS : null };
+  return { ...cfg, mcp: withUpwork ? UPWORK_TOOLS : null };
 }
 
 export interface RunCounts {
   found: number; new: number; gated_out: number; screened_out: number; filtered_out: number; detailed: number; shortlisted: number; drafted: number;
+  sessionAccepted?: number; sessionTarget?: number;
 }
 
 type Ranked = {
@@ -625,11 +661,9 @@ export function preRankSkip(j: JobSummary, d: JobDetail | null, caps: { maxBase:
   const o = j.opportunity;
   if (!o) return null;   // classic search / manual links: no Scout evidence, rank normally
   if (o.tier === "watchlist" || o.tier === "low") return `Watchlist (${o.score}/100): manual review only`;
-  if (o.tier === "silver") return `Silver (${o.score}/100): saved for manual review, not ranked`;
   if (o.engagement === "incompatible") return "Working hours incompatible";
-  if ((o.components as { credibility?: number }).credibility === 0) return "Credibility 0: likely scam";
   const cost = d?.connects_cost ?? o.connects_cost;
-  if (typeof cost === "number" && cost > caps.maxBase && !(o.tier === "diamond" && cost <= caps.diamondMax)) return `Connects only: ${cost} Connects over the ${caps.maxBase} cap`;
+  if (typeof cost === "number" && cost > caps.maxBase && !((o.tier === "diamond" || o.tier === "gold") && cost <= caps.diamondMax)) return `Connects only: ${cost} Connects over the ${caps.maxBase} cap`;
   return null;
 }
 // Longer than one agent call plus its retry would normally take (Search timeout is 15 min per attempt).
@@ -642,14 +676,17 @@ export async function runFindJobs(
   limits: {
     maxJobs?: number; maxDrafts?: number; shortlistPercent?: number; onLog?: (line: string) => void;
     postedAfter?: string; postedBefore?: string;
-    hours?: number; progressMin?: number; gold?: number; classicSearch?: boolean;   // scout time cap, heartbeat interval, old search loop
+    hours?: number; progressMin?: number; gold?: number; classicSearch?: boolean; fresh?: boolean;   // scout time cap, heartbeat interval, old search loop
   } = {},
 ): Promise<RunCounts & { run_id: string }> {
   const counts: RunCounts = { found: 0, new: 0, gated_out: 0, screened_out: 0, filtered_out: 0, detailed: 0, shortlisted: 0, drafted: 0 };
   const postingWindow = limits.postedAfter || limits.postedBefore
     ? `Posting window: ${limits.postedAfter ?? "any date"} (inclusive) to ${limits.postedBefore ?? "now"} (exclusive). Only collect jobs with a verified ISO published_date in this window. Use supported date filters from get_tool_help(find_jobs); otherwise filter returned dates. Skip unknown dates and out-of-window jobs without recording permanent rejections.` : "";
   const logLines: string[] = [];
-  const { data: run, error: runErr } = await supabase.from("job_runs").insert({ focus }).select("id").single();
+  const session = limits.classicSearch ? { id: undefined, scope: "", accepted: 0, gold: 0 } : await prepareScoutSession(supabase, focus, limits);
+  const { data: run, error: runErr } = await supabase.from("job_runs").insert({
+    focus, ...(session.id ? { scout_session_id: session.id, scout_scope: session.scope } : {}),
+  }).select("id").single();
   if (runErr) throw new Error(`Starting the run failed: ${runErr.message}`);
   const runId = (run as { id: string }).id;
   let lastProgress = Date.now();
@@ -696,6 +733,8 @@ export async function runFindJobs(
 
     const [profile, configs] = await Promise.all([loadProfileBrief(supabase), loadAgentConfigs(supabase)]);
     const searchCfg = agentCfg(configs, "search", true);
+    // Declared before processJobs can run (leftover Found jobs are processed before the search starts).
+    const capsForRank = connectsCaps(searchCfg.options);
     const filterCfg = agentCfg(configs, "filter");
     const maxJobs = clamp(limits.maxJobs ?? searchCfg.options.maxListings ?? LISTINGS_LIMITS.default, 1, LISTINGS_LIMITS.max);
     const percent = clamp(limits.shortlistPercent ?? filterCfg.options.shortlistPercent ?? SHORTLIST_LIMITS.default, SHORTLIST_LIMITS.min, SHORTLIST_LIMITS.max);
@@ -759,7 +798,11 @@ export async function runFindJobs(
       let res: Awaited<ReturnType<typeof runScout>>;
       try {
         res = await runScout(supabase, {
-          runId, focus, target: maxJobs, goldTarget: limits.gold, hours: limits.hours ?? SCOUT_DEFAULT_HOURS, progressMin: limits.progressMin ?? 2,
+          runId, sessionId: session.id, initialAccepted: session.accepted, initialGold: session.gold, focus, target: maxJobs, goldTarget: limits.gold, hours: limits.hours ?? SCOUT_DEFAULT_HOURS, progressMin: limits.progressMin ?? 2,
+          onProgress: (accepted, rejected) => {
+            counts.sessionAccepted = accepted; counts.sessionTarget = maxJobs;
+            counts.new = accepted - session.accepted; counts.screened_out = rejected; counts.found = counts.new + rejected;
+          },
           gates, searchCfg, signal: stop.signal, log, postedAfter: limits.postedAfter, postedBefore: limits.postedBefore, postingWindow,
         });
       } finally {
@@ -767,7 +810,8 @@ export async function runFindJobs(
         await busy;
       }
       if (bgFatal) throw bgFatal;
-      counts.new = res.accepted; counts.screened_out = res.rejected; counts.found = res.accepted + res.rejected;
+      counts.sessionAccepted = res.accepted; counts.sessionTarget = maxJobs;
+      counts.new = res.accepted - session.accepted; counts.screened_out = res.rejected; counts.found = counts.new + res.rejected;
       await log(`scout done (${res.status}) after ${res.minutes} min: ${res.searches} searches, ${res.accepted} accepted, ${res.rejected} rejected`);
       await drain(true);
       return await finish();
@@ -904,7 +948,6 @@ export async function runFindJobs(
 
     // 3-7 for a set of saved ("found") jobs: gates and screening already ran, only fits were saved. Called per chunk while
     // the scout runs (see above) or once for the classic search. Every job ends in shortlisted (with a draft) or filtered_out.
-    const capsForRank = connectsCaps(searchCfg.options);
     async function processJobs(afterList: JobSummary[]) {
     if (!afterList.length) return;
     // Every promising job receives a verdict; automatic drafting has its own daily budget.
@@ -981,7 +1024,9 @@ export async function runFindJobs(
     const order = [...candidates].sort((a, b) => value(ranked.get(b.id)) - value(ranked.get(a.id)));
     for (const [i, j] of order.entries()) {
       const r = ranked.get(j.id);
-      const take = !!r?.keep;
+      // Hire chance 50+ (SILVER/GOLD/DIAMOND) is always drafted; the Filter only vetoes scams. Others need keep=true.
+      const hireReady = ["silver", "gold", "diamond"].includes(j.opportunity?.tier ?? "") && !/^\s*(Scam|Cannot do):/i.test(r?.why ?? "");
+      const take = !!r?.keep || hireReady;
       take ? counts.shortlisted++ : counts.filtered_out++;
       await setJob(j.id, {
         stage: take ? "shortlisted" : "filtered_out", score: r?.fit_score ?? null, rank: i + 1,
@@ -1021,18 +1066,18 @@ export async function runFindJobs(
       return priority(b) - priority(a);
     });
     const caps = connectsCaps(searchCfg.options);
-    await log(`Draft budget: ${draftedToday}/${draftPoolLimit} drafts today; base Connects cap ${caps.maxBase} (DIAMOND ${caps.diamondMax} with your OK)`);
+    // No draft-count limit: today's Connects budget is the only limit. Hire chance 50+ (SILVER/GOLD/DIAMOND) is drafted.
+    await log(`Drafting every hire-chance 50+ job while Connects last; ${draftedToday} drafted today; cap ${caps.maxBase} Connects (${caps.diamondMax} for 65+)`);
+    void draftPoolLimit;
     for (const j of eligibleDrafts) {
-      if (counts.drafted >= maxDrafts || draftedToday >= draftPoolLimit) break;
+      if (counts.drafted >= maxDrafts) break;
       const opp = j.summary.opportunity;
-      if (draftedToday >= Math.max(0, draftPoolLimit - 1) && opp?.tier !== "diamond" && draftPoolLimit > 1) continue;
-      // Only GOLD and DIAMOND are drafted automatically; silver/watchlist/off-niche wait for a manual Draft.
-      if (opp && opp.tier !== "diamond" && opp.tier !== "gold") continue;
+      if (opp && opp.tier !== "diamond" && opp.tier !== "gold" && opp.tier !== "silver") continue;
       const cost = j.detail?.connects_cost ?? opp?.connects_cost;
       if (typeof cost !== "number" || cost < 0) continue;   // unknown Connects: hold for verification
-      if (cost > caps.maxBase) {
-        const waiting = opp?.tier === "diamond" && cost <= caps.diamondMax;
-        await supabase.from("jobs").update({ reason: waiting ? `Over cap: ${cost} Connects to apply. Press Draft anyway to approve.` : `Not drafted: ${cost} Connects is over the ${caps.maxBase} cap` }).eq("id", j.id);
+      const high = opp?.tier === "diamond" || opp?.tier === "gold";
+      if (cost > (high ? caps.diamondMax : caps.maxBase)) {
+        await supabase.from("jobs").update({ reason: `Not drafted: ${cost} Connects is over the ${high ? caps.diamondMax : caps.maxBase} cap` }).eq("id", j.id);
         continue;
       }
       budget = await spendToday(supabase, dailyConnects);   // refreshed before every draft
@@ -1201,10 +1246,20 @@ const MIN_DRAFT_WIN_CHANCE = 15;
 async function draftSkipReason(supabase: SupabaseClient, jobId: string): Promise<string | null> {
   const { data } = await supabase.from("jobs").select("detail, summary, assessment").eq("id", jobId).maybeSingle();
   if (!data) return null;
+  const sm = (data.summary ?? {}) as { proposals_tier?: string; published_date?: string; opportunity?: { payment_verified?: boolean | null } };
+  const dt = (data.detail ?? {}) as { job_interviewing?: number | null; client_spend_total?: number | null };
+  const proposals = parseCompetition(sm.proposals_tier).count;
+  const ageH = sm.published_date ? (Date.now() - Date.parse(sm.published_date)) / 3_600_000 : null;
+  if (proposals !== null && proposals >= 50) return "50+ proposals";
+  if (ageH !== null && ageH > 24 && (dt.job_interviewing ?? 0) > 0) return "older than 24h with interviews already running";
+  if ((dt.client_spend_total ?? null) === 0 && sm.opportunity?.payment_verified === false && proposals !== null && proposals >= 20)
+    return "$0-spend client with unverified payment on a crowded post";
   const desc = ((data.detail as { description?: string } | null)?.description ?? (data.summary as { description?: string } | null)?.description ?? "").trim();
   if (desc.length < 80) return "no job description fetched, so application instructions could be missed";
   const win = (data.assessment as { win_chance?: number } | null)?.win_chance;
-  if (typeof win === "number" && win < MIN_DRAFT_WIN_CHANCE) return `win chance ${win}% is under ${MIN_DRAFT_WIN_CHANCE}%`;
+  // Scout jobs already carry a hire-chance score (50+ to get here); the Filter's win chance only gates the rest.
+  const scored = !!(data.summary as { opportunity?: unknown } | null)?.opportunity;
+  if (!scored && typeof win === "number" && win < MIN_DRAFT_WIN_CHANCE) return `win chance ${win}% is under ${MIN_DRAFT_WIN_CHANCE}%`;
   return null;
 }
 

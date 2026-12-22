@@ -17,7 +17,9 @@ export type Database = {
   __InternalSupabase: { PostgrestVersion: "14.18" };
   public: {
     Tables: {
+      cli_accounts: Table<{ id: string; provider: string; name: string; is_default: boolean; enabled: boolean; status: Json; created_at: string }, "provider" | "name">;
       agent_settings: Table<{
+        account_id: string | null; backup_accounts: Json;
         agent: Database["public"]["Enums"]["agent_id"]; backend: string | null; base_url: string | null; fallback: Json | null;
         model: string; options: Json; provider: string; updated_at: string;
       }, "agent" | "provider">;
@@ -30,7 +32,7 @@ export type Database = {
         updated_at: string; zone: string;
       }, "object_name" | "zone">;
       job_runs: Table<{
-        id: string; focus: string; status: string; counts: Json; log: string[]; error: string | null;
+        id: string; focus: string; status: string; counts: Json; log: string[]; error: string | null; scout_session_id: string | null; scout_scope: string | null;
         started_at: string; finished_at: string | null;
       }, never>;
       jobs: Table<{

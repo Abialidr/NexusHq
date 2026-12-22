@@ -9,6 +9,7 @@ const WIN = process.platform === "win32";
 
 export interface Resolved {
   file: string;
+  env?: NodeJS.ProcessEnv; // account-specific overrides, applied after the caller environment
   prefix: string[]; // args placed before the caller's args (e.g. the JS entry of an npm .cmd shim)
 }
 
@@ -49,7 +50,7 @@ export function run(cmd: Resolved, args: string[], opts: { input?: string; timeo
   return new Promise((resolve, reject) => {
     if (opts.signal?.aborted) return reject(new StoppedError());
     const child = spawn(cmd.file, [...cmd.prefix, ...args], {
-      shell: false, windowsHide: true, cwd: opts.cwd, env: opts.env ?? process.env, detached: !WIN,
+      shell: false, windowsHide: true, cwd: opts.cwd, env: { ...(opts.env ?? process.env), ...cmd.env }, detached: !WIN,
     });
     let stdout = "", stderr = "", timedOut = false, stopped = false;
     child.stdout.setEncoding("utf8").on("data", (d: string) => { stdout += d; });

@@ -41,110 +41,61 @@ export default function McpConnections({ mcp, cliStatus, online, usedBy, command
   return (
     <div className="card agent-card">
       <div className="card-head" style={{ flexWrap: "wrap" }}>
-        <div>
-          <b style={{ fontSize: 16 }}>Connections</b>
-          <div className="faint" style={{ fontSize: 13 }}>
-            Connect everything once here; the agent cards below only pick from it. Log in to each CLI once in a terminal (steps
-            below), then add Upwork and sign in to it from this page. Sign-in pages open in a browser on the worker machine.
-          </div>
+        <div><b style={{ fontSize: 16 }}>Connections</b>
+          <div className="faint" style={{ fontSize: 13 }}>Verify CLI authentication and manage MCP connections for each account.</div>
         </div>
         <button className="btn sm" disabled={!online || !mcp} onClick={() => send("mcp_check", {}, "Checking every connection…")}>
           <Icon name="search" /> Check all
         </button>
       </div>
       <div className="card-pad" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-        {!mcp && (
-          <div className="notice" style={{ margin: 0 }}>
-            <Icon name="info" />
-            <div>
-              Connections need database migration <code className="mono">20261023120000_mcp_connections</code>. Open{" "}
-              <a href="/setup">Setup</a>, add a Supabase access token and press Finish to install it.
-            </div>
-          </div>
-        )}
-        <fieldset className="fieldset">
-          <legend>CLIs (log in once in a terminal)</legend>
-          <ul className="secret-list">
-            {MCP_CLIS.map((cli) => {
-              const def = PROVIDERS[cli];
-              const ps = cliStatus[cli];
-              const ok = online && !!ps?.available;
-              const busy = commands.some((c) => (c.status === "queued" || c.status === "running") && c.kind === "refresh_models" && (c.payload.provider ?? cli) === cli);
-              return (
-                <li key={cli}>
-                  <label>
-                    <b>{def.label}</b>
-                    <span className={`chip ${ok ? "pub" : "draft"} plain`}>{busy ? "Checking…" : ok ? "Connected" : "Not connected"}</span>
-                    {(usedBy[cli] ?? []).length > 0 && <span className="chip label plain">Used by {usedBy[cli]!.join(", ")}</span>}
-                    <span className="hint">{!online ? "Start the worker to check." : ps ? ps.detail : "Not checked yet."}</span>
-                  </label>
-                  <div className="row-flex" style={{ gap: 8 }}>
-                    <button className="btn sm ghost" disabled={!online || busy} onClick={() => send("refresh_models", { provider: cli }, `Checking ${def.label}…`)}>Check</button>
-                  </div>
-                  {!ok && (
-                    <details className="setup">
-                      <summary>How to install and log in to {def.label}</summary>
-                      <ol>{def.setup.map((s, i) => <li key={i}><Code text={s} /></li>)}</ol>
-                      {def.note && <p className="faint">{def.note}</p>}
-                    </details>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </fieldset>
-
-        {MCP_SERVER_IDS.map((serverId) => {
-          const server = MCP_SERVERS[serverId];
+        {!mcp && <div className="notice"><Icon name="info" /><div>Connections require the MCP migration. Open <a href="/setup">Setup</a> to install it.</div></div>}
+        {MCP_CLIS.map((cli) => {
+          const def = PROVIDERS[cli];
+          const caps = MCP_CLI_CAPS[cli];
+          const ps = cliStatus[cli];
+          const ready = online && !!ps?.available;
+          const users = usedBy[cli] ?? [];
+          const checking = commands.some((c) => (c.status === "queued" || c.status === "running") && c.kind === "refresh_models" && (c.payload.provider ?? cli) === cli);
           return (
-            <fieldset className="fieldset" key={serverId}>
-              <legend>{server.label}</legend>
-              <p className="muted" style={{ margin: 0, fontSize: 13 }}>{server.description} <span className="mono faint">{server.url}</span></p>
-              {server.warning && <div className="notice" style={{ margin: 0 }}><Icon name="info" /><div style={{ fontSize: 13 }}>{server.warning}</div></div>}
+            <fieldset className="fieldset" key={cli}>
+              <legend>{def.label}</legend>
+              <div className="row-flex" style={{ flexWrap: "wrap", gap: 8 }}>
+                <span className={`chip ${ready ? "pub" : "draft"} plain`}>{checking ? "Checking…" : !online ? "Worker offline" : ready ? "Connected" : "Not connected"}</span>
+                {users.length > 0 && <span className="chip label plain">Used by {users.join(", ")}</span>}
+                <button className="btn sm ghost" disabled={!online || checking} onClick={() => send("refresh_models", { provider: cli }, `Checking ${def.label}…`)}>Check CLI</button>
+              </div>
+              <p className="hint">{ps?.detail ?? "Not checked yet."}</p>
+              {!ready && (
+                <details className="setup"><summary>How to install and log in</summary>
+                  <ol>{def.setup.map((step, i) => <li key={i}><Code text={step} /></li>)}</ol>
+                  {def.note && <p className="faint">{def.note}</p>}
+                </details>
+              )}
               <ul className="secret-list">
-                {MCP_CLIS.map((cli) => {
-                  const caps = MCP_CLI_CAPS[cli];
+                {MCP_SERVER_IDS.map((serverId) => {
+                  const server = MCP_SERVERS[serverId];
                   const st = mcp?.[cli]?.[serverId];
-                  const auth: McpAuth = st?.auth ?? "not_added";
+                  const auth: McpAuth = st?.auth ?? "unknown";
                   const busy = inFlight(cli, serverId);
-                  const users = usedBy[cli] ?? [];
-                  const cliReady = cliStatus[cli]?.available ?? false; // installed + its own account login works
-                  const disabled = !online || !mcp || !!busy || !cliReady;
+                  const disabled = !ready || !mcp || !!busy;
                   const target = { cli, server: serverId };
-                  return (
-                    <li key={cli}>
-                      <label>
-                        <b>{caps.label}</b>
-                        <span className={`chip ${AUTH_CHIP[auth][0]} plain`}>{busy ? "Working…" : AUTH_CHIP[auth][1]}</span>
-                        {users.length > 0 && <span className="chip label plain">Used by {users.join(", ")}</span>}
-                        <span className="hint">
-                          {online && !cliReady
-                            ? `${caps.label} isn't connected yet: log in to it first (CLIs, above).`
-                            : busy?.kind === "mcp_login"
-                            ? `A terminal window opened on the worker machine and it opens ${server.short} in your browser: approve there, the window closes by itself (up to ${MCP_LOGIN_TIMEOUT_MS / 60_000} min).`
-                            : st ? `${st.detail} · checked ${ago(st.checkedAt, now)}` : online ? "Not checked yet." : "Start the worker to check."}
-                        </span>
-                      </label>
-                      <div className="row-flex" style={{ gap: 8, flexWrap: "wrap" }}>
-                        {!st?.added && (
-                          <button className="btn sm primary" disabled={disabled} onClick={() => send("mcp_add", target, `Adding ${server.label} to ${caps.label}…`)}>Add</button>
-                        )}
-                        {caps.canLogin && auth !== "connected" && (
-                          <button className={`btn sm ${st?.added ? "primary" : ""}`} disabled={disabled}
-                            onClick={() => send("mcp_login", target, `Opening the ${server.label} sign-in on the worker machine…`)}>
-                            {st?.added ? `Sign in to ${server.short}` : `Add & sign in to ${server.short}`}
-                          </button>
-                        )}
-                        <button className="btn sm ghost" disabled={disabled} onClick={() => send("mcp_check", target, `Checking ${caps.label}…`)}>Check</button>
-                        {st?.added && (
-                          <button className="btn sm ghost danger" disabled={disabled}
-                            onClick={() => { if (confirm(`Remove ${server.label} from ${caps.label}? Its sign-in is kept by the CLI until you log out there.`)) send("mcp_remove", target, `Removing from ${caps.label}…`); }}>
-                            Remove
-                          </button>
-                        )}
-                      </div>
-                    </li>
-                  );
+                  return <li key={serverId}>
+                    <label>
+                      <b>{server.label}</b>
+                      <span className={`chip ${AUTH_CHIP[auth][0]} plain`}>{busy ? "Working…" : !st ? "Not checked" : AUTH_CHIP[auth][1]}</span>
+                      <span className="hint">{st ? `${st.detail} · checked ${ago(st.checkedAt, now)}` : "Check the connection on the worker PC."}</span>
+                    </label>
+                    <div className="row-flex" style={{ gap: 8, flexWrap: "wrap" }}>
+                      {!st?.added && <button className="btn sm primary" disabled={disabled} onClick={() => send("mcp_add", target, `Adding ${server.label}…`)}>Add</button>}
+                      {caps.canLogin && auth !== "connected" && <button className="btn sm" disabled={disabled} onClick={() => send("mcp_login", target, "Opening sign-in on the worker PC…")}>Sign in</button>}
+                      <button className="btn sm ghost" disabled={disabled} onClick={() => send("mcp_check", target, `Checking ${server.label}…`)}>Check</button>
+                      {st?.added && <button className="btn sm ghost danger" disabled={disabled} onClick={() => {
+                        if (confirm(`Remove ${server.label} from ${caps.label}?`)) send("mcp_remove", target, "Removing connection…");
+                      }}>Remove</button>}
+                    </div>
+                    {server.warning && <p className="hint">{server.warning}</p>}
+                  </li>;
                 })}
               </ul>
             </fieldset>

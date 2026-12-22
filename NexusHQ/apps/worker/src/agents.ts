@@ -5,10 +5,12 @@ import { isBackend, isProviderId, type AgentConfig, type AgentId, type ProviderC
 import { adapterFor, type CallResult } from "./adapters/index.ts";
 import type { Schema } from "./json.ts";
 import { StoppedError } from "./proc.ts";
+import { configureAccountRuntime, executeWithAccounts } from "./cli-accounts.ts";
 
 type SettingsRow = {
   agent: AgentId; provider: string; model: string; backend: string | null; base_url: string | null;
   options: AgentConfig["options"] | null; fallback: ProviderChoice | null;
+  account_id?: string | null; backup_accounts?: ProviderChoice[];
 };
 
 function toConfig(r: SettingsRow): AgentConfig {
@@ -22,12 +24,15 @@ function toConfig(r: SettingsRow): AgentConfig {
     base_url: r.base_url,
     options: r.options ?? {},
     fallback: fb,
+    account_id: r.account_id ?? undefined,
+    backup_accounts: r.backup_accounts ?? [],
   };
 }
 
 export async function loadAgentConfigs(supabase: SupabaseClient): Promise<AgentConfig[]> {
   const { data, error } = await supabase.from("agent_settings").select("*");
   if (error) throw new Error(`Reading agent_settings failed: ${error.message}`);
+  configureAccountRuntime(supabase);
   return (data as SettingsRow[]).map(toConfig);
 }
 
@@ -43,6 +48,10 @@ export async function runAgent<T>(
   cfg: AgentConfig, prompt: string, schema: Schema,
   opts: { signal?: AbortSignal; onRetry?: (why: string) => void | Promise<void> } = {},
 ): Promise<AgentRun<T>> {
+  if (cfg.account_id) return executeWithAccounts(cfg, async (choice) => {
+    const r = await adapterFor(choice.provider).complete<T>(prompt, schema, choice, { signal: opts.signal });
+    return { ...r, provider: choice.provider, model: choice.model, attempts: [] };
+  }, opts);
   const chain: AgentConfig[] = [cfg, ...(cfg.fallback ? [{ ...cfg, ...cfg.fallback, fallback: null }] : [])];
   const attempts: string[] = [];
   for (const c of chain) {
