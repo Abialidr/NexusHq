@@ -1313,9 +1313,7 @@ export async function draftOne(
   const job = data as { id: string; upwork_id: string; title: string; url: string | null; summary: JobSummary; detail: JobDetail | null; suggested_bid: SuggestedBid | null; stage: string; draft: JobDraft | null; assessment: JobAssessment | null };
   const cfgs = configs ?? (await loadAgentConfigs(supabase));
   const brief = profile ?? (await loadProfileBrief(supabase));
-  const baseWriter = agentCfg(cfgs, "writer");
-  const writer = job.summary.opportunity?.tier === "diamond" && baseWriter.provider === "codex_cli" && baseWriter.options?.effort === "low"
-    ? { ...baseWriter, options: { ...baseWriter.options, effort: "medium" as const } } : baseWriter;
+  const writer = agentCfg(cfgs, "writer");
   const [recentOpenings, feedback] = await Promise.all([loadRecentOpenings(supabase, job.id), loadBidFeedback(supabase)]);
   const r = await runAgent<JobDraft>(writer, withRules(draftPrompt(brief, {
     ...job.summary, ...(job.detail ?? {}), title: job.title, suggested_bid: job.suggested_bid,
